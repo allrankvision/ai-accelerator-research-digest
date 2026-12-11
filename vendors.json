@@ -1,0 +1,205 @@
+{
+  "nvidia": {
+    "name": {
+      "en": "NVIDIA",
+      "zh": "NVIDIA"
+    },
+    "watch": [
+      {
+        "platform": "B200 / B300",
+        "url": "https://developer.nvidia.com/ai-hardware-benchmarks",
+        "segment": "datacenter"
+      },
+      {
+        "platform": "GeForce RTX / RTX PRO local AI",
+        "url": "https://developer.nvidia.com/topics/ai/local-ai",
+        "segment": "client"
+      }
+    ]
+  },
+  "amd": {
+    "name": {
+      "en": "AMD",
+      "zh": "AMD"
+    },
+    "watch": [
+      {
+        "platform": "Instinct MI355X",
+        "url": "https://www.amd.com/en/products/accelerators/instinct/mi350.html",
+        "segment": "datacenter"
+      },
+      {
+        "platform": "Instinct MI300X",
+        "url": "https://www.amd.com/en/products/accelerators/instinct/mi300/platform.html",
+        "segment": "datacenter"
+      },
+      {
+        "platform": "Ryzen AI / XDNA",
+        "url": "https://www.amd.com/en/technologies/xdna.html",
+        "segment": "client"
+      }
+    ]
+  },
+  "google": {
+    "name": {
+      "en": "Google",
+      "zh": "Google"
+    },
+    "watch": [
+      {
+        "platform": "Ironwood (TPU7x)",
+        "url": "https://docs.cloud.google.com/tpu/docs/tpu7x",
+        "segment": "datacenter"
+      },
+      {
+        "platform": "Pixel Tensor / Gemini Nano",
+        "url": "https://blog.google/products-and-platforms/devices/pixel/google-pixel-10-ai-features-updates/",
+        "segment": "client"
+      }
+    ]
+  },
+  "aws": {
+    "name": {
+      "en": "AWS",
+      "zh": "AWS"
+    },
+    "watch": [
+      {
+        "platform": "Trainium3 / EC2 Trn3",
+        "url": "https://aws.amazon.com/ec2/instance-types/trn3/",
+        "segment": "datacenter"
+      }
+    ]
+  },
+  "openai": {
+    "name": {
+      "en": "OpenAI / Broadcom",
+      "zh": "OpenAI / Broadcom"
+    },
+    "watch": [
+      {
+        "platform": "Jalapeño",
+        "url": "https://openai.com/index/openai-broadcom-jalapeno-inference-chip/",
+        "segment": "datacenter"
+      }
+    ]
+  },
+  "huawei": {
+    "name": {
+      "en": "Huawei",
+      "zh": "华为"
+    },
+    "watch": [
+      {
+        "platform": "Ascend / Atlas A2 & A3",
+        "url": "https://github.com/vllm-project/vllm-ascend/releases",
+        "segment": "datacenter"
+      }
+    ]
+  },
+  "intel": {
+    "name": {
+      "en": "Intel",
+      "zh": "Intel"
+    },
+    "watch": [
+      {
+        "platform": "Gaudi 3",
+        "url": "https://www.intel.com/content/www/us/en/products/details/processors/ai-accelerators/gaudi.html",
+        "segment": "datacenter"
+      },
+      {
+        "platform": "Core Ultra NPU / OpenVINO",
+        "url": "https://docs.openvino.ai/2026/openvino-workflow-generative/inference-with-genai/inference-with-genai-on-npu.html",
+        "segment": "client"
+      }
+    ]
+  },
+  "cerebras": {
+    "name": {
+      "en": "Cerebras",
+      "zh": "Cerebras"
+    },
+    "watch": [
+      {
+        "platform": "WSE-3 / CS-3",
+        "url": "https://www.cerebras.ai/chip",
+        "segment": "datacenter"
+      }
+    ]
+  },
+  "sambanova": {
+    "name": {
+      "en": "SambaNova",
+      "zh": "SambaNova"
+    },
+    "watch": [
+      {
+        "platform": "SN40L / RDU",
+        "url": "https://sambanova.ai/",
+        "segment": "datacenter"
+      }
+    ]
+  },
+  "deltaflow-team": {
+    "name": {
+      "en": "CAS Institute of Automation and collaborators",
+      "zh": "中科院自动化所等合作团队"
+    }
+  },
+  "chung-ang": {
+    "name": {
+      "en": "Chung-Ang University",
+      "zh": "韩国中央大学"
+    }
+  },
+  "apple": {
+    "name": {
+      "en": "Apple",
+      "zh": "苹果"
+    },
+    "watch": [
+      {
+        "platform": "Apple M-series / MLX",
+        "url": "https://developer.apple.com/videos/play/wwdc2025/315/",
+        "segment": "client"
+      },
+      {
+        "platform": "Apple A-series Neural Engine / Core ML",
+        "url": "https://developer.apple.com/videos/play/wwdc2024/10161/",
+        "segment": "client"
+      }
+    ]
+  },
+  "qualcomm": {
+    "name": {
+      "en": "Qualcomm",
+      "zh": "高通"
+    },
+    "watch": [
+      {
+        "platform": "Snapdragon X / X2 Elite (Hexagon NPU)",
+        "url": "https://www.qualcomm.com/laptops/products/snapdragon-x-elite",
+        "segment": "client"
+      },
+      {
+        "platform": "Snapdragon 8 Elite (Hexagon NPU)",
+        "url": "https://www.qualcomm.com/smartphones/products/8-series/snapdragon-8-elite-mobile-platform",
+        "segment": "client"
+      }
+    ]
+  },
+  "mediatek": {
+    "name": {
+      "en": "MediaTek",
+      "zh": "联发科"
+    },
+    "watch": [
+      {
+        "platform": "Dimensity 9500 NPU",
+        "url": "https://www.mediatek.com/dimensity-9500",
+        "segment": "client"
+      }
+    ]
+  }
+}

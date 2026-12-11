@@ -1,0 +1,407 @@
+{
+  "date": "2026-12-11",
+  "mode": "recorded",
+  "coverage": [
+    {
+      "id": "arxiv",
+      "status": "partial",
+      "window_start": "2026-11-21",
+      "urls": [
+        "https://arxiv.org/list/cs.AR/2026-12",
+        "https://arxiv.org/list/cs.DC/2026-12",
+        "https://arxiv.org/abs/2611.28702"
+      ],
+      "note": {
+        "en": "Reviewed December cs.AR and cs.DC listings and scoped November searches for serving, KV cache and accelerator architecture.",
+        "zh": "查看了 12 月 cs.AR、cs.DC 列表，并定向搜索 11 月的服务系统、KV 缓存与加速器架构。"
+      }
+    },
+    {
+      "id": "community",
+      "status": "partial",
+      "window_start": "2026-11-21",
+      "urls": [
+        "https://huggingface.co/blog",
+        "https://github.com/spheronai/gpu-benchmarks"
+      ],
+      "note": {
+        "en": "Searched dated technical writeups and benchmark repositories for hardware, workloads and comparative numbers.",
+        "zh": "定向搜索带日期的技术文章与跑分仓库，核对硬件、负载及对照数字。"
+      }
+    },
+    {
+      "id": "vendor",
+      "status": "partial",
+      "window_start": "2026-11-21",
+      "urls": [
+        "https://runanywhere.ai/blog/introducing-trnrt",
+        "https://developer.nvidia.com/blog/?p=124562",
+        "https://mlcommons.org/benchmarks/inference-datacenter/"
+      ],
+      "note": {
+        "en": "Reviewed the original TrnRT release writeup and scoped vendor and benchmark searches.",
+        "zh": "核对 TrnRT 原版发布技术文，并定向检索厂商和跑分来源。"
+      }
+    },
+    {
+      "id": "client-papers",
+      "status": "partial",
+      "window_start": "2026-11-21",
+      "urls": [
+        "https://arxiv.org/abs/2612.08874v1",
+        "https://arxiv.org/html/2612.03838v2",
+        "https://machinelearning.apple.com/research/mlx-distributed-inference",
+        "https://www.qualcomm.com/news/onq/2026/12/qualcomm-ai-research-neurips-2026"
+      ],
+      "note": {
+        "en": "Targeted Apple Silicon, Android/Hexagon and on-device research queries. Opened and checked paper versions, key tables, figure captions and affiliations for both selections.",
+        "zh": "定向搜索 Apple Silicon、Android/Hexagon 和端侧研究，两篇入选均核对论文版本、关键表格、图注和署名。"
+      }
+    },
+    {
+      "id": "client-reproductions",
+      "status": "partial",
+      "window_start": "2026-11-21",
+      "urls": [
+        "https://forums.developer.nvidia.com/t/qwen4-35b-a3b-on-a-single-dgx-spark-100-2-tok-s-c1-284-2-c10-85-0-100k-0-custom-cuda-0-0247-kld-vs-bf16/391368/1",
+        "https://github.com/Djordje-Stojanovic/dgx-spark-inferencetune",
+        "https://modelfit.io/blog/mac-local-llm-community-benchmarks-2026/",
+        "https://strix-halo-128-benchmarks.github.io/index.html",
+        "https://developer.nvidia.com/blog/running-frontier-class-ai-models-across-8-nvidia-dgx-spark-nodes/"
+      ],
+      "note": {
+        "en": "Targeted public client benchmark searches for GB10, Macs, Snapdragon PCs, Intel NPUs and AMD Ryzen AI. Confirmed the GB10 author's chart and run setup. This pass is not exhaustive across laptop and phone vendors.",
+        "zh": "定向检索 GB10、Mac、Snapdragon PC、Intel NPU 和 AMD Ryzen AI 的公开跑分。核对 GB10 作者原图和运行设置，笔记本与手机厂商仍属部分覆盖。"
+      }
+    }
+  ],
+  "candidates": [
+    {
+      "id": "hiperfcc-kvcache",
+      "work_id": "arxiv:2611.28702",
+      "title": "HiPerfCC-KVCache: Accelerating Confidential LLM Serving with Hierarchical KV Caching",
+      "published": "2026-11-21",
+      "primary_url": "https://arxiv.org/abs/2611.28702v1",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [
+        "kv-cache",
+        "llm-serving",
+        "nvidia-gpu"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "Detailed workload and configuration controls support a direct comparison within the tested host-cache setup.",
+        "zh": "作者交代了负载和配置，可以在所测主机缓存设置内直接对照。"
+      }
+    },
+    {
+      "id": "deltaflow",
+      "work_id": "arxiv:2612.06791",
+      "title": "DeltaFlow: Extending Systolic Arrays from GEMM to Gated DeltaNet Attention",
+      "published": "2026-12-04",
+      "primary_url": "https://arxiv.org/abs/2612.06791v1",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [
+        "architecture",
+        "linear-attention",
+        "nvidia-gpu",
+        "tpu"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "Open RTL and scope-specific baselines make this useful for architecture study. DeltaFlow’s figures come from RTL simulation and synthesis.",
+        "zh": "开源 RTL 与具体基线支持架构研究。DeltaFlow 本身的数字来自 RTL 仿真和综合。"
+      }
+    },
+    {
+      "id": "emlut",
+      "work_id": "arxiv:2612.04439",
+      "title": "EMLUT: A Programmable Nonlinear Function Accelerator for Edge AI",
+      "published": "2026-12-02",
+      "primary_url": "https://arxiv.org/abs/2612.04439v1",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [
+        "architecture",
+        "edge",
+        "energy"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "The same-prototype latency comparison is clear, and the ASIC energy estimate has a stated measurement boundary.",
+        "zh": "同一原型的时延对照清楚，ASIC 能耗估算也明确给出了统计边界。"
+      }
+    },
+    {
+      "id": "xdna2-smolvla",
+      "work_id": "arxiv:2612.04387",
+      "title": "Deploying and Optimizing SmolVLA Base on AMD XDNA 2",
+      "published": "2026-11-30",
+      "primary_url": "https://arxiv.org/abs/2612.04387v2",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [
+        "architecture",
+        "edge",
+        "amd-npu",
+        "client"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "Matched deployment timing and numerical checks make the slower NPU result informative.",
+        "zh": "同机时延对照与数值检查让 NPU 较慢这一结果有参考价值。"
+      }
+    },
+    {
+      "id": "trnrt-trainium2",
+      "work_id": "github:RunanywhereAI/trnrt",
+      "title": "The fastest GLM-5.3-Flash engine on Trainium now serves Qwen3.8-27B, GLM-5.3 and DeepSeek-V4.1-Flash",
+      "published": "2026-12-03",
+      "primary_url": "https://runanywhere.ai/blog/introducing-trnrt",
+      "channels": [
+        "vendor"
+      ],
+      "topics": [
+        "trainium",
+        "llm-serving",
+        "benchmark"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "The original report provides a serving recipe and load/latency data. Each AgentX point is a single self-run.",
+        "zh": "原文提供服务配置及负载与时延数据。AgentX 每档只有一次作者自测。"
+      }
+    },
+    {
+      "id": "inkling-rtx6000",
+      "work_id": "inkling-rtx6000",
+      "title": "Hill-climbing Inkling 2 Mini inference on one RTX PRO 6000",
+      "published": "2026-11-25",
+      "primary_url": "https://huggingface.co/blog/inkling-2-mini-inference-hillclimb",
+      "channels": [
+        "community"
+      ],
+      "topics": [
+        "llm-serving",
+        "speculation",
+        "nvidia-gpu"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "Fixed prompts, control runs and raw logs expose which engine changes account for the gain.",
+        "zh": "固定提示、对照运行和原始日志有助于判断收益来自哪些引擎配置变化。"
+      }
+    },
+    {
+      "id": "a100-speculation-load",
+      "work_id": "a100-speculation-load",
+      "title": "Highest Acceptance Rate Is Not Fastest Serving: 82 A100 vLLM Runs and a 1,289 GB/s Blackwell INT4 CUDA Kernel",
+      "published": "2026-12-03",
+      "primary_url": "https://huggingface.co/blog/ZuhalSicim/speculative-decoding-under-load-a100",
+      "channels": [
+        "community"
+      ],
+      "topics": [
+        "llm-serving",
+        "speculation",
+        "nvidia-gpu",
+        "benchmark"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "The load sweep makes the change in ranking observable within a single setup.",
+        "zh": "并发扫描让同一套测试条件中的排序反转清晰可见。"
+      }
+    },
+    {
+      "id": "two-dgx-stations",
+      "work_id": "two-dgx-stations",
+      "title": "When One GPU Isn’t Enough: Serving GLM-5.3 Across Two NVIDIA DGX Stations with vLLM",
+      "published": "2026-11-13",
+      "primary_url": "https://developer.nvidia.com/blog/?p=124562",
+      "channels": [
+        "vendor"
+      ],
+      "topics": [
+        "llm-serving",
+        "nvidia-gpu"
+      ],
+      "decision": "out_of_scope",
+      "reason": {
+        "en": "Primary publication is outside the window.",
+        "zh": "一手文章发布日期超出窗口。"
+      }
+    },
+    {
+      "id": "spheron-benchmarks",
+      "work_id": "spheron-benchmarks",
+      "title": "Spheron GPU Benchmarks",
+      "published": null,
+      "primary_url": "https://github.com/spheronai/gpu-benchmarks",
+      "channels": [
+        "community"
+      ],
+      "topics": [
+        "benchmark",
+        "nvidia-gpu"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "The reviewed README dates the runs; the release date for the specific comparison was not established.",
+        "zh": "已核对的 README 给出了跑分日期，所评估对照的正式发布日期仍需确认。"
+      }
+    },
+    {
+      "id": "posits-cordic",
+      "work_id": "posits-cordic",
+      "title": "PDG-CORDIC: A Posit-Decode-Guided Low-Latency CORDIC for Activation Function",
+      "published": null,
+      "primary_url": "https://arxiv.org/abs/2612.04877",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [
+        "architecture",
+        "edge"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Seen in the category listing; experimental conditions still require review.",
+        "zh": "在分类列表发现，尚待核对实验设置。"
+      }
+    },
+    {
+      "id": "looptransx-hexagon",
+      "work_id": "arxiv:2612.08874",
+      "title": "LoopTransX: Lossless Acceleration of Looped Transformer Decoding on Mobile NPUs",
+      "published": "2026-12-05",
+      "primary_url": "https://arxiv.org/abs/2612.08874v1",
+      "channels": [
+        "client-papers"
+      ],
+      "topics": [
+        "client",
+        "llm-serving",
+        "speculation",
+        "energy",
+        "benchmark"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "Two physical phones, matched quantized baselines and token-sequence parity support the decode comparison.",
+        "zh": "两款真机、匹配的量化基线和逐 token 输出一致性支持解码对照。"
+      }
+    },
+    {
+      "id": "minimesh-apple-m4",
+      "work_id": "arxiv:2612.03838",
+      "title": "MiniMesh: Breaking Interconnect, DVFS, and Routing Walls for Distributed LLM Inference on Commodity Apple Silicon Clusters",
+      "published": "2026-12-02",
+      "primary_url": "https://arxiv.org/abs/2612.03838v2",
+      "channels": [
+        "client-papers"
+      ],
+      "topics": [
+        "client",
+        "llm-serving",
+        "speculation",
+        "energy",
+        "benchmark"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "Matched warmed trials, hardware topology and a clear energy boundary make the local-cluster comparison traceable.",
+        "zh": "预热后重复实验、硬件拓扑及功耗边界明确，本地集群对照可溯源。"
+      }
+    },
+    {
+      "id": "dgx-spark-qwen4-recipe",
+      "work_id": "github:Djordje-Stojanovic/dgx-spark-inferencetune",
+      "title": "Qwen4-35B-A3B on a Single DGX Spark: 100.2 tok/s c1, 284.2 c10, 85.0 @ 100K (0 Custom CUDA, 0.0247 KLD vs BF16)",
+      "published": "2026-12-07",
+      "primary_url": "https://forums.developer.nvidia.com/t/qwen4-35b-a3b-on-a-single-dgx-spark-100-2-tok-s-c1-284-2-c10-85-0-100k-0-custom-cuda-0-0247-kld-vs-bf16/391368/1",
+      "channels": [
+        "client-reproductions"
+      ],
+      "topics": [
+        "client",
+        "llm-serving",
+        "speculation",
+        "nvidia-gpu",
+        "benchmark"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "A public recipe, original chart, repeated runs and raw records support a bounded single-device comparison.",
+        "zh": "公开方案、原图、重复测试和原始记录支持在同一设备范围内对照。"
+      }
+    },
+    {
+      "id": "modelfit-apple-snapshot",
+      "work_id": "modelfit-apple-snapshot",
+      "title": "Mac LLM Speeds (8-256 GB): 78 Apple Runs, 2026-12-09",
+      "published": "2026-12-09",
+      "primary_url": "https://modelfit.io/blog/mac-local-llm-community-benchmarks-2026/",
+      "channels": [
+        "client-reproductions"
+      ],
+      "topics": [
+        "client",
+        "benchmark"
+      ],
+      "decision": "lower_priority",
+      "reason": {
+        "en": "The public snapshot reports useful community measurements. Its large acceleration ratios compare submitted runs against an estimate, so the controlled MiniMesh comparison took priority.",
+        "zh": "公开快照有可用的社区实测。其主要加速倍数对比的是估算基线，因此本期优先采用有受控对照的 MiniMesh。"
+      }
+    },
+    {
+      "id": "strix-halo-local-benchmarks",
+      "work_id": "strix-halo-local-benchmarks",
+      "title": "Local LLM benchmarks on AMD Strix Halo (gfx1151)",
+      "published": null,
+      "primary_url": "https://strix-halo-128-benchmarks.github.io/index.html",
+      "channels": [
+        "client-reproductions"
+      ],
+      "topics": [
+        "client",
+        "benchmark"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "The benchmark index surfaced in the AMD client scan. Date and original-figure provenance for a specific run still need confirmation.",
+        "zh": "AMD 客户端检索中发现该跑分索引，具体结果的发布日期及原图出处仍待确认。"
+      }
+    },
+    {
+      "id": "eight-dgx-sparks-nvidia",
+      "work_id": "eight-dgx-sparks-nvidia",
+      "title": "Running Frontier-Class AI Models Across 8 NVIDIA DGX Spark Nodes",
+      "published": "2026-10-22",
+      "primary_url": "https://developer.nvidia.com/blog/running-frontier-class-ai-models-across-8-nvidia-dgx-spark-nodes/",
+      "channels": [
+        "client-reproductions"
+      ],
+      "topics": [
+        "client",
+        "benchmark"
+      ],
+      "decision": "out_of_scope",
+      "reason": {
+        "en": "The original post predates the 21-day window.",
+        "zh": "原文早于本期 21 天窗口。"
+      }
+    }
+  ],
+  "note": {
+    "en": "The 21-day first-issue scan and the supplemental client pass are both recorded here. The supplement narrows its claims to specific published physical-device runs.",
+    "zh": "同一检索记录保留首期的 21 天定向扫描和客户端补扫。新增条目按原作者的具体真机测试范围呈现。"
+  }
+}

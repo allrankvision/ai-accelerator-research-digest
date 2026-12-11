@@ -1,0 +1,1855 @@
+{
+  "date": "2026-12-11",
+  "window_start": "2026-11-21",
+  "intro": {
+    "en": "Ten studies and releases, including a new set of measured client inference results from phones, Mac minis and a desktop workstation. Start with the authors’ figures, then check the test conditions.",
+    "zh": "本期共十项研究与发布，补入手机、Mac mini 本地集群和桌面工作站的客户端推理实测。先看作者原图，再核对测试条件与证据口径。"
+  },
+  "briefing": [
+    {
+      "title": {
+        "en": "Client supplement: phone, local cluster and workstation",
+        "zh": "客户端实测补刊 · 手机、本地集群与工作站"
+      },
+      "summary": {
+        "en": "Compare evidence within each setup. LoopTransX measures two phone NPUs, MiniMesh measures seven local M4 GPUs, and Spark Arena reports one GB10’s throughput at different concurrency and context settings.",
+        "zh": "先在各自测试环境内对照：LoopTransX 测两款手机 NPU，MiniMesh 测七台本地 M4 的 GPU，Spark Arena 测单台 GB10 在不同并发与上下文下的吞吐。"
+      },
+      "links": [
+        {
+          "id": "looptransx-hexagon",
+          "label": {
+            "en": "Mobile Hexagon NPU",
+            "zh": "手机 Hexagon NPU"
+          }
+        },
+        {
+          "id": "minimesh-apple-m4",
+          "label": {
+            "en": "Seven M4 Mac minis",
+            "zh": "七台 M4 Mac mini"
+          }
+        },
+        {
+          "id": "dgx-spark-qwen4-recipe",
+          "label": {
+            "en": "Single DGX Spark",
+            "zh": "单台 DGX Spark"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Read the evidence type before the speedup",
+        "zh": "先看证据类型，再读倍数"
+      },
+      "summary": {
+        "en": "DeltaFlow reports operator utilization from RTL simulation. EMLUT reports separate FPGA timing and pre-layout ASIC energy estimates.",
+        "zh": "DeltaFlow 的算子利用率来自 RTL 仿真。EMLUT 的 FPGA 时延和 ASIC 布局前能耗估算应分开读。"
+      },
+      "links": [
+        {
+          "id": "deltaflow",
+          "label": {
+            "en": "DeltaFlow",
+            "zh": "DeltaFlow"
+          }
+        },
+        {
+          "id": "emlut",
+          "label": {
+            "en": "EMLUT",
+            "zh": "EMLUT"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Tune for the load you expect to serve",
+        "zh": "按实际服务负载调优"
+      },
+      "summary": {
+        "en": "A100 speculative decoding changes rank with concurrency. On Trainium2, higher request throughput comes with longer tail TTFT. The results describe separate deployments.",
+        "zh": "A100 投机解码的吞吐排序随并发改变。Trainium2 的请求吞吐升高时，尾部首 token 延迟也变长。这是两套独立部署的实测。"
+      },
+      "links": [
+        {
+          "id": "a100-speculation-load",
+          "label": {
+            "en": "A100 load sweep",
+            "zh": "A100 并发扫描"
+          }
+        },
+        {
+          "id": "trnrt-trainium2",
+          "label": {
+            "en": "Trainium2 AgentX",
+            "zh": "Trainium2 AgentX"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Data movement and dispatch shape wall time",
+        "zh": "数据搬运和任务调度影响实际时延"
+      },
+      "summary": {
+        "en": "H200 host-cache work recovers part of the confidential-computing overhead. The matched XDNA 2 comparison shows why offload still needs an end-to-end CPU baseline.",
+        "zh": "H200 主机缓存优化回收了部分机密计算开销。XDNA 2 的同机对照则说明，评估卸载仍需用 CPU 跑端到端基线。"
+      },
+      "links": [
+        {
+          "id": "hiperfcc-kvcache",
+          "label": {
+            "en": "H200 KV transfers",
+            "zh": "H200 KV 传输"
+          }
+        },
+        {
+          "id": "xdna2-smolvla",
+          "label": {
+            "en": "XDNA 2 vs. CPU",
+            "zh": "XDNA 2 对照 CPU"
+          }
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "hiperfcc-kvcache",
+      "published": "2026-11-21",
+      "title": {
+        "en": "HiPerfCC-KVCache: Accelerating Confidential LLM Serving with Hierarchical KV Caching",
+        "zh": "HiPerfCC-KVCache: Accelerating Confidential LLM Serving with Hierarchical KV Caching"
+      },
+      "byline": "Haoxuan Xu et al.",
+      "type": "paper",
+      "topics": [
+        "kv-cache",
+        "llm-serving",
+        "nvidia-gpu"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2611.28702v1",
+          "label": {
+            "en": "arXiv v1",
+            "zh": "arXiv v1"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2611.28702v1#S6.SS2",
+          "label": {
+            "en": "§6.2 / Fig. 7",
+            "zh": "第 6.2 节 / 图 7"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2611.28702v1#S6.SS3",
+          "label": {
+            "en": "§6.3 / Fig. 8",
+            "zh": "第 6.3 节 / 图 8"
+          }
+        },
+        {
+          "url": "https://arxiv.org/pdf/2611.28702v1#page=9",
+          "label": {
+            "en": "Xu et al., arXiv v1, Figure 7 · PDF p. 9",
+            "zh": "Xu 等，arXiv v1 图 7 · PDF 第 9 页"
+          }
+        },
+        {
+          "url": "https://arxiv.org/pdf/2611.28702v1#page=6",
+          "label": {
+            "en": "Xu et al., arXiv v1, Figure 4 · PDF p. 6",
+            "zh": "Xu 等，arXiv v1 图 4 · PDF 第 6 页"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2611.28702v1",
+          "label": {
+            "en": "Author affiliation source",
+            "zh": "作者机构出处"
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Output throughput / mean TTFT",
+            "zh": "输出吞吐 / 平均首 token 延迟"
+          },
+          "result": {
+            "en": "1.74× throughput (geomean); 36% lower mean TTFT on average",
+            "zh": "吞吐几何均值为 1.74×；平均首 token 延迟平均下降 36%"
+          },
+          "conditions": {
+            "en": "One H200 NVL over PCIe 5.0 in an AMD SEV-SNP VM, SGLang 0.5.18, 500 GB host cache. Three models × LooGLE, NarrativeQA and SWE-bench. Each pair uses the highest load common to all three host-cache configurations. Baseline: HiCache-Workers with confidential computing on.",
+            "zh": "单张 H200 NVL，经 PCIe 5.0 接入 AMD SEV-SNP 虚拟机。SGLang 0.5.18，500 GB 主机缓存。三个模型分别跑 LooGLE、NarrativeQA 和 SWE-bench，取每组的共同最高负载。基线为开启机密计算的 HiCache-Workers。"
+          },
+          "source": 1
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "NarrativeQA throughput vs. CC-off",
+            "zh": "NarrativeQA 吞吐相对关闭机密计算"
+          },
+          "result": {
+            "en": "65–73% of CC-off HiCache throughput",
+            "zh": "达到关闭机密计算时 HiCache 吞吐的 65%–73%"
+          },
+          "conditions": {
+            "en": "Same H200 setup; peak tested load, host cache prepopulated with document KV, baseline uses native HiCache kernel transfers with CC off.",
+            "zh": "同一 H200 设置，共同最高负载，主机预填充文档 KV。对照为关闭机密计算的原生 HiCache kernel 搬运。"
+          },
+          "source": 1
+        }
+      ],
+      "rating": {
+        "evidence": 5,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Detailed workload and configuration controls support a direct comparison within the tested host-cache setup.",
+          "zh": "作者交代了负载和配置，可以在所测主机缓存设置内直接对照。"
+        }
+      },
+      "summary": {
+        "en": "Improving protected host-to-GPU KV transfers recovers part of the throughput lost to confidential computing.",
+        "zh": "优化受保护的主机到 GPU 的 KV 传输，可以回收机密计算带来的一部分吞吐损失。"
+      },
+      "problem": {
+        "en": "Encrypted transfers can make restoring KV from host memory slower than recomputing it.",
+        "zh": "受保护的传输可能使主机 KV 恢复比重新计算更慢。"
+      },
+      "method": {
+        "en": "The system changes how restores are staged and scheduled, and admits ready requests while other restores finish.",
+        "zh": "系统调整 KV 恢复的缓冲与调度，让已就绪的请求在其他恢复操作期间继续执行。"
+      },
+      "outcome": {
+        "en": "The largest gain appears on restore-heavy NarrativeQA, which also retains the largest gap to CC-off.",
+        "zh": "收益在恢复操作密集的 NarrativeQA 上最大，但它与关闭机密计算的对照仍有最大差距。"
+      },
+      "caveat": {
+        "en": "The cited aggregate covers those nine model–workload pairs. NarrativeQA prepopulates host KV before timing, while the other workloads start cold.",
+        "zh": "汇总仅覆盖这九种模型与负载组合。NarrativeQA 计时前预填充主机缓存，另外两类负载冷启动。"
+      },
+      "visuals": [
+        {
+          "kind": "image",
+          "source": 3,
+          "title": {
+            "en": "Figure 7 · Measured H200 throughput and time to first token",
+            "zh": "图 7 · H200 实测吞吐与首 token 延迟"
+          },
+          "caption": {
+            "en": "Read the middle band first. On NarrativeQA, the blue line is far above the CC-on baseline in orange but below the CC-off reference in green. Columns are models; each workload has throughput above and mean TTFT below.",
+            "zh": "先看中间的 NarrativeQA：蓝线的吞吐明显高于开启机密计算的橙色基线，但仍低于关闭机密计算的绿线。每列是一个模型，每组负载上图为吞吐、下图为平均首 token 延迟。"
+          },
+          "alt": {
+            "en": "Eighteen plots compare throughput and mean TTFT over three workloads, three models and four caching configurations.",
+            "zh": "十八个子图对照三种负载、三个模型及四种缓存设置的吞吐和平均首 token 延迟。"
+          },
+          "credit": {
+            "en": "Xu et al., arXiv v1, Figure 7 · PDF p. 9",
+            "zh": "Xu 等，arXiv v1 图 7 · PDF 第 9 页"
+          },
+          "asset": "hiperfcc-fig7.png",
+          "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/"
+        },
+        {
+          "kind": "image",
+          "source": 4,
+          "title": {
+            "en": "Figure 4 · How the cache operations are scheduled",
+            "zh": "图 4 · KV 缓存搬运如何调度"
+          },
+          "caption": {
+            "en": "Use the lower timelines to find the wait each change addresses: reusing resources, letting token readback proceed, and parallelizing restoration.",
+            "zh": "看下方三组时间线：分别用资源复用、优先读回 token、并行恢复 KV 减少等待。"
+          },
+          "alt": {
+            "en": "Serving-context and host/GPU KV pools above before-and-after timelines for P1, P2 and P3.",
+            "zh": "上半部为服务上下文及主机和 GPU 的 KV 池，下半部为 P1、P2、P3 的前后时间线。"
+          },
+          "credit": {
+            "en": "Xu et al., arXiv v1, Figure 4 · PDF p. 6",
+            "zh": "Xu 等，arXiv v1 图 4 · PDF 第 6 页"
+          },
+          "asset": "hiperfcc-fig4.png",
+          "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/"
+        }
+      ],
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "University of Southern California",
+            "zh": "南加州大学"
+          },
+          {
+            "en": "Massachusetts Institute of Technology",
+            "zh": "麻省理工学院"
+          }
+        ],
+        "source": 5
+      },
+      "hardware": [
+        {
+          "vendor": "nvidia",
+          "platform": "H200 NVL",
+          "role": "primary",
+          "evidence": 0
+        }
+      ]
+    },
+    {
+      "id": "deltaflow",
+      "published": "2026-12-04",
+      "title": {
+        "en": "DeltaFlow: Extending Systolic Arrays from GEMM to Gated DeltaNet Attention",
+        "zh": "DeltaFlow: Extending Systolic Arrays from GEMM to Gated DeltaNet Attention"
+      },
+      "byline": "Shaowei Gu et al.",
+      "type": "paper",
+      "topics": [
+        "architecture",
+        "linear-attention",
+        "nvidia-gpu",
+        "tpu"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2612.06791v1",
+          "label": {
+            "en": "arXiv v1",
+            "zh": "arXiv v1"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.06791v1#S4.SS2",
+          "label": {
+            "en": "§IV-B / Fig. 6",
+            "zh": "第 IV-B 节 / 图 6"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.06791v1#S4.SS1",
+          "label": {
+            "en": "§IV-A / synthesis setup",
+            "zh": "第 IV-A 节 / 综合设置"
+          }
+        },
+        {
+          "url": "https://github.com/PercyHayes/DeltaFlow",
+          "label": {
+            "en": "RTL and software",
+            "zh": "RTL 与软件"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.06791v1#S3.F2",
+          "label": {
+            "en": "Gu et al., arXiv v1, Figure 2",
+            "zh": "Gu 等，arXiv v1 图 2"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.06791v1#S4.F6",
+          "label": {
+            "en": "Gu et al., arXiv v1, Figure 6",
+            "zh": "Gu 等，arXiv v1 图 6"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.06791v1",
+          "label": {
+            "en": "Author affiliation source",
+            "zh": "作者机构出处"
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "simulation",
+          "metric": {
+            "en": "Effective compute utilization for GDN",
+            "zh": "GDN 有效算力利用率"
+          },
+          "result": {
+            "en": "38.4% average; 2.80× A100 and 10.38× TPU v6e baseline utilization",
+            "zh": "平均 38.4%；为 A100 基线的 2.80×、TPU v6e 基线的 10.38×"
+          },
+          "conditions": {
+            "en": "DeltaFlow RTL in Verilator, four tiles, batch 1. The authors measured FLA on A100 and TPU-Inference on TPU v6e, using each baseline’s best utilization over batch 1–64 at each sequence length.",
+            "zh": "DeltaFlow 经 Verilator 做 RTL 仿真，4 个 tile，batch 1。作者在 A100 上测 FLA、在 TPU v6e 上测 TPU-Inference。每个序列长度对基线取 batch 1–64 中的最佳利用率。"
+          },
+          "source": 1
+        },
+        {
+          "kind": "projection",
+          "metric": {
+            "en": "Synthesis area at target clock",
+            "zh": "目标频率下的综合面积"
+          },
+          "result": {
+            "en": "11.12 mm² at 1 GHz",
+            "zh": "1 GHz 下为 11.12 mm²"
+          },
+          "conditions": {
+            "en": "Yosys synthesis with ASAP7 7 nm LVT cells and compiled SRAM macros; timing analyzed with OpenSTA.",
+            "zh": "Yosys 综合，采用 ASAP7 7 nm LVT 标准单元库和 SRAM 宏，OpenSTA 分析时序。"
+          },
+          "source": 2
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 5,
+        "relevance": 5,
+        "rationale": {
+          "en": "Open RTL and scope-specific baselines make this useful for architecture study. DeltaFlow’s figures come from RTL simulation and synthesis.",
+          "zh": "开源 RTL 与具体基线支持架构研究。DeltaFlow 本身的数字来自 RTL 仿真和综合。"
+        }
+      },
+      "summary": {
+        "en": "A shared systolic fabric runs both GEMM and Gated DeltaNet by keeping recurrent state local and overlapping chunk preparation.",
+        "zh": "同一套脉动阵列运行 GEMM 与 Gated DeltaNet，通过就地复用递归状态并交叠分块准备来减少空转。"
+      },
+      "problem": {
+        "en": "Dependent stages in chunkwise linear attention can leave matrix hardware idle and cause repeated data movement.",
+        "zh": "分块计算的线性注意力存在阶段间依赖，容易造成矩阵硬件空转和数据反复搬运。"
+      },
+      "method": {
+        "en": "Forward intermediate results on-chip, and prepare the next chunk while the current chunk consumes its incoming state.",
+        "zh": "在片内直接传递中间结果，让当前块消费递归状态的同时准备下一块。"
+      },
+      "outcome": {
+        "en": "The comparisons quantify utilization within the GDN operator. The paper also provides an ASIC synthesis estimate.",
+        "zh": "对比量化的是 GDN 算子内的算力利用率，论文另给出 ASIC 综合估算。"
+      },
+      "caveat": {
+        "en": "Utilization uses each device’s own peak compute as denominator. Interpret the ratios as utilization ratios at the stated batching policy.",
+        "zh": "利用率以各设备自身峰值算力为分母。表中的倍数应按所列批处理策略下的利用率比值解读。"
+      },
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 4,
+          "title": {
+            "en": "Figure 2 · The shared systolic fabric",
+            "zh": "图 2 · 共享脉动阵列"
+          },
+          "caption": {
+            "en": "Follow the path from off-chip memory to the per-tile buffers and compute. The same fabric supports GEMM and Gated DeltaNet.",
+            "zh": "从片外内存沿数据通路看到各个 tile 的缓冲区和计算单元。这套阵列同时承载 GEMM 和 Gated DeltaNet。"
+          },
+          "alt": {
+            "en": "DeltaFlow architecture diagram showing memory, local storage and the systolic compute tiles.",
+            "zh": "DeltaFlow 架构图，展示内存、片上存储及脉动计算 tile。"
+          },
+          "credit": {
+            "en": "Gu et al., arXiv v1, Figure 2",
+            "zh": "Gu 等，arXiv v1 图 2"
+          },
+          "preview_url": "https://arxiv.org/html/2612.06791v1/deltaflow_architecture_v2.svg"
+        },
+        {
+          "kind": "hosted_image",
+          "source": 5,
+          "title": {
+            "en": "Figure 6 · RTL-simulated GDN utilization and measured baselines",
+            "zh": "图 6 · RTL 仿真的 GDN 利用率与实测基线"
+          },
+          "caption": {
+            "en": "Follow sequence length along the horizontal axis. The bars compare utilization relative to each platform’s own peak compute. DeltaFlow is simulated; A100 and TPU v6e are measured by the authors.",
+            "zh": "沿横轴看序列长度。各柱的利用率以该平台自身峰值算力为分母。DeltaFlow 来自仿真，A100 与 TPU v6e 来自作者实测。"
+          },
+          "alt": {
+            "en": "GDN compute utilization plotted for DeltaFlow, A100 and TPU v6e across sequence lengths.",
+            "zh": "按序列长度比较 DeltaFlow、A100 与 TPU v6e 的 GDN 算力利用率。"
+          },
+          "credit": {
+            "en": "Gu et al., arXiv v1, Figure 6",
+            "zh": "Gu 等，arXiv v1 图 6"
+          },
+          "preview_url": "https://arxiv.org/html/2612.06791v1/fig_utilization_comparison.svg"
+        }
+      ],
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "Institute of Automation, Chinese Academy of Sciences",
+            "zh": "中国科学院自动化研究所"
+          },
+          {
+            "en": "University of Chinese Academy of Sciences",
+            "zh": "中国科学院大学"
+          },
+          {
+            "en": "Zhongguancun Academy",
+            "zh": "北京中关村学院"
+          },
+          {
+            "en": "Beihang University",
+            "zh": "北京航空航天大学"
+          },
+          {
+            "en": "Huazhong University of Science and Technology",
+            "zh": "华中科技大学"
+          }
+        ],
+        "source": 6
+      },
+      "hardware": [
+        {
+          "vendor": "deltaflow-team",
+          "platform": "DeltaFlow",
+          "role": "prototype",
+          "evidence": 0
+        },
+        {
+          "vendor": "nvidia",
+          "platform": "A100",
+          "role": "baseline",
+          "evidence": 0
+        },
+        {
+          "vendor": "google",
+          "platform": "TPU v6e",
+          "role": "baseline",
+          "evidence": 0
+        }
+      ]
+    },
+    {
+      "id": "emlut",
+      "published": "2026-12-02",
+      "title": {
+        "en": "EMLUT: A Programmable Nonlinear Function Accelerator for Edge AI",
+        "zh": "EMLUT: A Programmable Nonlinear Function Accelerator for Edge AI"
+      },
+      "byline": "Inho Nam et al.",
+      "type": "paper",
+      "topics": [
+        "architecture",
+        "edge",
+        "energy"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2612.04439v1",
+          "label": {
+            "en": "arXiv v1",
+            "zh": "arXiv v1"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.04439v1#S5.SS4",
+          "label": {
+            "en": "§V-D / Tables VI–VII",
+            "zh": "第 V-D 节 / 表 VI–VII"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.04439v1#S5.SS3",
+          "label": {
+            "en": "§V-C / Fig. 6(b)",
+            "zh": "第 V-C 节 / 图 6(b)"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.04439v1#S3.F3",
+          "label": {
+            "en": "Nam et al., arXiv v1, Figure 3",
+            "zh": "Nam 等，arXiv v1 图 3"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.04439v1#S5.F6",
+          "label": {
+            "en": "Nam et al., arXiv v1, Figure 6",
+            "zh": "Nam 等，arXiv v1 图 6"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.04439v1",
+          "label": {
+            "en": "Author affiliation source",
+            "zh": "作者机构出处"
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "End-to-end DeiT-Tiny latency",
+            "zh": "DeiT-Tiny 端到端时延"
+          },
+          "result": {
+            "en": "224²: 14.786 → 2.174 s (6.80×); 384²: 72.603 → 8.505 s (8.54×)",
+            "zh": "224²：14.786 → 2.174 s（6.80×）；384²：72.603 → 8.505 s（8.54×）"
+          },
+          "conditions": {
+            "en": "FPGA processor prototype; W8A8 DeiT-Tiny holds INT8 GEMM fixed. Baseline runs nonlinear operations in Rocket RISC-V software. Includes internal transfers and quantization conversion.",
+            "zh": "FPGA 处理器原型，W8A8 DeiT-Tiny，固定 INT8 GEMM。基线在 Rocket RISC-V 上以软件运行非线性算子，计时含内部搬运和量化转换。"
+          },
+          "source": 1
+        },
+        {
+          "kind": "projection",
+          "metric": {
+            "en": "Energy per nonlinear output",
+            "zh": "每个非线性输出的能耗"
+          },
+          "result": {
+            "en": "90.5–93.3% lower than the lower-energy peer for each evaluated kernel",
+            "zh": "按每种受评估算子配置，较能耗更低的对照设计低 90.5%–93.3%"
+          },
+          "conditions": {
+            "en": "Common 14 nm, 100 MHz post-synthesis, pre-layout power estimate, using gate-level switching activity. Peers: PICACHU and LoRA RTL. Includes setup and DMA; excludes host, external DDR and board power.",
+            "zh": "统一 14 nm、100 MHz 综合后、布局前的功耗估算，使用门级开关活动。对照为 PICACHU 和 LoRA 的 RTL。包含配置和 DMA，排除主机、外部 DDR 和板卡功耗。"
+          },
+          "source": 2
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 4,
+        "rationale": {
+          "en": "The same-prototype latency comparison is clear, and the ASIC energy estimate has a stated measurement boundary.",
+          "zh": "同一原型的时延对照清楚，ASIC 能耗估算也明确给出了统计边界。"
+        }
+      },
+      "summary": {
+        "en": "A programmable datapath offloads Softmax, normalization and activation functions used by edge models.",
+        "zh": "用可编程数据通路卸载边缘模型的 Softmax、归一化与激活函数。"
+      },
+      "problem": {
+        "en": "When INT8 matrix multiplication is already accelerated, nonlinear operations can dominate edge inference.",
+        "zh": "INT8 矩阵乘法加速后，非线性算子可能成为边缘推理瓶颈。"
+      },
+      "method": {
+        "en": "Compile nonlinear graphs into scheduled micro-operations that share a log/exp lookup and interpolation unit.",
+        "zh": "将非线性计算图编译成静态调度的微操作，共享对数、指数查表与插值单元。"
+      },
+      "outcome": {
+        "en": "The FPGA prototype reports lower end-to-end latency. The ASIC flow separately estimates lower energy per nonlinear output.",
+        "zh": "FPGA 原型显示端到端时延下降。ASIC 流程另行估算每个非线性输出的能耗。"
+      },
+      "caveat": {
+        "en": "Latency uses an embedded RISC-V software baseline. The estimated energy boundary omits host and board power, and the peers omit their data SRAM macro bodies.",
+        "zh": "时延基线是嵌入式 RISC-V 软件。能耗估算排除主机和板卡功耗，对照设计还排除了自身数据 SRAM 宏。"
+      },
+      "visuals": [
+        {
+          "kind": "image",
+          "source": 3,
+          "title": {
+            "en": "Figure 3 · The shared nonlinear datapath",
+            "zh": "图 3 · 共享非线性数据通路"
+          },
+          "caption": {
+            "en": "Look for the CATS execution engine and shared LOG–EXP unit. Programs change how the same hardware executes different nonlinear functions.",
+            "zh": "重点看 CATS 执行引擎和共享 LOG–EXP 单元。更换程序即可用同一套硬件运行不同的非线性函数。"
+          },
+          "alt": {
+            "en": "Block diagram of EMLUT, including the CATS engine, memories and shared LOG–EXP converter.",
+            "zh": "EMLUT 框图，包含 CATS 引擎、存储和共享 LOG–EXP 转换器。"
+          },
+          "credit": {
+            "en": "Nam et al., arXiv v1, Figure 3",
+            "zh": "Nam 等，arXiv v1 图 3"
+          },
+          "asset": "emlut-architecture.png",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "kind": "image",
+          "source": 4,
+          "title": {
+            "en": "Figure 6 · Energy per output from ASIC estimates",
+            "zh": "图 6 · ASIC 估算的单输出能耗"
+          },
+          "caption": {
+            "en": "Panel (b) uses a common 14 nm, 100 MHz flow for EMLUT, PICACHU and LoRA. Panel (a) gives cross-technology context. The FPGA latency measurements are in the table below.",
+            "zh": "看右侧 (b)：EMLUT、PICACHU 和 LoRA 用统一的 14 nm、100 MHz 流程估算。左侧 (a) 是跨工艺参考；FPGA 实测时延另见下表。"
+          },
+          "alt": {
+            "en": "Two panels show energy per output for specialized nonlinear units and programmable accelerators.",
+            "zh": "两个面板分别展示专用非线性单元与可编程加速器的单输出能耗。"
+          },
+          "credit": {
+            "en": "Nam et al., arXiv v1, Figure 6",
+            "zh": "Nam 等，arXiv v1 图 6"
+          },
+          "asset": "emlut-energy.png",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "Chung-Ang University",
+            "zh": "韩国中央大学"
+          }
+        ],
+        "source": 5
+      },
+      "hardware": [
+        {
+          "vendor": "chung-ang",
+          "platform": "EMLUT (FPGA)",
+          "role": "prototype",
+          "evidence": 0
+        }
+      ]
+    },
+    {
+      "id": "xdna2-smolvla",
+      "published": "2026-11-30",
+      "title": {
+        "en": "Deploying and Optimizing SmolVLA Base on AMD XDNA 2",
+        "zh": "Deploying and Optimizing SmolVLA Base on AMD XDNA 2"
+      },
+      "byline": "Haoyue Zhang",
+      "type": "paper",
+      "topics": [
+        "architecture",
+        "edge",
+        "amd-npu",
+        "client"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2612.04387v2",
+          "label": {
+            "en": "arXiv v2 · Dec 5 revision",
+            "zh": "arXiv v2 · 12 月 5 日修订"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.04387v2#S6.SS1",
+          "label": {
+            "en": "§6.1 / Table 2",
+            "zh": "第 6.1 节 / 表 2"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.04387v2#S6.SS2",
+          "label": {
+            "en": "§6.2 / Fig. 5",
+            "zh": "第 6.2 节 / 图 5"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.04387v2#S6.SS4",
+          "label": {
+            "en": "§6.4 / numerical checks",
+            "zh": "第 6.4 节 / 数值验证"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.04387v2#S6.F5",
+          "label": {
+            "en": "Zhang, arXiv v2, Figure 5",
+            "zh": "Zhang，arXiv v2 图 5"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.04387v2#S5.F2",
+          "label": {
+            "en": "Zhang, arXiv v2, Figure 2",
+            "zh": "Zhang，arXiv v2 图 2"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.04387v2",
+          "label": {
+            "en": "Author affiliation source",
+            "zh": "作者机构出处"
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "End-to-end policy latency",
+            "zh": "策略端到端时延"
+          },
+          "result": {
+            "en": "XDNA 2: 1.461 s; same-host CPU: 0.516 s",
+            "zh": "XDNA 2：1.461 s；同主机 CPU：0.516 s"
+          },
+          "conditions": {
+            "en": "SmolVLA Base 450M on Ryzen AI Max+ 395, release v0.2.0, measured Dec 4. Three processes per backend, each with 5 warmups and 30 timed requests; middle of the process medians. CPU PyTorch uses 16 intra-op threads.",
+            "zh": "12 月 4 日实测。Ryzen AI Max+ 395 上运行 SmolVLA Base 450M，版本 v0.2.0。每个后端 3 个进程，各预热 5 次、计时 30 次，取各进程中位数的中位数。CPU PyTorch 使用 16 个算子内线程。"
+          },
+          "source": 1
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Final-action numerical agreement",
+            "zh": "最终动作数值一致性"
+          },
+          "result": {
+            "en": "25/25 synthetic, 100/100 DROID replays, 8/8 extra cases",
+            "zh": "合成输入 25/25、DROID 回放 100/100、额外用例 8/8"
+          },
+          "conditions": {
+            "en": "Fixed elementwise tolerance against PyTorch on final action tensors. Some internal Vision tensors still exceed that tolerance.",
+            "zh": "最终动作张量对 PyTorch 的逐元素容差固定。部分 Vision 内部张量仍超过同一容差。"
+          },
+          "source": 3
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 3,
+        "relevance": 4,
+        "rationale": {
+          "en": "Matched deployment timing and numerical checks make the slower NPU result informative.",
+          "zh": "同机时延对照与数值检查让 NPU 较慢这一结果有参考价值。"
+        }
+      },
+      "summary": {
+        "en": "The core policy runs on the NPU, yet the matched CPU run has lower API wall time.",
+        "zh": "核心策略已在 NPU 跑通，但同机 CPU 的 API 墙钟时延更低。"
+      },
+      "problem": {
+        "en": "A first-generation XDNA port incurred frequent small dispatches and transfers on the new NPU.",
+        "zh": "第一代 XDNA 移植在新 NPU 上产生大量小规模提交与搬运。"
+      },
+      "method": {
+        "en": "Use persistent Vision programs, keep the Connector reduction on-device and reuse Backbone and Action Expert buffers.",
+        "zh": "使用持久化 Vision 程序，把 Connector 归约留在设备内，并复用 Backbone 和 Action Expert 缓冲区。"
+      },
+      "outcome": {
+        "en": "The repeated denoising stage is the largest measured component of NPU API latency.",
+        "zh": "重复去噪是 NPU API 实测时延中占比最大的阶段。"
+      },
+      "caveat": {
+        "en": "One host and fixed-shape offline inputs. The timing includes CPU-side orchestration but excludes model loading and external preprocessing.",
+        "zh": "单台机器与固定形状离线输入。计时包含 CPU 侧编排，排除模型加载和外部预处理。"
+      },
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 4,
+          "title": {
+            "en": "Figure 5 · Measured CPU and NPU latency on the same host",
+            "zh": "图 5 · 同主机 CPU 与 NPU 实测时延"
+          },
+          "caption": {
+            "en": "Start with panel (b) for the overall gap, then use panel (a) to see that repeated action denoising accounts for the largest NPU interval.",
+            "zh": "先看 (b) 的端到端差距，再回到 (a)。动作去噪是 NPU 用时最长的阶段。"
+          },
+          "alt": {
+            "en": "Paired CPU and XDNA 2 bars show timing by functional region and end-to-end timing.",
+            "zh": "CPU 与 XDNA 2 的配对柱状图，展示分阶段及端到端时延。"
+          },
+          "credit": {
+            "en": "Zhang, arXiv v2, Figure 5",
+            "zh": "Zhang，arXiv v2 图 5"
+          },
+          "preview_url": "https://arxiv.org/html/2612.04387v2/latency_comparison.svg"
+        },
+        {
+          "kind": "hosted_image",
+          "source": 5,
+          "title": {
+            "en": "Figure 2 · Mapping work to the NPU",
+            "zh": "图 2 · NPU 执行映射前后对比"
+          },
+          "caption": {
+            "en": "Read the blue highlights from left to right to see where the later deployment changes the layout, data movement and submission pattern.",
+            "zh": "按从左到右的顺序看蓝色标记，了解部署调整前后，布局、数据搬运和任务提交方式发生了什么变化。"
+          },
+          "alt": {
+            "en": "Side-by-side process diagrams show how the initial and optimized versions submit work and move data.",
+            "zh": "并排流程图对照初版和优化版如何提交任务以及搬运数据。"
+          },
+          "credit": {
+            "en": "Zhang, arXiv v2, Figure 2",
+            "zh": "Zhang，arXiv v2 图 2"
+          },
+          "preview_url": "https://arxiv.org/html/2612.04387v2/execution_mapping.svg"
+        }
+      ],
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "Cornell University",
+            "zh": "康奈尔大学"
+          }
+        ],
+        "source": 6
+      },
+      "hardware": [
+        {
+          "vendor": "amd",
+          "platform": "XDNA 2",
+          "role": "primary",
+          "evidence": 0
+        }
+      ]
+    },
+    {
+      "id": "trnrt-trainium2",
+      "published": "2026-12-03",
+      "title": {
+        "en": "The fastest GLM-5.3-Flash engine on Trainium now serves Qwen3.8-27B, GLM-5.3 and DeepSeek-V4.1-Flash",
+        "zh": "The fastest GLM-5.3-Flash engine on Trainium now serves Qwen3.8-27B, GLM-5.3 and DeepSeek-V4.1-Flash"
+      },
+      "byline": "Aman Swar and Sanchit Monga",
+      "type": "github",
+      "topics": [
+        "trainium",
+        "llm-serving",
+        "benchmark"
+      ],
+      "sources": [
+        {
+          "url": "https://runanywhere.ai/blog/introducing-trnrt",
+          "label": {
+            "en": "RunAnywhere technical report",
+            "zh": "RunAnywhere 技术原文"
+          }
+        },
+        {
+          "url": "https://huggingface.co/blog/sanmonga22/trnrt-qwen-glm-deepseek-trainium2#served-on-agentx-with-accuracy-on-the-same-serve",
+          "label": {
+            "en": "Author’s AgentX table",
+            "zh": "作者的 AgentX 原表"
+          }
+        },
+        {
+          "url": "https://github.com/RunanywhereAI/trnrt/tree/v0.4.0",
+          "label": {
+            "en": "TrnRT v0.4.0 code",
+            "zh": "TrnRT v0.4.0 代码"
+          }
+        },
+        {
+          "url": "https://runanywhere.ai/blog/introducing-trnrt#served-on-agentx-with-accuracy-on-the-same-serve",
+          "label": {
+            "en": "RunAnywhere, TrnRT 0.4.0 AgentX chart",
+            "zh": "RunAnywhere，TrnRT 0.4.0 AgentX 图"
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "AgentX requests/min and p90 TTFT",
+            "zh": "AgentX 每分钟请求与 p90 首 token 延迟"
+          },
+          "result": {
+            "en": "8 users: 12.5 req/min, 18.2 s; 16: 20.1 req/min, 20.7 s; 32: 25.3 req/min, 76.6 s",
+            "zh": "8 用户：12.5 请求/分，18.2 s；16 用户：20.1 请求/分，20.7 s；32 用户：25.3 请求/分，76.6 s"
+          },
+          "conditions": {
+            "en": "One AWS trn2.48xlarge, 16 Trainium2 chips, Neuron SDK 2.32, pre-final TrnRT v0.4.0 build, BF16 Qwen3.8-27B and AgentX 1.0.12. One self-run per point, 262,144-token context cap, up to 16 requests decoding at once.",
+            "zh": "一台 AWS trn2.48xlarge，16 颗 Trainium2，Neuron SDK 2.32，TrnRT v0.4.0 定版前构建，BF16 Qwen3.8-27B 和 AgentX 1.0.12。每档作者自测一次，上下文上限 262,144 token，最多 16 个请求同时 decode。"
+          },
+          "source": 1
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "GSM8K strict match",
+            "zh": "GSM8K 严格匹配"
+          },
+          "result": {
+            "en": "97.42% (±0.44 percentage points as reported)",
+            "zh": "97.42%（作者报告 ±0.44 个百分点）"
+          },
+          "conditions": {
+            "en": "Same Qwen service; all 1,319 problems, 5-shot, 16 in flight and at most 16,384 output tokens.",
+            "zh": "同一 Qwen 服务，全部 1,319 题，5-shot，16 并发，最多 16,384 输出 token。"
+          },
+          "source": 1
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "The original report provides a serving recipe and load/latency data. Each AgentX point is a single self-run.",
+          "zh": "原文提供服务配置及负载与时延数据。AgentX 每档只有一次作者自测。"
+        }
+      },
+      "summary": {
+        "en": "TrnRT brings BF16 Qwen3.8-27B serving to Trainium2. The agent workload exposes a throughput versus queueing trade-off.",
+        "zh": "TrnRT 让 Trainium2 能服务 BF16 Qwen3.8-27B，智能体负载展示了吞吐与排队时延的取舍。"
+      },
+      "problem": {
+        "en": "A long-context hybrid model needs new accelerator kernels and request packing to serve agent traces.",
+        "zh": "长上下文混合架构模型需要配套加速器算子和请求打包，才能服务智能体轨迹负载。"
+      },
+      "method": {
+        "en": "Use hardware-specific Gated DeltaNet and attention kernels and route requests across eight engines on one instance.",
+        "zh": "使用面向硬件的 Gated DeltaNet 与注意力算子，将请求分发到单实例内的八个引擎。"
+      },
+      "outcome": {
+        "en": "At 32 users the system completes more requests per minute, while p90 first-token latency rises to 76.6 s.",
+        "zh": "32 用户时每分钟完成的请求更多，首 token 延迟 p90 同时升至 76.6 秒。"
+      },
+      "caveat": {
+        "en": "These are developer-run AgentX results. Queuing, prefix reuse and the 16-slot decode cap shape the numbers.",
+        "zh": "AgentX 数据来自开发者自测。排队、前缀复用和 16 个 decode 槽位上限都会影响结果。"
+      },
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 3,
+          "title": {
+            "en": "Author chart · AgentX load on Trainium2",
+            "zh": "作者原图 · Trainium2 上的 AgentX 负载"
+          },
+          "caption": {
+            "en": "Read requests per minute alongside p90 first-token latency. At 32 users the request rate rises, while p90 TTFT climbs to 76.6 s. This is a developer-run AgentX test.",
+            "zh": "把每分钟请求数与 p90 首 token 延迟放在一起看。到 32 用户时，请求吞吐继续提高，p90 首 token 延迟也升至 76.6 秒。这组 AgentX 数据来自开发者自测。"
+          },
+          "alt": {
+            "en": "Three panels show Qwen3.8-27B serving at 8, 16 and 32 users on one Trainium2 instance.",
+            "zh": "三个面板展示 Qwen3.8-27B 在单台 Trainium2 实例上服务 8、16、32 用户的表现。"
+          },
+          "credit": {
+            "en": "RunAnywhere, TrnRT 0.4.0 AgentX chart",
+            "zh": "RunAnywhere，TrnRT 0.4.0 AgentX 图"
+          },
+          "preview_url": "https://runanywhere.ai/images/blog/introducing-trnrt/05-qwen-agentx.svg"
+        }
+      ],
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "RunAnywhere",
+            "zh": "RunAnywhere"
+          }
+        ],
+        "source": 0
+      },
+      "hardware": [
+        {
+          "vendor": "aws",
+          "platform": "Trainium2",
+          "role": "primary",
+          "evidence": 0
+        }
+      ]
+    },
+    {
+      "id": "inkling-rtx6000",
+      "published": "2026-11-25",
+      "title": {
+        "en": "Hill-climbing Inkling 2 Mini inference on one RTX PRO 6000",
+        "zh": "Hill-climbing Inkling 2 Mini inference on one RTX PRO 6000"
+      },
+      "byline": "Niels Rogge",
+      "type": "blog",
+      "topics": [
+        "llm-serving",
+        "speculation",
+        "nvidia-gpu"
+      ],
+      "sources": [
+        {
+          "url": "https://huggingface.co/blog/inkling-2-mini-inference-hillclimb",
+          "label": {
+            "en": "Hugging Face technical post",
+            "zh": "Hugging Face 技术原文"
+          }
+        },
+        {
+          "url": "https://huggingface.co/blog/inkling-2-mini-inference-hillclimb#results",
+          "label": {
+            "en": "Original results table",
+            "zh": "原始结果表"
+          }
+        },
+        {
+          "url": "https://github.com/NielsRogge/inkling-2-mini-hillclimb",
+          "label": {
+            "en": "Logs and benchmark scripts",
+            "zh": "日志和基准脚本"
+          }
+        },
+        {
+          "url": "https://huggingface.co/blog/inkling-2-mini-inference-hillclimb#why-it-stops-around-190-toks",
+          "label": {
+            "en": "Author bandwidth estimate",
+            "zh": "作者带宽估算"
+          }
+        },
+        {
+          "url": "https://nielsrogge.github.io/",
+          "label": {
+            "en": "Author affiliation source",
+            "zh": "作者机构出处"
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Single-user decode / 8-user aggregate",
+            "zh": "单用户 decode / 八用户总吞吐"
+          },
+          "result": {
+            "en": "136 → 157.0 → 190.6 tok/s for one user; ~570 → 716 tok/s for eight",
+            "zh": "单用户 136 → 157.0 → 190.6 tok/s；八用户约 570 → 716 tok/s"
+          },
+          "conditions": {
+            "en": "One 96 GB RTX PRO 6000; Inkling 2 Mini on six fixed prompts, temperature 1, thinking on, 512 output tokens. Single-user path: SGLang, vLLM nightly, then vLLM with seven DSpark draft tokens.",
+            "zh": "一张 96 GB RTX PRO 6000。Inkling 2 Mini 跑六条固定提示，temperature=1、开启思考、生成 512 token。单用户依次用 SGLang、vLLM nightly、vLLM 加七个 DSpark 草稿 token。"
+          },
+          "source": 1
+        },
+        {
+          "kind": "projection",
+          "metric": {
+            "en": "Single-user DSpark bandwidth ceiling",
+            "zh": "单用户 DSpark 带宽上限"
+          },
+          "result": {
+            "en": "~201 tok/s",
+            "zh": "约 201 tok/s"
+          },
+          "conditions": {
+            "en": "Author estimate uses a measured 1,469 GB/s copy bandwidth, estimated expert reads and ~2.3 accepted tokens per step. The measured decode rate is shown separately above.",
+            "zh": "作者使用实测 1,469 GB/s 拷贝带宽、估算的专家权重读取量及每步约 2.3 个接受 token 推算。实测解码速度见上一行。"
+          },
+          "source": 3
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 3,
+        "relevance": 4,
+        "rationale": {
+          "en": "Fixed prompts, control runs and raw logs expose which engine changes account for the gain.",
+          "zh": "固定提示、对照运行和原始日志有助于判断收益来自哪些引擎配置变化。"
+        }
+      },
+      "summary": {
+        "en": "Changing serving engines and enabling DSpark improves decode on one RTX PRO 6000.",
+        "zh": "更换服务引擎并启用 DSpark 后，单张 RTX PRO 6000 的解码速度提升。"
+      },
+      "problem": {
+        "en": "The initial serving recipes targeted different Blackwell GPUs, and options that help there can behave differently on this card.",
+        "zh": "初始方案面向不同的 Blackwell GPU，原有优化在这张卡上的表现需实测。"
+      },
+      "method": {
+        "en": "Use a fixed prompt panel, bracket changes with controls, and check output equivalence and long-context retrieval.",
+        "zh": "用固定提示集，对每次参数改动做前后对照，并检查输出一致性和长上下文检索。"
+      },
+      "outcome": {
+        "en": "The reported improvement includes both the engine switch and the later speculation change.",
+        "zh": "报告的总体收益同时包含更换引擎和之后启用投机解码两部分。"
+      },
+      "caveat": {
+        "en": "The measurement covers a small fixed prompt panel. Online TTFT includes network effects and is reported separately in the source.",
+        "zh": "实测基于较小的固定提示集。原文另行报告含网络影响的在线首 token 延迟。"
+      },
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 1,
+          "title": {
+            "en": "Author chart · Measured single-user decode speed",
+            "zh": "作者原图 · 单用户解码速度实测"
+          },
+          "caption": {
+            "en": "Compare the SGLang and vLLM bars without speculation first. Then compare the two vLLM bars to isolate the additional gain from DSpark on this card.",
+            "zh": "先比较未启用投机解码的 SGLang 和 vLLM，再对照两个 vLLM 柱，读出这张卡上 DSpark 带来的额外收益。"
+          },
+          "alt": {
+            "en": "Four configurations compare single-user Inkling 2 Mini decode on one RTX PRO 6000.",
+            "zh": "四种配置下，单张 RTX PRO 6000 的 Inkling 2 Mini 单用户解码速度。"
+          },
+          "credit": {
+            "en": "Niels Rogge, Hugging Face results chart",
+            "zh": "Niels Rogge，Hugging Face 结果图"
+          },
+          "preview_url": "https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/inkling-2-mini-inference-hillclimb/results.png"
+        }
+      ],
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "Hugging Face",
+            "zh": "Hugging Face"
+          }
+        ],
+        "source": 4
+      },
+      "hardware": [
+        {
+          "vendor": "nvidia",
+          "platform": "RTX PRO 6000",
+          "role": "primary",
+          "evidence": 0
+        }
+      ]
+    },
+    {
+      "id": "a100-speculation-load",
+      "published": "2026-12-03",
+      "title": {
+        "en": "Highest Acceptance Rate Is Not Fastest Serving: 82 A100 vLLM Runs and a 1,289 GB/s Blackwell INT4 CUDA Kernel",
+        "zh": "Highest Acceptance Rate Is Not Fastest Serving: 82 A100 vLLM Runs and a 1,289 GB/s Blackwell INT4 CUDA Kernel"
+      },
+      "byline": "Zuhal Karadavut",
+      "type": "blog",
+      "topics": [
+        "llm-serving",
+        "speculation",
+        "nvidia-gpu",
+        "benchmark"
+      ],
+      "sources": [
+        {
+          "url": "https://huggingface.co/blog/ZuhalSicim/speculative-decoding-under-load-a100",
+          "label": {
+            "en": "Author’s benchmark report",
+            "zh": "作者基准测试报告"
+          }
+        },
+        {
+          "url": "https://huggingface.co/blog/ZuhalSicim/speculative-decoding-under-load-a100#part-1-82-speculative-decoding-runs-on-an-a100",
+          "label": {
+            "en": "Part 1 / MT-Bench comparison",
+            "zh": "第 1 部分 / MT-Bench 对照"
+          }
+        },
+        {
+          "url": "https://github.com/zuhalsicim/spec-decode-under-load",
+          "label": {
+            "en": "Benchmark code and raw data",
+            "zh": "基准代码与原始数据"
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Aggregate output tokens/s at concurrency 1",
+            "zh": "并发 1 的总输出吞吐"
+          },
+          "result": {
+            "en": "BF16 baseline 76; EAGLE-3 k=3 154 tok/s",
+            "zh": "BF16 基线 76；EAGLE-3 k=3 为 154 tok/s"
+          },
+          "conditions": {
+            "en": "One A100-SXM4-40GB, vLLM 0.33.0, Qwen3-8B BF16 and MT-Bench. Same BF16 non-speculative baseline at each concurrency.",
+            "zh": "单张 A100-SXM4-40GB，vLLM 0.33.0，Qwen3-8B BF16 和 MT-Bench。对应并发下均以 BF16 且关闭投机解码为基线。"
+          },
+          "source": 1
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Aggregate output tokens/s at concurrency 128",
+            "zh": "并发 128 的总输出吞吐"
+          },
+          "result": {
+            "en": "Baseline 4,722; k=3 4,424; k=1 5,011 tok/s",
+            "zh": "基线 4,722；k=3 为 4,424；k=1 为 5,011 tok/s"
+          },
+          "conditions": {
+            "en": "Same A100-SXM4-40GB, vLLM 0.33.0, model, MT-Bench workload and BF16 setup. k is the number of draft tokens.",
+            "zh": "同一 A100-SXM4-40GB、vLLM 0.33.0、模型、MT-Bench 负载与 BF16 设置。k 为草稿 token 数。"
+          },
+          "source": 1
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 3,
+        "relevance": 4,
+        "rationale": {
+          "en": "The load sweep makes the change in ranking observable within a single setup.",
+          "zh": "并发扫描让同一套测试条件中的排序反转清晰可见。"
+        }
+      },
+      "summary": {
+        "en": "On this A100 setup, a three-token draft helps at concurrency 1 and falls below the baseline at 128.",
+        "zh": "在这套 A100 配置下，三 token 草稿在并发 1 有收益，到并发 128 时吞吐低于基线。"
+      },
+      "problem": {
+        "en": "Accepting more draft tokens can increase verification work as the GPU becomes busy.",
+        "zh": "随着 GPU 负载上升，接受更多草稿 token 也可能意味着更高的验证开销。"
+      },
+      "method": {
+        "en": "The author sweeps load and draft length, holding the model, hardware and workload fixed for the comparison shown.",
+        "zh": "作者扫描并发和草稿长度。表中对照固定模型、硬件和负载。"
+      },
+      "outcome": {
+        "en": "At 128 concurrent requests, shortening the draft to one token restores a modest throughput gain.",
+        "zh": "并发升到 128 时，把草稿缩短到一个 token 可恢复小幅吞吐收益。"
+      },
+      "caveat": {
+        "en": "The crossover depends on model, workload, precision and engine. The article’s Blackwell kernel microbenchmark is a separate experiment.",
+        "zh": "收益反转点取决于模型、负载、精度和引擎。标题中的 Blackwell kernel 微基准是另一项实验。"
+      },
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 1,
+          "title": {
+            "en": "Author chart · Measured speculative decoding under load",
+            "zh": "作者原图 · 投机解码的并发表现实测"
+          },
+          "caption": {
+            "en": "Trace the draft settings as concurrency rises and look for where the speedup crosses the baseline. Use the MT-Bench BF16 rows below for the exact 1- and 128-request comparisons.",
+            "zh": "沿并发轴跟踪不同草稿设置，找出加速比越过基线的位置。并发 1 和 128 的精确数值见下方 MT-Bench BF16 对照。"
+          },
+          "alt": {
+            "en": "Author overview chart for 82 speculative-decoding runs with vLLM on an A100.",
+            "zh": "作者汇总图，涵盖 A100 上使用 vLLM 的 82 次投机解码实验。"
+          },
+          "credit": {
+            "en": "Zuhal Karadavut, A100 study chart",
+            "zh": "Zuhal Karadavut，A100 实验图"
+          },
+          "preview_url": "https://huggingface.co/datasets/ZuhalSicim/spec-decode-under-load/resolve/main/assets/viral_chart_spec_decode.png"
+        }
+      ],
+      "affiliations": {
+        "organizations": [],
+        "source": 0
+      },
+      "hardware": [
+        {
+          "vendor": "nvidia",
+          "platform": "A100",
+          "role": "primary",
+          "evidence": 0
+        }
+      ]
+    },
+    {
+      "id": "looptransx-hexagon",
+      "title": {
+        "en": "LoopTransX: Lossless Acceleration of Looped Transformer Decoding on Mobile NPUs",
+        "zh": "LoopTransX: Lossless Acceleration of Looped Transformer Decoding on Mobile NPUs"
+      },
+      "published": "2026-12-05",
+      "byline": "Taehwan Park et al.",
+      "type": "paper",
+      "affiliations": {
+        "source": 1,
+        "organizations": [
+          {
+            "en": "UNIST",
+            "zh": "蔚山科学技术院"
+          },
+          {
+            "en": "NVIDIA",
+            "zh": "NVIDIA"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2612.08874v1",
+          "label": {
+            "en": "arXiv v1",
+            "zh": "arXiv v1"
+          }
+        },
+        {
+          "url": "https://arxiv.org/pdf/2612.08874v1#page=1",
+          "label": {
+            "en": "Paper and affiliations",
+            "zh": "论文及作者署名"
+          }
+        },
+        {
+          "url": "https://arxiv.org/pdf/2612.08874v1#page=9",
+          "label": {
+            "en": "§5.1–5.2 / Table 1",
+            "zh": "第 5.1–5.2 节 / 表 1"
+          }
+        },
+        {
+          "url": "https://arxiv.org/pdf/2612.08874v1#page=10",
+          "label": {
+            "en": "Figure 10 / NPU execution",
+            "zh": "图 10 / NPU 执行"
+          }
+        },
+        {
+          "url": "https://arxiv.org/pdf/2612.08874v1#page=12",
+          "label": {
+            "en": "Figure 13 / power and energy",
+            "zh": "图 13 / 功率与能耗"
+          }
+        }
+      ],
+      "topics": [
+        "client",
+        "llm-serving",
+        "speculation",
+        "energy",
+        "benchmark"
+      ],
+      "evidence": [
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Galaxy S26 Ultra decoding latency",
+            "zh": "Galaxy S26 Ultra 解码时延"
+          },
+          "result": {
+            "en": "Ouro-1.4B: 277.7 → 68.2 ms/token (4.07×); Huginn-3.5B: 607.5 → 106.2 ms/token (5.72×)",
+            "zh": "Ouro-1.4B：277.7 → 68.2 ms/token（4.07×）；Huginn-3.5B：607.5 → 106.2 ms/token（5.72×）"
+          },
+          "conditions": {
+            "en": "Local Qualcomm Hexagon NPU via QNN; W8A16 weights/activations and 16-bit KV cache. Vanilla autoregressive → LoopTransX; shared NPU settings, 150 sampled prompts each from GSM8K, MATH500, HumanEval+ and MBPP+. Timing starts after first token and includes host runtime overhead.",
+            "zh": "本机 Qualcomm Hexagon NPU，经 QNN 运行。W8A16 量化、16 位 KV 缓存。由标准自回归切到 LoopTransX，NPU 配置相同；在 GSM8K、MATH500、HumanEval+、MBPP+ 各采样 150 题。统计首 token 后的解码，包含主机运行时开销。"
+          },
+          "source": 2
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Xiaomi 15 Ultra decoding latency",
+            "zh": "小米 15 Ultra 解码时延"
+          },
+          "result": {
+            "en": "Ouro-1.4B: 243.6 → 73.7 ms/token (3.30×); Huginn-3.5B: 531.8 → 106.8 ms/token (4.98×)",
+            "zh": "Ouro-1.4B：243.6 → 73.7 ms/token（3.30×）；Huginn-3.5B：531.8 → 106.8 ms/token（4.98×）"
+          },
+          "conditions": {
+            "en": "Snapdragon 8 Elite Hexagon NPU on Xiaomi 15 Ultra. Same local models, quantization, workload and Vanilla baseline as the Galaxy test.",
+            "zh": "小米 15 Ultra 的 Snapdragon 8 Elite Hexagon NPU。模型、量化、负载和标准自回归基线均与 Galaxy 测试相同。"
+          },
+          "source": 2
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Total decoding energy, Ouro-1.4B",
+            "zh": "Ouro-1.4B 解码总能耗"
+          },
+          "result": {
+            "en": "Galaxy: 398 → 106 J; Xiaomi: 303 → 91 J",
+            "zh": "Galaxy：398 → 106 J；小米：303 → 91 J"
+          },
+          "conditions": {
+            "en": "Authors’ separate Fig. 13 comparison against Vanilla, on two phones with Ouro-1.4B. Energy spans decoding; §5.6 does not specify an instrument or a power-rail boundary.",
+            "zh": "图 13 单独比较两部手机上 Ouro-1.4B 的标准自回归与 LoopTransX。能耗覆盖解码阶段；第 5.6 节未交代仪器或供电测量边界。"
+          },
+          "source": 4
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "image",
+          "source": 3,
+          "title": {
+            "en": "Figure 10 · Mobile NPU latency breakdown",
+            "zh": "图 10 · 手机 NPU 解码时延分解"
+          },
+          "caption": {
+            "en": "Compare the stacked bars in panel (a), then check the number of NPU calls per accepted token in panel (c). The full four-benchmark averages are in Table 1.",
+            "zh": "先比较 (a) 的分段时延，再看 (c) 中每个接受 token 需要调用几次 NPU。四个基准的总体时延见表 1。"
+          },
+          "alt": {
+            "en": "Original chart comparing delay breakdown, HMX row utilization and NPU calls for three models.",
+            "zh": "作者原图，比较三个模型的时延分解、HMX 输入行利用率和 NPU 调用次数。"
+          },
+          "credit": {
+            "en": "Park et al., Figure 10 · PDF p. 10",
+            "zh": "Park 等，图 10 · PDF 第 10 页"
+          },
+          "asset": "looptransx-fig10.png",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "kind": "image",
+          "source": 4,
+          "title": {
+            "en": "Figure 13 · Decoding power and energy on two phones",
+            "zh": "图 13 · 两款手机的解码功率与能耗"
+          },
+          "caption": {
+            "en": "Read watts and joules separately. Average power changes little, while the shorter decoding run uses less total energy.",
+            "zh": "左侧看平均功率，右侧看总能耗。平均功率变化不大，解码用时缩短后总能耗明显下降。"
+          },
+          "alt": {
+            "en": "Original paired power and energy charts for Ouro-1.4B on Galaxy S26 Ultra and Xiaomi 15 Ultra.",
+            "zh": "Ouro-1.4B 在 Galaxy S26 Ultra 和小米 15 Ultra 上的原始功率、能耗对照图。"
+          },
+          "credit": {
+            "en": "Park et al., Figure 13 · PDF p. 12",
+            "zh": "Park 等，图 13 · PDF 第 12 页"
+          },
+          "asset": "looptransx-fig13.png",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "hardware": [
+        {
+          "vendor": "qualcomm",
+          "platform": "Snapdragon 8 Elite Gen 5 · Galaxy S26 Ultra",
+          "role": "primary",
+          "evidence": 0
+        },
+        {
+          "vendor": "qualcomm",
+          "platform": "Snapdragon 8 Elite · Xiaomi 15 Ultra",
+          "role": "primary",
+          "evidence": 1
+        }
+      ],
+      "summary": {
+        "en": "LoopTransX shortened local decoding on two Qualcomm phones while reproducing Vanilla’s token sequences.",
+        "zh": "LoopTransX 在两款高通手机上缩短了本地解码时延，生成的 token 序列与标准自回归一致。"
+      },
+      "problem": {
+        "en": "Looped Transformers reuse weights across multiple passes. Short dependent drafts and repeated memory transfers can leave mobile NPU execution lanes underused.",
+        "zh": "循环 Transformer 用多次计算复用权重。短草稿的串行依赖和重复数据搬运会让移动 NPU 的部分执行资源空闲。"
+      },
+      "method": {
+        "en": "Look up prior token chains for parallel drafts, group deferred computations at the same loop depth, and steer query rows according to NPU costs.",
+        "zh": "从既有 token 链中查找可并行验证的草稿，把延后的同循环深度计算合并，并按 NPU 执行成本分配输入行。"
+      },
+      "outcome": {
+        "en": "Across three looped models and two phones, the authors report overall 3.30–5.72× speedup against Vanilla and 2.22–3.88× against the fastest self-speculative baseline.",
+        "zh": "在三个循环模型、两款手机上，作者报告相对标准自回归总体加速 3.30–5.72×，相对最强自投机基线为 2.22–3.88×。"
+      },
+      "caveat": {
+        "en": "These are sampled math and code workloads and three looped checkpoints. Table 1 excludes the first-token stage, so use the numbers as decode latency.",
+        "zh": "评估基于抽样数学题、代码题和三种循环模型。表 1 排除首 token 阶段，因此数值应按解码时延解读。"
+      },
+      "rating": {
+        "evidence": 5,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Two physical phones, matched quantized baselines and token-sequence parity support the decode comparison.",
+          "zh": "两款真机、匹配的量化基线和逐 token 输出一致性支持解码对照。"
+        }
+      }
+    },
+    {
+      "id": "minimesh-apple-m4",
+      "title": {
+        "en": "MiniMesh: Breaking Interconnect, DVFS, and Routing Walls for Distributed LLM Inference on Commodity Apple Silicon Clusters",
+        "zh": "MiniMesh: Breaking Interconnect, DVFS, and Routing Walls for Distributed LLM Inference on Commodity Apple Silicon Clusters"
+      },
+      "published": "2026-12-02",
+      "byline": "YinChing Zhao et al.",
+      "type": "paper",
+      "affiliations": {
+        "source": 1,
+        "organizations": [
+          {
+            "en": "Basis Bilingual School Shenzhen",
+            "zh": "深圳贝赛思双语学校"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2612.03838v2",
+          "label": {
+            "en": "arXiv v2 · Dec 3 revision",
+            "zh": "arXiv v2 · 12 月 3 日修订"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.03838v2",
+          "label": {
+            "en": "Paper and affiliations",
+            "zh": "论文及作者署名"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.03838v2#S4.F4",
+          "label": {
+            "en": "Figure 4 / Table 3 nearby",
+            "zh": "图 4 / 同节表 3"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.03838v2#S4.F6",
+          "label": {
+            "en": "Figure 6 / GPU energy",
+            "zh": "图 6 / GPU 能耗"
+          }
+        }
+      ],
+      "topics": [
+        "client",
+        "llm-serving",
+        "speculation",
+        "energy",
+        "benchmark"
+      ],
+      "evidence": [
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Single-stream 27B q8 decoding",
+            "zh": "27B q8 单路解码"
+          },
+          "result": {
+            "en": "MiniMesh 9.35 ± 0.11 tok/s; stock MLX 3.55 tok/s (2.64×)",
+            "zh": "MiniMesh 9.35 ± 0.11 tok/s；原版 MLX 3.55 tok/s（2.64×）"
+          },
+          "conditions": {
+            "en": "Seven Apple M4 Mac minis, 16 GiB each, macOS 15.3.1, MLX 0.32.2 and mlx_lm 0.32.0. Thunderbolt 4 setup; 509 input tokens and 64 greedy outputs. MiniMesh K=4 uses one draft node and six verify nodes with decode-only keep-warm. 10 warmed runs versus 5 for stock MLX with a single-edge TCP relay.",
+            "zh": "七台 Apple M4 Mac mini，每台 16 GiB，macOS 15.3.1、MLX 0.32.2、mlx_lm 0.32.0。Thunderbolt 4 环，509 输入 token 和 64 贪心输出 token。MiniMesh 用 K=4、一台起草机和六台验证机，解码时启用 GPU 保活。MiniMesh 预热后 10 次，单边 TCP 中继的原版 MLX 预热后 5 次。"
+          },
+          "source": 2
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "GPU-reported decode energy per token",
+            "zh": "GPU 报告的单 token 解码能耗"
+          },
+          "result": {
+            "en": "5.56 vs. 9.53 J/token (41.6% lower)",
+            "zh": "5.56 对 9.53 J/token（低 41.6%）"
+          },
+          "conditions": {
+            "en": "Same seven-node 27B q8 throughput workload. K=4 speculation versus non-speculative tensor/pipeline parallelism with the same decode-only keep-warm policy. Synchronized macmon GPU readings; wall-plug and separate DRAM power were not measured.",
+            "zh": "同一七节点 27B q8 负载。在同一解码保活策略下，对比 K=4 投机验证与无投机的张量/流水线并行。使用 macmon 同步读取 GPU 功耗，未测整机插座及独立 DRAM 功耗。"
+          },
+          "source": 3
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 2,
+          "title": {
+            "en": "Figure 4 · Measured throughput on seven Mac minis",
+            "zh": "图 4 · 七台 Mac mini 的吞吐实测"
+          },
+          "caption": {
+            "en": "Follow the left waterfall from stock MLX through the clock-down slowdown to the keep-warm plus speculation result. The right panel is a different, sparse model.",
+            "zh": "沿左侧瀑布图依次看原版 MLX、降频拖慢的版本，以及 GPU 保活叠加投机后的结果。右侧是另一款稀疏模型。"
+          },
+          "alt": {
+            "en": "Two throughput waterfalls for dense 27B q8 and sparse 35B-A3B on the M4 cluster.",
+            "zh": "M4 集群上稠密 27B q8 和稀疏 35B-A3B 的两组吞吐瀑布图。"
+          },
+          "credit": {
+            "en": "Zhao et al., MiniMesh v2, Figure 4",
+            "zh": "Zhao 等，MiniMesh v2 图 4"
+          },
+          "preview_url": "https://arxiv.org/html/2612.03838v2/fig4_ablation_waterfall.svg"
+        },
+        {
+          "kind": "hosted_image",
+          "source": 3,
+          "title": {
+            "en": "Figure 6 · Throughput vs. GPU-reported energy",
+            "zh": "图 6 · 吞吐与 GPU 报告能耗"
+          },
+          "caption": {
+            "en": "In panel (b), compare methods under the same decode-only keep-warm policy. Turning keep-warm off draws less power but also lowers throughput.",
+            "zh": "在 (b) 中比较同样开启解码保活的配置。关闭保活的配置功耗更低，吞吐也更低。"
+          },
+          "alt": {
+            "en": "Author charts for the public-prompt sweep and GPU-only power versus decode throughput.",
+            "zh": "原图对照公开提示集的吞吐，以及 GPU 功耗与解码吞吐之间的关系。"
+          },
+          "credit": {
+            "en": "Zhao et al., MiniMesh v2, Figure 6",
+            "zh": "Zhao 等，MiniMesh v2 图 6"
+          },
+          "preview_url": "https://arxiv.org/html/2612.03838v2/fig6_generalization_and_pareto.svg"
+        }
+      ],
+      "hardware": [
+        {
+          "vendor": "apple",
+          "platform": "Apple M4 Mac mini (7-node local cluster)",
+          "role": "primary",
+          "evidence": 0
+        }
+      ],
+      "summary": {
+        "en": "A local cluster of seven base M4 Mac minis ran a dense 27B model faster than stock MLX after addressing network hops and GPU downclocking.",
+        "zh": "七台基础版 M4 Mac mini 组成的本地集群，在处理网络多跳与 GPU 降频后，运行稠密 27B 模型的速度超过了原版 MLX。"
+      },
+      "problem": {
+        "en": "Consumer interconnects and short GPU idle gaps can turn distributed tensor parallelism into a slowdown.",
+        "zh": "消费级设备的互连方式和短暂 GPU 空闲会让分布式张量并行反而变慢。"
+      },
+      "method": {
+        "en": "Place verification on one-hop neighbors, verify speculative tokens in one pass, and use a decode-only keep-warm policy.",
+        "zh": "让验证节点走单跳链路，在一次前向中验证多个草稿 token，并只在解码阶段保持 GPU 活跃。"
+      },
+      "outcome": {
+        "en": "Reported throughput rose from stock MLX’s 3.55 to 9.35 tok/s on one matched dense 27B workload. Under matched keep-warm, speculation also reduced GPU-reported energy per token.",
+        "zh": "在相同的稠密 27B 负载下，吞吐从原版 MLX 的 3.55 提升至 9.35 tok/s。在相同的保活策略下，投机验证也降低了 GPU 报告的单 token 能耗。"
+      },
+      "caveat": {
+        "en": "This is a seven-node local LAN deployment. Its energy figures cover GPU telemetry only, and its speedup is against a workload- and topology-specific baseline.",
+        "zh": "这是七节点本地网络部署，能耗只覆盖 GPU 遥测。加速倍数对应特定负载和拓扑下的基线。"
+      },
+      "rating": {
+        "evidence": 5,
+        "contribution": 4,
+        "relevance": 4,
+        "rationale": {
+          "en": "Matched warmed trials, hardware topology and a clear energy boundary make the local-cluster comparison traceable.",
+          "zh": "预热后重复实验、硬件拓扑及功耗边界明确，本地集群对照可溯源。"
+        }
+      }
+    },
+    {
+      "id": "dgx-spark-qwen4-recipe",
+      "title": {
+        "en": "Qwen4-35B-A3B on a Single DGX Spark: 100.2 tok/s c1, 284.2 c10, 85.0 @ 100K (0 Custom CUDA, 0.0247 KLD vs BF16)",
+        "zh": "Qwen4-35B-A3B on a Single DGX Spark: 100.2 tok/s c1, 284.2 c10, 85.0 @ 100K (0 Custom CUDA, 0.0247 KLD vs BF16)"
+      },
+      "published": "2026-12-07",
+      "byline": "Djordje Stojanovic",
+      "type": "github",
+      "affiliations": {
+        "source": 0,
+        "organizations": []
+      },
+      "sources": [
+        {
+          "url": "https://forums.developer.nvidia.com/t/qwen4-35b-a3b-on-a-single-dgx-spark-100-2-tok-s-c1-284-2-c10-85-0-100k-0-custom-cuda-0-0247-kld-vs-bf16/391368/1",
+          "label": {
+            "en": "Author's December 7 benchmark and chart",
+            "zh": "作者 12 月 7 日的基准报告与原图"
+          }
+        },
+        {
+          "url": "https://github.com/Djordje-Stojanovic/dgx-spark-inferencetune",
+          "label": {
+            "en": "Recipe and raw receipts",
+            "zh": "运行方案与原始记录"
+          }
+        }
+      ],
+      "topics": [
+        "client",
+        "llm-serving",
+        "speculation",
+        "nvidia-gpu",
+        "benchmark"
+      ],
+      "evidence": [
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Default-depth generation throughput",
+            "zh": "默认深度下的生成吞吐"
+          },
+          "result": {
+            "en": "c1: 100.2 ± 10.2 tok/s; c10: 284.2 ± 45.3 tok/s aggregate",
+            "zh": "单并发：100.2 ± 10.2 tok/s；10 并发总吞吐：284.2 ± 45.3 tok/s"
+          },
+          "conditions": {
+            "en": "One local NVIDIA DGX Spark GB10 (121 GiB reported by the author), patched vLLM, Qwen4-35B-A3B with W4A16 experts and FP8 dense/attention, DFlash2 K=7 and FP8 target KV. Spark Arena v2 tg128, d=0. Mean ± SD of three runs.",
+            "zh": "一台本地 NVIDIA DGX Spark GB10（作者报告 121 GiB），使用打过补丁的 vLLM。Qwen4-35B-A3B 使用 W4A16 专家和 FP8 稠密层/注意力，加 DFlash2 K=7 及 FP8 目标 KV 缓存。Spark Arena v2 tg128，d=0。三次运行的均值 ± 标准差。"
+          },
+          "source": 0
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Generation throughput at 100K context",
+            "zh": "100K 上下文的生成吞吐"
+          },
+          "result": {
+            "en": "c1: 85.0 ± 11.3 tok/s; c10: 196.7 ± 4.2 tok/s aggregate",
+            "zh": "单并发：85.0 ± 11.3 tok/s；10 并发总吞吐：196.7 ± 4.2 tok/s"
+          },
+          "conditions": {
+            "en": "Same GB10 and recipe. Spark Arena v2 tg128 at 100K context. The comparison chart references prior community submissions with their own engine configurations.",
+            "zh": "相同 GB10 与运行方案，Spark Arena v2 tg128，100K 上下文。原图对照的是此前社区提交，各自使用不同的引擎配置。"
+          },
+          "source": 0
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 0,
+          "title": {
+            "en": "Author chart · Spark Arena throughput on one GB10",
+            "zh": "作者原图 · 单台 GB10 的 Spark Arena 吞吐"
+          },
+          "caption": {
+            "en": "Use the published recipe’s bars at concurrency 1 and 10, and read the 100K context results separately. The author identifies a faster unreleased recipe in the same chart.",
+            "zh": "先看已公开方案的单并发和 10 并发，再单独读 100K 上下文。图中另有作者标为未公开的更快方案。"
+          },
+          "alt": {
+            "en": "Author's original chart comparing Qwen4-35B-A3B on a single NVIDIA DGX Spark with Spark Arena submissions.",
+            "zh": "作者原图，比较单台 DGX Spark 上的 Qwen4-35B-A3B 与 Spark Arena 既有提交。"
+          },
+          "credit": {
+            "en": "Djordje Stojanovic, original forum figure",
+            "zh": "Djordje Stojanovic，论坛原图"
+          },
+          "preview_url": "https://global.discourse-cdn.com/nvidia/original/4X/a/0/0/a00adfe3c4c68e277f43add6b4c47d6f3a965aa2.png"
+        }
+      ],
+      "hardware": [
+        {
+          "vendor": "nvidia",
+          "platform": "DGX Spark (GB10)",
+          "role": "primary",
+          "evidence": 0
+        }
+      ],
+      "summary": {
+        "en": "An open community recipe reports single-node decode measurements at ordinary and 100K context on a DGX Spark.",
+        "zh": "一项开源社区方案公开了单台 DGX Spark 在默认深度和 100K 上下文下的解码实测。"
+      },
+      "problem": {
+        "en": "Single-workstation serving needs both interactive decode and aggregate throughput after the context grows.",
+        "zh": "单台工作站既要保证交互速度，也要维持长上下文、高并发下的总吞吐。"
+      },
+      "method": {
+        "en": "Combine Qwen4 quantization and DFlash2 with vLLM changes to indexing, unnecessary host synchronization and shape-aware dense-kernel dispatch.",
+        "zh": "把 Qwen4 量化和 DFlash2 与三处 vLLM 修改组合：索引对齐、减少多余的主机同步、按形状分派稠密算子。"
+      },
+      "outcome": {
+        "en": "On the same local GB10, the author reports 100.2 tok/s for one request at default depth and 85.0 tok/s for one request at 100K context.",
+        "zh": "在同一台本地 GB10 上，作者报告默认深度单并发 100.2 tok/s，100K 上下文单并发 85.0 tok/s。"
+      },
+      "caveat": {
+        "en": "Community self-test. The chart’s prior submissions are useful reference points with different recipes. The aggregate c10 rates do not describe individual user throughput.",
+        "zh": "这是社区作者自测。原图里的历史提交使用不同方案，只作参考。10 并发数据是整机总吞吐，个体请求的出词速度须另看。"
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 3,
+        "relevance": 4,
+        "rationale": {
+          "en": "A public recipe, original chart, repeated runs and raw records support a bounded single-device comparison.",
+          "zh": "公开方案、原图、重复测试和原始记录支持在同一设备范围内对照。"
+        }
+      }
+    }
+  ]
+}

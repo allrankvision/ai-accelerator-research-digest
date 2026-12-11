@@ -1,0 +1,54 @@
+{
+  "architecture": {
+    "en": "Chip architecture",
+    "zh": "芯片架构"
+  },
+  "linear-attention": {
+    "en": "Linear attention",
+    "zh": "线性注意力"
+  },
+  "kv-cache": {
+    "en": "KV cache",
+    "zh": "KV 缓存"
+  },
+  "llm-serving": {
+    "en": "LLM serving",
+    "zh": "LLM 服务"
+  },
+  "speculation": {
+    "en": "Speculative decoding",
+    "zh": "投机解码"
+  },
+  "benchmark": {
+    "en": "Benchmark",
+    "zh": "基准测试"
+  },
+  "energy": {
+    "en": "Energy",
+    "zh": "能耗"
+  },
+  "edge": {
+    "en": "Edge inference",
+    "zh": "边缘推理"
+  },
+  "nvidia-gpu": {
+    "en": "NVIDIA GPU",
+    "zh": "NVIDIA GPU"
+  },
+  "tpu": {
+    "en": "TPU",
+    "zh": "TPU"
+  },
+  "trainium": {
+    "en": "Trainium",
+    "zh": "Trainium"
+  },
+  "amd-npu": {
+    "en": "AMD NPU",
+    "zh": "AMD NPU"
+  },
+  "client": {
+    "en": "Client and on-device inference",
+    "zh": "客户端与设备端推理"
+  }
+}

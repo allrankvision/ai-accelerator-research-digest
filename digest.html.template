@@ -1,0 +1,767 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Accelerator Research Digest</title>
+<style>
+  :root {
+    color-scheme: light; --paper:#f3f6fc; --ink:#14223a; --accent:#264fa7;
+    --muted:#4b5d77; --line:#d8e1ef; --panel:#edf3ff; --white:#fff;
+    font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); line-height:1.6; }
+  .shell { max-width:1130px; margin:auto; padding:0 clamp(16px, 5vw, 55px); }
+  header {
+    background-color:#f6f9ff;
+    background-image:
+      linear-gradient(90deg,#f8faff 12%,#f8fafff0 45%,#f8faff55 100%),
+      radial-gradient(circle,#6384c077 1px,transparent 1px),
+      radial-gradient(circle at 80% 20%,#bdd1ff 0,transparent 65%);
+    background-size:auto,18px 18px,auto;
+    padding:28px 0 46px;
+    border-top:4px solid var(--accent);
+    border-bottom:1px solid var(--line);
+  }
+  .controls { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; }
+  label { display:flex; align-items:center; gap:10px; }
+  label[for="edition"] { max-width:100%; }
+  #edition { min-width:0; text-overflow:ellipsis; }
+  button,select { font:inherit; color:inherit; background:var(--white); border:1px solid #a2b5d4; border-radius:6px; padding:6px 12px; }
+  button { cursor:pointer; }
+  button[aria-pressed="true"] { background:var(--accent); color:var(--white); border-color:var(--accent); }
+  :focus-visible { outline:3px solid #6549a5; outline-offset:3px; }
+  h1,h2 { font-family:Georgia, "Songti SC", serif; margin:0; line-height:1.08; letter-spacing:-.025em; }
+  h1 { font-size:clamp(2.3rem, 7vw, 5.05rem); margin:4px 0 14px; }
+  #intro { max-width:65ch; font-size:1.08rem; margin:0 0 16px; color:#364966; }
+  #window { color:var(--muted); font-size:.85rem; margin:9px 0 0; }
+  main.shell { padding-top:26px; padding-bottom:40px; }
+  .archive-search,.search-results { background:var(--white); border:1px solid var(--line); border-radius:14px; padding:clamp(16px, 3vw, 24px); }
+  .archive-search { margin-bottom:16px; }
+  .archive-search label { font-weight:750; margin-bottom:7px; }
+  .search-controls { display:flex; gap:8px; align-items:center; }
+  .search-controls input { flex:1; min-width:0; font:inherit; padding:8px 12px; border:1px solid #a2b5d4; border-radius:6px; color:inherit; background:var(--white); }
+  .search-results > section { margin-top:17px; }
+  .search-results h3 { margin-bottom:6px; }
+  .search-results ul { list-style:none; padding:0; margin:0; }
+  .search-results li { padding:10px 0; border-top:1px solid var(--line); overflow-wrap:anywhere; }
+  .search-results li > a { font-weight:700; }
+  .search-results p { margin:6px 0 0; }
+  .search-meta { display:block; color:var(--muted); font-size:.83rem; }
+  .section-title { font-size:1.45rem; margin-bottom:12px; }
+  .briefing { background:var(--white); border:1px solid var(--line); border-radius:14px; padding:clamp(18px, 4vw, 26px); margin-bottom:22px; }
+  .briefing-points { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+  .briefing h3 { margin-bottom:5px; }
+  .briefing p { margin:0; }
+  .briefing-links { display:flex; flex-wrap:wrap; gap:4px 14px; margin-top:7px; font-size:.84rem; }
+  .topic-section { margin-bottom:19px; }
+  .topic-buttons { display:flex; flex-wrap:wrap; gap:7px; }
+  .topic-buttons button { border-radius:999px; padding:3px 11px; font-size:.86rem; }
+  .topic-count { margin:8px 0 0; font-size:.83rem; color:var(--muted); }
+  article { background:var(--white); border:1px solid var(--line); border-radius:14px; margin-bottom:20px; padding:clamp(18px, 4vw, 34px); }
+  article:target { border-color:var(--accent); }
+  .meta { display:flex; align-items:center; flex-wrap:wrap; gap:8px 12px; color:var(--muted); font-size:.83rem; margin-bottom:12px; }
+  .affiliations { margin:-5px 0 12px; color:var(--muted); font-size:.83rem; overflow-wrap:anywhere; }
+  .affiliations a { display:inline-block; margin-inline-start:.55em; }
+  .type { background:var(--panel); color:var(--accent); padding:2px 9px; border-radius:5px; font-weight:700; }
+  .rank { margin-inline-start:auto; color:var(--accent); font-weight:700; font-variant-numeric:tabular-nums; }
+  h2 { font-size:clamp(1.65rem, 4vw, 2.65rem); text-wrap:balance; }
+  .summary { font-weight:590; margin:12px 0 22px; max-width:83ch; }
+  .evidence { margin:16px 0; }
+  .evidence-scroll { overflow-x:auto; }
+  .evidence table { width:100%; min-width:690px; border-collapse:collapse; font-size:.88rem; }
+  .evidence th, .evidence td { padding:8px 10px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+  .evidence th:first-child, .evidence td:first-child { white-space:nowrap; }
+  .evidence th[scope="row"] { min-width:100px; }
+  .evidence td:nth-child(3) { min-width:140px; font-variant-numeric:tabular-nums; }
+  .evidence td:last-child { min-width:90px; }
+  .rating { border-top:1px solid var(--line); margin-top:20px; padding-top:12px; font-size:.88rem; }
+  .rating summary { cursor:pointer; color:var(--accent); font-weight:650; }
+  .rating ul { display:flex; flex-wrap:wrap; gap:6px 18px; margin:8px 0; padding:0; list-style:none; }
+  .rating p { margin:0 0 6px; max-width:80ch; color:var(--muted); }
+  .details { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:13px 24px; margin:0; }
+  dd { margin:0; }
+  dt { font-size:.86rem; font-weight:750; color:var(--accent); }
+  .method-notes { margin:0 0 22px; padding:16px; border:1px solid var(--line); border-radius:9px; }
+  .method-notes .details > :last-child { grid-column:1 / -1; }
+  .figures { display:grid; gap:12px; margin:22px 0; }
+  figure { min-width:0; margin:0; border:1px solid var(--line); background:var(--panel); border-radius:9px; padding:17px; }
+  h3 { font-size:1rem; margin:0 0 12px; }
+  figcaption { font-size:.82rem; color:var(--muted); margin-top:13px; }
+  .figure-preview { display:block; width:100%; padding:6px; color:var(--accent); }
+  .figure-preview img { display:block; max-width:100%; height:auto; max-height:650px; margin:auto; object-fit:contain; }
+  .figure-preview span { display:block; margin-top:6px; font-size:.85rem; font-weight:650; text-align:center; }
+  .figure-action { color:var(--accent); font-size:.85rem; font-weight:650; margin-top:10px; }
+  .figure-viewer { width:min(95vw,1520px); max-width:none; max-height:92vh; padding:0; border:1px solid var(--line); border-radius:10px; background:var(--white); color:var(--ink); }
+  .figure-viewer::backdrop { background:#14223abf; }
+  .figure-viewer-bar { position:sticky; top:0; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 16px; border-bottom:1px solid var(--line); background:var(--white); }
+  .figure-viewer-scroll { overflow:auto; padding:12px; }
+  .figure-viewer-scroll img { display:block; width:100%; min-width:850px; height:auto; background:var(--white); }
+  .figure-viewer-scroll :is(.reading,.flow li,.panels li) { font-size:1.05rem; }
+  .figure-viewer-scroll .track { height:12px; }
+  .figure-credit { display:block; margin-top:5px; }
+  .figure-reference { margin:0; }
+  .figure-reference a { display:inline-block; margin-top:8px; font-weight:650; }
+  .bars,.flow,.panels { padding:0; list-style:none; margin:0; }
+  .bar + .bar { margin-top:8px; }
+  .reading { display:flex; justify-content:space-between; gap:10px; font-size:.85rem; }
+  .track { display:block; height:7px; background:#d5e1f6; border-radius:10px; overflow:hidden; }
+  .track span { display:block; height:100%; background:var(--accent); }
+  .scale { display:flex; justify-content:space-between; color:var(--muted); font-size:.74rem; margin-top:4px; }
+  .flow li,.panels li { border-left:3px solid var(--accent); background:#f8faff; padding:7px 10px; font-size:.88rem; }
+  .flow li + li { position:relative; margin-top:14px; }
+  .flow li + li::before { content:""; position:absolute; left:10px; top:-13px; height:8px; width:1px; background:var(--accent); }
+  .panels { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+  .panels span { display:block; color:var(--muted); }
+  .matrix { overflow-x:auto; }
+  .matrix table { width:100%; border-collapse:separate; border-spacing:3px; font-size:.83rem; }
+  .matrix th,.matrix td { padding:5px 8px; border-radius:4px; text-align:center; }
+  .matrix th:first-child { text-align:start; }
+  .matrix td { background:rgb(58 108 218 / var(--heat, 0.06)); white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .sources { display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 16px; margin-top:12px; font-size:.87rem; }
+  a { color:var(--accent); text-underline-offset:3px; overflow-wrap:anywhere; }
+  .sources strong { color:var(--muted); }
+  @media(max-width:700px) { .details,.briefing-points { grid-template-columns:1fr; } }
+  @media(min-width:760px) {
+    .flow { display:flex; gap:22px; }
+    .flow li { flex:1; min-width:0; }
+    .flow li + li { margin-top:0; }
+    .flow li + li::before { content:"→"; left:-20px; top:50%; transform:translateY(-50%); width:auto; height:auto; background:none; color:var(--accent); }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="shell">
+    <h1 id="heading">AI Accelerator Research Digest</h1>
+    <p id="intro"></p>
+    <section class="archive-search" role="search" aria-labelledby="archive-search-label">
+      <label id="archive-search-label" for="archive-search">Search all issues</label>
+      <div class="search-controls">
+        <input type="search" id="archive-search" aria-controls="search-results" autocomplete="off">
+        <button type="button" id="clear-search" hidden>Clear</button>
+      </div>
+    </section>
+    <div class="controls">
+      <label for="edition"><span id="edition-label">Edition</span> <select id="edition"></select></label>
+      <div id="language" role="group" aria-label="Language">
+        <button type="button" data-lang="en" lang="en" aria-pressed="true">English</button>
+        <button type="button" data-lang="zh" lang="zh-Hans" aria-pressed="false">简体中文</button>
+      </div>
+    </div>
+    <p id="window"></p>
+    <a id="archive-link" href="reports/index.html">Earlier reports</a>
+  </div>
+</header>
+<main class="shell">
+  <div id="search-results" class="search-results" hidden>
+    <p id="search-status" class="search-meta" role="status"></p>
+    <div id="search-matches"></div>
+  </div>
+  <div id="browse-content">
+  <section id="briefing" class="briefing" aria-labelledby="briefing-title" hidden>
+    <h2 id="briefing-title" class="section-title"></h2>
+    <div id="briefing-points" class="briefing-points"></div>
+  </section>
+  <section id="topic-section" class="topic-section" aria-labelledby="topic-title" hidden>
+    <h2 id="topic-title" class="section-title"></h2>
+    <div id="topic-buttons" class="topic-buttons" role="group" aria-labelledby="topic-title"></div>
+    <p id="topic-count" class="topic-count" role="status"></p>
+  </section>
+  <section id="items" aria-label="Research items"></section>
+  </div>
+</main>
+<dialog id="figure-viewer" class="figure-viewer" aria-labelledby="figure-viewer-title">
+  <div class="figure-viewer-bar">
+    <strong id="figure-viewer-title"></strong>
+    <form method="dialog"><button id="figure-viewer-close" autofocus>Close</button></form>
+  </div>
+  <div id="figure-viewer-content" class="figure-viewer-scroll" tabindex="0" role="region" aria-labelledby="figure-viewer-title"></div>
+</dialog>
+<noscript><p class="shell">Enable JavaScript to read the digest. 请启用 JavaScript 阅读简报。</p></noscript>
+<script id="topic-data" type="application/json">{{TOPICS}}</script>
+<script id="vendor-data" type="application/json">{{VENDORS}}</script>
+<script id="edition-data" type="application/json">{{EDITIONS}}</script>
+<script id="guide-data" type="application/json">{{GUIDES}}</script>
+<script id="candidate-data" type="application/json">{{CANDIDATES}}</script>
+<script>
+  "use strict";
+
+  const editions = JSON.parse(document.getElementById("edition-data").textContent);
+  const guides = JSON.parse(document.getElementById("guide-data").textContent);
+  const candidates = JSON.parse(document.getElementById("candidate-data").textContent);
+  const topics = JSON.parse(document.getElementById("topic-data").textContent);
+  const vendors = JSON.parse(document.getElementById("vendor-data").textContent);
+  const labels = {
+    en: {
+      title: "AI Accelerator Research Digest", edition: "Browse", language: "Language",
+      readerBackfill: "Reader backfill", discoveryBackfill: "Archive backfill",
+      coverage: "Search window", items: "Research items",
+      briefing: "Today’s briefing", keywords: "Keywords", allTopics: "All topics",
+      dailyEditions: "Daily editions", readingGuides: "Reading guides", readingOrder: "Reading order", methodDetails: "Test setup",
+      showing: (shown, total) => `Showing ${shown} of ${total} entries`,
+      paper: "Paper", github: "GitHub project", blog: "Blog post",
+      affiliations: "Author affiliations", affiliationSource: "Affiliation source", unspecifiedAffiliation: "Unspecified in the study",
+      problem: "Problem", method: "Method", outcome: "Results & evidence",
+      caveat: "Evidence limits", sources: "Sources", figureSource: "Figure source", license: "License",
+      openOriginal: "Open original visual ↗", watchDemo: "Watch the authors’ demo ↗",
+      enlargeFigure: "Enlarge figure", closeFigure: "Close", unavailableFigure: "Preview unavailable. Open the source figure.",
+      rank: (position, score) => `Rank ${position} · ${score}/100`,
+      rating: "Editorial score breakdown",
+      evidence: "Evidence (50%)", contribution: "Technical contribution (30%)", relevance: "Accelerator relevance (20%)",
+      evidenceTable: "Performance evidence", evidenceType: "Evidence type", metric: "Metric",
+      result: "Reported result", conditions: "Test conditions and baseline", reference: "Primary source",
+      measured: "Measured", simulation: "Simulation", projection: "Projection",
+      hardwareRoles: {primary: "Main measurement", baseline: "Baseline", prototype: "Research prototype"},
+      searchLabel: "Search all issues", searchExample: "Title, author, organization, GPU or metric", clearSearch: "Clear",
+      publishedMatches: "Published entries", candidateMatches: "Discovery candidates",
+      searchCount: (published, pending) => `${published} published matches · ${pending} candidate matches`,
+      noMatches: "No matching entries or candidates.",
+      decisions: {
+        out_of_scope: "Outside scope", already_covered: "Already covered", insufficient_evidence: "Insufficient evidence",
+        lower_priority: "Lower priority", pending_verification: "Pending verification"
+      },
+      empty: "No new items met the evidence threshold for this edition."
+    },
+    zh: {
+      title: "AI 加速器研究日报", edition: "浏览", language: "语言",
+      readerBackfill: "读者补录", discoveryBackfill: "检索补录",
+      coverage: "检索窗口", items: "研究条目",
+      briefing: "今日导读", keywords: "关键词", allTopics: "全部主题",
+      dailyEditions: "每日简报", readingGuides: "专题阅读", readingOrder: "阅读顺序", methodDetails: "测试设置",
+      showing: (shown, total) => `显示 ${shown} 条，共 ${total} 条`,
+      paper: "论文", github: "GitHub 项目", blog: "博客文章",
+      affiliations: "作者机构", affiliationSource: "署名出处", unspecifiedAffiliation: "该研究未注明",
+      problem: "研究问题", method: "研究方法", outcome: "结果与证据",
+      caveat: "证据的局限", sources: "来源", figureSource: "图表来源", license: "许可",
+      openOriginal: "查看原版图示 ↗", watchDemo: "观看作者演示 ↗",
+      enlargeFigure: "放大图示", closeFigure: "关闭", unavailableFigure: "预览未能加载，可打开原图出处。",
+      rank: (position, score) => `第 ${position} 名 · ${score}/100`,
+      rating: "编辑评分明细",
+      evidence: "证据质量（50%）", contribution: "技术贡献（30%）", relevance: "加速器相关性（20%）",
+      evidenceTable: "性能证据", evidenceType: "证据类型", metric: "指标",
+      result: "报告结果", conditions: "测试条件与基线", reference: "原始出处",
+      measured: "实测", simulation: "仿真", projection: "投影",
+      hardwareRoles: {primary: "主要实测", baseline: "对照基线", prototype: "研究原型"},
+      searchLabel: "全库搜索", searchExample: "搜索标题、作者、机构、硬件或指标", clearSearch: "清除",
+      publishedMatches: "已发布条目", candidateMatches: "检索候选",
+      searchCount: (published, pending) => `已发布条目 ${published} 条 · 候选 ${pending} 条`,
+      noMatches: "没有匹配的条目或候选。",
+      decisions: {
+        out_of_scope: "超出范围", already_covered: "已报道", insufficient_evidence: "证据不足",
+        lower_priority: "优先级较低", pending_verification: "待核实"
+      },
+      empty: "本期没有达到证据要求的新条目。"
+    }
+  };
+  const select = document.getElementById("edition");
+  const language = document.getElementById("language");
+  const items = document.getElementById("items");
+  const topicButtons = document.getElementById("topic-buttons");
+  const figureViewer = document.getElementById("figure-viewer");
+  const figureViewerContent = document.getElementById("figure-viewer-content");
+  const searchInput = document.getElementById("archive-search");
+  const clearSearch = document.getElementById("clear-search");
+  const searchResults = document.getElementById("search-results");
+  const browseContent = document.getElementById("browse-content");
+  let lang = "en";
+  let activeTopic = "";
+  try { if (localStorage.getItem("accelerator-digest-language") === "zh") lang = "zh"; } catch {}
+  const t = value => value[lang];
+
+  function element(tag, content, className) {
+    const node = document.createElement(tag);
+    if (content !== undefined) node.textContent = content;
+    if (className) node.className = className;
+    return node;
+  }
+
+  function link(source, label = t(source.label)) {
+    const anchor = element("a", label);
+    anchor.href = source.url;
+    return anchor;
+  }
+
+  function resultsMatrix(visual) {
+    const region = element("div", undefined, "matrix");
+    region.tabIndex = 0;
+    region.setAttribute("role", "region");
+    region.setAttribute("aria-label", t(visual.title));
+    const table = element("table");
+    const heading = table.createTHead().insertRow();
+    for (const label of [visual.row_heading, ...visual.columns]) {
+      const cell = element("th", t(label));
+      cell.scope = "col";
+      heading.append(cell);
+    }
+    const body = table.createTBody();
+    for (const row of visual.rows) {
+      const line = body.insertRow();
+      const label = element("th", t(row.label));
+      label.scope = "row";
+      line.append(label);
+      for (const value of row.values) {
+        const cell = element("td", visual.kind === "table" ? value : value + visual.unit);
+        if (visual.kind === "matrix") cell.style.setProperty("--heat", 0.04 + 0.32 * value / visual.max);
+        line.append(cell);
+      }
+    }
+    region.append(table);
+    return region;
+  }
+
+  function isEmbeddedImage(visual) {
+    return visual.kind === "image" || visual.kind === "illustration";
+  }
+
+  function figureGraphic(visual) {
+    if (isEmbeddedImage(visual)) {
+      const image = element("img");
+      image.alt = t(visual.alt);
+      image.src = visual.image_data;
+      image.loading = "lazy";
+      return image;
+    }
+    if (visual.kind === "bars") {
+      const chart = element("div");
+      const bars = element("ul", undefined, "bars");
+      for (const row of visual.rows) {
+        const bar = element("li", undefined, "bar");
+        const label = element("div", undefined, "reading");
+        label.append(element("span", t(row.label)), element("strong", row.value + visual.unit));
+        const track = element("span", undefined, "track");
+        track.setAttribute("aria-hidden", "true");
+        const fill = element("span");
+        fill.style.width = (100 * row.value / visual.max) + "%";
+        track.append(fill);
+        bar.append(label, track);
+        bars.append(bar);
+      }
+      const scale = element("div", undefined, "scale");
+      scale.setAttribute("aria-hidden", "true");
+      scale.append(element("span", "0"), element("span", visual.max + visual.unit));
+      chart.append(bars, scale);
+      return chart;
+    }
+    if (visual.kind === "flow") {
+      const flow = element("ol", undefined, "flow");
+      for (const step of visual.steps) flow.append(element("li", t(step)));
+      return flow;
+    }
+    if (visual.kind === "panels") {
+      const panels = element("ul", undefined, "panels");
+      for (const panel of visual.panels) {
+        const cell = element("li");
+        cell.append(element("strong", t(panel.label)), element("span", t(panel.detail)));
+        panels.append(cell);
+      }
+      return panels;
+    }
+    return resultsMatrix(visual);
+  }
+
+  function showFigure(graphic, visual, ui) {
+    const enlarged = graphic.cloneNode(true);
+    if (enlarged.tagName === "IMG") enlarged.loading = "eager";
+    document.getElementById("figure-viewer-title").textContent = t(visual.title);
+    document.getElementById("figure-viewer-close").textContent = ui.closeFigure;
+    figureViewerContent.replaceChildren(enlarged);
+    figureViewer.showModal();
+    figureViewerContent.scrollLeft = 0;
+    figureViewerContent.scrollTop = 0;
+  }
+
+  function figure(visual, sources, ui) {
+    const box = element("figure");
+    box.append(element("h3", t(visual.title)));
+    if (visual.kind === "hosted_image" || visual.kind === "demo") {
+      const demo = visual.kind === "demo";
+      const preview = demo ? link(sources[visual.source], "") : element("button");
+      preview.className = "figure-preview";
+      if (!demo) {
+        preview.type = "button";
+        preview.setAttribute("aria-haspopup", "dialog");
+        preview.setAttribute("aria-label", ui.enlargeFigure + " · " + t(visual.title));
+      }
+      const image = element("img");
+      image.loading = "lazy";
+      image.alt = t(visual.alt);
+      image.addEventListener("error", () => {
+        preview.replaceWith(element("p", ui.unavailableFigure, "figure-reference"));
+      }, {once: true});
+      if (!demo) preview.addEventListener("click", () => showFigure(image, visual, ui));
+      preview.append(image, element("span", demo ? ui.watchDemo : ui.enlargeFigure));
+      image.src = visual.preview_url;
+      const caption = element("figcaption", t(visual.caption) + " · ");
+      caption.append(link(sources[visual.source], t(visual.credit)));
+      box.append(preview, caption);
+      return box;
+    }
+    if (visual.kind === "reference") {
+      const caption = element("figcaption", t(visual.caption), "figure-reference");
+      const original = link(sources[visual.source], ui.openOriginal);
+      original.setAttribute("aria-label", ui.openOriginal + " " + t(visual.title));
+      caption.append(document.createElement("br"), original);
+      box.append(caption);
+      return box;
+    }
+    const graphic = figureGraphic(visual);
+    if (visual.kind === "table") {
+      box.append(graphic);
+    } else {
+      const isImage = isEmbeddedImage(visual);
+      const preview = element("button", undefined, isImage ? "figure-preview" : "figure-action");
+      preview.type = "button";
+      preview.setAttribute("aria-haspopup", "dialog");
+      preview.setAttribute("aria-label", ui.enlargeFigure + " · " + t(visual.title));
+      if (isImage) preview.append(graphic, element("span", ui.enlargeFigure));
+      else {
+        box.append(graphic);
+        preview.textContent = ui.enlargeFigure;
+      }
+      preview.addEventListener("click", () => showFigure(graphic, visual, ui));
+      box.append(preview);
+    }
+    const caption = element("figcaption", t(visual.caption) + " · ");
+    caption.append(link(sources[visual.source], visual.kind === "illustration" ? ui.openOriginal : ui.figureSource));
+    if (isEmbeddedImage(visual)) {
+      const credit = element("span", t(visual.credit), "figure-credit");
+      if (visual.license) credit.append(" · ", link({url: visual.license}, ui.license));
+      caption.append(credit);
+    }
+    box.append(caption);
+    return box;
+  }
+
+  function evidenceTable(item, ui) {
+    const box = element("figure", undefined, "evidence");
+    const heading = element("h3", ui.evidenceTable);
+    heading.id = "evidence-" + item.id;
+    const region = element("div", undefined, "evidence-scroll");
+    region.tabIndex = 0;
+    region.setAttribute("role", "region");
+    region.setAttribute("aria-labelledby", heading.id);
+    const table = element("table");
+    table.setAttribute("aria-labelledby", heading.id);
+    const header = table.createTHead().insertRow();
+    for (const field of ["evidenceType", "metric", "result", "conditions", "reference"]) {
+      const cell = element("th", ui[field]);
+      cell.scope = "col";
+      header.append(cell);
+    }
+    const body = table.createTBody();
+    for (const row of item.evidence) {
+      const tr = body.insertRow();
+      tr.dataset.kind = row.kind;
+      tr.insertCell().append(element("span", ui[row.kind], "type"));
+      const metric = element("th", t(row.metric));
+      metric.scope = "row";
+      tr.append(metric);
+      tr.insertCell().textContent = t(row.result);
+      tr.insertCell().textContent = t(row.conditions);
+      tr.insertCell().append(link(item.sources[row.source]));
+    }
+    region.append(table);
+    box.append(heading, region);
+    return box;
+  }
+
+  function ratingDetails(rating, ui) {
+    const details = element("details", undefined, "rating");
+    details.append(element("summary", ui.rating));
+    const scores = element("ul");
+    for (const key of ["evidence", "contribution", "relevance"]) {
+      scores.append(element("li", `${ui[key]} · ${rating[key]}/5`));
+    }
+    details.append(scores, element("p", t(rating.rationale)));
+    return details;
+  }
+
+  function filterItems(topic) {
+    activeTopic = topic;
+    const cards = [...items.children].filter(node => node.tagName === "ARTICLE");
+    let shown = 0;
+    for (const card of cards) {
+      card.hidden = Boolean(topic) && !card.dataset.topics.split(" ").includes(topic);
+      if (!card.hidden) shown++;
+    }
+    for (const button of topicButtons.children) {
+      button.setAttribute("aria-pressed", String(button.dataset.topic === topic));
+    }
+    document.getElementById("topic-count").textContent = labels[lang].showing(shown, cards.length);
+  }
+
+  function articleLink(id, label) {
+    const targetId = "research-" + id;
+    const anchor = link({url: "#" + encodeURIComponent(targetId)}, label);
+    anchor.addEventListener("click", () => {
+      if (document.getElementById(targetId)?.hidden) filterItems("");
+    });
+    return anchor;
+  }
+
+  function renderNavigation(collection, briefingTitle, ui) {
+    const highlights = collection.briefing ?? [];
+    document.getElementById("briefing").hidden = !highlights.length;
+    document.getElementById("briefing-title").textContent = briefingTitle;
+    const points = document.getElementById("briefing-points");
+    points.replaceChildren();
+    for (const highlight of highlights) {
+      const point = element("div");
+      const links = element("div", undefined, "briefing-links");
+      for (const reference of highlight.links) {
+        links.append(articleLink(reference.id, t(reference.label)));
+      }
+      point.append(element("h3", t(highlight.title)), element("p", t(highlight.summary)), links);
+      points.append(point);
+    }
+
+    const usedTopics = new Set(collection.items.flatMap(item => item.topics ?? []));
+    document.getElementById("topic-section").hidden = !usedTopics.size;
+    document.getElementById("topic-title").textContent = ui.keywords;
+    topicButtons.replaceChildren();
+    if (!usedTopics.has(activeTopic)) activeTopic = "";
+    if (!usedTopics.size) return;
+    for (const tag of ["", ...Object.keys(topics).filter(tag => usedTopics.has(tag))]) {
+      const button = element("button", tag ? t(topics[tag]) : ui.allTopics);
+      button.type = "button";
+      button.dataset.topic = tag;
+      button.addEventListener("click", () => filterItems(tag));
+      topicButtons.append(button);
+    }
+  }
+
+  function definitionList(entries) {
+    const list = element("dl", undefined, "details");
+    for (const [label, detail] of entries) {
+      const pair = element("div");
+      pair.append(element("dt", label), element("dd", detail));
+      list.append(pair);
+    }
+    return list;
+  }
+
+  function normalizeSearch(text) {
+    return text.normalize("NFKC").toLowerCase().replace(/[\p{P}\p{S}\s]+/gu, " ").trim();
+  }
+
+  function searchText(fields) {
+    const words = fields.flatMap(field => {
+      if (Array.isArray(field)) return searchText(field);
+      if (field && typeof field === "object") return searchText(Object.values(field));
+      return typeof field === "string" ? field : [];
+    });
+    return normalizeSearch(words.join(" "));
+  }
+
+  function indexItem(item, date, guide) {
+    const evidenceTypes = item.evidence.flatMap(row => [labels.en[row.kind], labels.zh[row.kind]]);
+    const hardware = (item.hardware ?? []).flatMap(row => [
+      row.platform, vendors[row.vendor], labels.en.hardwareRoles[row.role], labels.zh.hardwareRoles[row.role]
+    ]);
+    return {
+      item, date, guide,
+      text: searchText([item.title, item.byline, item.affiliations?.organizations,
+        item.published, date, guide?.title, item.summary, item.problem, item.method, item.outcome,
+        item.caveat, item.method_details, item.evidence, evidenceTypes, hardware,
+        (item.topics ?? []).map(topic => [topic, topics[topic]]),
+        item.visuals.flatMap(visual => [visual.title, visual.caption, visual.alt, visual.credit])])
+    };
+  }
+
+  const publishedIndex = [
+    ...editions.flatMap(edition => edition.items.map(item => indexItem(item, edition.date))),
+    ...guides.flatMap(guide => guide.items.map(item => indexItem(item, undefined, guide)))
+  ];
+  const candidateIndex = [...candidates].reverse().map(candidate => ({
+    candidate,
+    text: searchText([candidate.title, candidate.reason, candidate.published, candidate.issue,
+      candidate.topics.map(topic => [topic, topics[topic]]),
+      labels.en.decisions[candidate.decision], labels.zh.decisions[candidate.decision]])
+  }));
+
+  function matchGroup(title, rows) {
+    const group = element("section");
+    const list = element("ul");
+    list.append(...rows);
+    group.append(element("h3", title), list);
+    return group;
+  }
+
+  function openItemLink(item, date, guide) {
+    const params = new URLSearchParams(guide ? {guide: guide.id} : {edition: date});
+    const target = "research-" + item.id;
+    const anchor = link({url: `?${params}#${encodeURIComponent(target)}`}, t(item.title));
+    anchor.addEventListener("click", event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (new URL(anchor.href).search !== location.search) return;
+      searchInput.value = "";
+      select.value = guide ? `guide-${guide.id}` : date;
+      activeTopic = "";
+      render();
+      document.getElementById(target)?.focus({preventScroll:true});
+    });
+    return anchor;
+  }
+
+  function renderSearch() {
+    const ui = labels[lang];
+    document.getElementById("archive-search-label").textContent = ui.searchLabel;
+    searchInput.placeholder = ui.searchExample;
+    clearSearch.textContent = ui.clearSearch;
+    clearSearch.hidden = !searchInput.value;
+    const query = normalizeSearch(searchInput.value);
+    searchResults.hidden = !query;
+    browseContent.hidden = Boolean(query);
+    if (!query) return;
+
+    const words = query.split(" ");
+    const matches = record => words.every(word => record.text.includes(word));
+    const published = publishedIndex.filter(matches);
+    const pending = candidateIndex.filter(matches);
+    const results = document.getElementById("search-matches");
+    document.getElementById("search-status").textContent = ui.searchCount(published.length, pending.length);
+    results.replaceChildren();
+    if (!published.length && !pending.length) {
+      results.append(element("p", ui.noMatches));
+      return;
+    }
+    if (published.length) {
+      results.append(matchGroup(ui.publishedMatches, published.map(({item, date, guide}) => {
+        const row = element("li");
+        const location = guide ? t(guide.title) : date;
+        row.append(openItemLink(item, date, guide),
+          element("span", [location, item.byline].filter(Boolean).join(" · "), "search-meta"),
+          element("p", t(item.summary)));
+        return row;
+      })));
+    }
+    if (pending.length) {
+      results.append(matchGroup(ui.candidateMatches, pending.map(({candidate}) => {
+        const row = element("li");
+        row.append(link({url: candidate.primary_url}, candidate.title),
+          element("span", `${candidate.issue} · ${ui.decisions[candidate.decision]}`, "search-meta"),
+          element("p", t(candidate.reason)));
+        return row;
+      })));
+    }
+  }
+
+  function render() {
+    const ui = labels[lang];
+    const guide = guides.find(entry => `guide-${entry.id}` === select.value);
+    const collection = guide || editions.find(day => day.date === select.value) || editions[0];
+    const heading = guide ? t(guide.title) : ui.title;
+    document.documentElement.lang = lang === "zh" ? "zh-Hans" : "en";
+    document.title = guide ? `${heading} | ${ui.title}` : `${ui.title} | ${collection.date}`;
+    document.getElementById("heading").textContent = heading;
+    document.getElementById("edition-label").textContent = ui.edition;
+    document.getElementById("intro").textContent = t(collection.intro);
+    document.getElementById("window").hidden = Boolean(guide);
+    document.getElementById("window").textContent = guide ? "" : `${ui.coverage} · ${collection.window_start} – ${collection.date}`;
+    document.getElementById("archive-link").textContent = lang === "zh" ? "历史报告" : "Earlier reports";
+    dailyOptions.label = ui.dailyEditions;
+    guideOptions.label = ui.readingGuides;
+    for (const [index, entry] of guides.entries()) guideOptions.children[index].textContent = t(entry.title);
+    language.setAttribute("aria-label", ui.language);
+    items.setAttribute("aria-label", ui.items);
+    for (const button of language.querySelectorAll("button")) {
+      button.setAttribute("aria-pressed", String(button.dataset.lang === lang));
+    }
+    items.replaceChildren();
+    if (!collection.items.length) items.append(element("p", ui.empty));
+    for (const [index, item] of collection.items.entries()) {
+      const article = element("article");
+      article.id = "research-" + item.id;
+      article.tabIndex = -1;
+      article.dataset.topics = (item.topics ?? []).join(" ");
+      const meta = element("div", undefined, "meta");
+      const date = element("time", item.published);
+      date.dateTime = item.published;
+      meta.append(element("span", ui[item.type], "type"), date, element("span", item.byline));
+      if (item.backfill) {
+        const label = item.backfill === "reader" ? ui.readerBackfill : ui.discoveryBackfill;
+        meta.append(element("span", label, "type"));
+      }
+      if (!guide) meta.append(element("span", ui.rank(index + 1, item.rating.total), "rank"));
+      article.append(meta);
+      if (item.affiliations) {
+        const affiliations = element("p", undefined, "affiliations");
+        const organizations = item.affiliations.organizations.map(t);
+        const organizationList = organizations.join(lang === "zh" ? "、" : " · ");
+        affiliations.append(element("strong", ui.affiliations), " · ", organizationList || ui.unspecifiedAffiliation,
+          link(item.sources[item.affiliations.source], ui.affiliationSource));
+        article.append(affiliations);
+      }
+      article.append(element("h2", t(item.title)), element("p", t(item.summary), "summary"));
+      if (item.method_details?.length) {
+        const notes = element("div", undefined, "method-notes");
+        const details = item.method_details.map(entry => [t(entry.label), t(entry.detail)]);
+        notes.append(element("h3", ui.methodDetails), definitionList(details));
+        article.append(notes);
+      }
+      if (item.visuals.length) {
+        const figures = element("div", undefined, "figures");
+        figures.append(...item.visuals.map(visual => figure(visual, item.sources, ui)));
+        article.append(figures);
+      }
+      article.append(evidenceTable(item, ui));
+      const sources = element("footer", undefined, "sources");
+      sources.append(element("strong", ui.sources), ...item.sources.map(source => link(source)));
+      const fields = ["problem", "method", "outcome", "caveat"].map(key => [ui[key], t(item[key])]);
+      article.append(definitionList(fields));
+      if (!guide) article.append(ratingDetails(item.rating, ui));
+      article.append(sources);
+      items.append(article);
+    }
+    renderNavigation(collection, guide ? ui.readingOrder : ui.briefing, ui);
+    filterItems(activeTopic);
+    renderSearch();
+  }
+
+  const dailyOptions = element("optgroup");
+  for (const edition of editions) {
+    const option = element("option", edition.date);
+    option.value = edition.date;
+    dailyOptions.append(option);
+  }
+  select.append(dailyOptions);
+  const guideOptions = element("optgroup");
+  for (const guide of guides) {
+    const option = element("option");
+    option.value = `guide-${guide.id}`;
+    guideOptions.append(option);
+  }
+  if (guides.length) select.append(guideOptions);
+  const requested = new URLSearchParams(location.search);
+  const requestedEdition = requested.get("edition");
+  if (editions.some(edition => edition.date === requestedEdition)) select.value = requestedEdition;
+  const requestedGuide = requested.get("guide");
+  if (guides.some(guide => guide.id === requestedGuide)) select.value = `guide-${requestedGuide}`;
+  select.addEventListener("change", () => {
+    activeTopic = "";
+    searchInput.value = "";
+    render();
+  });
+  searchInput.addEventListener("input", renderSearch);
+  clearSearch.addEventListener("click", () => {
+    searchInput.value = "";
+    renderSearch();
+    searchInput.focus();
+  });
+  for (const button of language.querySelectorAll("button")) {
+    button.addEventListener("click", () => {
+      lang = button.dataset.lang;
+      try { localStorage.setItem("accelerator-digest-language", lang); } catch {}
+      render();
+    });
+  }
+  render();
+  if (location.hash) {
+    const target = [...items.children].find(node => "#" + encodeURIComponent(node.id) === location.hash);
+    if (target) requestAnimationFrame(() => target.scrollIntoView());
+  }
+</script>
+</body>
+</html>
