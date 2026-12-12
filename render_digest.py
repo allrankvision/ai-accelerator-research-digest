@@ -335,6 +335,44 @@ def render_archive(editions):
     return archive.replace("{{ARCHIVE_ENTRIES}}", "\n    ".join(entries))
 
 
+GENERATED_REPORT = "<!-- Generated from the edition JSON by render_digest.py -->"
+
+
+def render_github_archive(editions):
+    directory = ["# AI 加速器研究日报", "", "## 历期导览", ""]
+    for edition in editions:
+        day = edition["date"]
+        directory.append(f'- [{day}](reports/{day}.md) · {len(edition["items"])} 篇')
+        path = ROOT / "reports" / f"{day}.md"
+        # Keep the original, hand-edited Chinese reports at their published URLs.
+        if path.exists() and not path.read_text(encoding="utf-8").startswith(GENERATED_REPORT):
+            continue
+        lines = [GENERATED_REPORT, "", f"# AI 加速器研究日报 · {day}", "",
+                 "[返回历期导览](../README.md)", "", edition["intro"]["zh"]]
+        for item in edition["items"]:
+            sources = item["sources"]
+            orgs = [org["zh"] for org in item.get("affiliations", {}).get("organizations", [])]
+            lines.extend(["", "## " + item["title"]["zh"], "",
+                          " · ".join([item["byline"], *orgs, item["published"]]),
+                          "", item["summary"]["zh"]])
+            for visual in item["visuals"]:
+                if visual["kind"] in ORIGINAL_MEDIA:
+                    url = visual.get("preview_url") or "../figures/" + visual["asset"]
+                    source = sources[visual["source"]]["url"]
+                    lines.extend(["", f'![{visual["alt"]["zh"]}]({url})', "",
+                                  f'{visual["caption"]["zh"]} [{visual["credit"]["zh"]}]({source})'])
+            for label, key in (("研究问题", "problem"), ("方法", "method"), ("结果", "outcome")):
+                lines.extend(["", f'**{label}**　{item[key]["zh"]}'])
+            for row in item["evidence"]:
+                source = sources[row["source"]]["url"]
+                lines.extend(["", f'- **{row["metric"]["zh"]}**　{row["result"]["zh"]}。'
+                              f'{row["conditions"]["zh"]} [数据出处]({source})'])
+            lines.extend(["", "**局限**　" + item["caveat"]["zh"], "",
+                          " · ".join(f'[{s["label"]["zh"]}]({s["url"]})' for s in sources)])
+        write_html(path, "\n".join(lines) + "\n")
+    write_html(ROOT / "README.md", "\n".join(directory) + "\n")
+
+
 def main(expected_latest=None):
     topics = json.loads((ROOT / "topics.json").read_text(encoding="utf-8"))
     for label in topics.values():
@@ -400,6 +438,7 @@ def main(expected_latest=None):
     archive = render_archive(editions)
     write_html(OUTPUT, html)
     write_html(ROOT / "reports" / "index.html", archive)
+    render_github_archive(editions)
     print(f"Rendered {len(editions)} edition(s). Latest: {editions[0]['date']}")
 
 
