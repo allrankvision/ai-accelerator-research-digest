@@ -1,9 +1,9 @@
 {
   "date": "2026-12-12",
-  "window_start": "2026-12-08",
+  "window_start": "2026-12-10",
   "intro": {
-    "en": "Three studies look at different clocks: a robot’s control period, in-memory classification and rack-scale training. The November rack result is a backfill.",
-    "zh": "本期关注三种时间尺度：机器人一次决策要等多久、把分类器移进内存能省多少时间、训练扩到整机架后还能加速多少。机架测试为 11 月研究补录。"
+    "en": "Five studies cover local GPU inference, SSD-backed inference, memory-side classification and rack-scale training. HELIOS reports a design estimate. The other cards identify their measured workloads and baselines.",
+    "zh": "本期收录五项加速器研究：Radeon 8060S 的推理尾延迟、两种 SSD 卸载方案、HBM 内分类以及 GB300 训练扩展。HELIOS 的数字来自架构估算，其余四项给出实测负载和对照基线。"
   },
   "briefing": [
     {
@@ -19,8 +19,8 @@
         {
           "id": "vla-hip-8060s",
           "label": {
-            "en": "Robot latency",
-            "zh": "机器人延迟"
+            "en": "Radeon 8060S tail latency",
+            "zh": "Radeon 8060S 尾延迟"
           }
         },
         {
@@ -35,6 +35,32 @@
           "label": {
             "en": "Training at scale",
             "zh": "多节点训练"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "What moves to SSD?",
+        "zh": "两套系统各把什么放到 SSD？"
+      },
+      "summary": {
+        "en": "MFlashKV moves old attention state and measures serving capacity under a latency limit. APRO-MoE moves expert refinements and measures output rate at fixed concurrency.",
+        "zh": "MFlashKV 存历史注意力状态，看时延门槛内能服务多少请求。APRO-MoE 存专家权重的增量部分，看相同并发下的整机输出吞吐。"
+      },
+      "links": [
+        {
+          "id": "mflashkv-minimax-m4",
+          "label": {
+            "en": "Session KV",
+            "zh": "会话 KV 缓存"
+          }
+        },
+        {
+          "id": "apro-moe-rtx6000d",
+          "label": {
+            "en": "Expert weights",
+            "zh": "专家权重"
           }
         }
       ]
@@ -164,7 +190,8 @@
           "kind": "hosted_image",
           "preview_url": "https://arxiv.org/html/2612.13120v2/fig_sonic_headroom.svg"
         }
-      ]
+      ],
+      "backfill": "discovery"
     },
     {
       "id": "helios-hbm-hdc",
@@ -295,7 +322,8 @@
           "asset": "helios-fig9.svg",
           "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/"
         }
-      ]
+      ],
+      "backfill": "discovery"
     },
     {
       "id": "dell-mlperf-training-v61",
@@ -414,6 +442,320 @@
           "preview_url": "https://i.dell.com/assetlink/img/global/guid-86b7eb6b-9c91-4712-838c-ff6a687c11a5-low-v1-dl12ybis-original.png"
         }
       ]
+    },
+    {
+      "id": "mflashkv-minimax-m4",
+      "published": "2026-12-06",
+      "byline": "Weiqi Xu et al.",
+      "title": {
+        "en": "MFlashKV: LLM Model and Storage Infrastructure Co-Design for High-Performance Sparse Attention Serving",
+        "zh": "MFlashKV: LLM Model and Storage Infrastructure Co-Design for High-Performance Sparse Attention Serving"
+      },
+      "type": "paper",
+      "topics": [
+        "kv-cache",
+        "llm-serving",
+        "benchmark"
+      ],
+      "summary": {
+        "en": "At a 25 ms median time-per-output-token limit, the SSD-backed system sustained more concurrent work than the HBM-only baseline.",
+        "zh": "在每个输出 token 的中位耗时不超过 25 毫秒时，SSD 方案容纳了更多并发会话，提高了系统总吞吐。"
+      },
+      "problem": {
+        "en": "Keeping every session’s full KV history in accelerator memory limits the batch size.",
+        "zh": "如果把每个会话的全部 KV 历史都留在显存，可同时处理的请求数就会受限。"
+      },
+      "method": {
+        "en": "The adapted model selects historical blocks two layers ahead. Remote SSD reads can then overlap computation while the working set stays in HBM.",
+        "zh": "模型经训练后可以提前两层选出要读取的历史块。在显存保留当前工作集的同时，系统用中间层的计算时间读取远端 SSD。"
+      },
+      "outcome": {
+        "en": "The system reached 53,800 output tokens/s at 1,920 concurrent sessions, the largest load tested.",
+        "zh": "在测试的最高负载 1,920 个并发会话下，系统达到每秒 53,800 个输出 token。"
+      },
+      "caveat": {
+        "en": "The throughput comparison uses each system’s best qualifying load. Recorded outputs were replayed and draft-token acceptance was simulated at 0.8.",
+        "zh": "吞吐对比取各方案满足时延门槛的最佳负载。实验回放了已记录的输出，并按 0.8 的概率模拟草稿 token 被接受。"
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.09588v1",
+          "label": {
+            "en": "Author list and full paper · v1",
+            "zh": "作者署名与论文全文 · v1"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.09588v1#S8.T3",
+          "label": {
+            "en": "Table 3 · throughput at a latency target",
+            "zh": "表 3 · 时延门槛下的吞吐"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.09588v1#S5.F8",
+          "label": {
+            "en": "Figure 8 · layer schedule",
+            "zh": "图 8 · 逐层调度"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.09588v1#S8.F13",
+          "label": {
+            "en": "Figure 13 · concurrency sweep",
+            "zh": "图 13 · 各并发档位实测"
+          }
+        }
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "MiniMax",
+            "zh": "MiniMax"
+          },
+          {
+            "en": "Peking University",
+            "zh": "北京大学"
+          },
+          {
+            "en": "University of Chinese Academy of Sciences",
+            "zh": "中国科学院大学"
+          }
+        ]
+      },
+      "hardware": [
+        {
+          "vendor": "minimax",
+          "platform": "MiniMax-M4 · multi-node GPU / 32 NVMe SSDs",
+          "role": "primary",
+          "evidence": 0
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Peak output rate at median TPOT ≤25 ms",
+            "zh": "中位单 token 耗时 ≤25 毫秒时的最高输出吞吐"
+          },
+          "result": {
+            "en": "SSD 53.8k · host DRAM 42.9k · all-HBM 38.8k tokens/s",
+            "zh": "SSD 5.38 万、主机 DRAM 4.29 万、全显存 3.88 万 token/秒"
+          },
+          "conditions": {
+            "en": "MiniMax-M4, 16 decode attention ranks, 32 SSDs on four nodes. Closed-loop DeepSWE replay of 429 sessions. Each baseline uses the same adapted model.",
+            "zh": "MiniMax-M4，解码注意力分为 16 个并行分组，4 个存储节点共 32 块 SSD。闭环回放 429 个 DeepSWE 会话，各基线使用同一适配后的模型。"
+          },
+          "source": 1
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Output rate and median TPOT at fixed load",
+            "zh": "固定负载下的输出吞吐与中位单 token 耗时"
+          },
+          "result": {
+            "en": "47.6k tokens/s at 17.1 ms",
+            "zh": "4.76 万 token/秒，17.1 毫秒/token"
+          },
+          "conditions": {
+            "en": "SSD configuration at 1,152 concurrent sessions. Waiting for KV reads accounted for 0.8% of decode time.",
+            "zh": "SSD 方案，1,152 个并发会话。等待 KV 读取占解码时间的 0.8%。"
+          },
+          "source": 3
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "title": {
+            "en": "Figure 8 · How KV reads overlap layer execution",
+            "zh": "图 8 · KV 读取如何与层计算重叠"
+          },
+          "caption": {
+            "en": "Follow the read for layer ℓ across layer ℓ−1. The diagram explains where the system can hide I/O latency. See Figure 13 for measured stalls.",
+            "zh": "沿着第 ℓ 层的读取请求，看它如何与第 ℓ−1 层的计算重叠。图中画的是调度机制，实测的读取等待占比见图 13。"
+          },
+          "alt": {
+            "en": "Figure 8 · How KV reads overlap layer execution",
+            "zh": "图 8 · KV 读取如何与层计算重叠"
+          },
+          "preview_url": "https://arxiv.org/html/2612.09588v1/fig_arch_schedule.png",
+          "source": 2,
+          "credit": {
+            "en": "Xu et al. · Figure 8",
+            "zh": "Xu 等 · 图 8"
+          }
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 5,
+        "relevance": 5,
+        "rationale": {
+          "en": "The replay isolates capacity limits across three memory tiers and states its simulated decoding assumption.",
+          "zh": "作者在同一回放负载上比较三种存储层级，并披露了投机解码的模拟条件。"
+        }
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "apro-moe-rtx6000d",
+      "published": "2026-12-10",
+      "byline": "Wei Xiong et al.",
+      "title": {
+        "en": "APRO-MoE: Adaptive Precision Offloading for Efficient SSD-backed MoE Serving",
+        "zh": "APRO-MoE: Adaptive Precision Offloading for Efficient SSD-backed MoE Serving"
+      },
+      "type": "paper",
+      "topics": [
+        "client",
+        "llm-serving",
+        "nvidia-gpu",
+        "benchmark"
+      ],
+      "summary": {
+        "en": "A single CPU–GPU node keeps a runnable copy of every expert in memory. Concurrent requests can share the cost of reading extra weight bits.",
+        "zh": "一台 CPU 与 GPU 协同工作的机器在内存中保留每个专家的低精度权重。多个并发请求可以分摊从 SSD 补读权重的开销。"
+      },
+      "problem": {
+        "en": "Several requests can activate more experts than the full-precision cache holds.",
+        "zh": "多个请求可能同时用到许多专家，使缓存放不下它们全部的高精度权重。"
+      },
+      "method": {
+        "en": "APRO-MoE keeps Q4 bases resident, fetches refinement data for Q8 and assigns frequently invoked upgraded experts to the GPU. The CPU also executes experts.",
+        "zh": "APRO-MoE 让 Q4 基础权重常驻，需要 Q8 时才读取增量数据。高精度专家中调用频繁的交给 GPU，其余部分由 CPU 参与计算。"
+      },
+      "outcome": {
+        "en": "At concurrency 16, aggregate throughput reached 56.613 tokens/s on the 122B model and 27.127 on the 397B model.",
+        "zh": "并发数为 16 时，122B 和 397B 模型的总输出吞吐分别达到 56.613 和 27.127 token/秒。"
+      },
+      "caveat": {
+        "en": "The baselines also offload to SSD. The reported aggregate rate includes prefill and all timed batch work. Device power and thermals are unspecified.",
+        "zh": "对照方案也使用 SSD 卸载。总输出吞吐的计时包含预填充和整批执行时间。论文未报告整机功耗、电源模式或温控条件。"
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/pdf/2612.16084v1#page=1",
+          "label": {
+            "en": "v1 · author affiliation",
+            "zh": "v1 首页 · 作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.16084v1#S4.F4",
+          "label": {
+            "en": "Figure 4 · concurrency sweep",
+            "zh": "图 4 · 不同并发数"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.16084v1#S3.F1",
+          "label": {
+            "en": "Figure 1 · system overview",
+            "zh": "图 1 · 系统架构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.16084v1#S4.SS1",
+          "label": {
+            "en": "§4.1 · platform and budgets",
+            "zh": "第 4.1 节 · 平台与内存预算"
+          }
+        }
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Infplane Computing Lab",
+            "zh": "Infplane Computing Lab（计算实验室）"
+          }
+        ]
+      },
+      "hardware": [
+        {
+          "vendor": "nvidia",
+          "platform": "RTX 6000D · 84 GB GDDR7",
+          "role": "primary",
+          "evidence": 0
+        },
+        {
+          "vendor": "amd",
+          "platform": "EPYC 9555 · 64 cores",
+          "role": "primary",
+          "evidence": 0
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Qwen3.5-122B-A10B · aggregate output rate",
+            "zh": "Qwen3.5-122B-A10B · 总输出吞吐"
+          },
+          "result": {
+            "en": "56.613 tokens/s · 19.75× Colibri",
+            "zh": "56.613 token/秒，为 Colibri 的 19.75 倍"
+          },
+          "conditions": {
+            "en": "Single RTX 6000D plus EPYC 9555, 4 TB 9100 PRO SSD. GPU/host budgets 32/76 GiB. 16 concurrent requests, each with 512 input and 512 output tokens.",
+            "zh": "单张 RTX 6000D 配 EPYC 9555，4 TB 三星 9100 PRO。显存与主存限额分别为 32 和 76 GiB。16 个并发请求，每个输入、输出各 512 token。"
+          },
+          "source": 1
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Qwen3.5-397B-A17B · aggregate output rate",
+            "zh": "Qwen3.5-397B-A17B · 总输出吞吐"
+          },
+          "result": {
+            "en": "27.127 tokens/s · 9.86× llama.cpp",
+            "zh": "27.127 token/秒，为 llama.cpp 的 9.86 倍"
+          },
+          "conditions": {
+            "en": "Same node and 16-request workload, GPU/host budgets approximately 84/252 GiB as reported. Each ratio uses the fastest measured SSD baseline for that model.",
+            "zh": "同一节点及 16 并发负载。作者报告的显存、主存限额分别约为 84 和 252 GiB。两个模型各自采用实测最快的 SSD 卸载方案作基线。"
+          },
+          "source": 1
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "title": {
+            "en": "Figure 1 · Where expert weights reside",
+            "zh": "图 1 · 各专家的权重放在哪里"
+          },
+          "caption": {
+            "en": "Trace the upgrade of experts H and L. Only the refinements come from SSD. The routing weights guide precision and call frequency guides placement.",
+            "zh": "沿 H、L 两个专家的升级路径看，SSD 只提供增量权重。路由权重决定哪些专家提升精度，调用频率决定它们放在哪里。"
+          },
+          "alt": {
+            "en": "Figure 1 · Where expert weights reside",
+            "zh": "图 1 · 各专家的权重放在哪里"
+          },
+          "preview_url": "https://arxiv.org/html/2612.16084v1/system_overview.png",
+          "source": 2,
+          "credit": {
+            "en": "Xiong et al. · Figure 1",
+            "zh": "Xiong 等 · 图 1"
+          }
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Matched hardware budgets and named baselines make the two concurrency results interpretable.",
+          "zh": "同一模型内的硬件预算匹配，且给出了各模型最快的对照方案。"
+        }
+      }
     }
-  ]
+  ],
+  "updated_at": "2026-12-12T09:54:00+08:00",
+  "cutoff": "2026-12-12T09:54:00+08:00"
 }

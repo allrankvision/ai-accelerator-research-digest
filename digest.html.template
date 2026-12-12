@@ -90,7 +90,7 @@
   h3 { font-size:1rem; margin:0 0 12px; }
   figcaption { font-size:.82rem; color:var(--muted); margin-top:13px; }
   .figure-preview { display:block; width:100%; padding:6px; color:var(--accent); }
-  .figure-preview img { display:block; max-width:100%; height:auto; max-height:650px; margin:auto; object-fit:contain; }
+  .figure-preview img { display:block; width:100%; height:auto; }
   .figure-preview span { display:block; margin-top:6px; font-size:.85rem; font-weight:650; text-align:center; }
   .figure-action { color:var(--accent); font-size:.85rem; font-weight:650; margin-top:10px; }
   .figure-viewer { width:min(95vw,1520px); max-width:none; max-height:92vh; padding:0; border:1px solid var(--line); border-radius:10px; background:var(--white); color:var(--ink); }
@@ -562,7 +562,7 @@
     ]);
     return {
       item, date, guide,
-      text: searchText([item.title, item.byline, item.affiliations?.organizations,
+      text: searchText([item.id, item.title, item.byline, item.affiliations?.organizations,
         item.published, date, guide?.title, item.summary, item.problem, item.method, item.outcome,
         item.caveat, item.method_details, item.evidence, evidenceTypes, hardware,
         (item.topics ?? []).map(topic => [topic, topics[topic]]),
@@ -576,7 +576,7 @@
   ];
   const candidateIndex = [...candidates].reverse().map(candidate => ({
     candidate,
-    text: searchText([candidate.title, candidate.reason, candidate.published, candidate.issue,
+    text: searchText([candidate.id, candidate.work_id, candidate.title, candidate.reason, candidate.published, candidate.issue,
       candidate.topics.map(topic => [topic, topics[topic]]),
       labels.en.decisions[candidate.decision], labels.zh.decisions[candidate.decision]])
   }));
@@ -597,7 +597,8 @@
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       if (new URL(anchor.href).search !== location.search) return;
       searchInput.value = "";
-      select.value = guide ? `guide-${guide.id}` : date;
+      activeGuide = guide;
+      if (date) select.value = date;
       activeTopic = "";
       render();
       document.getElementById(target)?.focus({preventScroll:true});
@@ -650,7 +651,7 @@
 
   function render() {
     const ui = labels[lang];
-    const guide = guides.find(entry => `guide-${entry.id}` === select.value);
+    const guide = activeGuide;
     const collection = guide || editions.find(day => day.date === select.value) || editions[0];
     const heading = guide ? t(guide.title) : ui.title;
     document.documentElement.lang = lang === "zh" ? "zh-Hans" : "en";
@@ -661,9 +662,6 @@
     document.getElementById("window").hidden = Boolean(guide);
     document.getElementById("window").textContent = guide ? "" : `${ui.coverage} · ${collection.window_start} – ${collection.date}`;
     document.getElementById("archive-link").textContent = lang === "zh" ? "历史报告" : "Earlier reports";
-    dailyOptions.label = ui.dailyEditions;
-    guideOptions.label = ui.readingGuides;
-    for (const [index, entry] of guides.entries()) guideOptions.children[index].textContent = t(entry.title);
     language.setAttribute("aria-label", ui.language);
     items.setAttribute("aria-label", ui.items);
     for (const button of language.querySelectorAll("button")) {
@@ -720,26 +718,19 @@
     renderSearch();
   }
 
-  const dailyOptions = element("optgroup");
   for (const edition of editions) {
     const option = element("option", edition.date);
     option.value = edition.date;
-    dailyOptions.append(option);
+    select.append(option);
   }
-  select.append(dailyOptions);
-  const guideOptions = element("optgroup");
-  for (const guide of guides) {
-    const option = element("option");
-    option.value = `guide-${guide.id}`;
-    guideOptions.append(option);
-  }
-  if (guides.length) select.append(guideOptions);
   const requested = new URLSearchParams(location.search);
   const requestedEdition = requested.get("edition");
   if (editions.some(edition => edition.date === requestedEdition)) select.value = requestedEdition;
   const requestedGuide = requested.get("guide");
-  if (guides.some(guide => guide.id === requestedGuide)) select.value = `guide-${requestedGuide}`;
+  let activeGuide = guides.find(guide => guide.id === requestedGuide);
+  if (activeGuide) select.selectedIndex = -1;
   select.addEventListener("change", () => {
+    activeGuide = undefined;
     activeTopic = "";
     searchInput.value = "";
     render();

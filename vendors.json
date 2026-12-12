@@ -207,5 +207,11 @@
       "en": "University of South Florida",
       "zh": "南佛罗里达大学"
     }
+  },
+  "minimax": {
+    "name": {
+      "en": "MiniMax",
+      "zh": "MiniMax"
+    }
   }
 }

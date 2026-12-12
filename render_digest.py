@@ -279,6 +279,7 @@ def validate_discovery(record, day, topics, edition):
     }
     ids = set()
     selected = {}
+    selected_works = set()
     for candidate in record["candidates"]:
         key = candidate["id"]
         if not key or key in ids:
@@ -296,11 +297,20 @@ def validate_discovery(record, day, topics, edition):
         if candidate["decision"] not in decisions:
             raise ValueError(f"Unknown selection decision for {key}")
         if candidate["decision"] == "selected":
-            selected[key] = set(candidate["topics"])
+            work_id = candidate["work_id"].strip().casefold()
+            if not work_id or work_id in selected_works:
+                raise ValueError(f"Empty or duplicate selected work ID: {key}")
+            selected_works.add(work_id)
+            selected[key] = (set(candidate["topics"]), candidate["published"], candidate["title"])
 
-    published = {item["id"]: set(item.get("topics", [])) for item in edition["items"]} if edition else {}
+    published = {}
+    for item in edition["items"] if edition else []:
+        title = item["title"]["en"]
+        if item["title"]["zh"] != title:
+            raise ValueError(f"Both language views must retain the original title: {item['id']}")
+        published[item["id"]] = (set(item.get("topics", [])), item["published"], title)
     if selected != published:
-        raise ValueError("Selected candidates and topics must match the published edition")
+        raise ValueError("Selected IDs, topics, dates and titles must match the published edition")
 
 
 def write_html(path, html):

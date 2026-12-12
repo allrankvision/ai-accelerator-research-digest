@@ -5,13 +5,24 @@
     {
       "id": "client",
       "status": "partial",
-      "window_start": "2026-12-08",
+      "window_start": "2026-12-06",
       "urls": [
-        "https://arxiv.org/html/2612.13120v2"
+        "https://arxiv.org/html/2612.13120v2",
+        "https://arxiv.org/html/2612.16084v1",
+        "https://github.com/hoodllm/engine-travelogue",
+        "https://developer.nvidia.com/topics/ai/local-ai",
+        "https://www.amd.com/en/technologies/xdna.html",
+        "https://blog.google/products-and-platforms/devices/pixel/google-pixel-10-ai-features-updates/",
+        "https://docs.openvino.ai/2026/openvino-workflow-generative/inference-with-genai/inference-with-genai-on-npu.html",
+        "https://developer.apple.com/videos/play/wwdc2025/315/",
+        "https://developer.apple.com/videos/play/wwdc2024/10161/",
+        "https://www.qualcomm.com/laptops/products/snapdragon-x-elite",
+        "https://www.qualcomm.com/smartphones/products/8-series/snapdragon-8-elite-mobile-platform",
+        "https://www.mediatek.com/dimensity-9500"
       ],
       "note": {
-        "en": "Targeted searches across client GPU and NPU families. One AMD APU paper had matched latency evidence.",
-        "zh": "定向搜索客户端 GPU 与 NPU；一篇 AMD APU 论文提供了可核对的延迟对照。"
+        "en": "Targeted searches across client GPU and NPU families. One AMD APU paper had matched latency evidence. Reviewed local expert offloading and a community benchmark of Apple, AMD and RTX engines. Phone and laptop registry probes were partial: Qualcomm returned 403 and AMD XDNA timed out.",
+        "zh": "定向搜索客户端 GPU 与 NPU；一篇 AMD APU 论文提供了可核对的延迟对照。 核对单机专家卸载论文和覆盖 Apple、AMD、RTX 的社区测试。手机和笔记本仅部分覆盖，高通两处登记入口返回 403，AMD XDNA 入口超时。"
       }
     },
     {
@@ -20,11 +31,24 @@
       "window_start": "2026-11-30",
       "urls": [
         "https://www.dell.com/en-us/infohub/articles/dell-technologies-scales-ai-training-from-single-node-to-72-gpus-with-mlperf-training-v6-1",
-        "https://github.com/SemiAnalysisAI/InferenceX/blob/main/README.md"
+        "https://github.com/SemiAnalysisAI/InferenceX/blob/main/README.md",
+        "https://arxiv.org/html/2612.09588v1",
+        "https://arxiv.org/list/cs.AR/recent",
+        "https://www.amd.com/en/blogs/2026/deepseek-v4-1-flash-1m-context-on-amd-instinct-mi355x-gpus.html",
+        "https://developer.nvidia.com/ai-hardware-benchmarks",
+        "https://www.amd.com/en/products/accelerators/instinct/mi350.html",
+        "https://www.amd.com/en/products/accelerators/instinct/mi300/platform.html",
+        "https://docs.cloud.google.com/tpu/docs/tpu7x",
+        "https://aws.amazon.com/ec2/instance-types/trn3/",
+        "https://openai.com/index/openai-broadcom-jalapeno-inference-chip/",
+        "https://github.com/vllm-project/vllm-ascend/releases",
+        "https://www.intel.com/content/www/us/en/products/details/processors/ai-accelerators/gaudi.html",
+        "https://www.cerebras.ai/chip",
+        "https://sambanova.ai/"
       ],
       "note": {
-        "en": "Searched monitored platforms and checked the Dell submission report. Coverage of vendor releases is partial.",
-        "zh": "按跟踪平台筛查数据中心结果，并核对戴尔的提交报告。厂商发布覆盖有限。"
+        "en": "Searched monitored platforms and checked the Dell submission report. Coverage of vendor releases is partial. Reviewed recent architecture papers and the MI355X serving report. Registry URL probes included B200/B300, TPU7x and Trn3. The AMD product probes timed out and the OpenAI endpoint returned 403.",
+        "zh": "按跟踪平台筛查数据中心结果，并核对戴尔的提交报告。厂商发布覆盖有限。 检查近期架构论文及 MI355X 服务实测文章，并检测 B200/B300、TPU7x、Trn3 等登记入口的可访问性。AMD 产品页超时，OpenAI 登记入口返回 403。"
       }
     },
     {
@@ -40,6 +64,22 @@
         "en": "Checked architecture and client papers in full text, including affiliations, figures and evaluation setup.",
         "zh": "核对架构和客户端论文全文、署名、原图及评估设置。"
       }
+    },
+    {
+      "id": "rolling-arxiv",
+      "status": "partial",
+      "window_start": "2026-11-22",
+      "urls": [
+        "https://arxiv.org/abs/2612.13120",
+        "https://arxiv.org/abs/2607.22389",
+        "https://arxiv.org/abs/2612.15743",
+        "https://arxiv.org/abs/2612.09588",
+        "https://arxiv.org/abs/2612.16084"
+      ],
+      "note": {
+        "en": "Targeted Nov 22–Dec 12 arXiv searches for B200, MI355X, Ironwood, Trainium and accelerator KV caches, and a separate mobile GPU/NPU, Hexagon and Radeon inference search. Cross-checked first submission dates and archived IDs.",
+        "zh": "回查 11 月 22 日至 12 月 12 日，分开检索 B200、MI355X、Ironwood、Trainium 与 KV 缓存，以及移动 GPU/NPU、Hexagon 和 Radeon 推理。按原始提交日期和归档 ID 核对命中。"
+      }
     }
   ],
   "candidates": [
@@ -51,7 +91,8 @@
       "primary_url": "https://arxiv.org/html/2612.13120v2",
       "channels": [
         "arxiv",
-        "client"
+        "client",
+        "rolling-arxiv"
       ],
       "topics": [
         "client",
@@ -71,7 +112,8 @@
       "published": "2026-12-09",
       "primary_url": "https://arxiv.org/html/2612.15743v1",
       "channels": [
-        "arxiv"
+        "arxiv",
+        "rolling-arxiv"
       ],
       "topics": [
         "architecture",
@@ -120,10 +162,92 @@
         "en": "Figure 8 has an empty image source in arXiv HTML. A reusable or author-hosted preview remains to be verified.",
         "zh": "arXiv 网页的图 8 缺少图片地址，可复用或由作者托管的预览仍待核实。"
       }
+    },
+    {
+      "id": "mflashkv-minimax-m4",
+      "work_id": "arxiv:2612.09588",
+      "title": "MFlashKV: LLM Model and Storage Infrastructure Co-Design for High-Performance Sparse Attention Serving",
+      "published": "2026-12-06",
+      "primary_url": "https://arxiv.org/html/2612.09588v1",
+      "topics": [
+        "kv-cache",
+        "llm-serving",
+        "benchmark"
+      ],
+      "channels": [
+        "datacenter",
+        "rolling-arxiv"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "The replay isolates capacity limits across three memory tiers and states its simulated decoding assumption.",
+        "zh": "作者在同一回放负载上比较三种存储层级，并披露了投机解码的模拟条件。"
+      }
+    },
+    {
+      "id": "apro-moe-rtx6000d",
+      "work_id": "arxiv:2612.16084",
+      "title": "APRO-MoE: Adaptive Precision Offloading for Efficient SSD-backed MoE Serving",
+      "published": "2026-12-10",
+      "primary_url": "https://arxiv.org/html/2612.16084v1",
+      "topics": [
+        "client",
+        "llm-serving",
+        "nvidia-gpu",
+        "benchmark"
+      ],
+      "channels": [
+        "client",
+        "rolling-arxiv"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "Matched hardware budgets and named baselines make the two concurrency results interpretable.",
+        "zh": "同一模型内的硬件预算匹配，且给出了各模型最快的对照方案。"
+      }
+    },
+    {
+      "id": "engine-travelogue-qwen4",
+      "work_id": "github:hoodllm/engine-travelogue",
+      "title": "Engine Travelogue · three local Qwen4 engines",
+      "published": null,
+      "primary_url": "https://github.com/hoodllm/engine-travelogue",
+      "topics": [
+        "client",
+        "benchmark"
+      ],
+      "channels": [
+        "client"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "The harness and results are public. Quantization formats and hardware differ, and an original comparison figure for the evaluated revision still needs verification.",
+        "zh": "仓库公开了测试工具和结果。三套配置的量化格式及硬件不同，本轮尚未核实与该版本结果对应的作者原图。"
+      }
+    },
+    {
+      "id": "hikv-july",
+      "work_id": "arxiv:2607.22389",
+      "title": "HiKV: Hierarchical Importance-Aware KV Cache with Hardware Acceleration for LLM Decoding",
+      "published": "2026-07-24",
+      "primary_url": "https://arxiv.org/abs/2607.22389",
+      "topics": [
+        "kv-cache",
+        "architecture"
+      ],
+      "channels": [
+        "rolling-arxiv"
+      ],
+      "decision": "out_of_scope",
+      "reason": {
+        "en": "The dated search surfaced this paper. Its arXiv submission history starts in July, outside the rolling window.",
+        "zh": "日期检索命中该论文，但 arXiv 记录的首投在 7 月，超出滚动窗口。"
+      }
     }
   ],
   "note": {
-    "en": "Targeted scan and one labeled backfill. Publication dates are retained.",
-    "zh": "本次为定向检索，含一条注明日期的补录。每条保留原始发布日期。"
-  }
+    "en": "Reconciled the three remote selections with two local selections by canonical ID. Daily overlap Dec 10–12, rolling review Nov 22–Dec 12. No new reader nomination in this project conversation. Vendor pages and paper searches were partially covered as recorded.",
+    "zh": "按 canonical ID 合并远程三条和本地两条入选记录。日检重叠窗口为 12 月 10–12 日，滚动回查为 11 月 22 日至 12 月 12 日。本项目会话未收到新的读者提名。厂商入口和论文检索的具体缺口见各渠道记录。"
+  },
+  "cutoff": "2026-12-12T09:54:00+08:00"
 }
