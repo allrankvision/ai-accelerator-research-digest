@@ -201,5 +201,11 @@
         "segment": "client"
       }
     ]
+  },
+  "usf-helios": {
+    "name": {
+      "en": "University of South Florida",
+      "zh": "南佛罗里达大学"
+    }
   }
 }

@@ -1,0 +1,129 @@
+{
+  "date": "2026-12-12",
+  "mode": "recorded",
+  "coverage": [
+    {
+      "id": "client",
+      "status": "partial",
+      "window_start": "2026-12-08",
+      "urls": [
+        "https://arxiv.org/html/2612.13120v2"
+      ],
+      "note": {
+        "en": "Targeted searches across client GPU and NPU families. One AMD APU paper had matched latency evidence.",
+        "zh": "定向搜索客户端 GPU 与 NPU；一篇 AMD APU 论文提供了可核对的延迟对照。"
+      }
+    },
+    {
+      "id": "datacenter",
+      "status": "partial",
+      "window_start": "2026-11-30",
+      "urls": [
+        "https://www.dell.com/en-us/infohub/articles/dell-technologies-scales-ai-training-from-single-node-to-72-gpus-with-mlperf-training-v6-1",
+        "https://github.com/SemiAnalysisAI/InferenceX/blob/main/README.md"
+      ],
+      "note": {
+        "en": "Searched monitored platforms and checked the Dell submission report. Coverage of vendor releases is partial.",
+        "zh": "按跟踪平台筛查数据中心结果，并核对戴尔的提交报告。厂商发布覆盖有限。"
+      }
+    },
+    {
+      "id": "arxiv",
+      "status": "partial",
+      "window_start": "2026-12-08",
+      "urls": [
+        "https://arxiv.org/html/2612.15743v1",
+        "https://arxiv.org/html/2612.17137v1",
+        "https://arxiv.org/html/2612.13120v2"
+      ],
+      "note": {
+        "en": "Checked architecture and client papers in full text, including affiliations, figures and evaluation setup.",
+        "zh": "核对架构和客户端论文全文、署名、原图及评估设置。"
+      }
+    }
+  ],
+  "candidates": [
+    {
+      "id": "vla-hip-8060s",
+      "work_id": "arxiv:2612.13120",
+      "title": "vla-hip: Real-Time Vision-Language-Action Inference on an AMD APU with HIP Kernels and Reference-Gated Numerics",
+      "published": "2026-12-08",
+      "primary_url": "https://arxiv.org/html/2612.13120v2",
+      "channels": [
+        "arxiv",
+        "client"
+      ],
+      "topics": [
+        "client",
+        "edge",
+        "benchmark"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "Matched APU and checkpoint with a sustained latency trace.",
+        "zh": "同一台 APU、同一模型权重，并记录了持续运行的延迟。"
+      }
+    },
+    {
+      "id": "helios-hbm-hdc",
+      "work_id": "arxiv:2612.15743",
+      "title": "HELIOS: An HBM-Based Architecture for End-to-End Hyperdimensional Computing",
+      "published": "2026-12-09",
+      "primary_url": "https://arxiv.org/html/2612.15743v1",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [
+        "architecture",
+        "energy"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "Synthesis and explicit GPU baselines support a design comparison, with silicon measurements still open.",
+        "zh": "论文给出了综合条件和 GPU 基线，芯片实测仍待验证。"
+      }
+    },
+    {
+      "id": "dell-mlperf-training-v61",
+      "work_id": "dell:mlperf-training-v6.1",
+      "title": "Dell Technologies Scales AI Training from Single Node to 72 GPUs with MLPerf™ Training v6.1",
+      "published": "2026-11-30",
+      "primary_url": "https://www.dell.com/en-us/infohub/articles/dell-technologies-scales-ai-training-from-single-node-to-72-gpus-with-mlperf-training-v6-1",
+      "channels": [
+        "datacenter"
+      ],
+      "topics": [
+        "benchmark",
+        "nvidia-gpu"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "The report identifies the benchmark, node configuration and training times.",
+        "zh": "报告披露了基准版本、每节点配置和训练耗时。"
+      }
+    },
+    {
+      "id": "hbfetch",
+      "work_id": "arxiv:2612.17137",
+      "title": "Latency Tolerant Integration of High-Bandwidth Flash for Capacity-Intensive LLM Inference on a Single GPU",
+      "published": "2026-12-10",
+      "primary_url": "https://arxiv.org/html/2612.17137v1",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [
+        "architecture",
+        "llm-serving"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Figure 8 has an empty image source in arXiv HTML. A reusable or author-hosted preview remains to be verified.",
+        "zh": "arXiv 网页的图 8 缺少图片地址，可复用或由作者托管的预览仍待核实。"
+      }
+    }
+  ],
+  "note": {
+    "en": "Targeted scan and one labeled backfill. Publication dates are retained.",
+    "zh": "本次为定向检索，含一条注明日期的补录。每条保留原始发布日期。"
+  }
+}
