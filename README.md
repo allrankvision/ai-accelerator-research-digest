@@ -1,5 +1,7 @@
 # AI 加速器研究日报
 
+[打开在线双语阅读器](https://allrankvision.github.io/ai-accelerator-research-digest/)
+
 ## 历期导览
 
 - [2026-12-12](reports/2026-12-12.md) · 5 篇

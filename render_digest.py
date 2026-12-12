@@ -339,7 +339,9 @@ GENERATED_REPORT = "<!-- Generated from the edition JSON by render_digest.py -->
 
 
 def render_github_archive(editions):
-    directory = ["# AI 加速器研究日报", "", "## 历期导览", ""]
+    directory = ["# AI 加速器研究日报", "",
+                 "[打开在线双语阅读器](https://allrankvision.github.io/ai-accelerator-research-digest/)",
+                 "", "## 历期导览", ""]
     for edition in editions:
         day = edition["date"]
         directory.append(f'- [{day}](reports/{day}.md) · {len(edition["items"])} 篇')
