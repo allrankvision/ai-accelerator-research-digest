@@ -505,6 +505,20 @@
             "en": "Figure 13 · concurrency sweep",
             "zh": "图 13 · 各并发档位实测"
           }
+        },
+        {
+          "url": "https://www.minimax.cn/blog/mflashkv-open",
+          "label": {
+            "en": "MiniMax · release notes",
+            "zh": "MiniMax 中文开源说明"
+          }
+        },
+        {
+          "url": "https://github.com/MiniMax-AI/MFlashKV",
+          "label": {
+            "en": "GitHub · NVMe I/O engine",
+            "zh": "GitHub · NVMe 读写引擎"
+          }
         }
       ],
       "affiliations": {

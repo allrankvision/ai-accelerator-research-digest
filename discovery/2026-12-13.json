@@ -3,10 +3,25 @@
   "mode": "recorded",
   "cutoff": "2026-12-13T09:04:46+08:00",
   "note": {
-    "en": "Daily overlap Dec 11–13. Rolling scan Nov 23–Dec 13. Both selections are backfills. Checked earlier candidates and this conversation; no new reader nomination was present.",
-    "zh": "日检重叠窗口为 12 月 11–13 日，滚动回查为 11 月 23 日至 12 月 13 日。两项入选均为补录。已核对旧期候选及当前会话，本次没有新的读者提名。"
+    "en": "Daily overlap Dec 11–13. Rolling scan Nov 23–Dec 13. Both selections are backfills. A reader follow-up on Dec 13 matched MFlashKV in the Dec 12 edition.",
+    "zh": "日检重叠窗口为 12 月 11–13 日，滚动回查为 11 月 23 日至 12 月 13 日。两项入选均为补录。12 月 13 日读者点名的 MFlashKV 已在 12 月 12 日刊收录。"
   },
   "coverage": [
+    {
+      "id": "kv-storage",
+      "status": "partial",
+      "window_start": "2026-11-23",
+      "urls": [
+        "https://arxiv.org/abs/2612.09588",
+        "https://www.minimax.cn/blog/mflashkv-open",
+        "https://github.com/MiniMax-AI/MFlashKV",
+        "https://arxiv.org/html/2612.15728v1"
+      ],
+      "note": {
+        "en": "Follow-up on Dec 13. Searched the Dec 11–13 window for sparse attention, KV offload, SSD and HBFetch in Chinese and the Nov 23–Dec 13 window for sparse attention, KV, NVMe and prefetching. Checked the paper, project announcement and repository. Conference coverage was partial.",
+        "zh": "12 月 13 日补查。日检用稀疏注意力、KV 缓存、SSD 卸载和 HBFetch，21 天回查用 sparse attention、KV、NVMe、prefetch。核对论文、项目公告与仓库，会议覆盖有限。"
+      }
+    },
     {
       "id": "datacenter",
       "status": "partial",
@@ -72,6 +87,34 @@
     }
   ],
   "candidates": [
+    {
+      "id": "mflashkv-minimax-m4",
+      "work_id": "arxiv:2612.09588",
+      "title": "MFlashKV: LLM Model and Storage Infrastructure Co-Design for High-Performance Sparse Attention Serving",
+      "published": "2026-12-06",
+      "primary_url": "https://arxiv.org/abs/2612.09588",
+      "channels": ["kv-storage"],
+      "topics": ["kv-cache", "llm-serving", "benchmark"],
+      "decision": "already_covered",
+      "reason": {
+        "en": "Reader nomination matched the Dec 12 MiniMax-M4 study. Its code repository releases the NVMe engine used in the system.",
+        "zh": "读者提名与 12 月 12 日 MiniMax-M4 研究一致，官方仓库开放了该系统使用的 NVMe 读写引擎。"
+      }
+    },
+    {
+      "id": "sparsehbf",
+      "work_id": "arxiv:2612.15728",
+      "title": "SparseHBF: Efficient KV Management for Native Sparse Attention on High-Bandwidth Flash",
+      "published": "2026-12-09",
+      "primary_url": "https://arxiv.org/abs/2612.15728",
+      "channels": ["kv-storage"],
+      "topics": ["architecture", "kv-cache"],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "A separate trace-driven HBF simulation. Check the throughput baseline and the model-specific scaling conditions before selection.",
+        "zh": "这项研究通过轨迹仿真评估高带宽闪存。待复核吞吐基线和各模型对应的扩展条件。"
+      }
+    },
     {
       "id": "sciforium-mi355x-agentx",
       "work_id": "amd:sciforium-deepseek-v41-flash-mi355x",

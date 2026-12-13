@@ -212,6 +212,13 @@
     "name": {
       "en": "MiniMax",
       "zh": "MiniMax"
-    }
+    },
+    "watch": [
+      {
+        "platform": "MiniMax M4 / MFlashKV · NVMe KV offload",
+        "url": "https://github.com/MiniMax-AI/MFlashKV",
+        "segment": "datacenter"
+      }
+    ]
   }
 }

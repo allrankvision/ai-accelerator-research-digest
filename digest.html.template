@@ -214,7 +214,7 @@
       result: "Reported result", conditions: "Test conditions and baseline", reference: "Primary source",
       measured: "Measured", simulation: "Simulation", projection: "Projection",
       hardwareRoles: {primary: "Main measurement", baseline: "Baseline", prototype: "Research prototype"},
-      searchLabel: "Search all issues", searchExample: "Title, author, organization, GPU or metric", clearSearch: "Clear",
+      searchLabel: "Search all issues", searchExample: "Title, arXiv ID, repository, author or hardware", clearSearch: "Clear",
       publishedMatches: "Published entries", candidateMatches: "Discovery candidates",
       searchCount: (published, pending) => `${published} published matches · ${pending} candidate matches`,
       noMatches: "No matching entries or candidates.",
@@ -244,7 +244,7 @@
       result: "报告结果", conditions: "测试条件与基线", reference: "原始出处",
       measured: "实测", simulation: "仿真", projection: "投影",
       hardwareRoles: {primary: "主要实测", baseline: "对照基线", prototype: "研究原型"},
-      searchLabel: "全库搜索", searchExample: "搜索标题、作者、机构、硬件或指标", clearSearch: "清除",
+      searchLabel: "全库搜索", searchExample: "搜索标题、arXiv 编号、仓库、作者或硬件", clearSearch: "清除",
       publishedMatches: "已发布条目", candidateMatches: "检索候选",
       searchCount: (published, pending) => `已发布条目 ${published} 条 · 候选 ${pending} 条`,
       noMatches: "没有匹配的条目或候选。",
@@ -562,7 +562,8 @@
     ]);
     return {
       item, date, guide,
-      text: searchText([item.id, item.title, item.byline, item.affiliations?.organizations,
+      text: searchText([item.id, item.work_id, item.title, item.byline, item.affiliations?.organizations,
+        item.sources.map(source => source.url),
         item.published, date, guide?.title, item.summary, item.problem, item.method, item.outcome,
         item.caveat, item.method_details, item.evidence, evidenceTypes, hardware,
         (item.topics ?? []).map(topic => [topic, topics[topic]]),
@@ -576,7 +577,7 @@
   ];
   const candidateIndex = [...candidates].reverse().map(candidate => ({
     candidate,
-    text: searchText([candidate.id, candidate.work_id, candidate.title, candidate.reason, candidate.published, candidate.issue,
+    text: searchText([candidate.id, candidate.work_id, candidate.primary_url, candidate.title, candidate.reason, candidate.published, candidate.issue,
       candidate.topics.map(topic => [topic, topics[topic]]),
       labels.en.decisions[candidate.decision], labels.zh.decisions[candidate.decision]])
   }));
@@ -612,7 +613,9 @@
     searchInput.placeholder = ui.searchExample;
     clearSearch.textContent = ui.clearSearch;
     clearSearch.hidden = !searchInput.value;
-    const query = normalizeSearch(searchInput.value);
+    const query = normalizeSearch(searchInput.value.replace(
+      /(?:https?:\/\/(?:www\.)?arxiv\.org\/(?:abs|html|pdf)\/|arxiv:\s*)(\d{4}\.\d{4,5})(?:v\d+)?(?:\.pdf)?/gi, "$1"
+    ));
     searchResults.hidden = !query;
     browseContent.hidden = Boolean(query);
     if (!query) return;

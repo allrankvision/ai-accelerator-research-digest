@@ -3,6 +3,7 @@ import argparse
 import base64
 import json
 import math
+import re
 import tempfile
 from datetime import date
 from html import escape
@@ -253,6 +254,11 @@ def validate_collection(collection, topics, vendors, window=None):
                 raise ValueError(f"Briefing references an absent item: {reference['id']}")
 
 
+def canonical_work_id(value):
+    key = value.strip().casefold()
+    return re.sub(r"^(arxiv:\d{4}\.\d{4,5})v\d+$", r"\1", key)
+
+
 def validate_discovery(record, day, topics, edition):
     if record["date"] != day.isoformat() or record["mode"] not in {"recorded", "reconstructed"}:
         raise ValueError("Invalid discovery date or recording mode")
@@ -297,7 +303,7 @@ def validate_discovery(record, day, topics, edition):
         if candidate["decision"] not in decisions:
             raise ValueError(f"Unknown selection decision for {key}")
         if candidate["decision"] == "selected":
-            work_id = candidate["work_id"].strip().casefold()
+            work_id = canonical_work_id(candidate["work_id"])
             if not work_id or work_id in selected_works:
                 raise ValueError(f"Empty or duplicate selected work ID: {key}")
             selected_works.add(work_id)
@@ -406,6 +412,7 @@ def main(expected_latest=None):
     editions_by_date = {edition["date"]: edition for edition in editions}
     recorded_dates = set()
     candidates = []
+    published_ids = {}
     for path in sorted((ROOT / "discovery").glob("*.json")):
         try:
             record = json.loads(path.read_text(encoding="utf-8"))
@@ -413,10 +420,24 @@ def main(expected_latest=None):
         except (ValueError, KeyError, TypeError) as error:
             raise SystemExit(f"discovery/{path.name}: {error}") from error
         recorded_dates.add(path.stem)
-        candidates.extend(
-            {"issue": record["date"], **candidate}
-            for candidate in record["candidates"] if candidate["decision"] != "selected"
-        )
+        edition = editions_by_date.get(path.stem)
+        cards = {item["id"]: item for item in edition["items"]} if edition else {}
+        for candidate in record["candidates"]:
+            if candidate["decision"] != "selected":
+                candidates.append({"issue": record["date"], **candidate})
+                continue
+            work_id = canonical_work_id(candidate["work_id"])
+            key = (work_id, candidate["id"])
+            if key in published_ids:
+                raise SystemExit(f"{work_id} already appeared in {published_ids[key]}. "
+                                 "Use a versioned item ID for a substantive update.")
+            published_ids[key] = record["date"]
+            cards[candidate["id"]]["work_id"] = work_id
+    candidates = [
+        candidate for candidate in candidates
+        if candidate["decision"] != "already_covered"
+        or (canonical_work_id(candidate["work_id"]), candidate["id"]) not in published_ids
+    ]
     for edition in editions:
         if "briefing" in edition and edition["date"] not in recorded_dates:
             raise SystemExit(f"Missing discovery record for edition {edition['date']}")
