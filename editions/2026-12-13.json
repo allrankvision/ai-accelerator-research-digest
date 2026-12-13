@@ -1,0 +1,329 @@
+{
+  "date": "2026-12-13",
+  "window_start": "2026-12-11",
+  "cutoff": "2026-12-13T09:04:46+08:00",
+  "intro": {
+    "en": "Two previously unfeatured December tests compare serving paths. One prices total throughput on a multi-turn trace. The other times the first token and subsequent generation on one mini PC.",
+    "zh": "本期回查补录两项 12 月实测。数据中心条目拆开每卡总吞吐与每美元成本，客户端条目对照同一台迷你主机上的首 token 等待和后续生成速度。"
+  },
+  "briefing": [
+    {
+      "title": {
+        "en": "Which denominator answers your question?",
+        "zh": "该用哪个分母看性能？"
+      },
+      "summary": {
+        "en": "Read total tokens per GPU separately from per-user speed. On a PC, inspect both first-token delay and generated tokens per second.",
+        "zh": "数据中心测试先分清每卡总吞吐与单用户速度；看本地对话，则分别核对首 token 延迟和生成速率。"
+      },
+      "links": [
+        {
+          "id": "sciforium-mi355x-agentx",
+          "label": {
+            "en": "Four-GPU serving",
+            "zh": "四卡服务"
+          }
+        },
+        {
+          "id": "acemagic-xdna2-local-inference",
+          "label": {
+            "en": "Local F9A inference",
+            "zh": "F9A 本地推理"
+          }
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "sciforium-mi355x-agentx",
+      "type": "blog",
+      "backfill": "discovery",
+      "published": "2026-12-09",
+      "title": {
+        "en": "Serving DeepSeek-V4.1-Flash's full 1M-token context on AMD Instinct™ MI355X GPUs",
+        "zh": "Serving DeepSeek-V4.1-Flash's full 1M-token context on AMD Instinct™ MI355X GPUs"
+      },
+      "byline": "Leo Agarwal et al.",
+      "topics": [
+        "llm-serving",
+        "kv-cache",
+        "benchmark",
+        "nvidia-gpu"
+      ],
+      "summary": {
+        "en": "Two four-GPU configurations produced similar total token rates per GPU on an agent trace. The assumed hourly price accounts for much of the reported difference in tokens per dollar.",
+        "zh": "两套四卡系统在智能体轨迹上的每卡总吞吐接近。报告中每美元可处理 token 数的差距，很大一部分来自采用的每卡小时成本。"
+      },
+      "problem": {
+        "en": "An agent reuses earlier turns while its prompt grows. Serving a long context requires room for intermediate state, yet capacity alone tells an operator little about throughput or user-visible generation speed.",
+        "zh": "智能体的提示随对话增长，又会反复使用前几轮内容。支持长上下文首先要放得下中间状态，部署方还要知道复用前缀时能处理多少 token，以及单个用户实际看到的速度。"
+      },
+      "method": {
+        "en": "Sciforium ran DeepSeek-V4.1-Flash in FP4 with SGLang on four MI355X GPUs, using four-way tensor parallelism and multi-token prediction. It replayed AgentX-1M and compared against InferenceX’s four-B200 run on the same trace. The dollar metric divides total tokens per GPU-hour by an assumed hourly hardware cost.",
+        "zh": "Sciforium 用四张 MI355X、四路张量并行和多 token 预测，在 SGLang 上以 FP4 运行 DeepSeek-V4.1-Flash。团队回放 AgentX-1M 轨迹，与 InferenceX 的四张 B200 同轨迹记录比较。成本指标用每卡每小时处理的总 token 数除以假设的每卡小时成本。"
+      },
+      "outcome": {
+        "en": "The report gives 7,966 total tokens/s per MI355X and 7,839 per B200, a gap of about 1.6%. At $1.50 and $1.73 per GPU-hour respectively, that becomes 19.1M and 16.3M total tokens per dollar. The resulting 17% difference describes the priced configuration and workload.",
+        "zh": "作者报告 MI355X 和 B200 每卡每秒分别处理 7,966 和 7,839 个总 token，相差约 1.6%。分别按每卡每小时 1.50 和 1.73 美元计算，每美元对应 1,910 万和 1,630 万个总 token。约 17% 的差距同时取决于这组硬件成本和轨迹。"
+      },
+      "caveat": {
+        "en": "The MI355X run recorded a 98.2% prefix-cache hit rate. The B200 number came from a separate published run, and the prices are hardware-cost assumptions. A matched retest with colder prompts and actual deployment costs would show how much of the advantage persists.",
+        "zh": "MI355X 运行的前缀缓存命中率为 98.2%，B200 数字来自另一场公开测试。价格也是硬件成本假设。若要判断换到实际服务后能保留多少优势，还需在同一测试环境下降低前缀复用率，并用部署方的实际成本重算。"
+      },
+      "evidence": [
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Total throughput per GPU",
+            "zh": "每卡总吞吐"
+          },
+          "result": {
+            "en": "MI355X 7,966 · B200 7,839 tokens/s",
+            "zh": "MI355X 7,966、B200 7,839 token/秒"
+          },
+          "conditions": {
+            "en": "AgentX-1M, FP4, four GPUs per run and TP4. MI355X used SGLang 0.5.23. Per-user P90 rates were 780.8 and 699.3 tokens/s respectively. See footnotes 5 and 6.",
+            "zh": "AgentX-1M、FP4、每组四张卡、四路张量并行。MI355X 使用 SGLang 0.5.23。两组的单用户 P90 速度分别为 780.8 和 699.3 token/秒，见脚注 5、6。"
+          },
+          "source": 0
+        },
+        {
+          "kind": "projection",
+          "metric": {
+            "en": "Total tokens per hardware dollar",
+            "zh": "单位硬件成本的总 token 数"
+          },
+          "result": {
+            "en": "19.1M vs 16.3M per $1",
+            "zh": "每美元 1,910 万对 1,630 万"
+          },
+          "conditions": {
+            "en": "Calculated from throughput and $1.50/h per MI355X or $1.73/h per B200. Total includes input and output.",
+            "zh": "由吞吐和每卡小时成本折算，MI355X 为 1.50 美元，B200 为 1.73 美元。总量包含输入与输出。"
+          },
+          "source": 1
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.amd.com/en/blogs/2026/deepseek-v4-1-flash-1m-context-on-amd-instinct-mi355x-gpus.html",
+          "label": {
+            "en": "Original report · test footnotes",
+            "zh": "原文与测试脚注"
+          }
+        },
+        {
+          "url": "https://www.amd.com/en/blogs/2026/deepseek-v4-1-flash-1m-context-on-amd-instinct-mi355x-gpus.html#image-b81a1be91c",
+          "label": {
+            "en": "Figure 6 · cost assumptions",
+            "zh": "图 6 · 成本假设"
+          }
+        },
+        {
+          "url": "https://inferencex.semianalysis.com/inference/deepseek-v41-flash",
+          "label": {
+            "en": "InferenceX comparison",
+            "zh": "InferenceX 对照记录"
+          }
+        }
+      ],
+      "hardware": [
+        {
+          "vendor": "amd",
+          "platform": "Instinct MI355X ×4",
+          "role": "primary",
+          "evidence": 0
+        },
+        {
+          "vendor": "nvidia",
+          "platform": "B200 ×4",
+          "role": "baseline",
+          "evidence": 0
+        }
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "AMD",
+            "zh": "超威半导体（AMD）"
+          },
+          {
+            "en": "Sciforium",
+            "zh": "Sciforium"
+          }
+        ]
+      },
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "title": {
+            "en": "Figure 6 · Tokens per dollar",
+            "zh": "图 6 · 每美元对应的 token 数"
+          },
+          "caption": {
+            "en": "Read the bar labels alongside their hourly cost assumptions. The speed printed below each bar is a per-user measure.",
+            "zh": "先把柱上的数字与每卡小时成本对应起来，再看柱下的单用户速度。两者的分母不同。"
+          },
+          "alt": {
+            "en": "Two bars compare total tokens per hardware dollar on AgentX-1M.",
+            "zh": "两根柱子对照 AgentX-1M 上每美元硬件成本可处理的总 token 数。"
+          },
+          "credit": {
+            "en": "AMD and Sciforium · Figure 6",
+            "zh": "AMD 与 Sciforium · 图 6"
+          },
+          "preview_url": "https://www.amd.com/content/dam/amd/en/images/blogs/designs/technical-blogs/amd-x-sciforium/5771700-amd-x-sciforium-7.jpg",
+          "source": 1
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 3,
+        "relevance": 5,
+        "rationale": {
+          "en": "Trace, throughput and cost parameters are documented. The baseline was collected separately.",
+          "zh": "轨迹、吞吐和成本参数公开；对照数字来自独立运行。"
+        }
+      }
+    },
+    {
+      "id": "acemagic-xdna2-local-inference",
+      "type": "blog",
+      "backfill": "discovery",
+      "published": "2026-12-01",
+      "title": {
+        "en": "Putting the NPU to Work: GPU vs. NPU Performance in Local LLMs on the ACEMAGIC F9A and F5A",
+        "zh": "Putting the NPU to Work: GPU vs. NPU Performance in Local LLMs on the ACEMAGIC F9A and F5A"
+      },
+      "byline": "chenava",
+      "topics": [
+        "client",
+        "amd-npu",
+        "benchmark",
+        "llm-serving"
+      ],
+      "summary": {
+        "en": "On the F9A mini PC, the Radeon iGPU generated Qwen3.6 tokens about three times as fast as the XDNA 2 NPU. Two short-prompt tests also favored the iGPU for time to first token.",
+        "zh": "在 F9A 迷你主机上，Radeon 集成 GPU 运行 Qwen3.6 的生成速度约为 XDNA 2 NPU 的三倍。两次提示测试中，集成 GPU 也更早给出首个 token。"
+      },
+      "problem": {
+        "en": "A local chat user waits once for the prompt and again for every generated token. Choosing between a PC’s NPU and iGPU requires measurements of both delays on the same model.",
+        "zh": "本地对话既要等模型读完提示，也要等它逐个生成 token。在同一台电脑上选 NPU 还是集成 GPU，需要分别看首个 token 的等待时间和之后的生成速度。"
+      },
+      "method": {
+        "en": "The author used the same two Chinese prompts of roughly 300 and 1,000 characters on each path. On the 192 GB F9A, FastFlowLM ran Qwen3.6-35B-A3B in Q4NX on XDNA 2. On the same machine llama.cpp ran the model’s UD-Q4_K_XL GGUF through Vulkan on Radeon 8065S.",
+        "zh": "作者在两条路径上使用相同的两段中文提示，长度约为 300 字和 1,000 字。192 GB 统一内存的 F9A 上，FastFlowLM 在 XDNA 2 上运行 Q4NX 版 Qwen3.6-35B-A3B；同机的 llama.cpp 通过 Vulkan 在 Radeon 8065S 上运行该模型的 UD-Q4_K_XL GGUF 版。"
+      },
+      "outcome": {
+        "en": "F9A generation reached 59.9 tokens/s on the iGPU and 19.0–19.2 on the NPU. Time to first token was 0.55–0.93 s on the iGPU and 4.12–4.23 s on the NPU. The iGPU advantage therefore appeared during both prompt handling and generation in these tests.",
+        "zh": "F9A 的集成 GPU 生成速度为 59.9 token/秒，NPU 为 19.0–19.2 token/秒。首 token 延迟在集成 GPU 上为 0.55–0.93 秒，在 NPU 上为 4.12–4.23 秒。这两组提示中，集成 GPU 的优势同时体现在开始响应和后续生成两个阶段。"
+      },
+      "caveat": {
+        "en": "Weight format, runtime and processor all changed together. F9A power was unmetered and the post gives no repeat-run variability or thermal setting. Repeated runs with output-quality checks and whole-system energy metering would support a deployment decision.",
+        "zh": "权重格式、运行时和执行单元随测试路径一起变化。F9A 未接功耗计，文章也未给出重复运行的波动和温控设置。要据此作部署选择，还需重复测量，同时核对输出质量与整机耗电。"
+      },
+      "sources": [
+        {
+          "url": "https://acemagic.net/blogs/news/putting-the-npu-to-work-gpu-vs-npu-performance-in-local-llms-on-the-acemagic-f9a-and-f5a",
+          "label": {
+            "en": "Author’s benchmark and byline",
+            "zh": "作者实测、署名与结果表"
+          }
+        },
+        {
+          "url": "https://acemagic.net/blogs/news/putting-the-npu-to-work-gpu-vs-npu-performance-in-local-llms-on-the-acemagic-f9a-and-f5a#:~:text=Figure%203",
+          "label": {
+            "en": "Figure 3 and adjoining table",
+            "zh": "图 3 及相邻结果表"
+          }
+        }
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": []
+      },
+      "hardware": [
+        {
+          "vendor": "amd",
+          "platform": "ACEMAGIC F9A · Ryzen AI Max+ PRO 495 / Radeon 8065S",
+          "role": "primary",
+          "evidence": 0
+        },
+        {
+          "vendor": "amd",
+          "platform": "ACEMAGIC F9A · XDNA 2",
+          "role": "primary",
+          "evidence": 0
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "F9A generation rate",
+            "zh": "F9A 生成速度"
+          },
+          "result": {
+            "en": "iGPU 59.9 · NPU 19.0 / 19.2 tokens/s",
+            "zh": "集成 GPU 59.9，NPU 19.0 / 19.2 token/秒"
+          },
+          "conditions": {
+            "en": "Qwen3.6-35B-A3B on Windows 11. NPU package 21.0 GB, iGPU package 22.4 GB. Statistics reported by Studio.",
+            "zh": "Windows 11，Qwen3.6-35B-A3B。NPU 权重包 21.0 GB，集成 GPU 权重包 22.4 GB。读数来自 Studio。"
+          },
+          "source": 0
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "F9A time to first token",
+            "zh": "F9A 首 token 延迟"
+          },
+          "result": {
+            "en": "NPU 4.12 / 4.23 s · iGPU 0.93 / 0.55 s",
+            "zh": "NPU 4.12 / 4.23 秒，集成 GPU 0.93 / 0.55 秒"
+          },
+          "conditions": {
+            "en": "Same two prompts and runtime paths as the generation test, in reported order.",
+            "zh": "与生成测试采用相同的两段提示和两条运行路径，数值顺序同原表。"
+          },
+          "source": 0
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "title": {
+            "en": "Figure 3 · Local generation speed",
+            "zh": "图 3 · 本地生成速度"
+          },
+          "caption": {
+            "en": "Compare the F9A pair within the chart. The F5A runs a different model, so a cross-machine comparison also changes the workload.",
+            "zh": "先比较图中 F9A 的两条路径。F5A 运行的是另一款模型，跨机器比较会同时改变负载。"
+          },
+          "alt": {
+            "en": "Author’s F5A and F9A generation comparison.",
+            "zh": "作者给出的 F5A 与 F9A 生成速度对照。"
+          },
+          "credit": {
+            "en": "chenava · ACEMAGIC Figure 3",
+            "zh": "chenava · ACEMAGIC 图 3"
+          },
+          "preview_url": "https://cdn.shopify.com/s/files/1/0636/0675/1320/files/211.png?v=1796110858",
+          "source": 1
+        }
+      ],
+      "rating": {
+        "evidence": 3,
+        "contribution": 3,
+        "relevance": 5,
+        "rationale": {
+          "en": "The same-machine comparison names both weight packages. It covers two prompts and does not meter power on the F9A.",
+          "zh": "同机对照披露两种权重包；测试仅覆盖两段提示，F9A 未实测功耗。"
+        }
+      }
+    }
+  ]
+}

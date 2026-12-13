@@ -1,0 +1,155 @@
+{
+  "date": "2026-12-13",
+  "mode": "recorded",
+  "cutoff": "2026-12-13T09:04:46+08:00",
+  "note": {
+    "en": "Daily overlap Dec 11–13. Rolling scan Nov 23–Dec 13. Both selections are backfills. Checked earlier candidates and this conversation; no new reader nomination was present.",
+    "zh": "日检重叠窗口为 12 月 11–13 日，滚动回查为 11 月 23 日至 12 月 13 日。两项入选均为补录。已核对旧期候选及当前会话，本次没有新的读者提名。"
+  },
+  "coverage": [
+    {
+      "id": "datacenter",
+      "status": "partial",
+      "window_start": "2026-11-23",
+      "urls": [
+        "https://www.amd.com/en/blogs/2026/deepseek-v4-1-flash-1m-context-on-amd-instinct-mi355x-gpus.html",
+        "https://inferencex.semianalysis.com/zh/infx/inference/agentic",
+        "https://developer.nvidia.com/ai-hardware-benchmarks",
+        "https://www.amd.com/en/products/accelerators/instinct/mi350.html",
+        "https://www.amd.com/en/products/accelerators/instinct/mi300/platform.html",
+        "https://docs.cloud.google.com/tpu/docs/tpu7x",
+        "https://aws.amazon.com/ec2/instance-types/trn3/",
+        "https://openai.com/index/openai-broadcom-jalapeno-inference-chip/",
+        "https://github.com/vllm-project/vllm-ascend/releases",
+        "https://www.intel.com/content/www/us/en/products/details/processors/ai-accelerators/gaudi.html",
+        "https://www.cerebras.ai/chip",
+        "https://sambanova.ai/"
+      ],
+      "note": {
+        "en": "Separate date-bounded searches for B200/B300, MI355X, Ironwood, Trainium and inference. Read AMD’s full report and checked registry access. AMD product endpoints timed out; the OpenAI entry returned 403. The original Figure 6 JPEG was retrievable directly. Default Chrome reported an HTTP/2 error loading it inline; the caption links to the figure in context.",
+        "zh": "按两段日期检索 B200/B300、MI355X、Ironwood、Trainium 和推理跑分，核对 AMD 原文并检测登记入口。AMD 产品页超时，OpenAI 入口返回 403。 图 6 的作者 JPEG 可以直接取得，本机默认 Chrome 内嵌预览出现 HTTP/2 错误，卡片保留图 6 原文入口。"
+      }
+    },
+    {
+      "id": "client",
+      "status": "partial",
+      "window_start": "2026-11-23",
+      "urls": [
+        "https://acemagic.net/blogs/news/putting-the-npu-to-work-gpu-vs-npu-performance-in-local-llms-on-the-acemagic-f9a-and-f5a",
+        "https://api.github.com/repos/ml-explore/mlx/releases/latest",
+        "https://api.github.com/repos/hoodllm/engine-travelogue/contents",
+        "https://developer.nvidia.com/topics/ai/local-ai",
+        "https://www.amd.com/en/technologies/xdna.html",
+        "https://blog.google/products-and-platforms/devices/pixel/google-pixel-10-ai-features-updates/",
+        "https://docs.openvino.ai/2026/openvino-workflow-generative/inference-with-genai/inference-with-genai-on-npu.html",
+        "https://developer.apple.com/videos/play/wwdc2025/315/",
+        "https://developer.apple.com/videos/play/wwdc2024/10161/",
+        "https://www.qualcomm.com/laptops/products/snapdragon-x-elite",
+        "https://www.qualcomm.com/smartphones/products/8-series/snapdragon-8-elite-mobile-platform",
+        "https://www.mediatek.com/dimensity-9500"
+      ],
+      "note": {
+        "en": "Separate recent and rolling searches for mobile/local inference, MLX, Snapdragon/Hexagon, RTX and Ryzen AI. Checked MLX release metadata and Engine Travelogue's repository. Qualcomm registry links returned 403 and XDNA timed out.",
+        "zh": "分别按近期和回查窗口检索手机与本机推理、MLX、骁龙/Hexagon、RTX 和 Ryzen AI，检查 MLX 发布元数据及 Engine Travelogue 仓库。高通登记入口返回 403，XDNA 登记页超时。"
+      }
+    },
+    {
+      "id": "papers",
+      "status": "partial",
+      "window_start": "2026-11-23",
+      "urls": [
+        "https://arxiv.org/list/cs.AR/2026-11",
+        "https://arxiv.org/list/cs.AR/2026-12",
+        "https://arxiv.org/list/cs.DC/2026-12",
+        "https://arxiv.org/list/cs.LG/2026-11",
+        "https://arxiv.org/html/2612.17137v1",
+        "https://api.github.com/repos/vllm-project/vllm-ascend/releases/latest"
+      ],
+      "note": {
+        "en": "Inspected category listings and targeted title searches across the month boundary. Rechecked HBFetch Figure 8 and Ascend release metadata. Proceedings and all listing pages were not exhaustively reviewed.",
+        "zh": "跨月查看分类列表并定向检索标题，复核 HBFetch 图 8 和昇腾运行时版本记录。会议及分类列表未逐页穷尽。"
+      }
+    }
+  ],
+  "candidates": [
+    {
+      "id": "sciforium-mi355x-agentx",
+      "work_id": "amd:sciforium-deepseek-v41-flash-mi355x",
+      "title": "Serving DeepSeek-V4.1-Flash's full 1M-token context on AMD Instinct™ MI355X GPUs",
+      "published": "2026-12-09",
+      "primary_url": "https://www.amd.com/en/blogs/2026/deepseek-v4-1-flash-1m-context-on-amd-instinct-mi355x-gpus.html",
+      "channels": [
+        "datacenter"
+      ],
+      "topics": [
+        "llm-serving",
+        "kv-cache",
+        "benchmark",
+        "nvidia-gpu"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "Trace, throughput and cost parameters are documented. The baseline was collected separately.",
+        "zh": "轨迹、吞吐和成本参数公开；对照数字来自独立运行。"
+      }
+    },
+    {
+      "id": "acemagic-xdna2-local-inference",
+      "work_id": "acemagic:f9a-f5a-local-llm-gpu-npu",
+      "title": "Putting the NPU to Work: GPU vs. NPU Performance in Local LLMs on the ACEMAGIC F9A and F5A",
+      "published": "2026-12-01",
+      "primary_url": "https://acemagic.net/blogs/news/putting-the-npu-to-work-gpu-vs-npu-performance-in-local-llms-on-the-acemagic-f9a-and-f5a",
+      "channels": [
+        "client"
+      ],
+      "topics": [
+        "client",
+        "amd-npu",
+        "benchmark",
+        "llm-serving"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "The same-machine comparison names both weight packages. It covers two prompts and does not meter power on the F9A.",
+        "zh": "同机对照披露两种权重包；测试仅覆盖两段提示，F9A 未实测功耗。"
+      }
+    },
+    {
+      "id": "hbfetch",
+      "work_id": "arxiv:2612.17137",
+      "title": "Latency Tolerant Integration of High-Bandwidth Flash for Capacity-Intensive LLM Inference on a Single GPU",
+      "published": "2026-12-10",
+      "primary_url": "https://arxiv.org/html/2612.17137v1",
+      "channels": [
+        "papers"
+      ],
+      "topics": [
+        "architecture",
+        "llm-serving"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "The arXiv HTML still has an empty source for the Figure 8 image. A verified preview remains outstanding.",
+        "zh": "arXiv HTML 的图 8 仍缺图片地址，待核实可展示的作者原图。"
+      }
+    },
+    {
+      "id": "mlx-0325",
+      "work_id": "github:ml-explore/mlx:v0.32.5",
+      "title": "MLX v0.32.5",
+      "published": "2026-11-25",
+      "primary_url": "https://github.com/ml-explore/mlx/releases/tag/v0.32.5",
+      "channels": [
+        "client"
+      ],
+      "topics": [
+        "client"
+      ],
+      "decision": "insufficient_evidence",
+      "reason": {
+        "en": "Release date verified. A matched-device benchmark for this revision was not established in this pass.",
+        "zh": "版本日期已核实，本次未核实与该修订对应的同机对照实测。"
+      }
+    }
+  ]
+}
