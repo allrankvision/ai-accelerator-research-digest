@@ -433,11 +433,17 @@ def main(expected_latest=None):
                                  "Use a versioned item ID for a substantive update.")
             published_ids[key] = record["date"]
             cards[candidate["id"]]["work_id"] = work_id
-    candidates = [
-        candidate for candidate in candidates
-        if candidate["decision"] != "already_covered"
-        or (canonical_work_id(candidate["work_id"]), candidate["id"]) not in published_ids
-    ]
+    # Keep the audit trail in discovery/, but link a resolved lead to its article.
+    def still_searchable(candidate):
+        key = (canonical_work_id(candidate["work_id"]), candidate["id"])
+        published = published_ids.get(key)
+        if published is None:
+            return True
+        if candidate["decision"] == "pending_verification":
+            return candidate["issue"] > published
+        return candidate["decision"] != "already_covered"
+
+    candidates = [candidate for candidate in candidates if still_searchable(candidate)]
     for edition in editions:
         if "briefing" in edition and edition["date"] not in recorded_dates:
             raise SystemExit(f"Missing discovery record for edition {edition['date']}")

@@ -1,0 +1,387 @@
+{
+  "date": "2026-12-14",
+  "window_start": "2026-12-12",
+  "cutoff": "2026-12-14T09:04:04+08:00",
+  "intro": {
+    "en": "Two December papers revisit the cost of moving KV data. One changes the layout on a phone NPU. The other models which entries to write to flash on a server.",
+    "zh": "本期回查补录两篇 12 月论文。手机端改变 KV 写入布局，让注意力少做整理。服务器端模拟哪些 KV 值得写入闪存，减少解码等待。"
+  },
+  "briefing": [
+    {
+      "title": {
+        "en": "When does a more expensive write pay off?",
+        "zh": "多花时间写，还是少写一点？"
+      },
+      "summary": {
+        "en": "LOON spends extra time writing KV so later reads are cheaper. SparseHBF avoids writing cold entries to flash. Compare the phone’s measured time savings with the server’s simulated throughput ratios.",
+        "zh": "LOON 在写入时排好数据，省下更多读取时间。SparseHBF 尽量跳过冷数据的闪存写入。前者看真机净省的毫秒数，后者看相同仿真硬件下的吞吐倍数。"
+      },
+      "links": [
+        {
+          "id": "loon-hexagon",
+          "label": {
+            "en": "LOON on OnePlus 15",
+            "zh": "一加 15 实测"
+          }
+        },
+        {
+          "id": "sparsehbf",
+          "label": {
+            "en": "SparseHBF simulation",
+            "zh": "SparseHBF 仿真"
+          }
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "loon-hexagon",
+      "type": "paper",
+      "backfill": "discovery",
+      "published": "2026-12-03",
+      "title": {
+        "en": "LOON: Efficient Self-Speculative Decoding for Looped Language Models on Mobile NPUs",
+        "zh": "LOON: Efficient Self-Speculative Decoding for Looped Language Models on Mobile NPUs"
+      },
+      "byline": "Zhe Dong, Guanyu Cai, Jiliang Wang",
+      "topics": [
+        "client",
+        "speculation",
+        "kv-cache"
+      ],
+      "summary": {
+        "en": "LOON turned spare NPU work into early checks of draft tokens. On OnePlus 15, a four-round Ouro-1.4B run rose from 10.93 to 29.83 tokens/s against the initial Hexagon port.",
+        "zh": "LOON 利用手机 NPU 的闲置计算单元提前检查草稿。在一加 15 上，Ouro-1.4B 四轮解码从最初移植版的 10.93 提升到 29.83 token/秒。"
+      },
+      "problem": {
+        "en": "A looped model shares weights across rounds, so it fits on a phone more easily. Generating a token still takes several passes. Can the NPU share weight reads across concurrent drafts without paying for repeated rearrangement of each round’s attention history?",
+        "zh": "循环模型让多轮计算共用权重，能减轻手机的内存压力，但生成一个 token 仍要多次经过同一组网络层。若让不同轮次的草稿同时计算，投影可以共用权重，注意力却要分别读取各轮历史。怎样避免反复整理缓存抵消并行收益？"
+      },
+      "method": {
+        "en": "The authors ported CopyLoop to llama.cpp’s Hexagon backend and grouped attention queries by round to form LOON-Base. RoundKV writes keys and values directly in the layout the NPU consumes. StepPack groups projections by decoding step and prepares weights during computation. TileCheck checks an intermediate draft in unused output rows so the system can discard errors sooner.",
+        "zh": "作者将 CopyLoop 移植到 llama.cpp 的 Hexagon 后端，先按轮次合并注意力查询，得到 LOON-Base。RoundKV 把键和值直接写成 NPU 计算所需的布局。StepPack 按解码步合并投影，在计算时准备下一块权重。TileCheck 利用输出投影的空行提前核验中间草稿，减少错误续写。"
+      },
+      "outcome": {
+        "en": "With Q4_0 Ouro-1.4B on OnePlus 15, grouping alone raised decoding from 10.93 to 19.50 tokens/s. Full LOON reached 29.83 tokens/s, or 2.73× the port and 53% above LOON-Base. The cost breakdown explains why a slower write can help. RoundKV spent 62.9 ms more writing KV but saved 205.2 ms in attention calls.",
+        "zh": "一加 15 运行 Q4_0 权重的 Ouro-1.4B 时，仅合并查询就让解码从 10.93 升至 19.50 token/秒。完整系统达到 29.83 token/秒，是初始移植版的 2.73 倍，比 LOON-Base 高 53%。算子分解说明了为什么写入更慢仍然值得。RoundKV 多花 62.9 毫秒写缓存，换来注意力调用累计节省 205.2 毫秒。"
+      },
+      "caveat": {
+        "en": "The 2.73× denominator is the initial Hexagon port. Against the fastest of five backends for each of 27 phone, model and task combinations, gains ranged from 1.31× to 3.94×. A separate ten-minute OnePlus 15 test sustained 27.21 tokens/s. Longer runs at matched power settings and ambient temperature would help assess throttling.",
+        "zh": "2.73 倍的分母是最初的 Hexagon 移植版。若在 27 种手机、模型和任务组合中各取五种后端里最快的一个作对照，收益范围为 1.31 至 3.94 倍。另一项十分钟连续测试中，一加 15 维持在 27.21 token/秒。要判断长时间温控降频的影响，还需统一电源模式与环境温度，延长测试。"
+      },
+      "evidence": [
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Decode rate and request latency",
+            "zh": "解码速率与单请求时延"
+          },
+          "result": {
+            "en": "10.93 → 29.83 tokens/s · 11.59 → 4.82 s",
+            "zh": "10.93 → 29.83 token/秒，11.59 → 4.82 秒"
+          },
+          "conditions": {
+            "en": "OnePlus 15, SM8850, Hexagon v81, 16 GB LPDDR5X. Ouro-1.4B Q4_0, greedy four-round CopyLoop, copy limit six. Initial llama.cpp–Hexagon vs full LOON.",
+            "zh": "一加 15，SM8850，Hexagon v81，16 GB LPDDR5X。Ouro-1.4B Q4_0，四轮贪心 CopyLoop，复制上限为 6。对照初始 llama.cpp–Hexagon 与完整 LOON。"
+          },
+          "source": 1
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "KV update plus attention",
+            "zh": "KV 更新和注意力合计耗时"
+          },
+          "result": {
+            "en": "510.8 → 368.5 ms",
+            "zh": "510.8 → 368.5 毫秒"
+          },
+          "conditions": {
+            "en": "OnePlus 15, Ouro-1.4B. Adding RoundKV to LOON-Base saved a net 142.3 ms across the profiled steps, including 2,304 attention calls.",
+            "zh": "一加 15，Ouro-1.4B。在 LOON-Base 上启用 RoundKV，统计区间含 2,304 次注意力调用，合计净省 142.3 毫秒。"
+          },
+          "source": 2
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Sustained decode rate",
+            "zh": "连续解码速率"
+          },
+          "result": {
+            "en": "20.32 → 27.21 tokens/s",
+            "zh": "20.32 → 27.21 token/秒"
+          },
+          "conditions": {
+            "en": "Ten minutes on OnePlus 15. LOON-Base vs full LOON.",
+            "zh": "一加 15 连续解码十分钟，比较 LOON-Base 和完整 LOON。"
+          },
+          "source": 3
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2612.05572",
+          "label": {
+            "en": "Paper and authors",
+            "zh": "论文及作者"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.05572v1#S5.T2",
+          "label": {
+            "en": "Table 2 · cumulative ablation",
+            "zh": "表 2 · 逐项启用优化"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.05572v1#S5.F7",
+          "label": {
+            "en": "Figure 7 · operator timings",
+            "zh": "图 7 · 算子计时"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.05572v1#S5.SS12",
+          "label": {
+            "en": "§5.12 · continuous decoding",
+            "zh": "第 5.12 节 · 持续解码"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.05572v1",
+          "label": {
+            "en": "Full text and affiliations",
+            "zh": "全文与署名机构"
+          }
+        }
+      ],
+      "hardware": [
+        {
+          "vendor": "qualcomm",
+          "platform": "OnePlus 15 · Snapdragon SM8850 · Hexagon v81 NPU",
+          "role": "primary",
+          "evidence": 0
+        }
+      ],
+      "affiliations": {
+        "source": 4,
+        "organizations": [
+          {
+            "en": "Tsinghua University",
+            "zh": "清华大学"
+          }
+        ]
+      },
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "title": {
+            "en": "Figure 7 · Where RoundKV saves time",
+            "zh": "图 7 · RoundKV 在哪一步省时"
+          },
+          "caption": {
+            "en": "Start with the combined KV + attention row in panel (a). In panel (b), compare the longer K and V writes with the shorter attention call. The top panel reports cumulative milliseconds and the bottom reports microseconds per call.",
+            "zh": "先看上图（a）中 KV 与注意力合计耗时这一行，再看下图（b）中 K、V 写入变慢和注意力变快的幅度。上图以毫秒计累计时间，下图以微秒计每次调用的平均时间。"
+          },
+          "alt": {
+            "en": "Cumulative and per-call operator timings on OnePlus 15.",
+            "zh": "一加 15 上各算子的累计耗时与单次调用耗时。"
+          },
+          "credit": {
+            "en": "Zhe Dong, Guanyu Cai and Jiliang Wang · LOON, Fig. 7",
+            "zh": "Zhe Dong、Guanyu Cai、Jiliang Wang · LOON 图 7"
+          },
+          "preview_url": "https://arxiv.org/html/2612.05572v1/operator-latency-two-levels.png",
+          "source": 2
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Device measurements and incremental ablations isolate the effects of layout and scheduling. All phones use Hexagon NPUs.",
+          "zh": "真机测试和逐步消融分离了布局与调度的影响，设备均采用 Hexagon NPU。"
+        }
+      }
+    },
+    {
+      "id": "sparsehbf",
+      "type": "paper",
+      "backfill": "discovery",
+      "published": "2026-12-09",
+      "title": {
+        "en": "SparseHBF: Efficient KV Management for Native Sparse Attention on High-Bandwidth Flash",
+        "zh": "SparseHBF: Efficient KV Management for Native Sparse Attention on High-Bandwidth Flash"
+      },
+      "byline": "Yifan Zhou, Tongbin Zhao, Shuzhang Zhong, Zizhuo Fu, Tenghao Zhao, Weikai Xu, Meng Li",
+      "topics": [
+        "architecture",
+        "kv-cache",
+        "llm-serving"
+      ],
+      "summary": {
+        "en": "In simulation, writing only frequently selected KV entries to high-bandwidth flash raised throughput most when it kept the working set off the slower SSD link.",
+        "zh": "仿真显示，把高频访问的 KV 优先写入高带宽闪存，收益最大的情形是解码时很少再需要从 SSD 回读。"
+      },
+      "problem": {
+        "en": "Sparse attention reads only a fraction of the prompt, yet a conventional cache writes the entire prompt to high-bandwidth flash (HBF). A flash plane cannot read while programming, and the model assumes a 75 μs program versus a 4 μs read. Can a decode node shorten those stalls without forcing frequent trips to SSD?",
+        "zh": "稀疏注意力每步只读少量提示内容，常规缓存却把全部提示的 KV 都写入高带宽闪存（HBF）。同一闪存平面写入时无法读取，论文设定写入需 75 微秒，读取只需 4 微秒。能否缩短解码等待，同时避免频繁回到 SSD 取数？"
+      },
+      "method": {
+        "en": "The authors simulated 32 H100-class accelerators with six HBF stacks each. HBFlex writes all prompt KV. SparseHBF weights selections from the final 1,024 prompt tokens to choose hot entries for HBF, with a full copy on SSD. It also spreads index keys across flash planes and uses idle read slots to prefetch later layers.",
+        "zh": "作者模拟 32 个 H100 级加速器，每个配六组 HBF 堆栈。基线 HBFlex 写入全部提示 KV。SparseHBF 按提示末尾 1,024 个 token 的选择记录加权，优先将热门条目写入 HBF，在 SSD 保留完整副本。系统再把索引键分散到不同闪存平面，利用空闲读时段预取后续层数据。"
+      },
+      "outcome": {
+        "en": "At 128 requests/s on LongBench-512K, full SparseHBF reached 4.61× HBFlex throughput with DeepSeek-V4-Flash and 21.11× with MiniMax-M3. Selective writes alone delivered 20.01× on MiniMax-M3 as SSD reads of main KV fell from 395 to 3.6 TB. DeepSeek gained more from redistributing index keys, which cut index read time per step from 47 to 16 ms.",
+        "zh": "LongBench-512K 每秒到达 128 个请求时，完整系统在 DeepSeek-V4-Flash 和 MiniMax-M3 上的吞吐分别为 HBFlex 的 4.61 倍和 21.11 倍。MiniMax-M3 仅启用选择性写入就达到 20.01 倍，从 SSD 读取的主 KV 总量由 395 TB 降至 3.6 TB。分散索引键对 DeepSeek 帮助更明显，每步读取索引的时间从 47 降至 16 毫秒。"
+      },
+      "caveat": {
+        "en": "These are simulated throughput ratios for two particularly responsive models. The assumed SSD link delivers 50 GB/s per accelerator, so a faster link could reduce the penalty for cache misses. The agent traces include timing and lengths only. A hardware replay with actual selection histories and varied SSD bandwidth would test how often the hot set still fits.",
+        "zh": "这两个模型是仿真中收益较大的案例，倍数衡量系统吞吐。每个加速器的 SSD 链路设为 50 GB/秒，更快的链路可能减轻缓存未命中的代价。智能体轨迹只提供到达时间与长度，选择行为由相近长度的其他请求代替。还需用真实选择记录在硬件上回放，改变 SSD 带宽，检查热门数据能否持续留在闪存中。"
+      },
+      "evidence": [
+        {
+          "kind": "simulation",
+          "metric": {
+            "en": "Throughput relative to HBFlex",
+            "zh": "相对 HBFlex 的吞吐"
+          },
+          "result": {
+            "en": "DeepSeek-V4-Flash 4.61× · MiniMax-M3 21.11×",
+            "zh": "DeepSeek-V4-Flash 4.61× · MiniMax-M3 21.11×"
+          },
+          "conditions": {
+            "en": "Table III, LongBench-512K, offered QPS 128. HBFlex = 1 for each model on identical simulated hardware.",
+            "zh": "表 III，LongBench-512K，每秒到达 128 个请求。各模型分别以相同模拟硬件上的 HBFlex 为 1。"
+          },
+          "source": 1
+        },
+        {
+          "kind": "simulation",
+          "metric": {
+            "en": "Main KV read from SSD",
+            "zh": "从 SSD 读取的主 KV 总量"
+          },
+          "result": {
+            "en": "395 → 3.6 TB",
+            "zh": "395 → 3.6 TB"
+          },
+          "conditions": {
+            "en": "MiniMax-M3, same workload. HBFlex vs selective writes alone, before striping and prefetch.",
+            "zh": "MiniMax-M3，同一负载。对比 HBFlex 与仅启用选择性写入，尚未加入索引分散和预取。"
+          },
+          "source": 1
+        },
+        {
+          "kind": "simulation",
+          "metric": {
+            "en": "Throughput across workloads",
+            "zh": "跨负载吞吐"
+          },
+          "result": {
+            "en": "Mean 2.06× · peak 25.2×",
+            "zh": "平均 2.06 倍，峰值 25.2 倍"
+          },
+          "conditions": {
+            "en": "Author summary vs HBFlex over four models and five workloads. The reported peak at 128 QPS differs from the fixed LongBench-512K ablation.",
+            "zh": "作者汇总四个模型和五种负载相对 HBFlex 的结果。峰值出现在每秒 128 个请求下，与表 III 固定的 LongBench-512K 消融结果分开看。"
+          },
+          "source": 2
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2612.15728",
+          "label": {
+            "en": "Paper and authors",
+            "zh": "论文及作者"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.15728v1#S5.T3",
+          "label": {
+            "en": "Table III · ablation",
+            "zh": "表 III · 消融实验"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.15728v1#S5.SS2",
+          "label": {
+            "en": "§V-B · system throughput",
+            "zh": "第 V-B 节 · 系统吞吐"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.15728v1#S3.F4",
+          "label": {
+            "en": "Figure 4 · flash write stalls",
+            "zh": "图 4 · 闪存写入阻塞"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.15728v1",
+          "label": {
+            "en": "Full text and affiliations",
+            "zh": "全文与署名机构"
+          }
+        }
+      ],
+      "hardware": [
+        {
+          "vendor": "pku-hkust",
+          "platform": "SparseHBF · 32 simulated H100-class GPUs · 6 HBF stacks/GPU",
+          "role": "prototype",
+          "evidence": 0
+        }
+      ],
+      "affiliations": {
+        "source": 4,
+        "organizations": [
+          {
+            "en": "School of Integrated Circuits, Peking University",
+            "zh": "北京大学集成电路学院"
+          },
+          {
+            "en": "The Hong Kong University of Science and Technology",
+            "zh": "香港科技大学"
+          }
+        ]
+      },
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "title": {
+            "en": "Figure 4 · Why writes delay decoding",
+            "zh": "图 4 · 写入为何拖慢解码"
+          },
+          "caption": {
+            "en": "Panel (a) shows reads waiting for writes. Panel (b) compares stall share with time per output token over 50 simulated seconds of FreeInference on DeepSeek-V4-Flash at 256 QPS. Table III uses a different workload.",
+            "zh": "图（a）展示读请求如何等待写入。图（b）在每秒到达 256 个请求的 FreeInference 仿真中，对照 DeepSeek-V4-Flash 的写入阻塞占比与每个输出 token 用时，时间窗为 50 秒。表 III 另用 LongBench 负载。"
+          },
+          "alt": {
+            "en": "Flash read and write timeline and a simulated decode trace.",
+            "zh": "闪存读写时间线与模拟解码轨迹。"
+          },
+          "credit": {
+            "en": "Yifan Zhou et al. · SparseHBF, Fig. 4",
+            "zh": "Yifan Zhou 等 · SparseHBF 图 4"
+          },
+          "preview_url": "https://arxiv.org/html/2612.15728v1/write-stall.png",
+          "source": 3
+        }
+      ],
+      "rating": {
+        "evidence": 3,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Matched hardware and stepwise ablation show which memory path changes. The design awaits physical validation.",
+          "zh": "同配置对照和逐步消融解释了各条存储路径的变化，仍待硬件验证。"
+        }
+      }
+    }
+  ]
+}

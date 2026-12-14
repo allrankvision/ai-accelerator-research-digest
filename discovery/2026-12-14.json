@@ -1,0 +1,223 @@
+{
+  "date": "2026-12-14",
+  "mode": "recorded",
+  "cutoff": "2026-12-14T09:04:04+08:00",
+  "note": {
+    "en": "Dec 12–14 daily search and Nov 24–Dec 14 backfill. Two first-time selections. The reader nomination stays linked to Dec 12.",
+    "zh": "日检 12 月 12–14 日，滚动回查 11 月 24 日至 12 月 14 日。补录两项，读者提名沿用 12 日卡片。"
+  },
+  "coverage": [
+    {
+      "id": "kv-storage",
+      "status": "partial",
+      "window_start": "2026-11-24",
+      "urls": [
+        "https://arxiv.org/abs/2612.09588",
+        "https://www.minimax.cn/blog/mflashkv-open",
+        "https://github.com/MiniMax-AI/MFlashKV",
+        "https://arxiv.org/html/2612.15728v1",
+        "https://github.com/MiniMax-AI/MFlashKV/pull/28",
+        "https://api.github.com/repos/MiniMax-AI/MFlashKV/commits?per_page=5",
+        "https://arxiv.org/abs/2612.16206"
+      ],
+      "note": {
+        "en": "Dec 12–14 and Nov 24–Dec 14 independently searched for KV cache / sparse attention / NVMe / HBF / offloading / prefetch and KV 缓存 / 稀疏注意力 / SSD. Verified v1 and the Dec 14 Beijing merge of PureLRU. PR #28 measures CUDA metadata only. Partial conference coverage.",
+        "zh": "12 月 12–14 日日检和 11 月 24 日至 12 月 14 日回查分别检索 KV 缓存、稀疏注意力、SSD、NVMe、HBF、卸载与预取。核对 MFlashKV v1 和北京时间 14 日合入的 PureLRU。第 28 号合并请求只计 CUDA 元数据操作，会议覆盖有限。"
+      }
+    },
+    {
+      "id": "datacenter",
+      "status": "partial",
+      "window_start": "2026-11-24",
+      "urls": [
+        "https://api.github.com/repos/vllm-project/vllm/releases",
+        "https://api.github.com/repos/vllm-project/vllm-ascend/releases",
+        "https://arxiv.org/html/2612.15728v1",
+        "https://developer.nvidia.com/ai-hardware-benchmarks",
+        "https://www.amd.com/en/products/accelerators/instinct/mi350.html",
+        "https://www.amd.com/en/products/accelerators/instinct/mi300/platform.html",
+        "https://docs.cloud.google.com/tpu/docs/tpu7x",
+        "https://aws.amazon.com/ec2/instance-types/trn3/",
+        "https://openai.com/index/openai-broadcom-jalapeno-inference-chip/",
+        "https://github.com/vllm-project/vllm-ascend/releases",
+        "https://www.intel.com/content/www/us/en/products/details/processors/ai-accelerators/gaudi.html",
+        "https://www.cerebras.ai/chip",
+        "https://sambanova.ai/",
+        "https://github.com/MiniMax-AI/MFlashKV"
+      ],
+      "note": {
+        "en": "Both windows covered B200/B300, MI355X/MI300X, TPU7x, Trainium3, Ascend, Gaudi, Cerebras, SambaNova and Jalapeño. Checked vLLM and Ascend release metadata. AMD product pages timed out and the OpenAI page returned 403.",
+        "zh": "两个窗口均查 B200/B300、MI355X/MI300X、TPU7x、Trainium3、昇腾、Gaudi、Cerebras、SambaNova 与 Jalapeño，核对 vLLM 和昇腾版本记录。AMD 产品页超时，OpenAI 入口返回 403。"
+      }
+    },
+    {
+      "id": "client",
+      "status": "partial",
+      "window_start": "2026-11-24",
+      "urls": [
+        "https://api.github.com/repos/ml-explore/mlx/releases",
+        "https://api.github.com/repos/ggml-org/llama.cpp/releases",
+        "https://arxiv.org/html/2612.05572v1",
+        "https://arxiv.org/html/2612.03052v1",
+        "https://developer.nvidia.com/topics/ai/local-ai",
+        "https://www.amd.com/en/technologies/xdna.html",
+        "https://blog.google/products-and-platforms/devices/pixel/google-pixel-10-ai-features-updates/",
+        "https://docs.openvino.ai/2026/openvino-workflow-generative/inference-with-genai/inference-with-genai-on-npu.html",
+        "https://developer.apple.com/videos/play/wwdc2025/315/",
+        "https://developer.apple.com/videos/play/wwdc2024/10161/",
+        "https://www.qualcomm.com/laptops/products/snapdragon-x-elite",
+        "https://www.qualcomm.com/smartphones/products/8-series/snapdragon-8-elite-mobile-platform",
+        "https://www.mediatek.com/dimensity-9500"
+      ],
+      "note": {
+        "en": "Both windows covered local inference, MLX, RTX, Snapdragon, Hexagon, Ryzen AI and OpenVINO. Checked MLX and llama.cpp releases. Qualcomm pages returned 403 and XDNA timed out. LOON devices verified in Table 1.",
+        "zh": "两个窗口均查本地推理、MLX、RTX、骁龙、Hexagon、Ryzen AI 和 OpenVINO，核对 MLX 与 llama.cpp 发布记录。高通入口返回 403，XDNA 页面超时。LOON 设备由论文表 1 核实。"
+      }
+    },
+    {
+      "id": "papers",
+      "status": "partial",
+      "window_start": "2026-11-24",
+      "urls": [
+        "https://arxiv.org/list/cs.AR/2026-11",
+        "https://arxiv.org/list/cs.AR/2026-12",
+        "https://arxiv.org/list/cs.AR/recent",
+        "https://arxiv.org/list/cs.DC/2026-11",
+        "https://arxiv.org/list/cs.DC/2026-12",
+        "https://arxiv.org/list/cs.DC/recent",
+        "https://arxiv.org/list/cs.LG/2026-11",
+        "https://arxiv.org/list/cs.LG/2026-12",
+        "https://arxiv.org/list/cs.LG/recent",
+        "https://arxiv.org/html/2612.17137v1",
+        "https://arxiv.org/abs/2612.05572",
+        "https://arxiv.org/abs/2612.15728"
+      ],
+      "note": {
+        "en": "Checked November and December titles plus recent submissions and targeted revision searches. Recent cs.AR and cs.DC listings ended Dec 11. Partial cs.LG and proceedings coverage.",
+        "zh": "筛查 11、12 月标题及近期列表，定向查修订。cs.AR 与 cs.DC 近期列表最新显示 12 月 11 日，cs.LG 和会议论文未逐页穷尽。"
+      }
+    }
+  ],
+  "candidates": [
+    {
+      "id": "loon-hexagon",
+      "work_id": "arxiv:2612.05572",
+      "title": "LOON: Efficient Self-Speculative Decoding for Looped Language Models on Mobile NPUs",
+      "published": "2026-12-03",
+      "primary_url": "https://arxiv.org/abs/2612.05572",
+      "channels": [
+        "client",
+        "papers"
+      ],
+      "topics": [
+        "client",
+        "speculation",
+        "kv-cache"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "On-device ablations and Figure 7 separate cache updates from attention costs.",
+        "zh": "真机消融与图 7 分开统计缓存更新和注意力耗时。"
+      }
+    },
+    {
+      "id": "sparsehbf",
+      "work_id": "arxiv:2612.15728",
+      "title": "SparseHBF: Efficient KV Management for Native Sparse Attention on High-Bandwidth Flash",
+      "published": "2026-12-09",
+      "primary_url": "https://arxiv.org/abs/2612.15728",
+      "channels": [
+        "datacenter",
+        "papers",
+        "kv-storage"
+      ],
+      "topics": [
+        "architecture",
+        "kv-cache",
+        "llm-serving"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "Resolved the Dec 13 lead against Table III and the matched HBFlex baseline.",
+        "zh": "按表 III 与相同硬件的 HBFlex 基线核实 13 日待查项。"
+      }
+    },
+    {
+      "id": "mflashkv-minimax-m4",
+      "work_id": "arxiv:2612.09588",
+      "title": "MFlashKV: LLM Model and Storage Infrastructure Co-Design for High-Performance Sparse Attention Serving",
+      "published": "2026-12-06",
+      "primary_url": "https://arxiv.org/abs/2612.09588",
+      "channels": [
+        "kv-storage"
+      ],
+      "topics": [
+        "kv-cache",
+        "llm-serving",
+        "benchmark"
+      ],
+      "decision": "already_covered",
+      "reason": {
+        "en": "The Dec 12 article covers MiniMax-M4. PR #28 reports 7.69 μs per batch on RTX 5090 (CUDA 13.0, 16,384 keys and 160 misses). This excludes transfers and I/O. No new end-to-end result.",
+        "zh": "12 日已有 MiniMax-M4 卡片。第 28 号合并请求报告 RTX 5090、CUDA 13.0、每批 16,384 个键及 160 次未命中时，中位耗时为每批 7.69 微秒。未计数据传输与 I/O，未新增端到端结果。"
+      }
+    },
+    {
+      "id": "hbfetch",
+      "work_id": "arxiv:2612.17137",
+      "title": "Latency Tolerant Integration of High-Bandwidth Flash for Capacity-Intensive LLM Inference on a Single GPU",
+      "published": "2026-12-10",
+      "primary_url": "https://arxiv.org/html/2612.17137v1",
+      "channels": [
+        "papers"
+      ],
+      "topics": [
+        "architecture",
+        "llm-serving"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "The arXiv HTML still has an empty source for the Figure 8 image. A verified preview remains outstanding.",
+        "zh": "arXiv HTML 的图 8 仍缺图片地址，待核实可展示的作者原图。"
+      }
+    },
+    {
+      "id": "mlx-0325",
+      "work_id": "github:ml-explore/mlx:v0.32.5",
+      "title": "MLX v0.32.5",
+      "published": "2026-11-25",
+      "primary_url": "https://github.com/ml-explore/mlx/releases/tag/v0.32.5",
+      "channels": [
+        "client"
+      ],
+      "topics": [
+        "client"
+      ],
+      "decision": "insufficient_evidence",
+      "reason": {
+        "en": "Release date verified. A matched-device benchmark for this revision was not established in this pass.",
+        "zh": "版本日期已核实，本次未核实与该修订对应的同机对照实测。"
+      }
+    },
+    {
+      "id": "coordinated-kv-residency",
+      "work_id": "arxiv:2612.16206",
+      "title": "Coordinated KV Cache Residency and Adaptive Prefix Eviction for Agentic LLM Serving",
+      "published": "2026-12-10",
+      "primary_url": "https://arxiv.org/abs/2612.16206",
+      "channels": [
+        "kv-storage",
+        "papers"
+      ],
+      "topics": [
+        "kv-cache",
+        "llm-serving"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Verify the baseline, device configuration and original figure for the eviction experiment.",
+        "zh": "待核实淘汰实验的对照基线、设备配置及原图。"
+      }
+    }
+  ]
+}

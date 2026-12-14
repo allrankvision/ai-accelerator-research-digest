@@ -202,6 +202,12 @@
       }
     ]
   },
+  "pku-hkust": {
+    "name": {
+      "en": "Peking University and HKUST",
+      "zh": "北京大学与香港科技大学"
+    }
+  },
   "usf-helios": {
     "name": {
       "en": "University of South Florida",
