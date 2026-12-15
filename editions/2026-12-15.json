@@ -1,0 +1,564 @@
+{
+  "date": "2026-12-15",
+  "window_start": "2026-12-13",
+  "cutoff": "2026-12-15T20:22:22+08:00",
+  "intro": {
+    "en": "Two new papers and one follow-up examine different waits. Coda measures how many users a GPU can serve, CoRE times the first token, and a smartphone study measures the first audio response.",
+    "zh": "本期两篇新稿、一篇回查补录。Coda 看一张 GPU 能同时服务多少用户，CoRE 看编程助手多久给出第一个 token，手机端研究则直接计时到首段音频返回。"
+  },
+  "briefing": [
+    {
+      "title": {
+        "en": "When is it worth moving KV?",
+        "zh": "缓存什么时候值得搬？"
+      },
+      "summary": {
+        "en": "Compare Coda’s peak generation curves at a fixed user rate. Then check CoRE’s result on a short-prompt workload where most prefixes already hit.",
+        "zh": "先在固定单用户速度下比较 Coda 的总吞吐曲线，再看 CoRE 在前缀命中率已很高的短提示负载上为何变慢。"
+      },
+      "links": [
+        {
+          "id": "coda-h100",
+          "label": {
+            "en": "H100 NVL throughput",
+            "zh": "H100 NVL 吞吐"
+          }
+        },
+        {
+          "id": "coordinated-kv-residency",
+          "label": {
+            "en": "Ascend first token",
+            "zh": "昇腾首 token 延迟"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Does keeping pace guarantee a timely reply?",
+        "zh": "跟得上输入，就能及时开口吗？"
+      },
+      "summary": {
+        "en": "The phone received one audiovisual unit per second. One of three measured replies took longer than that to produce audio.",
+        "zh": "手机每秒接收一组音视频。实测三次回答中，有一次等了超过一秒才收到首段音频。"
+      },
+      "links": [
+        {
+          "id": "omni-snapdragon-8-elite",
+          "label": {
+            "en": "First waveform",
+            "zh": "首段波形"
+          }
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "coda-h100",
+      "type": "paper",
+      "published": "2026-12-14",
+      "title": {
+        "en": "Coda: Efficient Long-Context LLM Serving via Lossless KV Cache Offloading",
+        "zh": "Coda: Efficient Long-Context LLM Serving via Lossless KV Cache Offloading"
+      },
+      "byline": "Yikang Yue, Yuqi Xue, Chen Wang, Alaa Youssef, Jian Huang",
+      "topics": [
+        "kv-cache",
+        "llm-serving",
+        "speculation",
+        "nvidia-gpu"
+      ],
+      "hardware": [
+        {
+          "vendor": "nvidia",
+          "platform": "H100 NVL · 94 GB · PCIe 5.0 x16",
+          "role": "primary",
+          "evidence": 0
+        }
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "University of Illinois Urbana-Champaign",
+            "zh": "伊利诺伊大学厄巴纳-香槟分校"
+          },
+          {
+            "en": "IBM Research",
+            "zh": "IBM 研究院"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.22688v1",
+          "label": {
+            "en": "Full paper and affiliations",
+            "zh": "论文全文与作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.22688v1#S4.SS2",
+          "label": {
+            "en": "§4.2 · generation throughput",
+            "zh": "第 4.2 节 · 生成吞吐"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.22688v1#S4.F12",
+          "label": {
+            "en": "Figure 12 · throughput curves",
+            "zh": "图 12 · 吞吐曲线"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.22688v1#S4.SS1",
+          "label": {
+            "en": "§4.1 · concurrency sweep",
+            "zh": "第 4.1 节 · 并发测试"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.22688",
+          "label": {
+            "en": "Submission history",
+            "zh": "提交记录"
+          }
+        }
+      ],
+      "summary": {
+        "en": "Coda moves missing KV blocks back to the GPU during verification. Its peak output rate reached 1.30–2.79× vLLM on H100 NVL across nine model and workload pairs.",
+        "zh": "Coda 在验证草稿时只从主存取回 GPU 缺少的 KV 块。H100 NVL 上九种模型与负载组合的峰值生成吞吐达到 vLLM 的 1.30 至 2.79 倍。"
+      },
+      "problem": {
+        "en": "Long prompts fill GPU memory and limit how many requests can decode together. Moving the cache to host memory frees space, but fetching it on every step risks saturating PCIe. How much data must cross that link to preserve full-context verification?",
+        "zh": "长提示占满显存后，能一起解码的请求就少了。将缓存放到主存可腾出空间，但每步都回读又可能占满 PCIe。要用完整上下文核验生成结果，哪些数据必须跨过这条链路？"
+      },
+      "method": {
+        "en": "Coda drafts several tokens using sparse attention over a small resident subset. Verification uses the full history, fetching only evicted pages and prefetching one layer at a time. It groups small pages into larger transfers and mixes drafting with verification to smooth bandwidth demand. The authors varied concurrency in vLLM 0.30.0 with BF16 models and FlashAttention-4.",
+        "zh": "Coda 用留在显存中的少量 KV 做稀疏注意力计算，一次起草多个 token。核验时使用完整历史，只补回被移出的页，按层预取。系统合并小页传输，并在同一批中混合起草和核验请求，减少带宽峰值。作者在 vLLM 0.30.0 中用 BF16 模型和 FlashAttention-4 逐级增加并发。"
+      },
+      "outcome": {
+        "en": "Coda sustained 1.25–5.13× as many concurrent requests as vLLM, reaching 1.30–2.79× its peak generation rate. Qwen3.8-27B benefited most because its full-attention layers require 64 KiB of KV per token. Against VeriCache with the same scheduler, Coda moved 14–24% less data over PCIe and delivered 23–48% higher peak throughput.",
+        "zh": "Coda 可维持的并发请求数为 vLLM 的 1.25 至 5.13 倍，峰值生成吞吐为其 1.30 至 2.79 倍。Qwen3.8-27B 的全注意力层合计每个 token 需要 64 KiB 的 KV，释放显存带来的收益最大。对比使用相同调度器的 VeriCache，Coda 的 PCIe 传输量减少 14% 至 24%，峰值吞吐提高 23% 至 48%。"
+      },
+      "caveat": {
+        "en": "Each system reaches its maximum at its own concurrency. At light load, histories often fit in GPU memory and the curves can converge. AA-LCR also used a warmed CPU prefix cache with at least 99.3% hits. For an interactive service, compare at a fixed per-user rate and repeat with cold prompts.",
+        "zh": "各系统的峰值可能出现在不同并发度，轻载下历史能留在显存，曲线可能接近。AA-LCR 还预热了 CPU 前缀缓存，命中率至少为 99.3%。评估交互服务时，宜固定单用户生成速度再比较总吞吐，并补测冷启动提示。"
+      },
+      "evidence": [
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Peak output rate vs vLLM",
+            "zh": "相对 vLLM 的峰值生成吞吐"
+          },
+          "result": {
+            "en": "1.30–2.79×",
+            "zh": "1.30–2.79×"
+          },
+          "conditions": {
+            "en": "H100 NVL. Qwen3.8-27B, Gemma-4-26B and Muse-30B on AA-LCR, SWE-Bench Pro V2 Hard and OSWorld 2.0. Each curve contributes its own maximum.",
+            "zh": "H100 NVL。Qwen3.8-27B、Gemma-4-26B、Muse-30B 分别运行 AA-LCR、SWE-Bench Pro V2 Hard 和 OSWorld 2.0，每条曲线各取峰值。"
+          },
+          "source": 1
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Peak output rate vs VeriCache",
+            "zh": "相对 VeriCache 的峰值生成吞吐"
+          },
+          "result": {
+            "en": "+23–48%",
+            "zh": "提高 23% 至 48%"
+          },
+          "conditions": {
+            "en": "The comparison uses Vegas sparse attention and Coda’s scheduler in VeriCache. Coda transfers only evicted pages.",
+            "zh": "对照组 VeriCache 采用 Vegas 稀疏注意力与 Coda 调度器。Coda 只回传被移出的页。"
+          },
+          "source": 1
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "image",
+          "source": 2,
+          "asset": "coda-fig12.png",
+          "license": "https://creativecommons.org/licenses/by/4.0/",
+          "credit": {
+            "en": "Yue et al. · v1, Fig. 12, p. 10 · CC BY 4.0",
+            "zh": "Yue 等 · v1 第 10 页图 12 · CC BY 4.0"
+          },
+          "title": {
+            "en": "Figure 12 · System throughput at a given user rate",
+            "zh": "图 12 · 同一用户速度下的系统吞吐"
+          },
+          "caption": {
+            "en": "Start at the upper left. Pick a per-user rate on the horizontal axis and compare the green, blue and black points vertically. Each point represents a different concurrency setting.",
+            "zh": "先看左上角。在横轴选定单用户生成速度，再纵向比较绿色、蓝色和黑色曲线。每条线上的各点对应不同并发度。"
+          },
+          "alt": {
+            "en": "Nine measured curvesets compare Coda, VeriCache and vLLM on H100 NVL.",
+            "zh": "九组实测曲线比较 H100 NVL 上的 Coda、VeriCache 与 vLLM。"
+          }
+        }
+      ],
+      "rating": {
+        "evidence": 5,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Matched software, concurrency sweeps and transfer ablations explain the throughput benefit. The QA cache was warm.",
+          "zh": "统一软件栈、并发扫描与传输消融解释了吞吐变化，问答测试使用热缓存。"
+        }
+      }
+    },
+    {
+      "id": "omni-snapdragon-8-elite",
+      "type": "paper",
+      "published": "2026-12-14",
+      "title": {
+        "en": "Enabling Real-Time Full-Duplex Omni-Modal Inference on Smartphones",
+        "zh": "Enabling Real-Time Full-Duplex Omni-Modal Inference on Smartphones"
+      },
+      "byline": "Hailong Zou, Kaiwen Lin, Maoliang Li, Taohong Han, Jiayu Chen, Zihao Zheng, Jiawei Yang, Haoze Chi, Xiang Chen",
+      "topics": [
+        "client",
+        "edge",
+        "benchmark"
+      ],
+      "hardware": [
+        {
+          "vendor": "qualcomm",
+          "platform": "Snapdragon 8 Elite · SM8750 · Hexagon v79 + CPU",
+          "role": "primary",
+          "evidence": 0
+        }
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Peking University",
+            "zh": "北京大学"
+          },
+          {
+            "en": "Southern University of Science and Technology",
+            "zh": "南方科技大学"
+          },
+          {
+            "en": "Tianjin University",
+            "zh": "天津大学"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.21977v1",
+          "label": {
+            "en": "Full paper and affiliations",
+            "zh": "论文全文与作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.21977v1#S8.SS3",
+          "label": {
+            "en": "§8.3 · concurrent decoding",
+            "zh": "第 8.3 节 · 并行解码"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.21977v1#S8.F16",
+          "label": {
+            "en": "Figure 16 · first waveform",
+            "zh": "图 16 · 首段波形"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.21977v1#S8.T8",
+          "label": {
+            "en": "Table 8 · device configuration",
+            "zh": "表 8 · 设备配置"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.21977v1#S8.SS4",
+          "label": {
+            "en": "§8.4 · feature fidelity",
+            "zh": "第 8.4 节 · 特征保真度"
+          }
+        },
+        {
+          "url": "https://github.com/Hailong-Zou/llama.cpp-omni-smartphone",
+          "label": {
+            "en": "Author implementation",
+            "zh": "作者代码"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.21977",
+          "label": {
+            "en": "Submission history",
+            "zh": "提交记录"
+          }
+        }
+      ],
+      "summary": {
+        "en": "On Snapdragon 8 Elite, reducing visual updates cut CPU time per decoded token by 28.8%. One of three measured speech responses still took over a second to produce its first waveform.",
+        "zh": "骁龙 8 至尊版上，减少视觉更新使 CPU 每个 token 的解码耗时下降 28.8%。三次语音响应中，仍有一次等了超过一秒才收到首段波形。"
+      },
+      "problem": {
+        "en": "A phone in a two-way audiovisual conversation has to process new frames while speaking. The NPU can encode images while the CPU decodes text, yet these tasks compete for shared resources. Even if the pipeline keeps up with one input per second, how soon does the first audio arrive?",
+        "zh": "手机一边回答，一边还要接收新的画面和声音。NPU 编码图像时，CPU 虽能同时解码文本，两者仍会争用共享资源。即使流水线能跟上每秒一次的输入，用户要等多久才收到第一段声音？"
+      },
+      "method": {
+        "en": "The team ran MiniCPM-o 4.5 locally on Android using GGML, CPU cores and four logical Hexagon sessions with the GPU disabled. It kept CPU placement fixed and reduced concurrent vision processing from 1,032 rows to 104 by selectively updating image features. A separate paced test submitted 36 audiovisual units at one-second intervals and timed the first audio callback from frame submission.",
+        "zh": "团队在 Android 手机上通过 GGML、本机 CPU 和四个 Hexagon 逻辑会话运行 MiniCPM-o 4.5，关闭 GPU。固定 CPU 核心分配后，系统只刷新部分图像特征，把并行处理的视觉行数从 1,032 减到 104。另一项测试每秒提交一组音视频输入，共 36 组，从提交画面开始计时，直到收到首段音频回调。"
+      },
+      "outcome": {
+        "en": "Concurrent CPU decoding fell from 145.3 to 103.5 ms/token. The three first-waveform times were 1,091, 969 and 864 ms. The median falls below the input interval, but the slowest response crossed it by 91 ms.",
+        "zh": "并行运行时，CPU 每个 token 的解码耗时从 145.3 降至 103.5 毫秒。三次首段波形耗时分别为 1,091、969 和 864 毫秒。中位数低于一秒的输入间隔，但最慢一次超出了 91 毫秒。"
+      },
+      "caveat": {
+        "en": "Three responses cannot establish tail latency, and the timer excludes parts of the microphone-to-speaker path. The authors report the chip but omit the handset model and RAM capacity in Table 8. Separate feature replay cannot establish task accuracy at this latency. Longer sessions on named phones should track temperature, response delay and answer quality together.",
+        "zh": "三次响应不足以估计长尾延迟，计时也未覆盖从麦克风到扬声器的完整链路。表 8 报告了芯片，未列出整机型号与内存容量。单独回放得到的特征相似度无法证明该延迟下的任务准确率。还需在明确机型上延长测试，同时记录温度、响应延迟和回答质量。"
+      },
+      "evidence": [
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Concurrent CPU decode",
+            "zh": "并行运行时 CPU 解码"
+          },
+          "result": {
+            "en": "145.3 → 103.5 ms/token",
+            "zh": "145.3 → 103.5 毫秒/token"
+          },
+          "conditions": {
+            "en": "Full vs reduced vision work on SM8750. Q4_0 language and vision weights, FP16 waveform path, fixed CPU placement.",
+            "zh": "SM8750 上比较完整与缩减后的视觉计算。语言与视觉权重采用 Q4_0，波形生成采用 FP16，CPU 核心分配固定。"
+          },
+          "source": 1
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Median time to first waveform",
+            "zh": "收到首段波形的中位时间"
+          },
+          "result": {
+            "en": "969 ms",
+            "zh": "969 毫秒"
+          },
+          "conditions": {
+            "en": "Three SPEAK turns, early frame submission, 1 Hz input. CPU frequency limits of 2.40 GHz for cores 0–5 and 4.32 GHz for cores 6–7.",
+            "zh": "三次 SPEAK 响应，画面提前提交，输入频率 1 Hz。核心 0–5 和 6–7 的频率上限分别为 2.40 与 4.32 GHz。"
+          },
+          "source": 2
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "image",
+          "source": 2,
+          "asset": "omni-fig16.png",
+          "license": "https://creativecommons.org/licenses/by/4.0/",
+          "credit": {
+            "en": "Zou et al. · v1, Fig. 16, p. 24 · CC BY 4.0",
+            "zh": "Zou 等 · v1 第 24 页图 16 · CC BY 4.0"
+          },
+          "title": {
+            "en": "Figure 16 · Does the first waveform arrive within a second?",
+            "zh": "图 16 · 首段波形能在一秒内到达吗？"
+          },
+          "caption": {
+            "en": "Panel (a) defines the timer. The red line in panel (b) marks the input interval. Only turn 1 crosses it. The printed p95 interpolates three observations.",
+            "zh": "左图先界定计时起点与终点。右图红线表示输入间隔，只有第一轮超过它。图中 p95 由三个观测值插值得出。"
+          },
+          "alt": {
+            "en": "Three measured audio response times relative to one second.",
+            "zh": "三次实测音频响应时间与一秒间隔的对照。"
+          }
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "A controlled device comparison isolates vision work. The audio response sample is small.",
+          "zh": "固定核心分配的真机对照能分离视觉计算的影响，音频响应样本较少。"
+        }
+      }
+    },
+    {
+      "id": "coordinated-kv-residency",
+      "type": "paper",
+      "backfill": "discovery",
+      "published": "2026-12-10",
+      "title": {
+        "en": "Coordinated KV Cache Residency and Adaptive Prefix Eviction for Agentic LLM Serving",
+        "zh": "Coordinated KV Cache Residency and Adaptive Prefix Eviction for Agentic LLM Serving"
+      },
+      "byline": "Chaofan Ling, Xuebing Yu, Yingquan Wang, Entong Li, Shihao Zhang, Lina Lu, Rongzhao Zhang, Shiliang Fan, Cong Pan, Xianggen Cheng, Li Zeng",
+      "topics": [
+        "kv-cache",
+        "llm-serving"
+      ],
+      "hardware": [
+        {
+          "vendor": "huawei",
+          "platform": "Ascend 910B ×4 · 64 GB HBM/NPU",
+          "role": "primary",
+          "evidence": 0
+        }
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Shenzhen Research Institute of Big Data",
+            "zh": "深圳市大数据研究院"
+          },
+          {
+            "en": "Huawei Technologies Co., Ltd.",
+            "zh": "华为技术有限公司"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.16206v1",
+          "label": {
+            "en": "Full paper and affiliations",
+            "zh": "论文全文与作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.16206v1#S5.T1",
+          "label": {
+            "en": "Table 1 · serving with Mooncake",
+            "zh": "表 1 · 配置 Mooncake 的服务实验"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.16206v1#S3.F3",
+          "label": {
+            "en": "Figure 3 · prefix lookup",
+            "zh": "图 3 · 前缀查找"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.16206v1#S5.SS1",
+          "label": {
+            "en": "§5.1 · hardware and baseline",
+            "zh": "第 5.1 节 · 硬件与基线"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.16206v1#S5.SS3",
+          "label": {
+            "en": "§5.3 · workload differences",
+            "zh": "第 5.3 节 · 负载差异"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.16206",
+          "label": {
+            "en": "Submission history",
+            "zh": "提交记录"
+          }
+        }
+      ],
+      "summary": {
+        "en": "On four Ascend 910Bs, sharing cached prefixes across instances cut mean time to first token by 38.1% on Codex but increased it by 9.7% on SWE-agent.",
+        "zh": "四张昇腾 910B 共享前缀缓存后，Codex 轨迹的平均首 token 延迟下降 38.1%，SWE-agent 却上升 9.7%。"
+      },
+      "problem": {
+        "en": "A coding session can land on a different serving instance each turn. A prefix cached on one accelerator then looks missing to another, while copies in host memory consume space twice. When does finding those blocks remotely save more time than it costs?",
+        "zh": "同一编程会话的不同轮次可能分到不同服务实例。前一张卡已缓存的前缀，下一张卡未必能找到，主存里的镜像还会重复占用容量。跨卡查找和搬运数据的开销，在哪些负载下能靠减少重算收回？"
+      },
+      "method": {
+        "en": "CoRE consults a global directory and joins contiguous blocks from local HBM, peer HBM and the host. It moves a block to host memory on eviction if no other copy remains. The authors replayed four traces from cold caches with eight concurrent slots, comparing CoRE with the default vLLM connector and testing the APP host eviction policy separately.",
+        "zh": "CoRE 通过全局目录，把本卡显存、其他卡显存和主存中的连续前缀块接起来。显存淘汰某个块时，若别处没有副本，才把它移到主存。作者从冷缓存开始，以八个并发槽位回放四组轨迹，对比默认 vLLM 连接器和 CoRE，并单独测试主存淘汰策略 APP。"
+      },
+      "outcome": {
+        "en": "On Codex, mean time to first token fell from 24.73 to 15.31 seconds and p95 from 80.73 to 59.47 seconds. Peer HBM served 35.3% of prompt blocks. On SWE-agent the baseline already hit 94.7%, leaving little extra reuse to pay for directory lookups and transfers. Mean latency rose by 41 ms.",
+        "zh": "Codex 的平均首 token 延迟从 24.73 秒降至 15.31 秒，p95 从 80.73 秒降至 59.47 秒。其他卡的显存提供了 35.3% 的提示块。SWE-agent 的基线命中率已达 94.7%，新增复用难以抵消目录查找和搬运开销，平均延迟反而增加 41 毫秒。"
+      },
+      "caveat": {
+        "en": "The comparison uses a single server with a 120 GB Mooncake host pool. Without that pool, CoRE reduced SWE-agent latency by 13.8% in the authors’ separate test. A deployment decision needs a sweep over host capacity and routing policy on the target interconnect.",
+        "zh": "上述对照来自单机，Mooncake 主存池为 120 GB。作者另做的无主存池实验中，CoRE 让 SWE-agent 的平均首 token 延迟下降 13.8%，方向发生反转。部署前应在目标互连上改变主存池容量和路由策略，重新测量。"
+      },
+      "evidence": [
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Codex mean time to first token",
+            "zh": "Codex 平均首 token 延迟"
+          },
+          "result": {
+            "en": "24.73 → 15.31 s",
+            "zh": "24.73 → 15.31 秒"
+          },
+          "conditions": {
+            "en": "Qwen3-30B-A3B-Instruct-2507, four 910Bs, 120 GB host pool. Write-through LRU vs CoRE alone. Mean prompt length 70.2K tokens.",
+            "zh": "Qwen3-30B-A3B-Instruct-2507，四张 910B，120 GB 主存池。直写加 LRU 对比单独启用 CoRE。平均提示长 7.02 万 token。"
+          },
+          "source": 1
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "SWE-agent mean time to first token",
+            "zh": "SWE-agent 平均首 token 延迟"
+          },
+          "result": {
+            "en": "423 → 464 ms",
+            "zh": "423 → 464 毫秒"
+          },
+          "conditions": {
+            "en": "Same hardware, host pool and connector comparison. Mean prompt length 11.2K tokens. No APP in either run.",
+            "zh": "同硬件、主存池与连接器对照，平均提示长 1.12 万 token，两组均未启用 APP。"
+          },
+          "source": 1
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "image",
+          "source": 2,
+          "asset": "core-fig3.png",
+          "license": "https://creativecommons.org/licenses/by/4.0/",
+          "credit": {
+            "en": "Ling et al. · v1, Fig. 3, p. 5 · CC BY 4.0",
+            "zh": "Ling 等 · v1 第 5 页图 3 · CC BY 4.0"
+          },
+          "title": {
+            "en": "Figure 3 · One prefix, three storage locations",
+            "zh": "图 3 · 一段前缀分布在三处"
+          },
+          "caption": {
+            "en": "Trace blocks 1–8 in panel (b). The lookup joins three local, three peer and two host blocks before the first miss. These counts illustrate the design.",
+            "zh": "顺着右图第 1 至 8 块看，查找依次接上本卡 3 块、其他卡 3 块和主存 2 块，直到第 9 块未命中。图中块数用于说明机制。"
+          },
+          "alt": {
+            "en": "Block residency and lookup across local HBM, peer HBM and host memory.",
+            "zh": "缓存块在本卡、其他卡与主存之间的驻留与查找示意。"
+          }
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Four trace replays expose a regression as well as gains. Cross-server transfer costs remain open.",
+          "zh": "四组轨迹回放同时展示收益与退化，跨服务器传输代价仍待验证。"
+        }
+      }
+    }
+  ]
+}
