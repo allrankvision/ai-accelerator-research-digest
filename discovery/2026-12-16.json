@@ -1,0 +1,254 @@
+{
+  "date": "2026-12-16",
+  "mode": "recorded",
+  "cutoff": "2026-12-16T09:10:26+08:00",
+  "note": {
+    "en": "Dec 14–16 daily overlap and Nov 26–Dec 16 rolling review. Two Dec 15 leads resolved and one additional edge study found. The reader nomination remains in the Dec 12 issue.",
+    "zh": "日检为 12 月 14–16 日，滚动回查为 11 月 26 日至 12 月 16 日。核实 15 日的两条待查线索，另补录一篇端侧研究。读者提名沿用 12 日卡片。"
+  },
+  "coverage": [
+    {
+      "id": "kv-storage",
+      "status": "partial",
+      "window_start": "2026-11-26",
+      "urls": [
+        "https://arxiv.org/abs/2612.09588",
+        "https://www.minimax.cn/blog/mflashkv-open",
+        "https://github.com/MiniMax-AI/MFlashKV",
+        "https://github.com/MiniMax-AI/MFlashKV/pull/21",
+        "https://api.github.com/repos/MiniMax-AI/MFlashKV/releases",
+        "https://arxiv.org/html/2612.20381v1",
+        "https://arxiv.org/html/2612.22447v1",
+        "https://arxiv.org/html/2612.17137v1",
+        "https://arxiv.org/html/2612.20134v1",
+        "https://arxiv.org/abs/2612.20395"
+      ],
+      "note": {
+        "en": "Independent Dec 14–16 and Nov 26–Dec 16 searches used KV cache, sparse attention, SSD, NVMe, HBF, offload and prefetch plus Chinese equivalents. Checked MFlashKV v1, team post, commits and releases. PR #21 is a local NVMe compatibility update. Proceedings coverage is partial.",
+        "zh": "12 月 14–16 日与 11 月 26 日至 12 月 16 日分别检索 KV cache、sparse attention、SSD、NVMe、HBF、offload、prefetch，以及 KV 缓存、稀疏注意力、卸载和预取。核对 MFlashKV v1、团队博客、代码提交及发布记录。第 21 号合并请求为本地 NVMe 兼容性更新。会议仅定向检索。"
+      }
+    },
+    {
+      "id": "datacenter",
+      "status": "partial",
+      "window_start": "2026-11-26",
+      "urls": [
+        "https://api.github.com/repos/vllm-project/vllm/releases",
+        "https://api.github.com/repos/vllm-project/vllm-ascend/releases",
+        "https://arxiv.org/html/2612.20381v1",
+        "https://arxiv.org/html/2612.22447v1",
+        "https://developer.nvidia.com/ai-hardware-benchmarks",
+        "https://www.amd.com/en/products/accelerators/instinct/mi350.html",
+        "https://www.amd.com/en/products/accelerators/instinct/mi300/platform.html",
+        "https://docs.cloud.google.com/tpu/docs/tpu7x",
+        "https://aws.amazon.com/ec2/instance-types/trn3/",
+        "https://openai.com/index/openai-broadcom-jalapeno-inference-chip/",
+        "https://github.com/vllm-project/vllm-ascend/releases",
+        "https://www.intel.com/content/www/us/en/products/details/processors/ai-accelerators/gaudi.html",
+        "https://www.cerebras.ai/chip",
+        "https://sambanova.ai/",
+        "https://www.metax-tech.com/prod.html?cid=107&id=35",
+        "https://github.com/MiniMax-AI/MFlashKV"
+      ],
+      "note": {
+        "en": "Both windows covered B200/B300, MI355X/MI300X, TPU7x, Trainium3, Ascend, Gaudi, Cerebras, SambaNova and Jalapeño. Checked vLLM and Ascend releases and verified the MetaX C550 listing. AMD product pages timed out and OpenAI returned 403.",
+        "zh": "两段均查 B200/B300、MI355X/MI300X、TPU7x、Trainium3、昇腾、Gaudi、Cerebras、SambaNova 与 Jalapeño，核对 vLLM 和昇腾发布记录，增查沐曦 C550 官方规格。AMD 产品页超时，OpenAI 入口返回 403。"
+      }
+    },
+    {
+      "id": "client",
+      "status": "partial",
+      "window_start": "2026-11-26",
+      "urls": [
+        "https://api.github.com/repos/ml-explore/mlx/releases",
+        "https://api.github.com/repos/ggml-org/llama.cpp/releases",
+        "https://arxiv.org/html/2611.39471v2",
+        "https://arxiv.org/abs/2611.39471",
+        "https://arxiv.org/html/2612.03052v1",
+        "https://developer.nvidia.com/topics/ai/local-ai",
+        "https://www.amd.com/en/technologies/xdna.html",
+        "https://blog.google/products-and-platforms/devices/pixel/google-pixel-10-ai-features-updates/",
+        "https://docs.openvino.ai/2026/openvino-workflow-generative/inference-with-genai/inference-with-genai-on-npu.html",
+        "https://developer.apple.com/videos/play/wwdc2025/315/",
+        "https://developer.apple.com/videos/play/wwdc2024/10161/",
+        "https://www.qualcomm.com/laptops/products/snapdragon-x-elite",
+        "https://www.qualcomm.com/smartphones/products/8-series/snapdragon-8-elite-mobile-platform",
+        "https://www.mediatek.com/dimensity-9500"
+      ],
+      "note": {
+        "en": "Both windows covered local inference, MLX, RTX, Snapdragon, Hexagon, XDNA, OpenVINO, Pixel Tensor and Dimensity. Checked MLX and llama.cpp releases. Qualcomm registry pages returned 403 and XDNA timed out. Used the Dec 5 revision for the Nov 29 device paper.",
+        "zh": "两段均查本机推理、MLX、RTX、骁龙、Hexagon、XDNA、OpenVINO、Pixel Tensor 与天玑，核对 MLX 和 llama.cpp 版本。高通登记页返回 403，XDNA 入口超时。11 月 29 日的设备研究按 12 月 5 日 v2 核对。"
+      }
+    },
+    {
+      "id": "papers",
+      "status": "partial",
+      "window_start": "2026-11-26",
+      "urls": [
+        "https://arxiv.org/list/cs.AR/2026-11",
+        "https://arxiv.org/list/cs.AR/2026-12",
+        "https://arxiv.org/list/cs.AR/recent",
+        "https://arxiv.org/list/cs.AR/new",
+        "https://arxiv.org/list/cs.DC/2026-11",
+        "https://arxiv.org/list/cs.DC/2026-12",
+        "https://arxiv.org/list/cs.DC/recent",
+        "https://arxiv.org/list/cs.DC/new",
+        "https://arxiv.org/list/cs.LG/2026-11",
+        "https://arxiv.org/list/cs.LG/2026-12",
+        "https://arxiv.org/list/cs.LG/recent",
+        "https://arxiv.org/list/cs.LG/new",
+        "https://arxiv.org/abs/2612.20491",
+        "https://arxiv.org/abs/2611.37942"
+      ],
+      "note": {
+        "en": "Screened November and December titles including paginated cs.LG, plus recent, new and replacement listings and targeted revision searches. The latest new lists still showed Dec 15 at inspection. Recheck Dec 16 postings in the next overlap.",
+        "zh": "跨月筛选 11 月与 12 月标题，包括 cs.LG 分页，核对近期、新稿和替换列表并定向检索修订。检查时三个分类最新列表仍是 12 月 15 日，下一轮重叠检索需补查 16 日发布。"
+      }
+    }
+  ],
+  "candidates": [
+    {
+      "id": "interlace",
+      "work_id": "arxiv:2612.20381",
+      "title": "Interlace: Reclaiming Host KV Cache for LLM Agent Workflows",
+      "published": "2026-12-13",
+      "primary_url": "https://arxiv.org/abs/2612.20381",
+      "channels": [
+        "datacenter",
+        "kv-storage",
+        "papers"
+      ],
+      "topics": [
+        "kv-cache",
+        "llm-serving"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "Confirmed the C550 test, timing bounds and matched LMCache pair in Table II.",
+        "zh": "核实 C550 配置、时限与表 II 的同路径 LMCache 对照。"
+      }
+    },
+    {
+      "id": "bolt-kv",
+      "work_id": "arxiv:2612.22447",
+      "title": "BOLT-KV: Rethinking KV Movement in Confidential LLM Serving",
+      "published": "2026-12-14",
+      "primary_url": "https://arxiv.org/abs/2612.22447",
+      "channels": [
+        "datacenter",
+        "kv-storage",
+        "papers"
+      ],
+      "topics": [
+        "kv-cache",
+        "llm-serving",
+        "nvidia-gpu"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "Verified Table 4, separating SGLang replay from vLLM’s backend.",
+        "zh": "核实表 4，区分 SGLang 回放与 vLLM 后端。"
+      }
+    },
+    {
+      "id": "iteration-edge",
+      "work_id": "arxiv:2611.39471",
+      "title": "Intelligence per Iteration: Auditing the Inference Cost of Looped Models on Edge Devices",
+      "published": "2026-11-29",
+      "primary_url": "https://arxiv.org/abs/2611.39471",
+      "channels": [
+        "client",
+        "papers"
+      ],
+      "topics": [
+        "client",
+        "edge",
+        "benchmark"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "First coverage of Nov 29 submission using Dec 5 v2. Table 3 separates hidden-state and output checks.",
+        "zh": "首次收录 11 月 29 日提交的研究，使用 12 月 5 日 v2。表 3 区分隐藏状态和输出检查。"
+      }
+    },
+    {
+      "id": "mflashkv-minimax-m4",
+      "work_id": "arxiv:2612.09588",
+      "title": "MFlashKV: LLM Model and Storage Infrastructure Co-Design for High-Performance Sparse Attention Serving",
+      "published": "2026-12-06",
+      "primary_url": "https://arxiv.org/abs/2612.09588",
+      "channels": [
+        "kv-storage"
+      ],
+      "topics": [
+        "kv-cache",
+        "llm-serving",
+        "benchmark"
+      ],
+      "decision": "already_covered",
+      "reason": {
+        "en": "Already in the Dec 12 issue. PR #21 merged Dec 16 Beijing time and documents local NVMe tests on L40S and Samsung PM9A3. No new MiniMax-M4 serving run was identified.",
+        "zh": "12 日已有原卡片。北京时间 16 日合入的第 21 号请求记录了 L40S 与三星 PM9A3 的本地 NVMe 测试，未发现新的 MiniMax-M4 服务实测。"
+      }
+    },
+    {
+      "id": "hbfetch",
+      "work_id": "arxiv:2612.17137",
+      "title": "Latency Tolerant Integration of High-Bandwidth Flash for Capacity-Intensive LLM Inference on a Single GPU",
+      "published": "2026-12-10",
+      "primary_url": "https://arxiv.org/html/2612.17137v1",
+      "channels": [
+        "papers"
+      ],
+      "topics": [
+        "architecture",
+        "llm-serving"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "The arXiv HTML still has an empty source for the Figure 8 image. A verified preview remains outstanding.",
+        "zh": "arXiv HTML 的图 8 仍缺图片地址，待核实可展示的作者原图。"
+      }
+    },
+    {
+      "id": "scaleshift",
+      "work_id": "arxiv:2612.20134",
+      "title": "ScaleShift: Shifting Block Scales to Accelerate Decode Attention on NVFP4 KV Caches",
+      "published": "2026-12-12",
+      "primary_url": "https://arxiv.org/abs/2612.20134",
+      "channels": [
+        "kv-storage",
+        "papers"
+      ],
+      "topics": [
+        "kv-cache",
+        "llm-serving"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "The HTML figures lack standalone preview URLs. Check an author-hosted original or demo.",
+        "zh": "HTML 图没有可独立预览的图片地址，待查作者托管原图或演示。"
+      }
+    },
+    {
+      "id": "kvstripe",
+      "work_id": "arxiv:2612.20395",
+      "title": "KVStripe: Load-Balanced Execution of Decode Attention in LLM Serving",
+      "published": "2026-12-13",
+      "primary_url": "https://arxiv.org/abs/2612.20395",
+      "channels": [
+        "kv-storage",
+        "papers"
+      ],
+      "topics": [
+        "kv-cache",
+        "llm-serving"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Verify the original figure and distinguish attention-kernel gains from end-to-end throughput.",
+        "zh": "待核查作者原图，分开核对注意力内核与端到端吞吐结果。"
+      }
+    }
+  ]
+}

@@ -202,6 +202,19 @@
       }
     ]
   },
+  "metax": {
+    "name": {
+      "en": "MetaX",
+      "zh": "沐曦"
+    },
+    "watch": [
+      {
+        "platform": "MetaX C550 / 曦云 C550",
+        "url": "https://www.metax-tech.com/prod.html?cid=107&id=35",
+        "segment": "datacenter"
+      }
+    ]
+  },
   "pku-hkust": {
     "name": {
       "en": "Peking University and HKUST",
