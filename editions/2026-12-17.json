@@ -1,0 +1,720 @@
+{
+  "date": "2026-12-17",
+  "window_start": "2026-12-15",
+  "cutoff": "2026-12-17T09:04:53+08:00",
+  "intro": {
+    "en": "Four studies examine how requests share one accelerator. Start with the latency target for a serving workload, then follow what happens when a PCIe link, GPU memory bandwidth or local storage fills up.",
+    "zh": "今天从一次解码的时限出发，看四项研究怎样分配加速器资源。服务器端要协调长短请求和 PCIe 传输，边缘设备还要在内存带宽与片上空间受限时完成推理。"
+  },
+  "briefing": [
+    {
+      "title": {
+        "en": "Which requests finish on time?",
+        "zh": "加速后，有多少请求按时完成？"
+      },
+      "summary": {
+        "en": "KVStripe counts requests meeting two deadlines per second of replay. PACE measures how much of FlexGen’s solo throughput survives a competing transfer. Read the denominator before comparing the percentages.",
+        "zh": "KVStripe 用完整回放时长计算每秒有多少请求同时满足两项时限。PACE 看链路受干扰时还保留多少独占吞吐。比较百分比前，先看各自的分母。"
+      },
+      "links": [
+        {
+          "id": "kvstripe",
+          "label": {
+            "en": "KVStripe on C550",
+            "zh": "C550 解码回放"
+          }
+        },
+        {
+          "id": "pace-pcie",
+          "label": {
+            "en": "PCIe sharing on H100",
+            "zh": "H100 共享 PCIe"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "How much room does inference need?",
+        "zh": "给推理留下多少资源才够？"
+      },
+      "summary": {
+        "en": "PULSE measures the effect of changing the GPU allocation every second. EDMA simulates the cost of choosing a new tiling schedule as image sizes change.",
+        "zh": "PULSE 实测按秒调整 GPU 分配后，两类任务能否同时达标。EDMA 仿真输入分辨率变化时，设备重新安排计算要花多少周期。"
+      },
+      "links": [
+        {
+          "id": "pulse-gb10",
+          "label": {
+            "en": "DGX Spark testbed",
+            "zh": "DGX Spark 实测"
+          }
+        },
+        {
+          "id": "edma-riscv",
+          "label": {
+            "en": "RISC-V simulation",
+            "zh": "RISC-V 仿真"
+          }
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "kvstripe",
+      "type": "paper",
+      "backfill": "discovery",
+      "published": "2026-12-13",
+      "title": {
+        "en": "KVStripe: Load-Balanced Execution of Decode Attention in LLM Serving",
+        "zh": "KVStripe: Load-Balanced Execution of Decode Attention in LLM Serving"
+      },
+      "byline": "Hailiang Zhao, Xianliang Chen, Zenong Ye, Qianchen Ding, Peng Chen, Xinkui Zhao, Wenguan Wang, Jianwei Yin, Shuiguang Deng",
+      "topics": [
+        "kv-cache",
+        "llm-serving",
+        "benchmark"
+      ],
+      "hardware": [
+        {
+          "vendor": "metax",
+          "platform": "MetaX C550 · TP4 · vLLM 0.19",
+          "role": "primary",
+          "evidence": 0
+        },
+        {
+          "vendor": "nvidia",
+          "platform": "H20 · TP4 · SGLang",
+          "role": "primary",
+          "evidence": 1
+        }
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Zhejiang University",
+            "zh": "浙江大学"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.20395v1",
+          "label": {
+            "en": "Full paper and affiliations",
+            "zh": "论文全文与作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.20395v1#S6.T2",
+          "label": {
+            "en": "Table II · complete replays",
+            "zh": "表 II · 完整回放"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.20395v1#S6.F4",
+          "label": {
+            "en": "Figure 4 · C550 work allocation",
+            "zh": "图 4 · C550 任务分配"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.20395v1#S6.SS1",
+          "label": {
+            "en": "§VI-A · metrics and controls",
+            "zh": "第 VI-A 节 · 指标与对照"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.20395v1#S6.SS9",
+          "label": {
+            "en": "§VI-I · scope",
+            "zh": "第 VI-I 节 · 适用边界"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.20395",
+          "label": {
+            "en": "Submission history",
+            "zh": "提交记录"
+          }
+        }
+      ],
+      "summary": {
+        "en": "On a 5,330-request replay, KVStripe increased the rate of requests meeting both latency targets by 11.94–12.11% on MetaX C550. Loosening the per-token deadline cut that gain to about 2%.",
+        "zh": "沐曦 C550 回放 5,330 个请求时，KVStripe 让同时满足两项延迟要求的请求速率提高 11.94% 至 12.11%。放宽每个 token 的时限后，增幅缩至约 2%。"
+      },
+      "problem": {
+        "en": "A decoder advances each active request by one token, yet a long context forces one attention task to read far more history than its neighbors. Splitting the longest task reduces waiting but creates partial results to merge and copy. Does the shorter compute path still help after those costs and the changing batch size are counted?",
+        "zh": "解码每步为各个活跃请求生成一个 token，长上下文请求却要比其他请求多读许多历史。拆分长任务能减少等待，也会产生需要合并和复制的中间结果。算上这些开销和批大小的变化，服务还能多完成多少达标请求？"
+      },
+      "method": {
+        "en": "KVStripe sets a common page limit for pieces of a request’s history and reuses the partition plan across layers. It resolves page addresses at each layer and can write the merged result straight to the caller’s buffer. The team replayed BF16 Qwen3-8B with four-way tensor parallelism, matching arrivals and KV budgets and reversing run order.",
+        "zh": "KVStripe 为每段历史设置统一的页数上限，各层复用同一份拆分计划。每层按实际页地址取数，合并后的结果可直接写入调用方缓冲区。团队用四路张量并行运行 BF16 的 Qwen3-8B，固定到达时间与 KV 预算，互换对照组和实验组的运行顺序。"
+      },
+      "outcome": {
+        "en": "On C550, 4,677 of 5,330 requests passed with vLLM and FlashAttention in the first order, versus 5,203 with KVStripe. The targets were one second to first token and 40 ms on average per subsequent token. Dividing qualifying counts by total replay time including drain gives gains of 12.11% and 11.94% in the two orders.",
+        "zh": "在 C550 上先跑基线时，vLLM 配合 FlashAttention 有 4,677 个请求达标，KVStripe 有 5,203 个。要求是首 token 不超过 1 秒，之后平均每个 token 不超过 40 毫秒。以达标数除以包含队列清空时间的完整回放时长，两种顺序下的有效吞吐分别提高 12.11% 和 11.94%。"
+      },
+      "caveat": {
+        "en": "With the per-token target relaxed to 80 ms, the same C550 gains were 1.98% and 1.90%. The tests cover grouped-query attention. A deployment using latent attention would need to remeasure splitting and merging under its own deadline.",
+        "zh": "把每个 token 的时限放宽到 80 毫秒后，同一组 C550 回放只提高 1.98% 和 1.90%。实验覆盖分组查询注意力。采用潜在注意力的模型还需按自己的时限重测拆分和归并成本。"
+      },
+      "evidence": [
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "C550 goodput gain",
+            "zh": "C550 有效吞吐提升"
+          },
+          "result": {
+            "en": "+12.11% / +11.94%",
+            "zh": "+12.11% / +11.94%"
+          },
+          "conditions": {
+            "en": "Continuous W4–W6, 5,330 arrivals. vLLM 0.19 with FlashAttention, 38.25 GiB of KV per rank. Reference first / KVStripe first, 1 s and 40 ms targets.",
+            "zh": "W4–W6 连续回放，5,330 个请求。vLLM 0.19 与 FlashAttention，每个并行进程分配 38.25 GiB 的 KV。按基线先跑、KVStripe 先跑排列，时限为 1 秒与 40 毫秒。"
+          },
+          "source": 1
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "H20 goodput gain",
+            "zh": "H20 有效吞吐提升"
+          },
+          "result": {
+            "en": "+4.24% / +2.97%",
+            "zh": "+4.24% / +2.97%"
+          },
+          "conditions": {
+            "en": "W4 only, 1,643 arrivals, SGLang 0.5.14 with FlashInfer 0.6.12. Same two deadlines and run orders. The replay differs from C550.",
+            "zh": "仅 W4，1,643 个请求，SGLang 0.5.14 与 FlashInfer 0.6.12。时限和顺序相同，回放负载与 C550 不同。"
+          },
+          "source": 1
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "image",
+          "asset": "kvstripe-fig4.png",
+          "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+          "source": 2,
+          "credit": {
+            "en": "Zhao et al. · v1, Fig. 4, p. 8 · CC BY-NC-SA 4.0",
+            "zh": "Zhao 等 · v1 第 8 页图 4 · CC BY-NC-SA 4.0"
+          },
+          "title": {
+            "en": "Figure 4 · What happens as one history gets longer?",
+            "zh": "图 4 · 最长历史变长时，谁在等待？"
+          },
+          "caption": {
+            "en": "Panel (a) holds total work fixed. The green page-limit curve rises slowly as the longest row grows. Panels (b)–(e) show separate short replays, not the continuous run in Table II.",
+            "zh": "图（a）固定总工作量，最长一行变长时，绿色的限页方案耗时上升较慢。图（b）至（e）是分段回放，表 II 另列连续回放。"
+          },
+          "alt": {
+            "en": "C550 timing, attainment curves and missed deadlines under several partition rules.",
+            "zh": "C550 上不同拆分规则的耗时、达标曲线和超时原因。"
+          }
+        }
+      ],
+      "rating": {
+        "evidence": 5,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Full replays in both orders connect kernel changes with service deadlines. The size of the gain depends on the trace and timeout.",
+          "zh": "完整回放并交换顺序，能把内核变化与服务时限联系起来。收益大小取决于轨迹和时限。"
+        }
+      }
+    },
+    {
+      "id": "pace-pcie",
+      "type": "paper",
+      "published": "2026-12-15",
+      "title": {
+        "en": "PACE: PCIe Arbitration for Co-located GPU Execution",
+        "zh": "PACE: PCIe Arbitration for Co-located GPU Execution"
+      },
+      "byline": "Aditya K Kamath, Arvind Krishnamurthy, Simon Peter",
+      "topics": [
+        "nvidia-gpu",
+        "llm-serving",
+        "kv-cache"
+      ],
+      "hardware": [
+        {
+          "vendor": "nvidia",
+          "platform": "H100 SXM · PCIe 5.0 x16 · CUDA MPS",
+          "role": "primary",
+          "evidence": 0
+        }
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "University of Washington",
+            "zh": "华盛顿大学"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.23957v1",
+          "label": {
+            "en": "Full paper and affiliations",
+            "zh": "论文全文与作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.23957v1#S4.SS1.SSS3",
+          "label": {
+            "en": "§4.1.3 · FlexGen inference",
+            "zh": "第 4.1.3 节 · FlexGen 推理"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.23957v1#S4.F7",
+          "label": {
+            "en": "Figure 7 · PCIe sharing",
+            "zh": "图 7 · PCIe 共享"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.23957v1#S4.T2",
+          "label": {
+            "en": "Table 2 · DLRM and Legion",
+            "zh": "表 2 · DLRM 与 Legion"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.23957v1#S4",
+          "label": {
+            "en": "§4 · hardware and workloads",
+            "zh": "第 4 节 · 硬件与负载"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.23957",
+          "label": {
+            "en": "Submission history",
+            "zh": "提交记录"
+          }
+        }
+      ],
+      "summary": {
+        "en": "When another process continuously copied 1 GB buffers, FlexGen delivered 55% of its solo throughput. Giving its transfers priority through PACE restored that figure to 95%.",
+        "zh": "另一进程连续复制 1 GB 数据块时，FlexGen 的吞吐只剩独占时的 55%。PACE 优先调度它的传输后，吞吐恢复到独占时的 95%。"
+      },
+      "problem": {
+        "en": "FlexGen keeps KV in host memory and moves the next layer’s cache to the GPU while computing the current layer. Its decode phase uses 80–90% of available PCIe bandwidth. A co-tenant can stall decoding by filling the link even if the GPU gives FlexGen priority for compute.",
+        "zh": "FlexGen 把 KV 存在主存中，计算当前层时把下一层的缓存传到 GPU。解码已用掉可用 PCIe 带宽的 80% 至 90%。即使 GPU 优先安排推理计算，另一个进程也可能占满链路，让解码停下来等数据。"
+      },
+      "method": {
+        "en": "PACE-CPU queues host-issued transfers through a server and divides large copies into smaller units so urgent transfers can run sooner. PACE-GPU uses credits for accesses initiated on the device. On an H100 SXM, the authors compared FlexGen alone, shared through CUDA MPS and shared with explicit PCIe priorities.",
+        "zh": "PACE-CPU 通过服务进程调度主机发起的传输，把长复制切成小段，让紧急传输更早执行。PACE-GPU 用配额控制设备主动发起的访问。作者在 H100 SXM 上对比 FlexGen 独占、CUDA MPS 共享，以及共享时明确分配 PCIe 优先级三种情况。"
+      },
+      "outcome": {
+        "en": "FlexGen ran OPT-1.3B at batch 32 with 1,920 input and 32 output tokens. Prioritizing its PCIe traffic lifted throughput from 55% to 95% of the isolated rate, roughly 73% relative to the contended baseline. With FlexGen alone the server added less than 1% overhead.",
+        "zh": "FlexGen 运行 OPT-1.3B，批大小为 32，输入 1,920 个 token，生成 32 个。优先调度 PCIe 流量让吞吐从独占水平的 55% 恢复到 95%，相对受干扰的基线约提高 73%。单独运行 FlexGen 时，调度服务的开销不到 1%。"
+      },
+      "caveat": {
+        "en": "The copy loop deliberately keeps the link busy. Giving one process priority can delay its neighbor. In a separate pairing, DLRM’s p99 improved from 146.5 to 38.2 ms while Legion training slowed from 6.2 to 6.5 seconds per epoch. Test both tenants with realistic bursts before choosing a priority policy.",
+        "zh": "复制循环刻意让链路持续繁忙，优先服务一方可能增加另一方的等待。另一组实验中，DLRM 的 p99 延迟从 146.5 降至 38.2 毫秒，Legion 训练每轮却从 6.2 秒延长到 6.5 秒。选优先级前，还要用真实的突发负载同时测量两个进程。"
+      },
+      "evidence": [
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "FlexGen throughput relative to solo",
+            "zh": "相对独占时的 FlexGen 吞吐"
+          },
+          "result": {
+            "en": "55% → 95%",
+            "zh": "55% → 95%"
+          },
+          "conditions": {
+            "en": "H100 SXM, PCIe 5.0 x16. OPT-1.3B, batch 32. The competing process issues continuous 1 GB transfers. MPS vs PACE-CPU priority.",
+            "zh": "H100 SXM，PCIe 5.0 x16，OPT-1.3B，批大小 32。另一进程持续传输 1 GB 数据块，对比 MPS 与 PACE-CPU 优先调度。"
+          },
+          "source": 1
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "DLRM p99 latency",
+            "zh": "DLRM 的 p99 延迟"
+          },
+          "result": {
+            "en": "146.5 → 38.2 ms",
+            "zh": "146.5 → 38.2 毫秒"
+          },
+          "conditions": {
+            "en": "Separate experiment with Legion GNN training. MPS vs PACE with DLRM priority.",
+            "zh": "另一次与 Legion 图神经网络训练共用 GPU 的实验，对比 MPS 与优先服务 DLRM 的 PACE。"
+          },
+          "source": 3
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "image",
+          "asset": "pace-fig7.png",
+          "license": "https://creativecommons.org/licenses/by/4.0/",
+          "source": 2,
+          "credit": {
+            "en": "Kamath et al. · v1, Fig. 7, p. 10 · CC BY 4.0",
+            "zh": "Kamath 等 · v1 第 10 页图 7 · CC BY 4.0"
+          },
+          "title": {
+            "en": "Figure 7 · How close does sharing get to solo throughput?",
+            "zh": "图 7 · 共享链路能恢复多少独占吞吐？"
+          },
+          "caption": {
+            "en": "Use the upper panel as the solo reference. In the lower panel compare gold for MPS with dark green for FlexGen priority. The other bars show the cost of sharing bandwidth more evenly.",
+            "zh": "以上图的独占速度为参照，在下图对照金色的 MPS 和深绿色的 FlexGen 优先策略。中间几根柱子展示分配不同带宽份额时的速度。"
+          },
+          "alt": {
+            "en": "Measured FlexGen output rates alone and under five sharing policies.",
+            "zh": "FlexGen 独占与五种共享策略下的实测生成速率。"
+          }
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "The solo run isolates overhead and a second application pair exposes the trade-off. The competing copy workload is synthetic.",
+          "zh": "独占测试量化了额外开销，第二组负载展示了取舍。持续复制的干扰负载由实验构造。"
+        }
+      }
+    },
+    {
+      "id": "pulse-gb10",
+      "type": "paper",
+      "published": "2026-12-15",
+      "title": {
+        "en": "PULSE: Memory Contention-Aware Resource Orchestration for Video Analytics on a Shared AI-RAN GPU",
+        "zh": "PULSE: Memory Contention-Aware Resource Orchestration for Video Analytics on a Shared AI-RAN GPU"
+      },
+      "byline": "Donghyeon Kim, Dongho Ham, Jeongho Kwak",
+      "topics": [
+        "edge",
+        "nvidia-gpu",
+        "benchmark"
+      ],
+      "hardware": [
+        {
+          "vendor": "nvidia",
+          "platform": "DGX Spark · GB10 · 48 SMs",
+          "role": "primary",
+          "evidence": 0
+        }
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Korea University",
+            "zh": "高丽大学"
+          },
+          {
+            "en": "Daegu Gyeongbuk Institute of Science and Technology",
+            "zh": "大邱庆北科学技术院"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.23636v1",
+          "label": {
+            "en": "Full paper and affiliations",
+            "zh": "论文全文与作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.23636v1#S7.SS2",
+          "label": {
+            "en": "§7.2 · static network",
+            "zh": "第 7.2 节 · 静态网络"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.23636v1#S7.F10",
+          "label": {
+            "en": "Figure 10 · static comparison",
+            "zh": "图 10 · 静态对照"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.23636v1#S7.SS3",
+          "label": {
+            "en": "§7.3 · dynamic network",
+            "zh": "第 7.3 节 · 动态网络"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.23636v1#S7.SS1",
+          "label": {
+            "en": "§7.1 · workloads and scoring",
+            "zh": "第 7.1 节 · 负载和评分"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.23636",
+          "label": {
+            "en": "Submission history",
+            "zh": "提交记录"
+          }
+        }
+      ],
+      "summary": {
+        "en": "One DGX Spark handled radio processing and video inference together. PULSE kept the fraction of uplink slots missing a 2 ms deadline at 0.17% in both network scenarios.",
+        "zh": "一台 DGX Spark 同时处理无线信号和视频推理。静态、动态两种网络中，PULSE 都把超过 2 毫秒处理时限的上行时隙占比控制在 0.17%。"
+      },
+      "problem": {
+        "en": "Radio processing and video inference can use different GPU cores yet compete for memory bandwidth. Reserving 40 of 48 streaming multiprocessors for the radio leaves eight for inference. Giving more cores to video can cause the radio to miss its much tighter deadline.",
+        "zh": "无线物理层和视频推理即便分开使用 GPU 计算单元，仍会争用内存带宽。如果按最坏情况为物理层预留 48 个流式多处理器中的 40 个，推理只剩 8 个。把更多算力给视频，又可能让物理层错过更紧的时限。"
+      },
+      "method": {
+        "en": "PULSE jointly adjusts the GPU partition and a cap on uplink data per slot every second. The radio scheduler applies that cap to individual slots. Seven phones supplied traffic to a DGX Spark testbed with a GB10 GPU. Each 600-second run changed load in four phases, testing YOLO26 detection alone and with ResNet-18 classification.",
+        "zh": "PULSE 每秒联合调整 GPU 计算单元分配和单个上行时隙的数据量上限，调度器逐时隙执行。七部手机向搭载 GB10 的 DGX Spark 测试平台提供流量。每次运行 600 秒，分四阶段改变负载，分别测试 YOLO26 检测和检测后再用 ResNet-18 分类。"
+      },
+      "outcome": {
+        "en": "Under static conditions PULSE assigned an average of 25.5 multiprocessors to inference while missing 0.17% of uplink deadlines. Video p95 latency was 217 ms for detection and 240 ms with classification, both under 250 ms. Pairing the comparison video systems with WEAVER instead produced 12–18% missed uplink deadlines.",
+        "zh": "静态网络下，PULSE 平均把 25.5 个流式多处理器分给推理，上行超时率为 0.17%。检测和附加分类的端到端 p95 延迟分别为 217 和 240 毫秒，均低于 250 毫秒。对照视频系统搭配 WEAVER 时，上行超时率为 12% 至 18%。"
+      },
+      "caveat": {
+        "en": "Meeting latency targets does not guarantee useful results on every frame. Only 66.6% and 49.4% of frames met the two accuracy requirements in the static test, scored against the most expensive model configuration. A deployment should check labeled video and live channel changes, since the dynamic test replayed recorded radio conditions.",
+        "zh": "延迟达标后，静态测试两类任务中分别只有 66.6% 和 49.4% 的帧达到精度要求。评分以计算开销最高的模型配置为参照，动态测试还使用了录制的无线条件。部署前应以人工标注视频和实时信道变化复核。"
+      },
+      "evidence": [
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Uplink deadline miss rate",
+            "zh": "上行时隙超时率"
+          },
+          "result": {
+            "en": "0.17% vs 12–18%",
+            "zh": "0.17% 对 12% 至 18%"
+          },
+          "conditions": {
+            "en": "Static network, 2 ms physical-layer deadline. PULSE vs three video methods paired with WEAVER. The target was at most 0.2%.",
+            "zh": "静态网络，物理层时限 2 毫秒。PULSE 对比三种视频方法与 WEAVER 的组合，目标为不超过 0.2%。"
+          },
+          "source": 1
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Dynamic network video p95",
+            "zh": "动态网络视频 p95"
+          },
+          "result": {
+            "en": "218 / 238 ms",
+            "zh": "218 / 238 毫秒"
+          },
+          "conditions": {
+            "en": "Detection / detection plus classification. The test replays phone power headroom. Both tasks have a 250 ms target.",
+            "zh": "检测、检测加分类分别计时，回放手机功率余量记录。两项任务时限均为 250 毫秒。"
+          },
+          "source": 3
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "preview_url": "https://arxiv.org/html/2612.23636v1/eval_static.png",
+          "source": 2,
+          "credit": {
+            "en": "Kim et al. · PULSE v1, Fig. 10",
+            "zh": "Kim 等 · PULSE v1 图 10"
+          },
+          "title": {
+            "en": "Figure 10 · Do both workloads meet their deadlines?",
+            "zh": "图 10 · 两类负载能否同时按时完成？"
+          },
+          "caption": {
+            "en": "Read panel (d) against the 0.2% threshold, then check latency in (a) and accuracy satisfaction in (b). Bars average three runs and lines show their range.",
+            "zh": "先对照图（d）中的 0.2% 门槛，再看图（a）的延迟和图（b）的精度达标率。柱子是三次运行的平均值，线段表示范围。"
+          },
+          "alt": {
+            "en": "Static network measurements of video performance and missed radio deadlines.",
+            "zh": "静态网络下视频性能和无线物理层超时率实测。"
+          }
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 4,
+        "rationale": {
+          "en": "The shared GPU test reports both workloads and varies traffic. Dynamic radio conditions were replayed.",
+          "zh": "共享 GPU 实验同时报告两类负载并改变流量，动态信道条件来自回放。"
+        }
+      }
+    },
+    {
+      "id": "edma-riscv",
+      "type": "paper",
+      "backfill": "discovery",
+      "published": "2026-12-14",
+      "title": {
+        "en": "EDMA: An On-device Dynamic Neural Network Mapping Engine for Extreme-edge Accelerators",
+        "zh": "EDMA: An On-device Dynamic Neural Network Mapping Engine for Extreme-edge Accelerators"
+      },
+      "byline": "Davide Nadalini, Manuele Rusci",
+      "topics": [
+        "client",
+        "edge",
+        "architecture"
+      ],
+      "hardware": [
+        {
+          "vendor": "ku-leuven-edma",
+          "platform": "GVSoC · 8-core RISC-V · 256 kB L1 · INT8",
+          "role": "prototype",
+          "evidence": 0
+        }
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "KU Leuven",
+            "zh": "鲁汶大学（KU Leuven）"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.23110v1",
+          "label": {
+            "en": "Full paper and affiliations",
+            "zh": "论文全文与作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.23110v1#S5.SS3",
+          "label": {
+            "en": "§V-C · full networks",
+            "zh": "第 V-C 节 · 整网结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.23110v1#S5.F5",
+          "label": {
+            "en": "Figure 5 · cycles and code size",
+            "zh": "图 5 · 周期与代码大小"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.23110v1#S4",
+          "label": {
+            "en": "§IV · simulated platform",
+            "zh": "第 IV 节 · 仿真平台"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.23110",
+          "label": {
+            "en": "Submission history",
+            "zh": "提交记录"
+          }
+        }
+      ],
+      "summary": {
+        "en": "In an eight-core RISC-V simulation, EDMA used 47.3 kB of code across multiple image sizes. Runtime mapping took 4.3% of the subsequent kernel time on average.",
+        "zh": "八核 RISC-V 仿真中，EDMA 用 47.3 kB 代码支持多种输入分辨率。运行时安排计算的耗时平均为后续内核执行时间的 4.3%。"
+      },
+      "problem": {
+        "en": "On a small device, each convolution must fit into a limited local memory. A schedule compiled for one image size can be inefficient for another, yet storing many versions consumes scarce code space. How much speed does the device give up if it selects a schedule at runtime?",
+        "zh": "小型设备执行卷积时，每块数据都要装进有限的片上内存。为一个分辨率预编译的执行方案可能不适合另一个分辨率，保存多套版本又会占用代码空间。把调度决策留到运行时，需要付出多少速度代价？"
+      },
+      "method": {
+        "en": "A 116-byte cost model guides a greedy search for a tile shape. EDMA then orders the tiles to reuse data during transfers between 8 MB of L2 and 256 kB of local memory. The authors used GVSoC to simulate eight INT8-capable RISC-V cores running two MobileNetV2 widths and ResNet18, each at four resolutions.",
+        "zh": "EDMA 先用一个占 116 字节的代价模型指导贪心搜索，确定数据块形状。随后调整计算顺序，在 8 MB 二级存储与 256 kB 本地内存之间搬运时复用数据。作者通过 GVSoC 模拟八个支持 INT8 的 RISC-V 核心，用两种宽度的 MobileNetV2 和 ResNet18 各测试四种分辨率。"
+      },
+      "outcome": {
+        "en": "Against a MATCH binary compiled separately for each resolution, EDMA took 10.9% longer by geometric mean. For the dynamic comparison, DyGen used 21.6% more cycles on average than EDMA. EDMA and DyGen each used 47.3 kB of code, while MikPoly’s library of precompiled kernels occupied 360.7 kB.",
+        "zh": "与按分辨率分别编译的 MATCH 相比，EDMA 的耗时按几何平均高出 10.9%。在动态调度对照中，DyGen 所需周期数平均比 EDMA 多 21.6%。EDMA 和 DyGen 各用 47.3 kB 代码，MikPoly 的预编译内核库占 360.7 kB。"
+      },
+      "caveat": {
+        "en": "These are simulator results. The authors reimplemented both dynamic baselines and estimated MikPoly’s schedule latency from profiled kernels. A hardware comparison should vary input shapes during a run and measure transfer stalls, mapping time and energy separately.",
+        "zh": "这些结果来自仿真。两种动态对照都由作者重新实现，MikPoly 的调度延迟由内核计时估算。还需在真机运行中切换输入尺寸，分别统计传输等待、映射耗时与能耗。"
+      },
+      "evidence": [
+        {
+          "kind": "simulation",
+          "metric": {
+            "en": "Mapping time / kernel time",
+            "zh": "映射耗时占后续内核耗时的比例"
+          },
+          "result": {
+            "en": "2.29–7.39% · mean 4.3%",
+            "zh": "2.29% 至 7.39%，平均 4.3%"
+          },
+          "conditions": {
+            "en": "GVSoC simulation, eight RISC-V cores. Runtime scheduling took 0.93–20.40 million cycles. The denominator excludes scheduling.",
+            "zh": "GVSoC 八核 RISC-V 仿真。运行时调度消耗 93 万至 2,040 万周期，分母仅计后续内核执行时间。"
+          },
+          "source": 1
+        },
+        {
+          "kind": "simulation",
+          "metric": {
+            "en": "Latency vs static MATCH",
+            "zh": "相对静态 MATCH 的耗时"
+          },
+          "result": {
+            "en": "+10.9%",
+            "zh": "增加 10.9%"
+          },
+          "conditions": {
+            "en": "Geometric mean over MobileNetV2 widths 0.5 and 1.0 and ResNet18 at four resolutions each. MATCH uses a separate binary for each resolution.",
+            "zh": "MobileNetV2 的 0.5、1.0 两种宽度及 ResNet18 各四个分辨率，取几何平均。MATCH 每种分辨率各编译一次。"
+          },
+          "source": 1
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "preview_url": "https://arxiv.org/html/2612.23110v1/imgs/normalized_cycles_comparison.png",
+          "source": 2,
+          "credit": {
+            "en": "Nadalini and Rusci · EDMA v1, Fig. 5",
+            "zh": "Nadalini 与 Rusci · EDMA v1 图 5"
+          },
+          "title": {
+            "en": "Figure 5 · Runtime cycles and storage",
+            "zh": "图 5 · 计算周期和存储开销"
+          },
+          "caption": {
+            "en": "Compare the green bars with the dashed MATCH line at one on the left. The right panel counts code bytes. The striped bars there include four static versions per model.",
+            "zh": "左图把绿色柱与数值为 1 的 MATCH 虚线对照。右图按字节统计代码空间，斜线柱包含每个模型的四个静态版本。"
+          },
+          "alt": {
+            "en": "Simulated cycles normalized to MATCH, plus code footprint by deployment strategy.",
+            "zh": "以 MATCH 为基线的仿真周期和各部署策略的代码占用。"
+          }
+        }
+      ],
+      "rating": {
+        "evidence": 3,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Per-resolution controls quantify the flexibility cost. Simulated timing and reconstructed baselines limit hardware conclusions.",
+          "zh": "逐分辨率对照量化了灵活性的代价，仿真计时与重建的对照方案限制了真机推断。"
+        }
+      }
+    }
+  ]
+}

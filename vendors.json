@@ -215,6 +215,12 @@
       }
     ]
   },
+  "ku-leuven-edma": {
+    "name": {
+      "en": "KU Leuven",
+      "zh": "鲁汶大学（KU Leuven）"
+    }
+  },
   "pku-hkust": {
     "name": {
       "en": "Peking University and HKUST",
