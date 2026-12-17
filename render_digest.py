@@ -11,9 +11,10 @@ from pathlib import Path
 from urllib.parse import urlsplit
 from xml.etree import ElementTree
 
+from scripts.daily_review import WEIGHTS as RATING_WEIGHTS, canonical, validate_review, validate_history_rows
+
 ROOT = Path(__file__).resolve().parent
 OUTPUT = ROOT / "index.html"
-RATING_WEIGHTS = {"evidence": 10, "contribution": 6, "relevance": 4}
 
 
 def bilingual(value):
@@ -254,11 +255,6 @@ def validate_collection(collection, topics, vendors, window=None):
                 raise ValueError(f"Briefing references an absent item: {reference['id']}")
 
 
-def canonical_work_id(value):
-    key = value.strip().casefold()
-    return re.sub(r"^(arxiv:\d{4}\.\d{4,5})v\d+$", r"\1", key)
-
-
 def validate_discovery(record, day, topics, edition):
     if record["date"] != day.isoformat() or record["mode"] not in {"recorded", "reconstructed"}:
         raise ValueError("Invalid discovery date or recording mode")
@@ -303,7 +299,7 @@ def validate_discovery(record, day, topics, edition):
         if candidate["decision"] not in decisions:
             raise ValueError(f"Unknown selection decision for {key}")
         if candidate["decision"] == "selected":
-            work_id = canonical_work_id(candidate["work_id"])
+            work_id = canonical(candidate["work_id"])
             if not work_id or work_id in selected_works:
                 raise ValueError(f"Empty or duplicate selected work ID: {key}")
             selected_works.add(work_id)
@@ -417,6 +413,7 @@ def main(expected_latest=None):
         try:
             record = json.loads(path.read_text(encoding="utf-8"))
             validate_discovery(record, date.fromisoformat(path.stem), topics, editions_by_date.get(path.stem))
+            validate_review(record, editions_by_date.get(path.stem), path.stem == editions[0]["date"])
         except (ValueError, KeyError, TypeError) as error:
             raise SystemExit(f"discovery/{path.name}: {error}") from error
         recorded_dates.add(path.stem)
@@ -426,26 +423,25 @@ def main(expected_latest=None):
             if candidate["decision"] != "selected":
                 candidates.append({"issue": record["date"], **candidate})
                 continue
-            work_id = canonical_work_id(candidate["work_id"])
-            key = (work_id, candidate["id"])
-            if key in published_ids:
-                raise SystemExit(f"{work_id} already appeared in {published_ids[key]}. "
-                                 "Use a versioned item ID for a substantive update.")
-            published_ids[key] = record["date"]
-            cards[candidate["id"]]["work_id"] = work_id
-    # Keep the audit trail in discovery/, but link a resolved lead to its article.
-    def still_searchable(candidate):
-        key = (canonical_work_id(candidate["work_id"]), candidate["id"])
-        published = published_ids.get(key)
-        if published is None:
-            return True
-        if candidate["decision"] == "pending_verification":
-            return candidate["issue"] > published
-        return candidate["decision"] != "already_covered"
-
-    candidates = [candidate for candidate in candidates if still_searchable(candidate)]
+            work_id = canonical(candidate["work_id"])
+            published_ids[work_id] = record["date"]
+            card = cards[candidate["id"]]
+            if "work_id" in card and canonical(card["work_id"]) != work_id:
+                raise SystemExit(f"Work ID differs from discovery for {card['id']}")
+            if candidate.get("version") != card.get("version"):
+                raise SystemExit(f"Version differs from discovery for {card['id']}")
+            card["work_id"] = work_id
+    try:
+        validate_history_rows(editions)
+    except (KeyError, ValueError, TypeError) as exc:
+        raise SystemExit(str(exc)) from exc
+    # Preserve the ledger, but send resolved leads to the published card.
+    candidates = [c for c in candidates if c["decision"] not in {"pending_verification", "already_covered"}
+                  or canonical(c["work_id"]) not in published_ids
+                  or (c["decision"] == "pending_verification"
+                      and c["issue"] > published_ids[canonical(c["work_id"])])]
     for edition in editions:
-        if "briefing" in edition and edition["date"] not in recorded_dates:
+        if edition["date"] not in recorded_dates:
             raise SystemExit(f"Missing discovery record for edition {edition['date']}")
     for edition in editions:
         edition["items"].sort(key=lambda item: (

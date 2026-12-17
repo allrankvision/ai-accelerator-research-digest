@@ -3,8 +3,8 @@
   "window_start": "2026-12-11",
   "cutoff": "2026-12-13T09:04:46+08:00",
   "intro": {
-    "en": "Two previously unfeatured December tests compare serving paths. One prices total throughput on a multi-turn trace. The other times the first token and subsequent generation on one mini PC.",
-    "zh": "本期回查补录两项 12 月实测。数据中心条目拆开每卡总吞吐与每美元成本，客户端条目对照同一台迷你主机上的首 token 等待和后续生成速度。"
+    "en": "BraidKV measures waiting across memory tiers. KVCC changes how an engine handles the cache. Read both alongside the server and mini-PC comparisons.",
+    "zh": "BraidKV 测量分层存储中的等待，KVCC 改变引擎管理缓存的方式。另两项实测分别比较服务器与迷你主机。"
   },
   "briefing": [
     {
@@ -32,9 +32,409 @@
           }
         }
       ]
+    },
+    {
+      "title": {
+        "en": "When does cache placement matter?",
+        "zh": "缓存放在哪里才有用？"
+      },
+      "summary": {
+        "en": "BraidKV schedules blocks by when layers need them. KVCC compares cache policies against the original full-cache mode in each engine.",
+        "zh": "BraidKV 按层需要数据的时间调度缓存块。KVCC 则在各个引擎内使用原有完整缓存模式作为对照。"
+      },
+      "links": [
+        {
+          "id": "braidkv-bandwidth-placement",
+          "label": {
+            "en": "H20 cache placement",
+            "zh": "H20 缓存分配"
+          }
+        },
+        {
+          "id": "kvcc-kv-cache-compiler",
+          "label": {
+            "en": "H200 engine extensions",
+            "zh": "H200 推理引擎扩展"
+          }
+        }
+      ]
     }
   ],
   "items": [
+    {
+      "id": "kvcc-kv-cache-compiler",
+      "title": {
+        "en": "KVCC: Compiling KV Cache Optimizations into Production Inference Engines",
+        "zh": "KVCC: Compiling KV Cache Optimizations into Production Inference Engines"
+      },
+      "published": "2026-12-10",
+      "type": "paper",
+      "byline": "Yuyang Huang et al.",
+      "topics": [
+        "llm-serving",
+        "kv-cache",
+        "nvidia-gpu",
+        "benchmark"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2612.16243v1",
+          "label": {
+            "en": "arXiv v1",
+            "zh": "arXiv v1"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.16243v1",
+          "label": {
+            "en": "Paper and affiliations",
+            "zh": "论文及作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.16243v1#S5.SS1",
+          "label": {
+            "en": "§5.1 models and hardware",
+            "zh": "第 5.1 节 / 模型与硬件"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.16243v1#S5.F6",
+          "label": {
+            "en": "Figure 6 / throughput and latency",
+            "zh": "图 6 / 吞吐与时延"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.16243v1#S3.F2",
+          "label": {
+            "en": "Figure 2 / compiler and runtime",
+            "zh": "图 2 / 编译器和运行时"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.16243v1#S5.SS3",
+          "label": {
+            "en": "§5.3 serving results",
+            "zh": "第 5.3 节 / 服务结果"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "image",
+          "source": 3,
+          "asset": "kvcc-serving-results.svg",
+          "license": "https://creativecommons.org/licenses/by/4.0/",
+          "original_url": "https://arxiv.org/html/2612.16243v1/fig-e2e-real-datasets.svg",
+          "title": {
+            "en": "Figure 6 · Serving gains against full KV cache",
+            "zh": "图 6 · 与完整 KV 缓存对照的服务结果"
+          },
+          "caption": {
+            "en": "Separate LongBench long inputs from MATH-500 long outputs. The relative gains depend on the workload and engine.",
+            "zh": "分别看长输入的 LongBench 和长输出的 MATH-500，相对收益随负载和引擎而异。"
+          },
+          "alt": {
+            "en": "Author plots compare output throughput and latency for eviction and quantization on the tested inference engines.",
+            "zh": "作者原图，比较测试引擎上采用逐出和量化方法时的输出吞吐与时延。"
+          },
+          "credit": {
+            "en": "Huang et al., arXiv v1, Figure 6",
+            "zh": "Huang 等，arXiv v1 图 6"
+          }
+        },
+        {
+          "kind": "image",
+          "source": 4,
+          "asset": "kvcc-system.svg",
+          "license": "https://creativecommons.org/licenses/by/4.0/",
+          "original_url": "https://arxiv.org/html/2612.16243v1/fig-system-diagram.svg",
+          "title": {
+            "en": "Figure 2 · One optimization program, two runtime integrations",
+            "zh": "图 2 · 一个优化程序接入两种运行时"
+          },
+          "caption": {
+            "en": "Follow the DSL program through compilation to the execution stages exposed by each engine.",
+            "zh": "顺着图看 DSL 程序如何编译，再进入各引擎提供的执行阶段。"
+          },
+          "alt": {
+            "en": "Original KVCC architecture with a domain-specific language, compiler, and serving-engine adapters.",
+            "zh": "KVCC 原始架构图，包含专用语言、编译过程和推理引擎适配层。"
+          },
+          "credit": {
+            "en": "Huang et al., arXiv v1, Figure 2",
+            "zh": "Huang 等，arXiv v1 图 2"
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "measured",
+          "source": 5,
+          "metric": {
+            "en": "LongBench output throughput vs full KV",
+            "zh": "LongBench 输出吞吐相对完整 KV"
+          },
+          "result": {
+            "en": "Up to 3.28× on vLLM and 3.05× on SGLang",
+            "zh": "vLLM 最高 3.28×，SGLang 最高 3.05×"
+          },
+          "conditions": {
+            "en": "H200 141 GB; Qwen3-8B and the paper’s LongBench workload with 128 long prompts (about 2.1M tokens in total). Token eviction through KVCC compared with full KV on the same engine.",
+            "zh": "141 GB H200，Qwen3-8B 和论文的 LongBench 负载，包含 128 个长提示（合计约 210 万 token）。在同一引擎内对比 KVCC 的 token 逐出与完整 KV。"
+          }
+        },
+        {
+          "kind": "measured",
+          "source": 5,
+          "metric": {
+            "en": "MATH-500 inter-token latency at 1 request/s",
+            "zh": "MATH-500 每秒 1 请求时的 token 间时延"
+          },
+          "result": {
+            "en": "vLLM: 61.4 ms with full KV vs 32.8 ms with Expected Attention",
+            "zh": "vLLM：完整 KV 61.4 ms，Expected Attention 32.8 ms"
+          },
+          "conditions": {
+            "en": "Long-output MATH-500 on the H200 setup. The reported full-KV run preempted requests 11,490 times versus zero for this eviction method.",
+            "zh": "同一 H200 环境，MATH-500 长输出。该次对照中，完整 KV 运行记录 11,490 次抢占，此逐出方案为零。"
+          }
+        }
+      ],
+      "backfill": "discovery",
+      "affiliations": {
+        "source": 1,
+        "organizations": [
+          {
+            "en": "University of Chicago",
+            "zh": "芝加哥大学"
+          },
+          {
+            "en": "University of California, Santa Cruz",
+            "zh": "加州大学圣克鲁兹分校"
+          },
+          {
+            "en": "Tensormesh Inc.",
+            "zh": "Tensormesh Inc."
+          }
+        ]
+      },
+      "hardware": [
+        {
+          "vendor": "nvidia",
+          "platform": "NVIDIA H200 (141 GB)",
+          "role": "primary",
+          "evidence": 0
+        }
+      ],
+      "rating": {
+        "evidence": 5,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Author comparisons give separate engine and workload conditions against the corresponding full-KV baselines.",
+          "zh": "作者对照分别给出引擎和负载条件，并使用对应的完整 KV 基线。"
+        }
+      },
+      "summary": {
+        "en": "KVCC compiles cache eviction, quantization and reuse logic into extensions for existing vLLM and SGLang releases.",
+        "zh": "KVCC 将缓存逐出、量化与复用逻辑编译成扩展，接入现有 vLLM 和 SGLang。"
+      },
+      "problem": {
+        "en": "Research code for KV optimizations often modifies engine internals and must be written again for each runtime.",
+        "zh": "KV 优化的研究代码常改动引擎内部逻辑，移植到另一种运行时又需重写。"
+      },
+      "method": {
+        "en": "Express each method with a small set of KV operations, compile per execution stage, and use shared runtime adapters.",
+        "zh": "用少量 KV 操作表达算法，按执行阶段编译，并复用运行时适配层。"
+      },
+      "outcome": {
+        "en": "The paper evaluates 14 methods. In the selected long-context and long-generation benchmarks, the cache policy prevents pressure that otherwise lowers throughput or causes preemptions.",
+        "zh": "论文评估了 14 种方法。在这里选出的长输入与长输出基准中，缓存策略缓解了导致低吞吐或抢占的容量压力。"
+      },
+      "caveat": {
+        "en": "The reported speedups combine the KV algorithms and compiler integration under specific memory pressure. Treat them as workload results, not an isolated compiler speedup.",
+        "zh": "报告的倍数来自特定内存压力下的 KV 算法及其编译接入，适合按负载结果理解。"
+      },
+      "work_id": "arxiv:2612.16243",
+      "version": "v1"
+    },
+    {
+      "id": "braidkv-bandwidth-placement",
+      "title": {
+        "en": "BraidKV: Bandwidth-Demand-Aware KV Cache Placement for Agentic LLM Serving",
+        "zh": "BraidKV: Bandwidth-Demand-Aware KV Cache Placement for Agentic LLM Serving"
+      },
+      "published": "2026-12-10",
+      "type": "paper",
+      "byline": "Qijing Li et al.",
+      "topics": [
+        "llm-serving",
+        "kv-cache",
+        "nvidia-gpu",
+        "benchmark"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2612.16196v1",
+          "label": {
+            "en": "arXiv v1",
+            "zh": "arXiv v1"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.16196v1",
+          "label": {
+            "en": "Paper and affiliations",
+            "zh": "论文及作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.16196v1#S5.SS1",
+          "label": {
+            "en": "§5.1 test setup",
+            "zh": "第 5.1 节 / 测试设置"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.16196v1#S5.F12",
+          "label": {
+            "en": "Figure 12 / first-token latency",
+            "zh": "图 12 / 首 token 时延"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.16196v1#S5.SS2",
+          "label": {
+            "en": "§5.2 latency and exposed KV load",
+            "zh": "第 5.2 节 / 时延与未隐藏 KV 读取"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 3,
+          "preview_url": "https://arxiv.org/html/2612.16196v1/ttft-mean-p90-vs-rpm.svg",
+          "title": {
+            "en": "Figure 12 · First-token latency across request rates",
+            "zh": "图 12 · 首 token 时延随请求速率变化"
+          },
+          "caption": {
+            "en": "Read the mean and p90 panels separately. The gain is larger in the full-attention Qwen3-30B cases than in the hybrid-model cases.",
+            "zh": "分别看平均值与 p90。全注意力 Qwen3-30B 的改善通常比采用混合注意力的模型更大。"
+          },
+          "alt": {
+            "en": "Author plots comparing mean and p90 first-token latency for BraidKV and cache-placement baselines.",
+            "zh": "作者原图，比较 BraidKV 与各缓存分配基线的平均及 p90 首 token 时延。"
+          },
+          "credit": {
+            "en": "Li et al., arXiv v1, Figure 12",
+            "zh": "Li 等，arXiv v1 图 12"
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "measured",
+          "source": 4,
+          "metric": {
+            "en": "Mean time to first token",
+            "zh": "平均首 token 时延"
+          },
+          "result": {
+            "en": "1.1–5.9× lower vs vLLM + Mooncake LRU and 1.1–2.0× lower vs the Belady oracle across tested settings",
+            "zh": "各测试设置中，平均首 token 时延加速为 vLLM＋Mooncake LRU 的 1.1–5.9×，相对 Belady 理想基线为 1.1–2.0×"
+          },
+          "conditions": {
+            "en": "One server with eight 96 GB H20 GPUs, 1.2 TiB host RAM and two 6.4 TB NVMe SSDs. Replayed SWE and TraceLab on Qwen3-30B-A3B, Qwen3.6-35B-A3B and Qwen3.8-Flash-Next. Shared storage optimizations applied to every baseline.",
+            "zh": "单台服务器，8 张 96 GB H20、1.2 TiB 主存和两块 6.4 TB NVMe SSD。使用 Qwen3-30B-A3B、Qwen3.6-35B-A3B 与 Qwen3.8-Flash-Next 回放 SWE 和 TraceLab，所有基线使用相同的底层存储优化。"
+          }
+        },
+        {
+          "kind": "measured",
+          "source": 4,
+          "metric": {
+            "en": "Prefill share spent waiting for uncovered KV loads",
+            "zh": "预填充中等待未被计算掩盖的 KV 读取占比"
+          },
+          "result": {
+            "en": "26.9% for vLLM LRU → 3.4% for BraidKV",
+            "zh": "vLLM LRU 26.9% → BraidKV 3.4%"
+          },
+          "conditions": {
+            "en": "SWE replay, 300 requests/min, Qwen3-30B on the H20 testbed. This ratio tracks prefill time spent waiting for KV loading.",
+            "zh": "H20 平台上用 Qwen3-30B 回放 SWE，每分钟 300 个请求。此比率分母为预填充时间。"
+          }
+        }
+      ],
+      "backfill": "discovery",
+      "affiliations": {
+        "source": 1,
+        "organizations": [
+          {
+            "en": "Hong Kong University of Science and Technology",
+            "zh": "香港科技大学"
+          },
+          {
+            "en": "Peking University",
+            "zh": "北京大学"
+          },
+          {
+            "en": "Tencent",
+            "zh": "腾讯"
+          },
+          {
+            "en": "Stevens Institute of Technology",
+            "zh": "史蒂文斯理工学院"
+          },
+          {
+            "en": "Meta",
+            "zh": "Meta"
+          }
+        ]
+      },
+      "hardware": [
+        {
+          "vendor": "nvidia",
+          "platform": "NVIDIA H20 (96 GB)",
+          "role": "primary",
+          "evidence": 0
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 5,
+        "relevance": 5,
+        "rationale": {
+          "en": "The H20 experiment reports time to first token across GPU, DRAM and SSD tiers. Prefix reuse in the trace affects the gain.",
+          "zh": "H20 实测覆盖 GPU、DRAM 和 SSD 分层存储的首 token 时延，收益受轨迹中的前缀复用影响。"
+        }
+      },
+      "summary": {
+        "en": "BraidKV places KV blocks according to whether a slower tier can deliver them before a layer needs them.",
+        "zh": "BraidKV 按各层何时需要数据，决定 KV 块可以留在多慢的存储层。"
+      },
+      "problem": {
+        "en": "Recency-based eviction can keep frequently reused data in HBM while a shorter prefill elsewhere stalls for slower storage.",
+        "zh": "按最近访问做逐出，可能把常用数据留在 HBM，同时让别的短预填充停下来等待慢速存储。"
+      },
+      "method": {
+        "en": "Estimate the loading deadline from anticipated compute, choose a split across HBM, DRAM and SSD, and evict by expected uncovered loading cost.",
+        "zh": "按预计计算时间推算读取期限，在 HBM、DRAM 和 SSD 间分配 KV，再按额外等待成本选择逐出。"
+      },
+      "outcome": {
+        "en": "The H20 measurements show lower time to first token across the tested workloads. The 300-request/min setting exposes how much prefill waiting was removed.",
+        "zh": "H20 测试中两类负载的首 token 时间均有改善。每分钟 300 请求的对照显示预填充等待比例如何变化。"
+      },
+      "caveat": {
+        "en": "The numbers depend on traced prefix reuse, model attention mix and this server’s tier bandwidth. They are not a comparison of accelerators.",
+        "zh": "数值与轨迹的前缀复用、模型注意力结构及单机存储层带宽相关。"
+      },
+      "work_id": "arxiv:2612.16196",
+      "version": "v1"
+    },
     {
       "id": "sciforium-mi355x-agentx",
       "type": "blog",
@@ -186,7 +586,9 @@
           "en": "Trace, throughput and cost parameters are documented. The baseline was collected separately.",
           "zh": "轨迹、吞吐和成本参数公开；对照数字来自独立运行。"
         }
-      }
+      },
+      "work_id": "amd:sciforium-deepseek-v41-flash-mi355x",
+      "version": "2026-12-09"
     },
     {
       "id": "acemagic-xdna2-local-inference",
@@ -318,12 +720,14 @@
       "rating": {
         "evidence": 3,
         "contribution": 3,
-        "relevance": 5,
+        "relevance": 4,
         "rationale": {
           "en": "The same-machine comparison names both weight packages. It covers two prompts and does not meter power on the F9A.",
           "zh": "同机对照披露两种权重包；测试仅覆盖两段提示，F9A 未实测功耗。"
         }
-      }
+      },
+      "work_id": "acemagic:f9a-f5a-local-llm-gpu-npu",
+      "version": "2026-12-01"
     }
   ]
 }

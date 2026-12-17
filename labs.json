@@ -1,0 +1,93 @@
+{
+  "stanford": [
+    "Stanford CRFM",
+    "https://crfm.stanford.edu/",
+    "Stanford University"
+  ],
+  "berkeley": [
+    "Berkeley Sky Computing Lab",
+    "https://sky.cs.berkeley.edu/",
+    "University of California, Berkeley",
+    "UC Berkeley"
+  ],
+  "mit": [
+    "MIT CSAIL",
+    "https://www.csail.mit.edu/",
+    "MIT",
+    "Massachusetts Institute of Technology"
+  ],
+  "cmu": [
+    "Carnegie Mellon School of Computer Science",
+    "https://www.cs.cmu.edu/",
+    "Carnegie Mellon University"
+  ],
+  "tsinghua": [
+    "清华大学计算机系",
+    "https://www.cs.tsinghua.edu.cn/",
+    "Tsinghua University",
+    "清华大学"
+  ],
+  "microsoft": [
+    "Microsoft Research",
+    "https://www.microsoft.com/en-us/research/",
+    "Microsoft"
+  ],
+  "deepmind": [
+    "Google DeepMind",
+    "https://deepmind.google/research/",
+    "DeepMind"
+  ],
+  "stanford-systems": [
+    "Stanford DAWN",
+    "https://dawn.cs.stanford.edu/"
+  ],
+  "mit-han": [
+    "MIT HAN Lab",
+    "https://hanlab.mit.edu/",
+    "HAN Lab"
+  ],
+  "uw": [
+    "UW Systems",
+    "https://syslab.cs.washington.edu/",
+    "University of Washington"
+  ],
+  "nvidia": [
+    "NVIDIA Research",
+    "https://research.nvidia.com/",
+    "NVIDIA"
+  ],
+  "amd": [
+    "AMD ROCm",
+    "https://rocm.blogs.amd.com/",
+    "AMD",
+    "Advanced Micro Devices"
+  ],
+  "google": [
+    "Google Research",
+    "https://research.google/blog/",
+    "Google"
+  ],
+  "meta": [
+    "Meta Engineering",
+    "https://engineering.fb.com/",
+    "Meta Platforms"
+  ],
+  "mlcommons": [
+    "MLCommons",
+    "https://mlcommons.org/benchmarks/"
+  ],
+  "vllm": [
+    "vLLM",
+    "https://blog.vllm.ai/"
+  ],
+  "sglang": [
+    "SGLang",
+    "https://lmsys.org/blog/",
+    "LMSYS"
+  ],
+  "apple": [
+    "Apple Machine Learning Research",
+    "https://machinelearning.apple.com/research",
+    "Apple"
+  ]
+}

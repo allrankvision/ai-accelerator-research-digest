@@ -3,8 +3,8 @@
   "window_start": "2026-12-13",
   "cutoff": "2026-12-15T20:22:22+08:00",
   "intro": {
-    "en": "Two new papers and one follow-up examine different waits. Coda measures how many users a GPU can serve, CoRE times the first token, and a smartphone study measures the first audio response.",
-    "zh": "本期两篇新稿、一篇回查补录。Coda 看一张 GPU 能同时服务多少用户，CoRE 看编程助手多久给出第一个 token，手机端研究则直接计时到首段音频返回。"
+    "en": "Compare time to first speech, time to first token and decoding speed. The four-million-token experiment measures a single stream after prefill.",
+    "zh": "区分首段语音、首个 token 和持续解码速度。四百万 token 实验测量的是预填充结束后的单路解码。"
   },
   "briefing": [
     {
@@ -48,6 +48,46 @@
           "label": {
             "en": "First waveform",
             "zh": "首段波形"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Which deadline does the system meet?",
+        "zh": "系统满足了哪种时限？"
+      },
+      "summary": {
+        "en": "Downshift counts missed deadlines. ReWiND times decoding, Octave KV reports cache capacity, and the FPGA experiment separates measured speed from simulated accuracy.",
+        "zh": "Downshift 统计超时，ReWiND 计量解码速度，Octave KV 报告缓存容量。FPGA 实验将板卡速度实测与准确率仿真分开。"
+      },
+      "links": [
+        {
+          "id": "downshift-kv-precision",
+          "label": {
+            "en": "RTX and H200 serving",
+            "zh": "RTX 与 H200 服务"
+          }
+        },
+        {
+          "id": "rewind-mi355x-4m",
+          "label": {
+            "en": "MI355X decode",
+            "zh": "MI355X 解码"
+          }
+        },
+        {
+          "id": "octave-kv-amd-radeon-instinct",
+          "label": {
+            "en": "Radeon and Instinct",
+            "zh": "Radeon 与 Instinct"
+          }
+        },
+        {
+          "id": "zcu102-vision-graph-codesign",
+          "label": {
+            "en": "ZCU102 vision",
+            "zh": "ZCU102 视觉推理"
           }
         }
       ]
@@ -213,7 +253,221 @@
           "en": "Matched software, concurrency sweeps and transfer ablations explain the throughput benefit. The QA cache was warm.",
           "zh": "统一软件栈、并发扫描与传输消融解释了吞吐变化，问答测试使用热缓存。"
         }
-      }
+      },
+      "work_id": "arxiv:2612.22688",
+      "version": "v1"
+    },
+    {
+      "id": "downshift-kv-precision",
+      "title": {
+        "en": "Downshift: Workload-Adaptive LLM Serving with Dynamic KV Precision",
+        "zh": "Downshift: Workload-Adaptive LLM Serving with Dynamic KV Precision"
+      },
+      "published": "2026-12-11",
+      "type": "paper",
+      "byline": "Tianle Zhou et al.",
+      "topics": [
+        "kv-cache",
+        "llm-serving",
+        "nvidia-gpu",
+        "benchmark"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2612.18060v1",
+          "label": {
+            "en": "arXiv v1 and submission date",
+            "zh": "arXiv v1 与提交日期"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.18060v1",
+          "label": {
+            "en": "Paper and author affiliations",
+            "zh": "论文及作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.18060v1#S4.SS1",
+          "label": {
+            "en": "Evaluation setup and latency goals",
+            "zh": "测试设置与时延目标"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.18060v1#A1.F13",
+          "label": {
+            "en": "Figure 13 / RTX results",
+            "zh": "图 13 / RTX 结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.18060v1#A1.T3",
+          "label": {
+            "en": "Table 3 / RTX measurements",
+            "zh": "表 3 / RTX 实测"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.18060v1#S4.F8",
+          "label": {
+            "en": "Figure 8 / H200 Qwen3-8B",
+            "zh": "图 8 / H200 Qwen3-8B"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.18060v1#A1.T5",
+          "label": {
+            "en": "Table 5 / Hopper measurements",
+            "zh": "表 5 / Hopper 实测"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 3,
+          "preview_url": "https://arxiv.org/html/2612.18060v1/HW_GRID_RTX_full_v5.svg",
+          "title": {
+            "en": "Figure 13 · Serving deadlines and output distribution across RTX runs",
+            "zh": "图 13 · RTX 实测的服务时限与输出分布变化"
+          },
+          "caption": {
+            "en": "In each panel, left means fewer deadline misses. Lower means closer to the BF16 next-token distribution. Look at each workload separately.",
+            "zh": "每幅子图中，越靠左表示超时越少，越靠下表示下一 token 分布越接近 BF16。按负载分别读图。"
+          },
+          "alt": {
+            "en": "Author scatterplots comparing deadline misses with next-token KL divergence across five models and three workloads.",
+            "zh": "作者原图，用散点比较五款模型、三类负载中的超时率和下一 token 的 KL 散度。"
+          },
+          "credit": {
+            "en": "Zhou et al., arXiv v1 Figure 13",
+            "zh": "Zhou 等，arXiv v1 图 13"
+          }
+        },
+        {
+          "kind": "hosted_image",
+          "source": 5,
+          "preview_url": "https://arxiv.org/html/2612.18060v1/H200_AGENTIC_Q8B_v4.svg",
+          "title": {
+            "en": "Figure 8 · H200 on the Qwen3-8B agent workload",
+            "zh": "图 8 · H200 上的 Qwen3-8B 智能体负载"
+          },
+          "caption": {
+            "en": "The H200 panel compares GPU-resident Downshift against FP8 and FP8 with a host cache.",
+            "zh": "H200 这张图对比仅用 GPU 缓存的 Downshift、FP8 以及带主机缓存的 FP8。"
+          },
+          "alt": {
+            "en": "Author chart showing the SLO-miss and KL measurements on H200.",
+            "zh": "作者原图，展示 H200 的时限超标比例及 KL 散度实测。"
+          },
+          "credit": {
+            "en": "Zhou et al., arXiv v1 Figure 8",
+            "zh": "Zhou 等，arXiv v1 图 8"
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "measured",
+          "source": 4,
+          "metric": {
+            "en": "Mean share of requests exceeding latency goals on RTX",
+            "zh": "RTX 上未达时延目标的请求比例均值"
+          },
+          "result": {
+            "en": "Downshift 10.4%, FP8 22.8%, BF16 93.8%, averaged across the 15 model–workload combinations.",
+            "zh": "15 组模型与负载组合的均值为 Downshift 10.4%、FP8 22.8%、BF16 93.8%。"
+          },
+          "conditions": {
+            "en": "One 96 GB RTX PRO 6000 Blackwell Max-Q, vLLM 0.26, five models and three replay workloads. The test requires TTFT ≤2 s and mean time per output token ≤100 ms. Agent runs enable Downshift’s host tier.",
+            "zh": "单张 96 GB RTX PRO 6000 Blackwell Max-Q、vLLM 0.26、五款模型和三种回放负载。达标需同时满足首 token ≤2 s、平均每输出 token ≤100 ms。智能体负载启用 Downshift 的主机缓存层。"
+          }
+        },
+        {
+          "kind": "measured",
+          "source": 6,
+          "metric": {
+            "en": "Latency misses on H200 with agentic Qwen3-8B",
+            "zh": "H200 的 Qwen3-8B 智能体负载超标率"
+          },
+          "result": {
+            "en": "Downshift 0.9%, FP8 with prefix caching 58.5%, FP8 with host offload 51.4%.",
+            "zh": "Downshift 0.9%，带前缀缓存的 FP8 为 58.5%，使用主机卸载的 FP8 为 51.4%。"
+          },
+          "conditions": {
+            "en": "One H200 with 141 GB HBM3e, Qwen3-8B with FP8 weights, FreeInference agent replay. Downshift runs GPU-resident in this case. TTFT ≤2 s and mean TPOT ≤100 ms.",
+            "zh": "单张 H200、141 GB HBM3e，Qwen3-8B FP8 权重、FreeInference 智能体回放。该设置下 Downshift 的缓存留在 GPU。首 token ≤2 s，平均每输出 token ≤100 ms。"
+          }
+        }
+      ],
+      "hardware": [
+        {
+          "vendor": "nvidia",
+          "platform": "RTX PRO 6000 Blackwell Max-Q (96 GB)",
+          "role": "primary",
+          "evidence": 0
+        },
+        {
+          "vendor": "nvidia",
+          "platform": "H200 (141 GB)",
+          "role": "primary",
+          "evidence": 1
+        }
+      ],
+      "affiliations": {
+        "source": 1,
+        "organizations": [
+          {
+            "en": "Harvard University",
+            "zh": "哈佛大学"
+          },
+          {
+            "en": "University of Chicago",
+            "zh": "芝加哥大学"
+          },
+          {
+            "en": "Snowflake AI Research",
+            "zh": "Snowflake AI Research"
+          },
+          {
+            "en": "University of California, San Diego",
+            "zh": "加州大学圣迭戈分校"
+          }
+        ]
+      },
+      "rating": {
+        "evidence": 5,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "The authors supply the testbed, matched cache baselines, deadlines and plots across multiple workloads.",
+          "zh": "作者给出测试台、同条件缓存基线、明确时限与多负载实测原图。"
+        }
+      },
+      "backfill": "discovery",
+      "summary": {
+        "en": "Downshift lowers the precision of selected live KV state as memory pressure rises.",
+        "zh": "Downshift 在显存压力上升时，降低部分活跃 KV 缓存的精度。"
+      },
+      "problem": {
+        "en": "When request arrivals or generation lengths spike, fixed-precision caching can push a server into recomputation.",
+        "zh": "请求到达或生成长度激增时，固定精度缓存可能迫使服务中断请求并重新计算。"
+      },
+      "method": {
+        "en": "Demote selected live data in place and retain higher precision where memory permits.",
+        "zh": "原地压缩选定的活动数据，显存允许时为其他数据保留更高精度。"
+      },
+      "outcome": {
+        "en": "Across the RTX replays, latency misses fell against fixed FP8. A GPU-only H200 agent run separately illustrates the effect.",
+        "zh": "RTX 回放中，相对固定 FP8 的时延超标率下降；H200 的智能体回放还给出了仅用 GPU 缓存时的一组实测。"
+      },
+      "caveat": {
+        "en": "The benefit depends on pressure, traffic and baseline cache policy. The KL metric describes output distribution drift under compression.",
+        "zh": "收益取决于显存压力、流量和基线缓存策略。KL 指标衡量压缩前后输出分布的偏移。"
+      },
+      "work_id": "arxiv:2612.18060",
+      "version": "v1"
     },
     {
       "id": "omni-snapdragon-8-elite",
@@ -391,7 +645,160 @@
           "en": "A controlled device comparison isolates vision work. The audio response sample is small.",
           "zh": "固定核心分配的真机对照能分离视觉计算的影响，音频响应样本较少。"
         }
-      }
+      },
+      "work_id": "arxiv:2612.21977",
+      "version": "v1"
+    },
+    {
+      "id": "rewind-mi355x-4m",
+      "title": {
+        "en": "ReWiND: Speculative Decoding at 4M Tokens with Existing Short-Context Drafters on a Single AMD Instinct™ MI355X Node",
+        "zh": "ReWiND: Speculative Decoding at 4M Tokens with Existing Short-Context Drafters on a Single AMD Instinct™ MI355X Node"
+      },
+      "published": "2026-12-11",
+      "type": "blog",
+      "byline": "Aref Jafari et al.",
+      "topics": [
+        "speculation",
+        "llm-serving",
+        "benchmark"
+      ],
+      "sources": [
+        {
+          "url": "https://rocm.blogs.amd.com/artificial-intelligence/rewind-spec-dec/README.html",
+          "label": {
+            "en": "December 11 extension and author byline",
+            "zh": "12 月 11 日扩展实验与作者署名"
+          }
+        },
+        {
+          "url": "https://arxiv.org/pdf/2610.20865",
+          "label": {
+            "en": "October paper and affiliation byline",
+            "zh": "10 月论文及作者机构"
+          }
+        },
+        {
+          "url": "https://rocm.blogs.amd.com/artificial-intelligence/rewind-spec-dec/README.html#decoding-at-4m-tokens-on-a-single-mi355x-node",
+          "label": {
+            "en": "Figure 2 and Table 1 / 4M-token runs",
+            "zh": "图 2 与表 1 / 400 万 token 测试"
+          }
+        },
+        {
+          "url": "https://rocm.blogs.amd.com/artificial-intelligence/rewind-spec-dec/README.html#checkpoints-and-configuration",
+          "label": {
+            "en": "Table 2 / experimental setup",
+            "zh": "表 2 / 测试配置"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 2,
+          "preview_url": "https://rocm.blogs.amd.com/_images/figure-3-4m-pg19-eos.svg",
+          "title": {
+            "en": "Figure 2 · Decode speed across context lengths up to 4M",
+            "zh": "图 2 · 上下文扩至 400 万 token 时的解码速率"
+          },
+          "caption": {
+            "en": "Treat the target-only line as 1×. At 4M, compare each rebased drafter with its own unwindowed counterpart.",
+            "zh": "以仅用目标模型解码的水平线为 1×。在 400 万 token 处，分别比较各草稿模型重新编号后和不限制窗口时的结果。"
+          },
+          "alt": {
+            "en": "AMD author line plot of decode speedup for two Kimi-K3 drafters under three position and window configurations.",
+            "zh": "AMD 作者原图，对比两个 Kimi-K3 草稿模型在三种位置和窗口设置下的解码加速。"
+          },
+          "credit": {
+            "en": "Jafari et al., ROCm Blogs Figure 2",
+            "zh": "Jafari 等，ROCm Blogs 图 2"
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "measured",
+          "source": 2,
+          "metric": {
+            "en": "PG19 decode speedup at 4M input tokens",
+            "zh": "PG19 在 400 万输入 token 的解码加速"
+          },
+          "result": {
+            "en": "Target-only decode 32.0 tok/s. ReWiND gives 2.60× with Inferact and 1.87× with RadixArk. Unwindowed drafting gives 0.40× and 0.06× respectively.",
+            "zh": "仅用目标模型为 32.0 tok/s。ReWiND 使用 Inferact 时为 2.60×，使用 RadixArk 时为 1.87×。不限制草稿窗口时分别为 0.40× 和 0.06×。"
+          },
+          "conditions": {
+            "en": "One node with 8× MI355X, TP8, patched vLLM 0.34.0, Kimi-K3, FP8 KV, greedy batch=1, speculative block 3, 4,096-token draft window, PG19 generation stops at EOS.",
+            "zh": "单节点 8 张 MI355X，TP8，打补丁的 vLLM 0.34.0，Kimi-K3、FP8 KV，批量 1 贪婪解码，草稿块 3 token、草稿窗口 4,096 token，PG19 生成遇 EOS 停止。"
+          }
+        },
+        {
+          "kind": "measured",
+          "source": 2,
+          "metric": {
+            "en": "BEAM-10M decode speedup at 4M context",
+            "zh": "BEAM-10M 在 400 万上下文的解码加速"
+          },
+          "result": {
+            "en": "Both ReWiND drafters reach 2.02× versus target-only decoding.",
+            "zh": "两款 ReWiND 草稿模型均达到仅用目标模型解码的 2.02×。"
+          },
+          "conditions": {
+            "en": "Kimi-K3 4M-context long-conversation test reported alongside PG19. The publication reports a separate workload result.",
+            "zh": "与 PG19 同节报告的 Kimi-K3 400 万上下文长对话测试，单独统计该负载。"
+          }
+        }
+      ],
+      "hardware": [
+        {
+          "vendor": "amd",
+          "platform": "Instinct MI355X (8 GPUs)",
+          "role": "primary",
+          "evidence": 0
+        }
+      ],
+      "affiliations": {
+        "source": 1,
+        "organizations": [
+          {
+            "en": "AMD",
+            "zh": "AMD"
+          }
+        ]
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Four-million-token tests isolate drafter choices. Batch-one decoding excludes prefill and concurrent requests.",
+          "zh": "四百万 token 测试比较了不同草稿模型，单路解码未计预填充与多用户并发。"
+        }
+      },
+      "backfill": "discovery",
+      "summary": {
+        "en": "The December ROCm write-up extends the October ReWiND paper with a four-million-token sweep and reproducibility details.",
+        "zh": "12 月 ROCm 技术文章在 10 月 ReWiND 论文基础上，补充了最高 400 万 token 的实测和复现配置。"
+      },
+      "problem": {
+        "en": "A drafter attending over the full sequence becomes expensive, and a short window can still hit its rotary-position limit.",
+        "zh": "让草稿模型处理完整序列的代价很高，只缩短窗口仍可能触及旋转位置上限。"
+      },
+      "method": {
+        "en": "Keep full context on the target, and limit the drafter to a recent window with rebased rotary positions.",
+        "zh": "目标模型保留完整上下文，草稿模型只看近期窗口，并在窗口内重新编号旋转位置。"
+      },
+      "outcome": {
+        "en": "At 4M tokens, the gain depends on the drafter and workload. The 2.60× result is the Inferact PG19 point.",
+        "zh": "在 400 万 token 下，加速倍数取决于草稿模型与负载，2.60× 对应 Inferact 的 PG19 测试。"
+      },
+      "caveat": {
+        "en": "The headline result measures the decode phase for a batch of one. It leaves prefill time and many-user serving unmeasured.",
+        "zh": "头条数字计量批量为 1 的解码阶段。预填充时间及多用户服务仍待测量。"
+      },
+      "work_id": "arxiv:2610.20865",
+      "version": "2026-12-11"
     },
     {
       "id": "coordinated-kv-residency",
@@ -558,7 +965,418 @@
           "en": "Four trace replays expose a regression as well as gains. Cross-server transfer costs remain open.",
           "zh": "四组轨迹回放同时展示收益与退化，跨服务器传输代价仍待验证。"
         }
-      }
+      },
+      "work_id": "arxiv:2612.16206",
+      "version": "v1"
+    },
+    {
+      "id": "octave-kv-amd-radeon-instinct",
+      "title": {
+        "en": "Octave KV: A Native 3-bit KV Cache for AMD GPUs in vLLM",
+        "zh": "Octave KV: A Native 3-bit KV Cache for AMD GPUs in vLLM"
+      },
+      "published": "2026-12-04",
+      "type": "blog",
+      "byline": "Miguel Ángel Hidalgo Mora, Doug Lehr",
+      "topics": [
+        "client",
+        "llm-serving",
+        "kv-cache",
+        "benchmark"
+      ],
+      "sources": [
+        {
+          "url": "https://rocm.blogs.amd.com/software-tools-optimization/octave-kv/README.html",
+          "label": {
+            "en": "ROCm technical report and author byline",
+            "zh": "ROCm 技术报告与作者署名"
+          }
+        },
+        {
+          "url": "https://rocm.blogs.amd.com/software-tools-optimization/octave-kv/README.html#results-on-rdna3",
+          "label": {
+            "en": "Radeon capacity and speed tables",
+            "zh": "Radeon 容量与速度结果表"
+          }
+        },
+        {
+          "url": "https://rocm.blogs.amd.com/software-tools-optimization/octave-kv/README.html#results-on-mi300x",
+          "label": {
+            "en": "MI300X results and original diagram",
+            "zh": "MI300X 结果与原始机制图"
+          }
+        },
+        {
+          "url": "https://rocm.blogs.amd.com/software-tools-optimization/octave-kv/README.html#made-for-mtp",
+          "label": {
+            "en": "Author diagram of MTP cache reads",
+            "zh": "作者 MTP 缓存读取图"
+          }
+        },
+        {
+          "url": "https://rocm.blogs.amd.com/authors/doug-lehr.html",
+          "label": {
+            "en": "Doug Lehr’s AMD author profile",
+            "zh": "Doug Lehr 的 AMD 作者简介"
+          }
+        },
+        {
+          "url": "https://es.linkedin.com/company/incloud-solutions",
+          "label": {
+            "en": "INCloud Solutions’ author and project credit",
+            "zh": "INCloud Solutions 的作者与项目说明"
+          }
+        },
+        {
+          "url": "https://github.com/vllm-project/vllm/issues/59773",
+          "label": {
+            "en": "vLLM implementation discussion",
+            "zh": "vLLM 实现讨论"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 3,
+          "preview_url": "https://rocm.blogs.amd.com/_images/06_made_for_mtp.png",
+          "title": {
+            "en": "Author diagram · One cache read feeds multiple draft verifications",
+            "zh": "作者机制图 · 一次缓存读取供多个草稿 token 验证"
+          },
+          "caption": {
+            "en": "Follow the K/V reads through the verification step. The Radeon table below separately measures one attention layer at 380K context.",
+            "zh": "沿着图看草稿验证如何共享 K/V 读取。下方 Radeon 结果表另外给出 380K 上下文的单层注意力实测。"
+          },
+          "alt": {
+            "en": "Octave KV author diagram illustrating shared K/V cache reads for multi-token verification.",
+            "zh": "Octave KV 作者图，展示多 token 验证如何共享 K/V 缓存读取。"
+          },
+          "credit": {
+            "en": "Hidalgo Mora and Lehr, ROCm Blogs",
+            "zh": "Hidalgo Mora 与 Lehr，ROCm Blogs"
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "measured",
+          "source": 1,
+          "metric": {
+            "en": "Radeon cache capacity and cold first-token time",
+            "zh": "Radeon 缓存容量与冷启动首 token 时延"
+          },
+          "result": {
+            "en": "445,825 FP16 KV tokens → 2,068,468 compact Octave tokens. At 380K context, TTFT is 371 s → 297 s.",
+            "zh": "FP16 的 KV 容量为 445,825 token，Octave compact 为 2,068,468。380K 上下文的首 token 时延从 371 s 降至 297 s。"
+          },
+          "conditions": {
+            "en": "4× 24 GB RX 7900 XTX, TP4, 8 GB of KV cache per card, Qwen3.8-27B W4A16, vLLM with graph capture. Cold prefix and MTP for the latency run. FP16 uses TRITON_ATTN.",
+            "zh": "4 张 24 GB RX 7900 XTX，TP4，每张分配 8 GB KV 缓存，Qwen3.8-27B W4A16，vLLM 启用图捕获。时延测试使用冷前缀和 MTP，FP16 基线走 TRITON_ATTN。"
+          }
+        },
+        {
+          "kind": "measured",
+          "source": 1,
+          "metric": {
+            "en": "Radeon attention-layer time at 380K",
+            "zh": "Radeon 在 380K 上下文的单层注意力用时"
+          },
+          "result": {
+            "en": "Compact Octave takes 563 µs for one decode token and 0.58 ms for four-token verification. TurboQuant K3V4 takes 2,565 µs and 6.65 ms.",
+            "zh": "Octave compact 单 token 解码为 563 µs，4 token 验证为 0.58 ms。TurboQuant K3V4 分别为 2,565 µs 和 6.65 ms。"
+          },
+          "conditions": {
+            "en": "Same RDNA3 setup, one TP4 shard and 380K context. This is an attention-layer measurement.",
+            "zh": "同一 RDNA3 测试台，TP4 的一个分片，380K 上下文。计时范围为一个注意力层。"
+          }
+        },
+        {
+          "kind": "measured",
+          "source": 2,
+          "metric": {
+            "en": "MI300X capacity and decode under load",
+            "zh": "MI300X 缓存容量与负载下的解码吞吐"
+          },
+          "result": {
+            "en": "Octave K3V3 holds 7.01M KV tokens vs 3.60M for AITER FP8. At 126K with one user, 52 vs 50 tok/s. At 8K and 16 users, 221 vs 235 tok/s.",
+            "zh": "Octave K3V3 可容纳 701 万 KV token，AITER FP8 为 360 万。126K 单用户为 52 对 50 tok/s；8K、16 用户为 221 对 235 tok/s。"
+          },
+          "conditions": {
+            "en": "One MI300X, TP1, Qwen3.8-27B W4A16, FP16 activations, MTP k=3 and maximum model length 131,072. The reference explicitly forces ROCM_AITER_FA.",
+            "zh": "单张 MI300X，TP1，Qwen3.8-27B W4A16、FP16 激活、MTP k=3，模型长度上限 131,072。基线显式使用 ROCM_AITER_FA。"
+          }
+        }
+      ],
+      "hardware": [
+        {
+          "vendor": "amd",
+          "platform": "Radeon RX 7900 XTX (4× 24 GB)",
+          "role": "primary",
+          "evidence": 0
+        },
+        {
+          "vendor": "amd",
+          "platform": "Instinct MI300X",
+          "role": "primary",
+          "evidence": 2
+        }
+      ],
+      "affiliations": {
+        "source": 5,
+        "organizations": [
+          {
+            "en": "INCloud Solutions",
+            "zh": "INCloud Solutions"
+          },
+          {
+            "en": "AMD",
+            "zh": "AMD"
+          }
+        ]
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Two GPU families expose capacity and serving tradeoffs. The kernels target the tested attention layouts.",
+          "zh": "两类 GPU 实测揭示容量与服务速度的取舍，内核针对特定注意力布局。"
+        }
+      },
+      "backfill": "discovery",
+      "summary": {
+        "en": "The same vLLM cache format is tested on desktop-class Radeon cards and a server-class Instinct GPU.",
+        "zh": "同一种 vLLM 缓存格式分别在桌面级 Radeon 和服务器级 Instinct GPU 上实测。"
+      },
+      "problem": {
+        "en": "Long prompts and parallel sessions compete for a fixed amount of accelerator memory.",
+        "zh": "长提示和并行会话会争用固定的显存预算。"
+      },
+      "method": {
+        "en": "Pack keys and values at 3–4 bits and process packed data with GPU-specific HIP attention kernels.",
+        "zh": "将键和值打包为 3–4 位，再用针对各 GPU 的 HIP 注意力内核直接处理。"
+      },
+      "outcome": {
+        "en": "The Radeon system holds 4.6× as many cached tokens with the compact format. On MI300X, the K3V3 variant roughly doubles capacity while trailing FP8 at 16 users.",
+        "zh": "Radeon 测试台用 compact 格式可容纳约 4.6 倍 KV token。MI300X 的 K3V3 容量约翻倍，16 用户下吞吐低于 FP8。"
+      },
+      "caveat": {
+        "en": "The Radeon numbers come from a four-card rig. The reported implementation targets the tested Qwen attention layout, and the speed gains depend on the baseline kernels.",
+        "zh": "Radeon 数据来自四卡平台。报告中的实现针对所测 Qwen 注意力布局，速度变化受基线内核影响。"
+      },
+      "work_id": "vllm:octave-kv",
+      "version": "2026-12-04"
+    },
+    {
+      "id": "zcu102-vision-graph-codesign",
+      "title": {
+        "en": "Monolithic Graph Optimization and Co-Design for FPGA Vision Inference",
+        "zh": "Monolithic Graph Optimization and Co-Design for FPGA Vision Inference"
+      },
+      "published": "2026-12-10",
+      "type": "paper",
+      "byline": "Uygar Ege Kocakir, H. Fatih Ugurdag",
+      "topics": [
+        "architecture",
+        "client",
+        "edge",
+        "benchmark"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2612.17629v1",
+          "label": {
+            "en": "arXiv v1 and submission date",
+            "zh": "arXiv v1 与提交日期"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.17629v1",
+          "label": {
+            "en": "Paper and author affiliations",
+            "zh": "论文及作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.17629v1#S5.SS1",
+          "label": {
+            "en": "Board, test protocol and metric boundaries",
+            "zh": "板卡、测试协议与指标口径"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.17629v1#S5.F11",
+          "label": {
+            "en": "Figure 11 / throughput ablations",
+            "zh": "图 11 / 吞吐逐项对照"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.17629v1#S5.T3",
+          "label": {
+            "en": "Table III / common-boundary throughput",
+            "zh": "表 III / 同口径吞吐"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.17629v1#S5.F10",
+          "label": {
+            "en": "Figure 10 / accuracy and throughput",
+            "zh": "图 10 / 准确率与吞吐"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.17629v1#S5.T2",
+          "label": {
+            "en": "Table II / physical and simulated results",
+            "zh": "表 II / 实测与仿真结果"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 3,
+          "preview_url": "https://arxiv.org/html/2612.17629v1/fig_throughput_v19.svg",
+          "title": {
+            "en": "Figure 11 · Where the ZCU102 throughput gain came from",
+            "zh": "图 11 · ZCU102 吞吐提升来自哪里"
+          },
+          "caption": {
+            "en": "Compare stages 2–7, which time the same pipeline boundary. The first stage is a stand-alone CPU reference.",
+            "zh": "比较同一管线计时范围的第 2–7 阶段。第 1 阶段是独立的 CPU 参考。"
+          },
+          "alt": {
+            "en": "Author bar chart showing FPGA pipeline throughput for graph, preprocessing and runtime changes.",
+            "zh": "作者柱状图，分阶段展示改计算图、预处理和运行时之后的 FPGA 管线吞吐。"
+          },
+          "credit": {
+            "en": "Kocakir and Ugurdag, arXiv v1 Figure 11",
+            "zh": "Kocakir 与 Ugurdag，arXiv v1 图 11"
+          }
+        },
+        {
+          "kind": "hosted_image",
+          "source": 5,
+          "preview_url": "https://arxiv.org/html/2612.17629v1/fig_three_model_v19.svg",
+          "title": {
+            "en": "Figure 10 · Board accuracy and simulation across three detectors",
+            "zh": "图 10 · 三种检测模型的板卡准确率与仿真"
+          },
+          "caption": {
+            "en": "The hatched INT8 accuracy bar for YOLOv5su is from simulation. Separate panels show video-pipeline throughput and DPU-only throughput.",
+            "zh": "YOLOv5su 的斜纹 INT8 准确率柱来自仿真。视频管线吞吐和仅 DPU 的吞吐分别绘制。"
+          },
+          "alt": {
+            "en": "Author three-panel result chart for YOLOv8m, YOLOv5su and SSDLite320.",
+            "zh": "作者三联图，比较 YOLOv8m、YOLOv5su 和 SSDLite320 的结果。"
+          },
+          "credit": {
+            "en": "Kocakir and Ugurdag, arXiv v1 Figure 10",
+            "zh": "Kocakir 与 Ugurdag，arXiv v1 图 10"
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "measured",
+          "source": 4,
+          "metric": {
+            "en": "YOLOv8m video-pipeline throughput on ZCU102",
+            "zh": "ZCU102 上 YOLOv8m 视频管线吞吐"
+          },
+          "result": {
+            "en": "Fragmented graph 7.45 FPS; single DPU graph 19.30 FPS; final deployed file 37.40 ± 0.01 FPS (SD, n=5).",
+            "zh": "分段图为 7.45 FPS，单 DPU 图为 19.30 FPS，最终部署版本为 37.40 ± 0.01 FPS（标准差，5 次重复）。"
+          },
+          "conditions": {
+            "en": "Physical AMD/Xilinx ZCU102, 640×640 YOLOv8m INT8, Vitis AI 3.5 / VART 3.0 and B4096 DPU. 1,000 frames per run include video decode, preprocessing and the DPU backbone–neck. Timing stops before accelerator output readback, detection decoding and NMS.",
+            "zh": "AMD／Xilinx ZCU102 实板，640×640 YOLOv8m INT8，Vitis AI 3.5／VART 3.0，B4096 DPU。每次 1,000 帧，计入视频解码、预处理及 DPU 主干与特征融合。计时在输出回读、检测解码和 NMS 前结束。"
+          }
+        },
+        {
+          "kind": "measured",
+          "source": 6,
+          "metric": {
+            "en": "YOLOv8m board accuracy, mAP@0.5",
+            "zh": "YOLOv8m 板卡准确率 mAP@0.5"
+          },
+          "result": {
+            "en": "INT8 features 68.19%; matched FP32 reference 68.91% (−0.72 percentage points).",
+            "zh": "实板 INT8 特征为 68.19%，匹配的 FP32 基线为 68.91%（低 0.72 个百分点）。"
+          },
+          "conditions": {
+            "en": "Same deployed graph as the final throughput run. Both paths use the same FP32 detection head, geometry and pycocotools evaluation on the fixed 500-image COCO val2017 subset.",
+            "zh": "与最终吞吐测试使用同一个部署图。两种方法使用相同的 FP32 检测头、输入几何和 pycocotools，在固定的 500 张 COCO val2017 图像上评估。"
+          }
+        },
+        {
+          "kind": "simulation",
+          "source": 6,
+          "metric": {
+            "en": "YOLOv5su simulated INT8 accuracy, mAP@0.5",
+            "zh": "YOLOv5su INT8 仿真准确率 mAP@0.5"
+          },
+          "result": {
+            "en": "59.42% for simulated INT8 vs 60.42% FP32 (−1.00 percentage point).",
+            "zh": "INT8 仿真为 59.42%，FP32 为 60.42%（低 1.00 个百分点）。"
+          },
+          "conditions": {
+            "en": "NNDCT quantized-model evaluation, 640×640, same 500-image COCO subset. The paper reports the physical board execution rate separately.",
+            "zh": "NNDCT 量化模型评估，输入 640×640，使用同一组 500 张 COCO 图像。论文另行报告板卡执行速率。"
+          }
+        }
+      ],
+      "hardware": [
+        {
+          "vendor": "amd",
+          "platform": "Xilinx ZCU102 / B4096 DPU",
+          "role": "primary",
+          "evidence": 0
+        }
+      ],
+      "affiliations": {
+        "source": 1,
+        "organizations": [
+          {
+            "en": "Özyeğin University",
+            "zh": "厄兹耶因大学"
+          }
+        ]
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 4,
+        "rationale": {
+          "en": "The work shares a timing boundary for its main ablation and labels physical results and simulated accuracy separately.",
+          "zh": "核心消融使用相同的计时口径，并逐项标出板卡实测与准确率仿真。"
+        }
+      },
+      "backfill": "discovery",
+      "summary": {
+        "en": "The board study measures how graph consolidation and host preprocessing affect an FPGA vision pipeline.",
+        "zh": "该板卡研究实际计量计算图合并及主机预处理对 FPGA 视觉管线的影响。"
+      },
+      "problem": {
+        "en": "Leaving unsupported operators in the graph can split an accelerator run, and the host may become the next bottleneck.",
+        "zh": "计算图中有不受支持的算子时，加速器执行会被拆段，随后还可能受主机处理限制。"
+      },
+      "method": {
+        "en": "Export a single DPU graph, fuse color conversion with input normalization and prepare inputs ahead of accelerator execution.",
+        "zh": "导出单个 DPU 图，合并颜色转换与输入归一化，并把输入准备与加速器执行重叠。"
+      },
+      "outcome": {
+        "en": "The paper reports 37.40 FPS for the stated timing boundary and a 0.72-point YOLOv8m accuracy drop relative to FP32.",
+        "zh": "论文在规定计时范围内测得 37.40 FPS，YOLOv8m 准确率较 FP32 低 0.72 个百分点。"
+      },
+      "caveat": {
+        "en": "The timed video rate covers processing through DPU completion. Individual frame response time requires a separate measurement.",
+        "zh": "视频吞吐计量到 DPU 完成为止，单帧响应时延需要另行测量。"
+      },
+      "work_id": "arxiv:2612.17629",
+      "version": "v1"
     }
   ]
 }

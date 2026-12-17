@@ -3,8 +3,8 @@
   "mode": "recorded",
   "cutoff": "2026-12-16T09:10:26+08:00",
   "note": {
-    "en": "Dec 14–16 daily overlap and Nov 26–Dec 16 rolling review. Two Dec 15 leads resolved and one additional edge study found. The reader nomination remains in the Dec 12 issue.",
-    "zh": "日检为 12 月 14–16 日，滚动回查为 11 月 26 日至 12 月 16 日。核实 15 日的两条待查线索，另补录一篇端侧研究。读者提名沿用 12 日卡片。"
+    "en": "Main. Dec 14–16 daily overlap and Nov 26–Dec 16 rolling review. Two Dec 15 leads resolved and one additional edge study found. The reader nomination remains in the Dec 12 issue. Additional scan. The previous cutoff was December 15 at 09:08:13 Beijing time. The overlap starts December 14 and the 21-day review starts November 26. Two of the selected items are recovered earlier reports.",
+    "zh": "主分支。日检为 12 月 14–16 日，滚动回查为 11 月 26 日至 12 月 16 日。核实 15 日的两条待查线索，另补录一篇端侧研究。读者提名沿用 12 日卡片。 补查。上期截止为北京时间 12 月 15 日 09:08:13。重叠窗口从 12 月 14 日起，21 天回查从 11 月 26 日起。本期有两项为回查补录。"
   },
   "coverage": [
     {
@@ -104,6 +104,69 @@
         "en": "Screened November and December titles including paginated cs.LG, plus recent, new and replacement listings and targeted revision searches. The latest new lists still showed Dec 15 at inspection. Recheck Dec 16 postings in the next overlap.",
         "zh": "跨月筛选 11 月与 12 月标题，包括 cs.LG 分页，核对近期、新稿和替换列表并定向检索修订。检查时三个分类最新列表仍是 12 月 15 日，下一轮重叠检索需补查 16 日发布。"
       }
+    },
+    {
+      "id": "datacenter-arxiv",
+      "status": "partial",
+      "window_start": "2026-11-26",
+      "urls": [
+        "https://arxiv.org/list/cs.AR/recent",
+        "https://arxiv.org/list/cs.DC/recent",
+        "https://arxiv.org/html/2612.22935v1",
+        "https://arxiv.org/html/2612.20395v1",
+        "https://arxiv.org/html/2612.21567v1",
+        "https://arxiv.org/html/2612.14413v1",
+        "https://hotchips.org/",
+        "https://www.usenix.org/conference/osdi26/technical-sessions"
+      ],
+      "note": {
+        "en": "Screened new architecture and distributed-computing listings, checked December serving and compiler papers, and consulted conference indexes. Coverage is a targeted sample.",
+        "zh": "筛查硬件架构与分布式计算的新上架论文，核对 12 月服务和编译器相关材料，并查阅会议目录。本轮为定向覆盖。"
+      }
+    },
+    {
+      "id": "client-edge",
+      "status": "partial",
+      "window_start": "2026-11-26",
+      "urls": [
+        "https://arxiv.org/html/2612.22935v1",
+        "https://github.com/elorente2/bench-mini-m6",
+        "https://github.com/mlcommons/mlperf_client/releases",
+        "https://developer.apple.com/wwdc26/guides/machine-learning/",
+        "https://www.qualcomm.com/laptops/products/snapdragon-x-elite",
+        "https://www.mediatek.com/dimensity-9500",
+        "https://blog.google/products-and-platforms/devices/pixel/google-pixel-10-ai-features-updates/",
+        "https://docs.openvino.ai/2026/openvino-workflow-generative/inference-with-genai/inference-with-genai-on-npu.html"
+      ],
+      "note": {
+        "en": "Checked the workstation paper, public client benchmark releases, the Apple M6 project and primary client vendor entries. The workstation paper supplied the selected client result.",
+        "zh": "核对工作站论文、公开客户端基准发布、Apple M6 项目及客户端厂商一手入口。本期客户端内容来自工作站推理论文。"
+      }
+    },
+    {
+      "id": "releases-and-benchmarks",
+      "status": "partial",
+      "window_start": "2026-12-14",
+      "urls": [
+        "https://github.com/vllm-project/vllm/releases",
+        "https://github.com/sgl-project/sglang/releases",
+        "https://github.com/vllm-project/vllm-ascend/releases",
+        "https://github.com/mlcommons/inference_results_v6.1",
+        "https://developer.nvidia.com/ai-hardware-benchmarks",
+        "https://rocm.blogs.amd.com/blog/2026.html",
+        "https://rocm.blogs.amd.com/software-tools-optimization/flydsl_mega_moe_ep/README.html",
+        "https://docs.cloud.google.com/tpu/docs/tpu7x",
+        "https://aws.amazon.com/ec2/instance-types/trn3/",
+        "https://openai.com/index/openai-broadcom-jalapeno-inference-chip/",
+        "https://www.intel.com/content/www/us/en/products/details/processors/ai-accelerators/gaudi.html",
+        "https://www.cerebras.ai/chip",
+        "https://www.cerebras.ai/blog/inkling-2",
+        "https://sambanova.ai/"
+      ],
+      "note": {
+        "en": "Reviewed serving releases, public benchmark entries and vendor pages. AMD published the qualifying FlyDSL tests. The checked B200/B300, Ironwood and Trainium3 sources did not provide a qualifying new item in the overlap window.",
+        "zh": "检查推理服务发布、公开基准入口与厂商页面。AMD 的 FlyDSL 测试入选。已查的 B200／B300、Ironwood 与 Trainium3 来源在重叠窗口内暂无符合条件的新条目。"
+      }
     }
   ],
   "candidates": [
@@ -124,9 +187,24 @@
       ],
       "decision": "selected",
       "reason": {
-        "en": "Confirmed the C550 test, timing bounds and matched LMCache pair in Table II.",
-        "zh": "核实 C550 配置、时限与表 II 的同路径 LMCache 对照。"
-      }
+        "en": "Same-path controls and reversed run order isolate the completion signal. Capacity tests show when the benefit disappears.",
+        "zh": "同路径对照和逆序运行分离了完成通知的作用，容量实验也说明了何时不再受益。"
+      },
+      "origins": [
+        "main"
+      ],
+      "rating": {
+        "evidence": 5,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Same-path controls and reversed run order isolate the completion signal. Capacity tests show when the benefit disappears.",
+          "zh": "同路径对照和逆序运行分离了完成通知的作用，容量实验也说明了何时不再受益。"
+        },
+        "total": 94
+      },
+      "lab_matches": [],
+      "version": "v1"
     },
     {
       "id": "bolt-kv",
@@ -146,9 +224,24 @@
       ],
       "decision": "selected",
       "reason": {
-        "en": "Verified Table 4, separating SGLang replay from vLLM’s backend.",
-        "zh": "核实表 4，区分 SGLang 回放与 vLLM 后端。"
-      }
+        "en": "Repeated tests distinguish runtime paths and report recovery cost. Generality beyond the H100 NVL remains open.",
+        "zh": "重复实验区分了两条运行时路径，也报告了恢复成本。其他硬件上的效果尚待验证。"
+      },
+      "origins": [
+        "main"
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Repeated tests distinguish runtime paths and report recovery cost. Generality beyond the H100 NVL remains open.",
+          "zh": "重复实验区分了两条运行时路径，也报告了恢复成本。其他硬件上的效果尚待验证。"
+        },
+        "total": 84
+      },
+      "lab_matches": [],
+      "version": "v1"
     },
     {
       "id": "iteration-edge",
@@ -167,9 +260,26 @@
       ],
       "decision": "selected",
       "reason": {
-        "en": "First coverage of Nov 29 submission using Dec 5 v2. Table 3 separates hidden-state and output checks.",
-        "zh": "首次收录 11 月 29 日提交的研究，使用 12 月 5 日 v2。表 3 区分隐藏状态和输出检查。"
-      }
+        "en": "Held-out tests compare two checks across toolchains. The moderate degradation band remains hard to detect.",
+        "zh": "留出测试跨工具链比较两种检查方式，中等精度退化仍难识别。"
+      },
+      "origins": [
+        "main"
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 4,
+        "rationale": {
+          "en": "Held-out tests compare two checks across toolchains. The moderate degradation band remains hard to detect.",
+          "zh": "留出测试跨工具链比较两种检查方式，中等精度退化仍难识别。"
+        },
+        "total": 80
+      },
+      "lab_matches": [
+        "cmu"
+      ],
+      "version": "v2"
     },
     {
       "id": "mflashkv-minimax-m4",
@@ -237,6 +347,7 @@
       "published": "2026-12-13",
       "primary_url": "https://arxiv.org/abs/2612.20395",
       "channels": [
+        "datacenter-arxiv",
         "kv-storage",
         "papers"
       ],
@@ -249,6 +360,195 @@
         "en": "Verify the original figure and distinguish attention-kernel gains from end-to-end throughput.",
         "zh": "待核查作者原图，分开核对注意力内核与端到端吞吐结果。"
       }
+    },
+    {
+      "id": "bigrabbit-workstation-moe",
+      "work_id": "arxiv:2612.22935",
+      "title": "BigRabbit: Concurrent Local MoE Serving with Dynamic Right-Sized Batching",
+      "published": "2026-12-14",
+      "primary_url": "https://arxiv.org/abs/2612.22935v1",
+      "topics": [
+        "client",
+        "llm-serving",
+        "kv-cache",
+        "nvidia-gpu",
+        "benchmark"
+      ],
+      "channels": [
+        "client-edge",
+        "datacenter-arxiv"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "The study reports both tuned baselines and slower cases. Gains vary with device memory and concurrent load.",
+        "zh": "论文同时给出调优基线与退化案例，收益随显存和并发负载改变。"
+      },
+      "origins": [
+        "local"
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "The study reports both tuned baselines and slower cases. Gains vary with device memory and concurrent load.",
+          "zh": "论文同时给出调优基线与退化案例，收益随显存和并发负载改变。"
+        },
+        "total": 84
+      },
+      "lab_matches": [],
+      "version": "v1"
+    },
+    {
+      "id": "flydsl-megamoe-mi355x",
+      "work_id": "rocm:flydsl-megamoe-ep",
+      "title": "FlyDSL MegaMoE EP Kernel on AMD Instinct MI355X: Fusing Communication and Compute in One FlyDSL Kernel",
+      "published": "2026-12-15",
+      "primary_url": "https://rocm.blogs.amd.com/software-tools-optimization/flydsl_mega_moe_ep/README.html",
+      "topics": [
+        "architecture",
+        "llm-serving",
+        "benchmark"
+      ],
+      "channels": [
+        "releases-and-benchmarks"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "Matched builds and replayed routes support the comparison. Layer times alone do not predict request latency.",
+        "zh": "相同构建与路由回放支持对照，单层计时无法单独预测请求时延。"
+      },
+      "origins": [
+        "local"
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Matched builds and replayed routes support the comparison. Layer times alone do not predict request latency.",
+          "zh": "相同构建与路由回放支持对照，单层计时无法单独预测请求时延。"
+        },
+        "total": 84
+      },
+      "lab_matches": [
+        "amd"
+      ],
+      "version": "2026-12-15"
+    },
+    {
+      "id": "timelyrt-layerwise-kv-streaming",
+      "work_id": "arxiv:2612.14413",
+      "title": "TimelyRT: Compiling LLM Serving Engines with Explicit Time",
+      "published": "2026-12-09",
+      "primary_url": "https://arxiv.org/abs/2612.14413v1",
+      "topics": [
+        "architecture",
+        "llm-serving",
+        "kv-cache",
+        "nvidia-gpu",
+        "benchmark"
+      ],
+      "channels": [
+        "datacenter-arxiv"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "The two-A100 ablation isolates KV handoff in one runtime configuration. Other fabrics may change the result.",
+        "zh": "双 A100 消融分离了特定运行时下 KV 交接的影响，换用其他互连后结果可能变化。"
+      },
+      "origins": [
+        "local"
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "The two-A100 ablation isolates KV handoff in one runtime configuration. Other fabrics may change the result.",
+          "zh": "双 A100 消融分离了特定运行时下 KV 交接的影响，换用其他互连后结果可能变化。"
+        },
+        "total": 84
+      },
+      "lab_matches": [],
+      "version": "v1"
+    },
+    {
+      "id": "conserve-load-adaptive-power",
+      "work_id": "arxiv:2612.21567",
+      "title": "ConServe: Decoupled Prefill-Decode Power Management as Load-Adaptive Orchestrator for High Throughput LLM Serving",
+      "published": "2026-12-14",
+      "primary_url": "https://arxiv.org/html/2612.21567v1",
+      "topics": [
+        "energy",
+        "llm-serving",
+        "benchmark"
+      ],
+      "channels": [
+        "datacenter-arxiv"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "A100 energy and deadline attainment tables are present. The manuscript uses different reference points for the headline improvements. The broader latency and cross-platform results need further review.",
+        "zh": "原文提供 A100 能耗及达标率表。标题性提升采用不同基线，时延口径及跨平台结果尚待复核。"
+      }
+    },
+    {
+      "id": "bench-mini-m6",
+      "work_id": "github:elorente2/bench-mini-m6",
+      "title": "bench-mini-m6",
+      "published": null,
+      "primary_url": "https://github.com/elorente2/bench-mini-m6",
+      "topics": [
+        "client",
+        "llm-serving",
+        "benchmark"
+      ],
+      "channels": [
+        "client-edge"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "The maintainer’s benchmark repository is available. An in-window dated result that can be tied to an original performance figure remains to be confirmed.",
+        "zh": "已查到维护者的实测仓库，仍待将一组窗口内有日期的结果与作者性能原图对应。"
+      }
+    },
+    {
+      "id": "cerebras-inkling2-small",
+      "work_id": "cerebras:inkling2-small",
+      "title": "Inkling 2 Small on Cerebras",
+      "published": null,
+      "primary_url": "https://www.cerebras.ai/blog/inkling-2",
+      "topics": [
+        "llm-serving",
+        "benchmark"
+      ],
+      "channels": [
+        "releases-and-benchmarks"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "The vendor highlights the launch and a token-rate claim. Exact concurrency, sequence lengths and repeat conditions require verification.",
+        "zh": "厂商公布上线与 token 速率，仍待核对并发、序列长度及重复测试条件。"
+      }
     }
-  ]
+  ],
+  "review": {
+    "shortlists": {
+      "main": [
+        "interlace",
+        "bolt-kv",
+        "iteration-edge"
+      ],
+      "local": [
+        "bigrabbit-workstation-moe",
+        "flydsl-megamoe-mi355x",
+        "timelyrt-layerwise-kv-streaming"
+      ]
+    },
+    "reconciled_on": "2026-12-17",
+    "covered_elsewhere": [
+      "arxiv:2612.20395"
+    ]
+  }
 }

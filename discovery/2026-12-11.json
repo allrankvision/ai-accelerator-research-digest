@@ -94,7 +94,8 @@
       "reason": {
         "en": "Detailed workload and configuration controls support a direct comparison within the tested host-cache setup.",
         "zh": "作者交代了负载和配置，可以在所测主机缓存设置内直接对照。"
-      }
+      },
+      "version": "v1"
     },
     {
       "id": "deltaflow",
@@ -115,7 +116,8 @@
       "reason": {
         "en": "Open RTL and scope-specific baselines make this useful for architecture study. DeltaFlow’s figures come from RTL simulation and synthesis.",
         "zh": "开源 RTL 与具体基线支持架构研究。DeltaFlow 本身的数字来自 RTL 仿真和综合。"
-      }
+      },
+      "version": "v1"
     },
     {
       "id": "emlut",
@@ -135,7 +137,8 @@
       "reason": {
         "en": "The same-prototype latency comparison is clear, and the ASIC energy estimate has a stated measurement boundary.",
         "zh": "同一原型的时延对照清楚，ASIC 能耗估算也明确给出了统计边界。"
-      }
+      },
+      "version": "v1"
     },
     {
       "id": "xdna2-smolvla",
@@ -156,7 +159,8 @@
       "reason": {
         "en": "Matched deployment timing and numerical checks make the slower NPU result informative.",
         "zh": "同机时延对照与数值检查让 NPU 较慢这一结果有参考价值。"
-      }
+      },
+      "version": "v2"
     },
     {
       "id": "trnrt-trainium2",
@@ -176,7 +180,8 @@
       "reason": {
         "en": "The original report provides a serving recipe and load/latency data. Each AgentX point is a single self-run.",
         "zh": "原文提供服务配置及负载与时延数据。AgentX 每档只有一次作者自测。"
-      }
+      },
+      "version": "2026-12-03"
     },
     {
       "id": "inkling-rtx6000",
@@ -196,7 +201,8 @@
       "reason": {
         "en": "Fixed prompts, control runs and raw logs expose which engine changes account for the gain.",
         "zh": "固定提示、对照运行和原始日志有助于判断收益来自哪些引擎配置变化。"
-      }
+      },
+      "version": "2026-11-25"
     },
     {
       "id": "a100-speculation-load",
@@ -217,7 +223,8 @@
       "reason": {
         "en": "The load sweep makes the change in ranking observable within a single setup.",
         "zh": "并发扫描让同一套测试条件中的排序反转清晰可见。"
-      }
+      },
+      "version": "2026-12-03"
     },
     {
       "id": "two-dgx-stations",
@@ -296,7 +303,8 @@
       "reason": {
         "en": "Two physical phones, matched quantized baselines and token-sequence parity support the decode comparison.",
         "zh": "两款真机、匹配的量化基线和逐 token 输出一致性支持解码对照。"
-      }
+      },
+      "version": "v1"
     },
     {
       "id": "minimesh-apple-m4",
@@ -318,7 +326,8 @@
       "reason": {
         "en": "Matched warmed trials, hardware topology and a clear energy boundary make the local-cluster comparison traceable.",
         "zh": "预热后重复实验、硬件拓扑及功耗边界明确，本地集群对照可溯源。"
-      }
+      },
+      "version": "v2"
     },
     {
       "id": "dgx-spark-qwen4-recipe",
@@ -340,7 +349,8 @@
       "reason": {
         "en": "A public recipe, original chart, repeated runs and raw records support a bounded single-device comparison.",
         "zh": "公开方案、原图、重复测试和原始记录支持在同一设备范围内对照。"
-      }
+      },
+      "version": "2026-12-07"
     },
     {
       "id": "modelfit-apple-snapshot",

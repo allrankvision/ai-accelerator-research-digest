@@ -3,8 +3,8 @@
   "mode": "recorded",
   "cutoff": "2026-12-15T20:22:22+08:00",
   "note": {
-    "en": "Dec 13–15 daily overlap and Nov 25–Dec 15 rolling review. Two new submissions and one Dec 10 backfill. The existing reader nomination remains in the Dec 12 issue.",
-    "zh": "12 月 13–15 日日检，11 月 25 日至 12 月 15 日滚动回查。两篇新稿，补录一篇 10 日论文。读者提名沿用 12 日原卡片。"
+    "en": "Main. Dec 13–15 daily overlap and Nov 25–Dec 15 rolling review. Two new submissions and one Dec 10 backfill. The existing reader nomination remains in the Dec 12 issue. Additional scan. The previous issue’s cutoff was December 14 at 09:07:34 Beijing time. The overlap starts December 13, the 21-day lookback starts November 25, and four lookback discoveries qualified.",
+    "zh": "主分支。12 月 13–15 日日检，11 月 25 日至 12 月 15 日滚动回查。两篇新稿，补录一篇 10 日论文。读者提名沿用 12 日原卡片。 补查。上期覆盖截止为北京时间 12 月 14 日 09:07:34。重叠窗口从 12 月 13 日起，21 天回查从 11 月 25 日起，四项回查材料入选。"
   },
   "coverage": [
     {
@@ -99,6 +99,72 @@
         "en": "Checked both months and recent listings through Dec 15, with targeted revision searches. Monthly cs.LG scans were limited to the first 2,000 entries each. Dates retain original UTC labels. ScaleShift at 17:23 UTC Dec 12 falls inside the Beijing overlap.",
         "zh": "跨月筛查分类列表和截至 15 日的近期列表，定向查修订。cs.LG 月表各查前 2,000 条。保留原始 UTC 日期，ScaleShift 于 12 日 17:23 UTC 提交，落在北京时间重叠窗口内。"
       }
+    },
+    {
+      "id": "datacenter-arxiv",
+      "status": "partial",
+      "window_start": "2026-11-25",
+      "urls": [
+        "https://arxiv.org/list/cs.AR/recent",
+        "https://arxiv.org/list/cs.DC/recent",
+        "https://arxiv.org/html/2612.18060v1",
+        "https://arxiv.org/html/2612.17629v1",
+        "https://arxiv.org/html/2612.18018v1",
+        "https://arxiv.org/abs/2612.17516",
+        "https://arxiv.org/abs/2612.18616",
+        "https://arxiv.org/html/2612.14202v1",
+        "https://hotchips.org/"
+      ],
+      "note": {
+        "en": "Reviewed relevant hardware architecture and distributed computing listings announced on December 14, and earlier serving and architecture work in the lookback. Hot Chips served as a conference index.",
+        "zh": "筛查 arXiv 于 12 月 14 日公布的硬件架构与分布式计算条目，并回查较早的服务与架构研究。Hot Chips 用于检查会议目录。"
+      }
+    },
+    {
+      "id": "client-edge",
+      "status": "partial",
+      "window_start": "2026-11-25",
+      "urls": [
+        "https://rocm.blogs.amd.com/software-tools-optimization/octave-kv/README.html",
+        "https://arxiv.org/html/2612.17629v1",
+        "https://arxiv.org/html/2612.16026v1",
+        "https://github.com/mlcommons/mlperf_client/releases",
+        "https://developer.apple.com/wwdc26/guides/machine-learning/",
+        "https://www.qualcomm.com/laptops/products/snapdragon-x-elite",
+        "https://www.mediatek.com/dimensity-9500",
+        "https://blog.google/products-and-platforms/devices/pixel/google-pixel-10-ai-features-updates/",
+        "https://docs.openvino.ai/2026/openvino-workflow-generative/inference-with-genai/inference-with-genai-on-npu.html",
+        "https://rocm.blogs.amd.com/artificial-intelligence/vla-il-pi05/README.html"
+      ],
+      "note": {
+        "en": "Reviewed desktop Radeon, FPGA edge inference, the new Radeon robot report, the public client benchmark releases, and Apple, Intel, Qualcomm, MediaTek and Pixel entry points. The Radeon and FPGA measurements qualified.",
+        "zh": "核对桌面 Radeon、FPGA 边缘推理、Radeon 机器人报告、公开客户端基准发布，以及 Apple、Intel、高通、联发科、Pixel 入口。桌面四卡与 FPGA 实测入选。"
+      }
+    },
+    {
+      "id": "releases-and-benchmarks",
+      "status": "partial",
+      "window_start": "2026-11-25",
+      "urls": [
+        "https://github.com/vllm-project/vllm/releases",
+        "https://github.com/sgl-project/sglang/releases",
+        "https://github.com/vllm-project/vllm-ascend/releases",
+        "https://github.com/mlcommons/inference_results_v6.1",
+        "https://developer.nvidia.com/ai-hardware-benchmarks",
+        "https://rocm.blogs.amd.com/blog/2026.html",
+        "https://rocm.blogs.amd.com/artificial-intelligence/rewind-spec-dec/README.html",
+        "https://rocm.blogs.amd.com/software-tools-optimization/octave-kv/README.html",
+        "https://docs.cloud.google.com/tpu/docs/tpu7x",
+        "https://aws.amazon.com/ec2/instance-types/trn3/",
+        "https://openai.com/index/openai-broadcom-jalapeno-inference-chip/",
+        "https://www.intel.com/content/www/us/en/products/details/processors/ai-accelerators/gaudi.html",
+        "https://www.cerebras.ai/chip",
+        "https://sambanova.ai/"
+      ],
+      "note": {
+        "en": "Screened inference framework releases, public benchmark submissions and primary vendor pages. The AMD reports supplied two qualifying lookback entries. The NVIDIA B200/B300, Ironwood, Trainium3 and other watched vendor pages reviewed yielded no qualifying fresh item.",
+        "zh": "筛查推理框架发布、公开基准提交与厂商一手页面。AMD 两项回查材料入选。此次查看的 NVIDIA B200／B300、Ironwood、Trainium3 等厂商页面暂无符合条件的新条目。"
+      }
     }
   ],
   "candidates": [
@@ -121,9 +187,24 @@
       ],
       "decision": "selected",
       "reason": {
-        "en": "Matched H100 NVL concurrency curves and transfer ablation.",
-        "zh": "核实 H100 NVL 并发曲线和传输消融。"
-      }
+        "en": "Matched software, concurrency sweeps and transfer ablations explain the throughput benefit. The QA cache was warm.",
+        "zh": "统一软件栈、并发扫描与传输消融解释了吞吐变化，问答测试使用热缓存。"
+      },
+      "origins": [
+        "main"
+      ],
+      "rating": {
+        "evidence": 5,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Matched software, concurrency sweeps and transfer ablations explain the throughput benefit. The QA cache was warm.",
+          "zh": "统一软件栈、并发扫描与传输消融解释了吞吐变化，问答测试使用热缓存。"
+        },
+        "total": 94
+      },
+      "lab_matches": [],
+      "version": "v1"
     },
     {
       "id": "omni-snapdragon-8-elite",
@@ -142,9 +223,25 @@
       ],
       "decision": "selected",
       "reason": {
-        "en": "Device timings and raw first-waveform observations are reported.",
-        "zh": "公开真机解码计时与首段波形三次观测值。"
-      }
+        "en": "A controlled device comparison isolates vision work. The audio response sample is small.",
+        "zh": "固定核心分配的真机对照能分离视觉计算的影响，音频响应样本较少。"
+      },
+      "origins": [
+        "main",
+        "local"
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "A controlled device comparison isolates vision work. The audio response sample is small.",
+          "zh": "固定核心分配的真机对照能分离视觉计算的影响，音频响应样本较少。"
+        },
+        "total": 84
+      },
+      "lab_matches": [],
+      "version": "v1"
     },
     {
       "id": "coordinated-kv-residency",
@@ -163,9 +260,24 @@
       ],
       "decision": "selected",
       "reason": {
-        "en": "Resolved the Dec 14 lead with Table 1 and Figure 3.",
-        "zh": "用表 1 和图 3 核实 14 日待查线索。"
-      }
+        "en": "Four trace replays expose a regression as well as gains. Cross-server transfer costs remain open.",
+        "zh": "四组轨迹回放同时展示收益与退化，跨服务器传输代价仍待验证。"
+      },
+      "origins": [
+        "main"
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Four trace replays expose a regression as well as gains. Cross-server transfer costs remain open.",
+          "zh": "四组轨迹回放同时展示收益与退化，跨服务器传输代价仍待验证。"
+        },
+        "total": 84
+      },
+      "lab_matches": [],
+      "version": "v1"
     },
     {
       "id": "mflashkv-minimax-m4",
@@ -265,6 +377,269 @@
         "en": "Distinct from HiPerfCC. Verify the protected-transfer baseline and original figure.",
         "zh": "与 HiPerfCC 为不同研究，待查受保护传输的基线和原图。"
       }
+    },
+    {
+      "id": "downshift-kv-precision",
+      "work_id": "arxiv:2612.18060",
+      "title": "Downshift: Workload-Adaptive LLM Serving with Dynamic KV Precision",
+      "published": "2026-12-11",
+      "primary_url": "https://arxiv.org/abs/2612.18060v1",
+      "topics": [
+        "kv-cache",
+        "llm-serving",
+        "nvidia-gpu",
+        "benchmark"
+      ],
+      "channels": [
+        "datacenter-arxiv"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "The authors supply the testbed, matched cache baselines, deadlines and plots across multiple workloads.",
+        "zh": "作者给出测试台、同条件缓存基线、明确时限与多负载实测原图。"
+      },
+      "origins": [
+        "local"
+      ],
+      "rating": {
+        "evidence": 5,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "The authors supply the testbed, matched cache baselines, deadlines and plots across multiple workloads.",
+          "zh": "作者给出测试台、同条件缓存基线、明确时限与多负载实测原图。"
+        },
+        "total": 94
+      },
+      "lab_matches": [],
+      "version": "v1"
+    },
+    {
+      "id": "rewind-mi355x-4m",
+      "work_id": "arxiv:2610.20865",
+      "title": "ReWiND: Speculative Decoding at 4M Tokens with Existing Short-Context Drafters on a Single AMD Instinct™ MI355X Node",
+      "published": "2026-12-11",
+      "primary_url": "https://rocm.blogs.amd.com/artificial-intelligence/rewind-spec-dec/README.html",
+      "topics": [
+        "speculation",
+        "llm-serving",
+        "benchmark"
+      ],
+      "channels": [
+        "releases-and-benchmarks"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "Four-million-token tests isolate drafter choices. Batch-one decoding excludes prefill and concurrent requests.",
+        "zh": "四百万 token 测试比较了不同草稿模型，单路解码未计预填充与多用户并发。"
+      },
+      "origins": [
+        "local"
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Four-million-token tests isolate drafter choices. Batch-one decoding excludes prefill and concurrent requests.",
+          "zh": "四百万 token 测试比较了不同草稿模型，单路解码未计预填充与多用户并发。"
+        },
+        "total": 84
+      },
+      "lab_matches": [
+        "amd"
+      ],
+      "version": "2026-12-11"
+    },
+    {
+      "id": "octave-kv-amd-radeon-instinct",
+      "work_id": "vllm:octave-kv",
+      "title": "Octave KV: A Native 3-bit KV Cache for AMD GPUs in vLLM",
+      "published": "2026-12-04",
+      "primary_url": "https://rocm.blogs.amd.com/software-tools-optimization/octave-kv/README.html",
+      "topics": [
+        "client",
+        "llm-serving",
+        "kv-cache",
+        "benchmark"
+      ],
+      "channels": [
+        "client-edge",
+        "releases-and-benchmarks"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "Two GPU families expose capacity and serving tradeoffs. The kernels target the tested attention layouts.",
+        "zh": "两类 GPU 实测揭示容量与服务速度的取舍，内核针对特定注意力布局。"
+      },
+      "origins": [
+        "local"
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Two GPU families expose capacity and serving tradeoffs. The kernels target the tested attention layouts.",
+          "zh": "两类 GPU 实测揭示容量与服务速度的取舍，内核针对特定注意力布局。"
+        },
+        "total": 84
+      },
+      "lab_matches": [
+        "amd"
+      ],
+      "version": "2026-12-04"
+    },
+    {
+      "id": "zcu102-vision-graph-codesign",
+      "work_id": "arxiv:2612.17629",
+      "title": "Monolithic Graph Optimization and Co-Design for FPGA Vision Inference",
+      "published": "2026-12-10",
+      "primary_url": "https://arxiv.org/abs/2612.17629v1",
+      "topics": [
+        "architecture",
+        "client",
+        "edge",
+        "benchmark"
+      ],
+      "channels": [
+        "datacenter-arxiv",
+        "client-edge"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "The work shares a timing boundary for its main ablation and labels physical results and simulated accuracy separately.",
+        "zh": "核心消融使用相同的计时口径，并逐项标出板卡实测与准确率仿真。"
+      },
+      "origins": [
+        "local"
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 4,
+        "rationale": {
+          "en": "The work shares a timing boundary for its main ablation and labels physical results and simulated accuracy separately.",
+          "zh": "核心消融使用相同的计时口径，并逐项标出板卡实测与准确率仿真。"
+        },
+        "total": 80
+      },
+      "lab_matches": [],
+      "version": "v1"
+    },
+    {
+      "id": "amd-pi05-robot-policy",
+      "work_id": "rocm:pi05-imitation-franka",
+      "title": "Teaching a Robot Arm to Stack Blocks: Imitation Learning with π₀.₅ on AMD GPUs",
+      "published": "2026-12-14",
+      "primary_url": "https://rocm.blogs.amd.com/artificial-intelligence/vla-il-pi05/README.html",
+      "topics": [
+        "client",
+        "edge"
+      ],
+      "channels": [
+        "client-edge"
+      ],
+      "decision": "insufficient_evidence",
+      "reason": {
+        "en": "Confirms a physical robot and Radeon AI PRO R9700 inference. The inspected write-up offers a task demonstration without a matched accelerator latency or throughput comparison.",
+        "zh": "确认实物机器人和 Radeon AI PRO R9700 执行推理。原文提供任务演示，未给出同条件的加速器时延或吞吐对照。"
+      }
+    },
+    {
+      "id": "pytorch-fast-inference",
+      "work_id": "arxiv:2612.18018",
+      "title": "No More Engine Support Required: Turning Any PyTorch Model into Fast LLM Inference",
+      "published": null,
+      "primary_url": "https://arxiv.org/html/2612.18018v1",
+      "topics": [
+        "llm-serving",
+        "benchmark"
+      ],
+      "channels": [
+        "datacenter-arxiv"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Identified in the December 14 announcement. The performance figure and the exact kernel and model baselines need further review.",
+        "zh": "在 12 月 14 日公布的列表中发现，性能原图、内核条件及模型基线待核对。"
+      }
+    },
+    {
+      "id": "m3d-flow-monolithic-dram",
+      "work_id": "arxiv:2612.17516",
+      "title": "Energy-Efficient Generative AI Inference Through Hybrid Stochastic Computing and Monolithic 3D Near-Memory Co-Design",
+      "published": null,
+      "primary_url": "https://arxiv.org/abs/2612.17516",
+      "topics": [
+        "architecture",
+        "energy"
+      ],
+      "channels": [
+        "datacenter-arxiv"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "The ECI 2027 abstract describes a near-memory design. The original figures and measurement boundary still need verification.",
+        "zh": "ECI 2027 会议摘要介绍近存计算设计，原图及结果的测量边界待核实。"
+      }
+    },
+    {
+      "id": "allotrope-mixed-kv",
+      "work_id": "arxiv:2612.14202",
+      "title": "Unifying Mixed-Precision KV Cache Policies for LLM Serving with Allotrope",
+      "published": "2026-12-09",
+      "primary_url": "https://arxiv.org/html/2612.14202v1",
+      "topics": [
+        "kv-cache",
+        "llm-serving",
+        "benchmark"
+      ],
+      "channels": [
+        "datacenter-arxiv"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Four H100s and an RTX PRO 6000 are confirmed. The mixed-precision serving plot and comparison conditions need a separate figure review.",
+        "zh": "已核对四张 H100 与 RTX PRO 6000 测试台，混合精度服务原图及对照条件待单独复核。"
+      }
+    },
+    {
+      "id": "error-aware-collaborative-edge",
+      "work_id": "arxiv:2612.16026",
+      "title": "Stand Alone, Improve Together: Distributed Error-Aware Collaborative Inference for Edge Large Language Models",
+      "published": "2026-12-10",
+      "primary_url": "https://arxiv.org/html/2612.16026v1",
+      "topics": [
+        "edge",
+        "llm-serving"
+      ],
+      "channels": [
+        "client-edge"
+      ],
+      "decision": "lower_priority",
+      "reason": {
+        "en": "Appendix A.6 scales memory bandwidth from A800 measurements and models the link. The communication numbers address simulated edge collaboration.",
+        "zh": "附录按 A800 实测带宽缩放并建模链路，通信数据属于端侧协作仿真。"
+      }
     }
-  ]
+  ],
+  "review": {
+    "shortlists": {
+      "main": [
+        "omni-snapdragon-8-elite",
+        "coda-h100",
+        "coordinated-kv-residency"
+      ],
+      "local": [
+        "downshift-kv-precision",
+        "rewind-mi355x-4m",
+        "octave-kv-amd-radeon-instinct",
+        "zcu102-vision-graph-codesign",
+        "omni-snapdragon-8-elite"
+      ]
+    },
+    "reconciled_on": "2026-12-17",
+    "covered_elsewhere": []
+  }
 }

@@ -3,8 +3,8 @@
   "window_start": "2026-12-12",
   "cutoff": "2026-12-14T09:04:04+08:00",
   "intro": {
-    "en": "Two December papers revisit the cost of moving KV data. One changes the layout on a phone NPU. The other models which entries to write to flash on a server.",
-    "zh": "本期回查补录两篇 12 月论文。手机端改变 KV 写入布局，让注意力少做整理。服务器端模拟哪些 KV 值得写入闪存，减少解码等待。"
+    "en": "Read the phone tests, storage prototype and multi-GPU results alongside SparseHBF. Its simulated speedup depends on the assumed storage path.",
+    "zh": "将手机实测、存储原型和多卡结果与 SparseHBF 对照。后者的仿真加速取决于假设的存储路径。"
   },
   "briefing": [
     {
@@ -32,9 +32,426 @@
           }
         }
       ]
+    },
+    {
+      "title": {
+        "en": "Is the bottleneck bandwidth or capacity?",
+        "zh": "瓶颈是带宽还是容量？"
+      },
+      "summary": {
+        "en": "Quantization can help decoding and slow prefill on the same device. Read the storage prototype results at the batch size its extra capacity allows.",
+        "zh": "同一设备上，量化可能加速解码却拖慢预填充。读存储原型的吞吐结果时，要留意额外容量允许使用的批量。"
+      },
+      "links": [
+        {
+          "id": "roofline-on-device-llama-bench",
+          "label": {
+            "en": "M1 Pro and NVIDIA client measurements",
+            "zh": "M1 Pro 与 NVIDIA 客户端实测"
+          }
+        },
+        {
+          "id": "unifiedkv-pooling",
+          "label": {
+            "en": "H20-3e memory pooling",
+            "zh": "H20-3e 显存池化"
+          }
+        },
+        {
+          "id": "asu-jumpin-jack-flash",
+          "label": {
+            "en": "Ascend and ASU prototype",
+            "zh": "昇腾与 ASU 原型"
+          }
+        }
+      ]
     }
   ],
   "items": [
+    {
+      "id": "asu-jumpin-jack-flash",
+      "title": {
+        "en": "Jumpin' Jack Flash: Enabling Long-context Decoding at Scale with ASU",
+        "zh": "Jumpin' Jack Flash: Enabling Long-context Decoding at Scale with ASU"
+      },
+      "published": "2026-12-09",
+      "type": "paper",
+      "byline": "Chenxuan Yao et al.",
+      "topics": [
+        "architecture",
+        "kv-cache",
+        "llm-serving",
+        "benchmark"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2612.14543v1",
+          "label": {
+            "en": "arXiv v1",
+            "zh": "arXiv v1"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.14543v1",
+          "label": {
+            "en": "Paper and affiliations",
+            "zh": "论文及作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.14543v1#S7.SS1",
+          "label": {
+            "en": "§7.1 NPU, storage and serving setup",
+            "zh": "第 7.1 节 / NPU、存储与推理设置"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.14543v1#S7.F12",
+          "label": {
+            "en": "Figure 12 / end-to-end throughput",
+            "zh": "图 12 / 端到端吞吐"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.14543v1#S7.F10",
+          "label": {
+            "en": "Figure 10 / read tail latency",
+            "zh": "图 10 / 读取尾时延"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 3,
+          "preview_url": "https://arxiv.org/html/2612.14543v1/exp1_tps_vs_sq.svg",
+          "title": {
+            "en": "Figure 12 · End-to-end throughput as context grows",
+            "zh": "图 12 · 上下文变长时的端到端吞吐"
+          },
+          "caption": {
+            "en": "Read each model separately. Every storage configuration uses its own highest feasible batch size at each context length.",
+            "zh": "分别看两个模型。每个上下文长度下，各存储方案使用自己能容纳的最大批量。"
+          },
+          "alt": {
+            "en": "Author line charts compare ASU, commercial SSD, host DRAM and HBM-only throughput over context length.",
+            "zh": "作者原图，对比 ASU、商用 SSD、主机 DRAM 与纯 HBM 方案随上下文长度变化的吞吐。"
+          },
+          "credit": {
+            "en": "Yao et al., arXiv v1, Figure 12",
+            "zh": "Yao 等，arXiv v1 图 12"
+          }
+        },
+        {
+          "kind": "hosted_image",
+          "source": 4,
+          "preview_url": "https://arxiv.org/html/2612.14543v1/latency_cdf.svg",
+          "title": {
+            "en": "Figure 10 · ASU random-read tail under concurrent writes",
+            "zh": "图 10 · 并行写入时 ASU 的随机读尾时延"
+          },
+          "caption": {
+            "en": "Look at the high percentiles to see isolated storage delay when background writes continue.",
+            "zh": "看高百分位，了解后台持续写入时这个存储设备单独承担的读取尾时延。"
+          },
+          "alt": {
+            "en": "Author plot of ASU read latency percentiles under a concurrent 3 GB/s write stream.",
+            "zh": "作者原图，展示同时以 3 GB/s 写入时 ASU 随机读取的时延百分位。"
+          },
+          "credit": {
+            "en": "Yao et al., arXiv v1, Figure 10",
+            "zh": "Yao 等，arXiv v1 图 10"
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "measured",
+          "source": 3,
+          "metric": {
+            "en": "End-to-end throughput at 1M tokens of context",
+            "zh": "百万 token 上下文的端到端吞吐"
+          },
+          "result": {
+            "en": "54 tok/s (GLM-5.2), 50 tok/s (DeepSeek V3.2). Respectively 1.42× / 1.61× commercial SSD and 6.00× / 6.25× HBM-only.",
+            "zh": "GLM-5.2 为 54 tok/s，DeepSeek V3.2 为 50 tok/s。分别为商用 SSD 的 1.42×／1.61×、纯 HBM 的 6.00×／6.25×。"
+          },
+          "conditions": {
+            "en": "64 TB ASU prototype plus eight Ascend 950DT NPUs (144 GB HBM each, 4 prefill and 4 decode); vLLM-Ascend 0.18, W4A8 LongBench, top-K 2,048, 20% upper-tier cache-miss assumption. Batch is maximized separately for ASU, HBM and OceanDisk 300P PCIe 5.0 SSD.",
+            "zh": "64 TB ASU 原型搭配 8 张昇腾 950DT，每张 144 GB HBM，预填充和解码各 4 张。vLLM-Ascend 0.18、W4A8 LongBench、top-K 2,048、假设上层缓存未命中率 20%。ASU、纯 HBM 和 OceanDisk 300P PCIe 5.0 SSD 各自取最大可用批量。"
+          }
+        },
+        {
+          "kind": "measured",
+          "source": 4,
+          "metric": {
+            "en": "ASU random-read latency under background writes",
+            "zh": "后台写入时 ASU 的随机读取时延"
+          },
+          "result": {
+            "en": "79 µs mean, 169 µs p99, 289 µs p99.99",
+            "zh": "平均 79 µs，p99 为 169 µs，p99.99 为 289 µs"
+          },
+          "conditions": {
+            "en": "fio mixed workload on the ASU prototype, with sustained 3 GB/s writes while issuing random reads. Figure 10 reports only the ASU curve.",
+            "zh": "在 ASU 原型上用 fio 运行混合负载，随机读取时持续以 3 GB/s 写入。图 10 给出 ASU 单条曲线。"
+          }
+        }
+      ],
+      "backfill": "discovery",
+      "affiliations": {
+        "source": 1,
+        "organizations": []
+      },
+      "hardware": [
+        {
+          "vendor": "huawei",
+          "platform": "Ascend 950DT",
+          "role": "primary",
+          "evidence": 0
+        },
+        {
+          "vendor": "asu-research",
+          "platform": "ASU (64 TB)",
+          "role": "prototype",
+          "evidence": 0
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 5,
+        "relevance": 5,
+        "rationale": {
+          "en": "A physical storage prototype supports the latency and throughput claims. Capacity changes the feasible batch size.",
+          "zh": "存储原型实测支持时延和吞吐数据，但容量变化也改变了可用批量。"
+        }
+      },
+      "summary": {
+        "en": "A dedicated storage controller and NAND prototype hold sparse-attention KV state for long-context serving.",
+        "zh": "用专用存储控制器和 NAND 原型承载长上下文推理的稀疏注意力 KV 状态。"
+      },
+      "problem": {
+        "en": "At longer contexts, HBM capacity caps concurrency and small random KV reads challenge conventional SSDs.",
+        "zh": "上下文越长，HBM 容量越限制并发，细粒度 KV 随机读也会给普通 SSD 带来压力。"
+      },
+      "method": {
+        "en": "ASU maps KV accesses to a controller designed for parallel small reads while new entries continue to be written.",
+        "zh": "ASU 将 KV 访问交给为并行小块读取设计的控制器，同时持续写入新条目。"
+      },
+      "outcome": {
+        "en": "Its advantage over HBM-only reflects larger feasible batches. The separate storage microbenchmark reports read tails under writes.",
+        "zh": "相对纯 HBM 的吞吐增益与可容纳的更大批量有关。独立存储微基准还给出了同时写入时的读取尾时延。"
+      },
+      "caveat": {
+        "en": "For DeepSeek V3.2, the paper extends the runtime context limit to 1M tokens for system measurement. Quality at that length was not evaluated.",
+        "zh": "论文把 DeepSeek V3.2 的运行时上下文限制扩展到 100 万 token 以做系统测试，该长度下的模型质量仍待验证。"
+      },
+      "work_id": "arxiv:2612.14543",
+      "version": "v1"
+    },
+    {
+      "id": "unifiedkv-pooling",
+      "title": {
+        "en": "UnifiedKV: Cross-Phase KV Pooling for Disaggregated Sparse LLM Serving",
+        "zh": "UnifiedKV: Cross-Phase KV Pooling for Disaggregated Sparse LLM Serving"
+      },
+      "published": "2026-12-09",
+      "type": "paper",
+      "byline": "Jiazhi Mi et al.",
+      "topics": [
+        "llm-serving",
+        "kv-cache",
+        "nvidia-gpu",
+        "benchmark"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2612.15197v1",
+          "label": {
+            "en": "arXiv v1",
+            "zh": "arXiv v1"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.15197v1",
+          "label": {
+            "en": "Paper and affiliations",
+            "zh": "论文及作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.15197v1#S6.SS1",
+          "label": {
+            "en": "§6.1 test setup",
+            "zh": "第 6.1 节 / 测试设置"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.15197v1#S5.F10",
+          "label": {
+            "en": "Figure 10 / peak goodput",
+            "zh": "图 10 / 峰值达标吞吐"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.15197v1#S6.F11",
+          "label": {
+            "en": "Figure 11 / SLO sensitivity",
+            "zh": "图 11 / 服务目标敏感性"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.15197v1#S6.SS3",
+          "label": {
+            "en": "§6.3 tighter SLO tests",
+            "zh": "第 6.3 节 / 更严的时延目标"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 3,
+          "preview_url": "https://arxiv.org/html/2612.15197v1/fig_paper_fig1_goodput_3models.svg",
+          "title": {
+            "en": "Figure 10 · SLO-qualified request throughput on 32 H20-3e GPUs",
+            "zh": "图 10 · 32 张 H20-3e 的达标请求吞吐"
+          },
+          "caption": {
+            "en": "For each model, compare the dashed peak markers and their concurrency. Requests must meet both latency targets to count.",
+            "zh": "每个模型都要比较虚线峰值及其对应的并发数。请求须同时满足两项时延目标才计入吞吐。"
+          },
+          "alt": {
+            "en": "Three author line charts compare SLO-qualified goodput by concurrency across four serving configurations.",
+            "zh": "作者原图，三个折线图对比四种服务方案随并发量变化的达标吞吐。"
+          },
+          "credit": {
+            "en": "Mi et al., arXiv v1, Figure 10",
+            "zh": "Mi 等，arXiv v1 图 10"
+          }
+        },
+        {
+          "kind": "hosted_image",
+          "source": 4,
+          "preview_url": "https://arxiv.org/html/2612.15197v1/fig_paper_fig3_slo_scale_glm51.svg",
+          "title": {
+            "en": "Figure 11 · How goodput changes as latency targets tighten",
+            "zh": "图 11 · 达标吞吐随时延目标变化"
+          },
+          "caption": {
+            "en": "At the tightest targets, TP4 is the strongest comparison. The ratio versus HiSparse answers a different comparison.",
+            "zh": "在最严格的时延目标下，TP4 是表现最好的对照。对 HiSparse 的倍数对应另一组比较。"
+          },
+          "alt": {
+            "en": "Author figure comparing peak goodput across latency-target scales on GLM-5.1.",
+            "zh": "作者原图，比较 GLM-5.1 在不同严格度时延目标下的峰值达标吞吐。"
+          },
+          "credit": {
+            "en": "Mi et al., arXiv v1, Figure 11",
+            "zh": "Mi 等，arXiv v1 图 11"
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "measured",
+          "source": 3,
+          "metric": {
+            "en": "Peak request goodput within both latency targets",
+            "zh": "同时符合两项时延目标的峰值请求吞吐"
+          },
+          "result": {
+            "en": "1.49–1.77× vLLM-DP8, 1.51–1.70× HiSparse and 1.62–2.22× vLLM-TP4",
+            "zh": "为 vLLM-DP8 的 1.49–1.77×、HiSparse 的 1.51–1.70×、vLLM-TP4 的 1.62–2.22×"
+          },
+          "conditions": {
+            "en": "Four nodes, 32 H20-3e GPUs with 141 GiB HBM3e each, split 16 prefill and 16 decode. AgentX long-context workloads on DeepSeek-V3.2, GLM-5.1 and Mistral-Large-4. All systems shared the 2.4 TB RDMA cache backend. ITL ≤25 ms, TTFT ≤15 s for the first two models and ≤30 s for Mistral.",
+            "zh": "4 节点共 32 张 H20-3e，每张 141 GiB HBM3e，预填充与解码各用 16 张。用 DeepSeek-V3.2、GLM-5.1 和 Mistral-Large-4 运行 AgentX 长上下文负载。各方案共用 2.4 TB RDMA 缓存后端。词元间时延 ≤25 ms，前两款首词元时延 ≤15 s，Mistral ≤30 s。"
+          }
+        },
+        {
+          "kind": "measured",
+          "source": 5,
+          "metric": {
+            "en": "Peak goodput under the tightest targets",
+            "zh": "最严格目标下的峰值达标吞吐"
+          },
+          "result": {
+            "en": "1.24× vLLM-TP4 and 5.30× HiSparse",
+            "zh": "为 vLLM-TP4 的 1.24×、HiSparse 的 5.30×"
+          },
+          "conditions": {
+            "en": "Same testbed, GLM-5.1 with the 149K workload, ITL ≤18.75 ms and TTFT ≤11.25 s. TP4 is the highest-performing baseline at this point.",
+            "zh": "同一测试台，GLM-5.1、149K 负载，词元间时延 ≤18.75 ms、首词元时延 ≤11.25 s。TP4 是该设置下表现最好的基线。"
+          }
+        }
+      ],
+      "backfill": "discovery",
+      "affiliations": {
+        "source": 1,
+        "organizations": [
+          {
+            "en": "Hong Kong University of Science and Technology",
+            "zh": "香港科技大学"
+          },
+          {
+            "en": "EPFL",
+            "zh": "洛桑联邦理工学院"
+          },
+          {
+            "en": "Universiti Sains Malaysia",
+            "zh": "马来西亚理科大学"
+          },
+          {
+            "en": "University of Science and Technology of China",
+            "zh": "中国科学技术大学"
+          },
+          {
+            "en": "Tencent",
+            "zh": "腾讯"
+          }
+        ]
+      },
+      "hardware": [
+        {
+          "vendor": "nvidia",
+          "platform": "NVIDIA H20-3e (141 GiB)",
+          "role": "primary",
+          "evidence": 0
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 5,
+        "relevance": 5,
+        "rationale": {
+          "en": "A matched accelerator budget and two deadlines support the comparison. Results depend on the tested NVLink topology and load mix.",
+          "zh": "相同加速器预算和两项时限支持对照，结果仍依赖节点内 NVLink 拓扑和负载配比。"
+        }
+      },
+      "summary": {
+        "en": "UnifiedKV puts decode KV blocks that are accessed less frequently in prefill-side GPU memory.",
+        "zh": "UnifiedKV 把解码阶段较少访问的 KV 块放入预填充侧的 GPU 显存。"
+      },
+      "problem": {
+        "en": "Separating prefill from decode limits how much KV state the decode GPUs can retain for concurrent long requests.",
+        "zh": "预填充与解码分离后，解码 GPU 能为并发长请求保留的 KV 状态受其显存限制。"
+      },
+      "method": {
+        "en": "Pool GPU memory across the two phases over NVLink and keep frequently accessed decode state local.",
+        "zh": "用 NVLink 跨阶段共享显存，把解码阶段频繁访问的状态留在本地。"
+      },
+      "outcome": {
+        "en": "Peak goodput improved on all three models at the stated targets. The GLM-5.1 sensitivity test quantifies how the gain changes with tighter targets.",
+        "zh": "三款模型在规定目标下的峰值达标吞吐均提高。GLM-5.1 的测试量化了进一步收紧目标时的变化。"
+      },
+      "caveat": {
+        "en": "Results depend on node-local NVLink, the prefill/decode split, the model and the latency targets.",
+        "zh": "数据适用于论文的节点内 NVLink、预填充／解码配比、模型和时延目标。"
+      },
+      "work_id": "arxiv:2612.15197",
+      "version": "v1"
+    },
     {
       "id": "loon-hexagon",
       "type": "paper",
@@ -205,7 +622,196 @@
           "en": "Device measurements and incremental ablations isolate the effects of layout and scheduling. All phones use Hexagon NPUs.",
           "zh": "真机测试和逐步消融分离了布局与调度的影响，设备均采用 Hexagon NPU。"
         }
-      }
+      },
+      "work_id": "arxiv:2612.05572",
+      "version": "v1"
+    },
+    {
+      "id": "roofline-on-device-llama-bench",
+      "title": {
+        "en": "From Throughput to Deployment Decisions: Roofline-Based Diagnosis for On-Device LLM Inference",
+        "zh": "From Throughput to Deployment Decisions: Roofline-Based Diagnosis for On-Device LLM Inference"
+      },
+      "published": "2026-12-06",
+      "type": "paper",
+      "byline": "Zhen Bi et al.",
+      "topics": [
+        "client",
+        "edge",
+        "llm-serving",
+        "benchmark"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2602.11506v5",
+          "label": {
+            "en": "arXiv v5",
+            "zh": "arXiv v5"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2602.11506v5",
+          "label": {
+            "en": "Paper and affiliations",
+            "zh": "论文及作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2602.11506v5#S2.F4",
+          "label": {
+            "en": "Figure 4 / cross-device Q8_0 measurements",
+            "zh": "图 4 / 跨设备 Q8_0 实测"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2602.11506v5#A4.T6",
+          "label": {
+            "en": "Table 6 / Apple M1 Pro measurements",
+            "zh": "表 6 / Apple M1 Pro 实测"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2602.11506v5#A4.SS3",
+          "label": {
+            "en": "Appendix D.3 / experimental methodology",
+            "zh": "附录 D.3 / 测试方法"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 2,
+          "preview_url": "https://arxiv.org/html/2602.11506v5/qwen_cross_device_tps.png",
+          "title": {
+            "en": "Figure 4 · Prefill and decode on three client and edge platforms",
+            "zh": "图 4 · 三种客户端和边缘平台的预填充与解码"
+          },
+          "caption": {
+            "en": "Compare the left panel for prefill with the right for decode. On M1 Pro the long-output workloads sit at about 52 decode tok/s.",
+            "zh": "左图看预填充，右图看解码。M1 Pro 在两组长输出负载下的解码速率约为 52 tok/s。"
+          },
+          "alt": {
+            "en": "Author bar charts of Qwen2.5-1.5B-Instruct Q8_0 across Jetson Orin, Apple M1 Pro and RTX 3070 Ti Laptop.",
+            "zh": "作者原图，在 Jetson Orin、Apple M1 Pro 和 RTX 3070 Ti Laptop 上对照 Qwen2.5-1.5B-Instruct Q8_0。"
+          },
+          "credit": {
+            "en": "Bi et al., arXiv v5, Figure 4",
+            "zh": "Bi 等，arXiv v5 图 4"
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "measured",
+          "source": 3,
+          "metric": {
+            "en": "Apple M1 Pro quantization comparison, prefill / decode",
+            "zh": "Apple M1 Pro 量化对照，预填充／解码"
+          },
+          "result": {
+            "en": "LILO: 1,273 / 43 tok/s in FP16, 1,204 / 52 in Q8_0, 1,078 / 69 in Q4_K_M.",
+            "zh": "LILO：FP16 为 1,273／43 tok/s，Q8_0 为 1,204／52，Q4_K_M 为 1,078／69。"
+          },
+          "conditions": {
+            "en": "Apple M1 Pro, Qwen2.5-1.5B-Instruct, llama.cpp/llama-bench, long input and long output. FP16 is the within-device reference.",
+            "zh": "Apple M1 Pro，Qwen2.5-1.5B-Instruct，llama.cpp／llama-bench，长输入和长输出。以同机 FP16 为对照。"
+          }
+        },
+        {
+          "kind": "measured",
+          "source": 2,
+          "metric": {
+            "en": "Cross-device Q8_0 decode with long output",
+            "zh": "跨设备 Q8_0 长输出解码"
+          },
+          "result": {
+            "en": "With long input, M1 Pro is 52 tok/s (Table 6). RTX 3070 Ti Laptop is about 119 tok/s and Jetson Orin Nano Super about 23 tok/s (read from the plot).",
+            "zh": "长输入下，M1 Pro 为 52 tok/s（表 6），RTX 3070 Ti Laptop 约 119 tok/s，Jetson Orin Nano Super 约 23 tok/s（由图读数）。"
+          },
+          "conditions": {
+            "en": "Qwen2.5-1.5B-Instruct Q8_0, llama.cpp/llama-bench GPU paths, LILO. Separate platforms; RTX and Jetson values are approximate.",
+            "zh": "Qwen2.5-1.5B-Instruct Q8_0，llama.cpp／llama-bench GPU 路径，长输入长输出。各平台各自运行，RTX 和 Jetson 数值为读图近似值。"
+          }
+        }
+      ],
+      "backfill": "discovery",
+      "affiliations": {
+        "source": 1,
+        "organizations": [
+          {
+            "en": "Huzhou Normal University",
+            "zh": "湖州师范学院"
+          },
+          {
+            "en": "Institute of Automation, Chinese Academy of Sciences",
+            "zh": "中国科学院自动化研究所"
+          },
+          {
+            "en": "Carnegie Mellon University",
+            "zh": "卡内基梅隆大学"
+          },
+          {
+            "en": "Alibaba Group",
+            "zh": "阿里巴巴集团"
+          },
+          {
+            "en": "University of Edinburgh",
+            "zh": "爱丁堡大学"
+          }
+        ]
+      },
+      "hardware": [
+        {
+          "vendor": "apple",
+          "platform": "Apple M1 Pro",
+          "role": "primary",
+          "evidence": 0
+        },
+        {
+          "vendor": "nvidia",
+          "platform": "GeForce RTX 3070 Ti Laptop GPU",
+          "role": "baseline",
+          "evidence": 1
+        },
+        {
+          "vendor": "nvidia",
+          "platform": "Jetson Orin Nano Super 8 GB",
+          "role": "baseline",
+          "evidence": 1
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 4,
+        "rationale": {
+          "en": "The newly presented cross-device plot is backed by a separate within-device quantization table. Revision v5 appeared December 6; the first version was filed in February.",
+          "zh": "新版跨设备图和同机量化表互为补充。v5 于 12 月 6 日发布，初版发表于 2 月。"
+        }
+      },
+      "summary": {
+        "en": "This December v5 revision adds a direct cross-device view of prompt processing and token generation.",
+        "zh": "12 月发布的 v5 修订版新增跨设备图，分别展示提示处理和 token 生成。"
+      },
+      "problem": {
+        "en": "Reporting one throughput number can hide opposite effects on prefill and decode.",
+        "zh": "只报一个吞吐数会掩盖预填充与解码中方向可能相反的变化。"
+      },
+      "method": {
+        "en": "Run llama-bench over four short/long input and output combinations and calibrate the hardware ceilings with synthetic tests.",
+        "zh": "用 llama-bench 运行四种长短输入与输出的组合，再用独立合成测试校准硬件上限。"
+      },
+      "outcome": {
+        "en": "At long input and output on M1 Pro, Q4_K_M increases decode from 43 to 69 tok/s versus FP16, while prefill drops from 1,273 to 1,078 tok/s.",
+        "zh": "在 M1 Pro 的长输入长输出测试中，Q4_K_M 相对 FP16 的解码速率从 43 增至 69 tok/s，预填充速率则从 1,273 降到 1,078 tok/s。"
+      },
+      "caveat": {
+        "en": "The table measures throughput under the paper’s workload profiles. The results depend on the model, backend and sequence lengths.",
+        "zh": "表中记录的是论文负载下的吞吐。研究结果取决于模型、后端和序列长度。"
+      },
+      "work_id": "arxiv:2602.11506",
+      "version": "v5"
     },
     {
       "id": "sparsehbf",
@@ -381,7 +987,9 @@
           "en": "Matched hardware and stepwise ablation show which memory path changes. The design awaits physical validation.",
           "zh": "同配置对照和逐步消融解释了各条存储路径的变化，仍待硬件验证。"
         }
-      }
+      },
+      "work_id": "arxiv:2612.15728",
+      "version": "v1"
     }
   ]
 }

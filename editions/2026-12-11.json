@@ -306,7 +306,9 @@
           "role": "primary",
           "evidence": 0
         }
-      ]
+      ],
+      "work_id": "arxiv:2611.28702",
+      "version": "v1"
     },
     {
       "id": "deltaflow",
@@ -525,7 +527,9 @@
           "role": "baseline",
           "evidence": 0
         }
-      ]
+      ],
+      "work_id": "arxiv:2612.06791",
+      "version": "v1"
     },
     {
       "id": "emlut",
@@ -710,7 +714,9 @@
           "role": "prototype",
           "evidence": 0
         }
-      ]
+      ],
+      "work_id": "arxiv:2612.04439",
+      "version": "v1"
     },
     {
       "id": "xdna2-smolvla",
@@ -901,7 +907,9 @@
           "role": "primary",
           "evidence": 0
         }
-      ]
+      ],
+      "work_id": "arxiv:2612.04387",
+      "version": "v2"
     },
     {
       "id": "trnrt-trainium2",
@@ -1049,7 +1057,9 @@
           "role": "primary",
           "evidence": 0
         }
-      ]
+      ],
+      "work_id": "github:RunanywhereAI/trnrt",
+      "version": "2026-12-03"
     },
     {
       "id": "inkling-rtx6000",
@@ -1204,7 +1214,9 @@
           "role": "primary",
           "evidence": 0
         }
-      ]
+      ],
+      "work_id": "inkling-rtx6000",
+      "version": "2026-11-25"
     },
     {
       "id": "a100-speculation-load",
@@ -1341,7 +1353,9 @@
           "role": "primary",
           "evidence": 0
         }
-      ]
+      ],
+      "work_id": "a100-speculation-load",
+      "version": "2026-12-03"
     },
     {
       "id": "looptransx-hexagon",
@@ -1547,7 +1561,9 @@
           "en": "Two physical phones, matched quantized baselines and token-sequence parity support the decode comparison.",
           "zh": "两款真机、匹配的量化基线和逐 token 输出一致性支持解码对照。"
         }
-      }
+      },
+      "work_id": "arxiv:2612.08874",
+      "version": "v1"
     },
     {
       "id": "minimesh-apple-m4",
@@ -1718,7 +1734,9 @@
           "en": "Matched warmed trials, hardware topology and a clear energy boundary make the local-cluster comparison traceable.",
           "zh": "预热后重复实验、硬件拓扑及功耗边界明确，本地集群对照可溯源。"
         }
-      }
+      },
+      "work_id": "arxiv:2612.03838",
+      "version": "v2"
     },
     {
       "id": "dgx-spark-qwen4-recipe",
@@ -1849,7 +1867,9 @@
           "en": "A public recipe, original chart, repeated runs and raw records support a bounded single-device comparison.",
           "zh": "公开方案、原图、重复测试和原始记录支持在同一设备范围内对照。"
         }
-      }
+      },
+      "work_id": "github:Djordje-Stojanovic/dgx-spark-inferencetune",
+      "version": "2026-12-07"
     }
   ]
 }

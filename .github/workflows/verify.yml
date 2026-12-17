@@ -1,0 +1,19 @@
+name: Verify digest
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: python3 render_digest.py && git diff --exit-code -- index.html README.md reports/
+      - run: python3 -m unittest discover -s tests

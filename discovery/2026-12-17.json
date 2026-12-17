@@ -3,8 +3,8 @@
   "mode": "recorded",
   "cutoff": "2026-12-17T09:04:53+08:00",
   "note": {
-    "en": "Dec 15–17 daily overlap and Nov 27–Dec 17 rolling review. Resolved KVStripe and verified three other studies. Dates use original source labels.",
-    "zh": "日检为 12 月 15–17 日，回查为 11 月 27 日至 12 月 17 日。核实 KVStripe 和另外三篇研究，日期保留原始来源标注。"
+    "en": "Main. Dec 15–17 daily overlap and Nov 27–Dec 17 rolling review. Resolved KVStripe and verified three other studies. Dates use original source labels. Additional scan. The previous successful cutoff was December 16 at 09:00:53 Beijing time. The overlap begins December 15 and the 21-day lookback begins November 27. Two papers enter through the lookback.",
+    "zh": "主分支。日检为 12 月 15–17 日，回查为 11 月 27 日至 12 月 17 日。核实 KVStripe 和另外三篇研究，日期保留原始来源标注。 补查。上一期成功截止为北京时间 12 月 16 日 09:00:53。重叠窗口从 12 月 15 日起，21 天回查从 11 月 27 日起。两篇论文由回查补录。"
   },
   "coverage": [
     {
@@ -107,6 +107,103 @@
         "en": "Screened November and December titles including cs.LG pagination, recent submissions and replacements. All three new lists showed Dec 16 on both checks, covering yesterday’s gap. Revisit Dec 17 in the next overlap. EDMA was submitted Dec 14 at 17:24 UTC, inside the Beijing Dec 15 window.",
         "zh": "跨月筛查标题、cs.LG 分页、近期及替换列表。两次检查时三个分类都更新至 12 月 16 日，已补查昨日缺口。下一轮继续回查 17 日列表。EDMA 原始提交为 14 日 17:24 UTC，换算后落在北京时间 15 日日检范围。"
       }
+    },
+    {
+      "id": "datacenter-arxiv",
+      "status": "partial",
+      "window_start": "2026-11-27",
+      "urls": [
+        "https://arxiv.org/list/cs.AR/recent",
+        "https://arxiv.org/list/cs.DC/recent",
+        "https://arxiv.org/html/2612.23532v1",
+        "https://arxiv.org/html/2612.24012v1",
+        "https://arxiv.org/html/2612.24686v1",
+        "https://arxiv.org/html/2612.17856v1",
+        "https://arxiv.org/html/2612.17570v1",
+        "https://hotchips.org/",
+        "https://www.usenix.org/conference/osdi26/technical-sessions"
+      ],
+      "note": {
+        "en": "Screened December 15–16 architecture and distributed-computing announcements plus recent omissions. Checked the Hot Chips index. OSDI technical sessions were unavailable during this run.",
+        "zh": "筛查 12 月 15–16 日公布的硬件架构及分布式计算论文，并回查近期遗漏。Hot Chips 目录可用，OSDI 技术议程本轮未能加载。"
+      }
+    },
+    {
+      "id": "client-edge",
+      "status": "partial",
+      "window_start": "2026-11-27",
+      "urls": [
+        "https://arxiv.org/html/2612.21977v1",
+        "https://arxiv.org/html/2612.23092v1",
+        "https://751k.github.io/Apple-Neural-Engine-Microarchitecture-Study-M6/en/",
+        "https://github.com/751K/Apple-Neural-Engine-Microarchitecture-Study-M6",
+        "https://github.com/mlcommons/mlperf_client/releases",
+        "https://developer.apple.com/wwdc26/guides/machine-learning/",
+        "https://www.qualcomm.com/laptops/products/snapdragon-x-elite",
+        "https://www.mediatek.com/dimensity-9500",
+        "https://developer.nvidia.com/topics/ai/local-ai",
+        "https://blog.google/products-and-platforms/devices/pixel/google-pixel-10-ai-features-updates/",
+        "https://docs.openvino.ai/2026/openvino-workflow-generative/inference-with-genai/inference-with-genai-on-npu.html"
+      ],
+      "note": {
+        "en": "Reviewed mobile and FPGA candidates, an M6 project, MLPerf Client and vendor entry points. The Snapdragon paper qualified.",
+        "zh": "核对手机及 FPGA 候选、M6 项目、MLPerf Client 与客户端厂商入口。骁龙论文入选。"
+      }
+    },
+    {
+      "id": "releases-and-benchmarks",
+      "status": "partial",
+      "window_start": "2026-11-27",
+      "urls": [
+        "https://github.com/vllm-project/vllm/releases",
+        "https://github.com/sgl-project/sglang/releases",
+        "https://github.com/vllm-project/vllm-ascend/releases",
+        "https://github.com/mlcommons/inference_results_v6.1",
+        "https://inferencex.semianalysis.com/infx/inference/agentic",
+        "https://developer.nvidia.com/ai-hardware-benchmarks",
+        "https://rocm.blogs.amd.com/blog/2026.html",
+        "https://www.amd.com/en/products/accelerators/instinct/mi350.html",
+        "https://www.amd.com/en/products/accelerators/instinct/mi300/platform.html",
+        "https://docs.cloud.google.com/tpu/docs/tpu7x",
+        "https://aws.amazon.com/ec2/instance-types/trn3/",
+        "https://openai.com/index/openai-broadcom-jalapeno-inference-chip/",
+        "https://www.intel.com/content/www/us/en/products/details/processors/ai-accelerators/gaudi.html",
+        "https://www.cerebras.ai/chip",
+        "https://sambanova.ai/",
+        "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
+      ],
+      "note": {
+        "en": "Reviewed engine releases, vendor entries and public benchmark submissions. The CoKV paper supplied the qualifying B200 measurement. Several AgentX submissions predate the overlap; the detailed benchmark view was screened as a lookback source.",
+        "zh": "核对推理引擎发布、厂商页面及公开基准提交。B200 实测来自 CoKV 论文。部分 AgentX 提交早于重叠期，基准页面用于定向回查。"
+      }
+    },
+    {
+      "id": "lab-watch",
+      "status": "partial",
+      "urls": [
+        "https://crfm.stanford.edu/",
+        "https://sky.cs.berkeley.edu/",
+        "https://www.csail.mit.edu/",
+        "https://www.cs.cmu.edu/",
+        "https://www.cs.tsinghua.edu.cn/",
+        "https://www.microsoft.com/en-us/research/",
+        "https://deepmind.google/research/",
+        "https://dawn.cs.stanford.edu/",
+        "https://hanlab.mit.edu/",
+        "https://syslab.cs.washington.edu/",
+        "https://research.nvidia.com/",
+        "https://rocm.blogs.amd.com/",
+        "https://research.google/blog/",
+        "https://engineering.fb.com/",
+        "https://mlcommons.org/benchmarks/",
+        "https://blog.vllm.ai/",
+        "https://lmsys.org/blog/",
+        "https://machinelearning.apple.com/research"
+      ],
+      "note": {
+        "en": "12/18 official pages yielded links. This retrospective scores the two existing lists only. Review new links in the next scan.",
+        "zh": "18 个机构入口中有 12 个提取到相关链接。本次只复评已有两份清单，新链接留待日更核查。"
+      }
     }
   ],
   "candidates": [
@@ -128,9 +225,25 @@
       ],
       "decision": "selected",
       "reason": {
-        "en": "Resolved the Dec 16 lead using Figure 4 and matched service replays in Table II.",
-        "zh": "用图 4 和表 II 的服务回放核实 16 日待查项。"
-      }
+        "en": "Full replays in both orders connect kernel changes with service deadlines. The size of the gain depends on the trace and timeout.",
+        "zh": "完整回放并交换顺序，能把内核变化与服务时限联系起来。收益大小取决于轨迹和时限。"
+      },
+      "origins": [
+        "main",
+        "local"
+      ],
+      "rating": {
+        "evidence": 5,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Full replays in both orders connect kernel changes with service deadlines. The size of the gain depends on the trace and timeout.",
+          "zh": "完整回放并交换顺序，能把内核变化与服务时限联系起来。收益大小取决于轨迹和时限。"
+        },
+        "total": 94
+      },
+      "lab_matches": [],
+      "version": "v1"
     },
     {
       "id": "pace-pcie",
@@ -150,9 +263,26 @@
       ],
       "decision": "selected",
       "reason": {
-        "en": "Verified the isolated and contended FlexGen controls in Figure 7.",
-        "zh": "核实图 7 中 FlexGen 独占和竞争条件下的对照。"
-      }
+        "en": "The solo run isolates overhead and a second application pair exposes the trade-off. The competing copy workload is synthetic.",
+        "zh": "独占测试量化了额外开销，第二组负载展示了取舍。持续复制的干扰负载由实验构造。"
+      },
+      "origins": [
+        "main"
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "The solo run isolates overhead and a second application pair exposes the trade-off. The competing copy workload is synthetic.",
+          "zh": "独占测试量化了额外开销，第二组负载展示了取舍。持续复制的干扰负载由实验构造。"
+        },
+        "total": 84
+      },
+      "lab_matches": [
+        "uw"
+      ],
+      "version": "v1"
     },
     {
       "id": "pulse-gb10",
@@ -171,9 +301,24 @@
       ],
       "decision": "selected",
       "reason": {
-        "en": "Matched radio deadlines to video performance on the shared GB10.",
-        "zh": "对照 GB10 共享时的物理层时限与视频表现。"
-      }
+        "en": "The shared GPU test reports both workloads and varies traffic. Dynamic radio conditions were replayed.",
+        "zh": "共享 GPU 实验同时报告两类负载并改变流量，动态信道条件来自回放。"
+      },
+      "origins": [
+        "main"
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 4,
+        "rationale": {
+          "en": "The shared GPU test reports both workloads and varies traffic. Dynamic radio conditions were replayed.",
+          "zh": "共享 GPU 实验同时报告两类负载并改变流量，动态信道条件来自回放。"
+        },
+        "total": 80
+      },
+      "lab_matches": [],
+      "version": "v1"
     },
     {
       "id": "edma-riscv",
@@ -192,9 +337,24 @@
       ],
       "decision": "selected",
       "reason": {
-        "en": "Verified GVSoC conditions and per-resolution baselines.",
-        "zh": "核实 GVSoC 条件与逐分辨率基线。"
-      }
+        "en": "Per-resolution controls quantify the flexibility cost. Simulated timing and reconstructed baselines limit hardware conclusions.",
+        "zh": "逐分辨率对照量化了灵活性的代价，仿真计时与重建的对照方案限制了真机推断。"
+      },
+      "origins": [
+        "main"
+      ],
+      "rating": {
+        "evidence": 3,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Per-resolution controls quantify the flexibility cost. Simulated timing and reconstructed baselines limit hardware conclusions.",
+          "zh": "逐分辨率对照量化了灵活性的代价，仿真计时与重建的对照方案限制了真机推断。"
+        },
+        "total": 74
+      },
+      "lab_matches": [],
+      "version": "v1"
     },
     {
       "id": "mflashkv-minimax-m4",
@@ -314,6 +474,332 @@
         "en": "Listed Dec 16 but first submitted Oct 4. No revision in either window.",
         "zh": "12 月 16 日列表出现，首投为 10 月 4 日，两段窗口内未见修订。"
       }
+    },
+    {
+      "id": "cokv-b200-page-ownership",
+      "work_id": "arxiv:2612.23532",
+      "title": "CoKV: Accelerating Multi-Agent Serving with KV Page Ownership",
+      "published": "2026-12-15",
+      "primary_url": "https://arxiv.org/abs/2612.23532v1",
+      "topics": [
+        "kv-cache",
+        "llm-serving",
+        "nvidia-gpu",
+        "benchmark"
+      ],
+      "channels": [
+        "datacenter-arxiv"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "The B200 experiment isolates prefix ownership across ranks. It measures prefill on hardware and simulates subsequent decoding.",
+        "zh": "B200 实验分离出跨 rank 前缀页归属的作用。预填充在硬件上实测，后续解码由客户端模拟。"
+      },
+      "origins": [
+        "local"
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 5,
+        "relevance": 5,
+        "rationale": {
+          "en": "The B200 experiment isolates prefix ownership across ranks. It measures prefill on hardware and simulates subsequent decoding.",
+          "zh": "B200 实验分离出跨 rank 前缀页归属的作用。预填充在硬件上实测，后续解码由客户端模拟。"
+        },
+        "total": 90
+      },
+      "lab_matches": [
+        "uw"
+      ],
+      "version": "v1"
+    },
+    {
+      "id": "omnimodal-snapdragon-duplex",
+      "work_id": "arxiv:2612.21977",
+      "title": "Enabling Real-Time Full-Duplex Omni-Modal Inference on Smartphones",
+      "published": "2026-12-14",
+      "primary_url": "https://arxiv.org/abs/2612.21977v1",
+      "topics": [
+        "client",
+        "edge",
+        "llm-serving",
+        "benchmark"
+      ],
+      "channels": [
+        "client-edge",
+        "datacenter-arxiv"
+      ],
+      "decision": "already_covered",
+      "reason": {
+        "en": "Archive reconciliation retained the published card on 2026-12-15.",
+        "zh": "归档核对后保留 2026-12-15 已发布的卡片。"
+      }
+    },
+    {
+      "id": "moe-decode-fabric-boundness",
+      "work_id": "arxiv:2612.24012",
+      "title": "Where the Interconnect Time Goes in MoE Decode - from System-on-Wafer to Scale-Out Clusters",
+      "published": "2026-12-15",
+      "primary_url": "https://arxiv.org/abs/2612.24012v1",
+      "topics": [
+        "architecture",
+        "llm-serving",
+        "benchmark"
+      ],
+      "channels": [
+        "datacenter-arxiv"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "The controlled simulation isolates topology and batch effects. These throughput estimates lack a matched hardware test.",
+        "zh": "受控仿真分离了拓扑和批量的作用，吞吐估计仍缺少同配置硬件验证。"
+      },
+      "origins": [
+        "local"
+      ],
+      "rating": {
+        "evidence": 3,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "The controlled simulation isolates topology and batch effects. These throughput estimates lack a matched hardware test.",
+          "zh": "受控仿真分离了拓扑和批量的作用，吞吐估计仍缺少同配置硬件验证。"
+        },
+        "total": 74
+      },
+      "lab_matches": [],
+      "version": "v1"
+    },
+    {
+      "id": "qwen4-h100-single-gpu-inference",
+      "work_id": "arxiv:2612.17856",
+      "title": "Qwen4-35B-A3B on One H100: A Deployment-Centric Analysis of a Hybrid Linear/Sparse-Attention Mixture-of-Experts Model",
+      "published": "2026-12-11",
+      "primary_url": "https://arxiv.org/abs/2612.17856v1",
+      "topics": [
+        "llm-serving",
+        "kv-cache",
+        "speculation",
+        "benchmark",
+        "nvidia-gpu"
+      ],
+      "channels": [
+        "datacenter-arxiv"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "The paper supplies three repeats, hardware and software pins, outcomes across distinct workloads, and openly licensed figures.",
+        "zh": "论文提供三次重复测量、固定软硬件配置、不同负载的结果及可复用作者原图。"
+      },
+      "origins": [
+        "local"
+      ],
+      "rating": {
+        "evidence": 5,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "The paper supplies three repeats, hardware and software pins, outcomes across distinct workloads, and openly licensed figures.",
+          "zh": "论文提供三次重复测量、固定软硬件配置、不同负载的结果及可复用作者原图。"
+        },
+        "total": 94
+      },
+      "lab_matches": [],
+      "version": "v1"
+    },
+    {
+      "id": "bitvla-kv260",
+      "work_id": "arxiv:2612.23092",
+      "title": "BitVLA on an Edge FPGA: Ternary Vision-Language-Action Inference End to End",
+      "published": "2026-12-14",
+      "primary_url": "https://arxiv.org/html/2612.23092v1",
+      "topics": [
+        "architecture",
+        "edge",
+        "client",
+        "benchmark"
+      ],
+      "channels": [
+        "client-edge",
+        "datacenter-arxiv"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Board timing and GPU-emulated task success are reported separately. A reusable original figure preview still needs verification.",
+        "zh": "原文分别报告板卡计时和 GPU 仿真的任务成功率，仍待核对可复用的原图预览。"
+      }
+    },
+    {
+      "id": "asymmetric-optical-broadcast-prefill",
+      "work_id": "arxiv:2612.24686",
+      "title": "Asymmetric Optical Broadcast Memory: Slow Fiber for Fast Prefill",
+      "published": "2026-12-15",
+      "primary_url": "https://arxiv.org/html/2612.24686v1",
+      "topics": [
+        "architecture",
+        "llm-serving",
+        "energy"
+      ],
+      "channels": [
+        "datacenter-arxiv"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "The paper presents a modeled multi-accelerator deployment. Reviewed the design and identified inline figures. Figure reuse and metric assumptions need closer review.",
+        "zh": "已查阅论文建模的大规模加速器部署并定位内联图，图像复用条件与指标假设待详细复核。"
+      }
+    },
+    {
+      "id": "parallelism-perlmutter-alps",
+      "work_id": "arxiv:2612.17570",
+      "title": "Evaluating Parallelism Strategies in LLM Inference via Performance Modeling and Benchmarking",
+      "published": "2026-12-10",
+      "primary_url": "https://arxiv.org/html/2612.17570v1",
+      "topics": [
+        "benchmark",
+        "nvidia-gpu",
+        "llm-serving"
+      ],
+      "channels": [
+        "datacenter-arxiv"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "The A100 and GH200 clusters and models are verified. Still reviewing matched parallel configurations and the distinction between extrapolation and measured results.",
+        "zh": "已核对 A100 和 GH200 集群以及对应模型，仍待复核同条件并行配置及外推与实测的区分。"
+      }
+    },
+    {
+      "id": "apple-m6-ane-empirical",
+      "work_id": "github:751K/Apple-Neural-Engine-Microarchitecture-Study-M6",
+      "title": "Microarchitecture of the Apple M6 Neural Engine",
+      "published": null,
+      "primary_url": "https://751k.github.io/Apple-Neural-Engine-Microarchitecture-Study-M6/en/",
+      "topics": [
+        "architecture",
+        "client",
+        "benchmark"
+      ],
+      "channels": [
+        "client-edge"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Found original plots and a public repository. The report lacks a verified in-window release date in the material inspected.",
+        "zh": "已找到作者原图和公开仓库。本轮查看的材料仍不足以确认报告在窗口内的发布日期。"
+      }
     }
-  ]
+  ],
+  "review": {
+    "shortlists": {
+      "main": [
+        "kvstripe",
+        "pace-pcie",
+        "pulse-gb10",
+        "edma-riscv"
+      ],
+      "local": [
+        "kvstripe",
+        "cokv-b200-page-ownership",
+        "moe-decode-fabric-boundness",
+        "qwen4-h100-single-gpu-inference"
+      ]
+    },
+    "reconciled_on": "2026-12-17",
+    "covered_elsewhere": [
+      "arxiv:2612.21977"
+    ],
+    "labs": {
+      "stanford": {
+        "url": "https://crfm.stanford.edu/",
+        "status": "partial",
+        "links_found": 0
+      },
+      "berkeley": {
+        "url": "https://sky.cs.berkeley.edu/",
+        "status": "retrieved",
+        "links_found": 7
+      },
+      "mit": {
+        "url": "https://www.csail.mit.edu/",
+        "status": "partial",
+        "links_found": 0
+      },
+      "cmu": {
+        "url": "https://www.cs.cmu.edu/",
+        "status": "partial",
+        "links_found": 0
+      },
+      "tsinghua": {
+        "url": "https://www.cs.tsinghua.edu.cn/",
+        "status": "retrieved",
+        "links_found": 1
+      },
+      "microsoft": {
+        "url": "https://www.microsoft.com/en-us/research/",
+        "status": "retrieved",
+        "links_found": 1
+      },
+      "deepmind": {
+        "url": "https://deepmind.google/research/",
+        "status": "retrieved",
+        "links_found": 3
+      },
+      "stanford-systems": {
+        "url": "https://dawn.cs.stanford.edu/",
+        "status": "partial",
+        "links_found": 0
+      },
+      "mit-han": {
+        "url": "https://hanlab.mit.edu/",
+        "status": "retrieved",
+        "links_found": 66
+      },
+      "uw": {
+        "url": "https://syslab.cs.washington.edu/",
+        "status": "partial",
+        "links_found": 0
+      },
+      "nvidia": {
+        "url": "https://research.nvidia.com/",
+        "status": "retrieved",
+        "links_found": 33
+      },
+      "amd": {
+        "url": "https://rocm.blogs.amd.com/",
+        "status": "retrieved",
+        "links_found": 13
+      },
+      "google": {
+        "url": "https://research.google/blog/",
+        "status": "retrieved",
+        "links_found": 4
+      },
+      "meta": {
+        "url": "https://engineering.fb.com/",
+        "status": "retrieved",
+        "links_found": 2
+      },
+      "mlcommons": {
+        "url": "https://mlcommons.org/benchmarks/",
+        "status": "retrieved",
+        "links_found": 19
+      },
+      "vllm": {
+        "url": "https://blog.vllm.ai/",
+        "status": "retrieved",
+        "links_found": 174
+      },
+      "sglang": {
+        "url": "https://lmsys.org/blog/",
+        "status": "partial",
+        "links_found": 0
+      },
+      "apple": {
+        "url": "https://machinelearning.apple.com/research",
+        "status": "retrieved",
+        "links_found": 94
+      }
+    }
+  }
 }

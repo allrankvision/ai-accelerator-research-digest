@@ -3,8 +3,8 @@
   "window_start": "2026-12-15",
   "cutoff": "2026-12-17T09:04:53+08:00",
   "intro": {
-    "en": "Four studies examine how requests share one accelerator. Start with the latency target for a serving workload, then follow what happens when a PCIe link, GPU memory bandwidth or local storage fills up.",
-    "zh": "今天从一次解码的时限出发，看四项研究怎样分配加速器资源。服务器端要协调长短请求和 PCIe 传输，边缘设备还要在内存带宽与片上空间受限时完成推理。"
+    "en": "Seven studies span page ownership, PCIe, shared GPUs and network topology. Compare the B200 prefill replay and single-H100 tests with simulated MoE networks.",
+    "zh": "七项研究覆盖缓存页归属、PCIe、共享 GPU 与网络拓扑。将 B200 预填充回放、单张 H100 实测与 MoE 网络仿真对照阅读。"
   },
   "briefing": [
     {
@@ -55,6 +55,39 @@
           "label": {
             "en": "RISC-V simulation",
             "zh": "RISC-V 仿真"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Where does decoding time go?",
+        "zh": "解码时间花在哪里？"
+      },
+      "summary": {
+        "en": "CoKV measures prefill with simulated decoding. The H100 study tests sustained throughput, and the network study estimates the cost of scaling up the batch.",
+        "zh": "CoKV 实测预填充、模拟解码。H100 研究测试持续吞吐，网络仿真则估计扩大批量带来的通信开销。"
+      },
+      "links": [
+        {
+          "id": "cokv-b200-page-ownership",
+          "label": {
+            "en": "B200 prefill",
+            "zh": "B200 预填充"
+          }
+        },
+        {
+          "id": "moe-decode-fabric-boundness",
+          "label": {
+            "en": "MoE fabric simulation",
+            "zh": "MoE 互连仿真"
+          }
+        },
+        {
+          "id": "qwen4-h100-single-gpu-inference",
+          "label": {
+            "en": "H100 NVL",
+            "zh": "H100 NVL"
           }
         }
       ]
@@ -229,7 +262,398 @@
           "en": "Full replays in both orders connect kernel changes with service deadlines. The size of the gain depends on the trace and timeout.",
           "zh": "完整回放并交换顺序，能把内核变化与服务时限联系起来。收益大小取决于轨迹和时限。"
         }
-      }
+      },
+      "work_id": "arxiv:2612.20395",
+      "version": "v1"
+    },
+    {
+      "id": "qwen4-h100-single-gpu-inference",
+      "title": {
+        "en": "Qwen4-35B-A3B on One H100: A Deployment-Centric Analysis of a Hybrid Linear/Sparse-Attention Mixture-of-Experts Model",
+        "zh": "Qwen4-35B-A3B on One H100: A Deployment-Centric Analysis of a Hybrid Linear/Sparse-Attention Mixture-of-Experts Model"
+      },
+      "published": "2026-12-11",
+      "type": "paper",
+      "byline": "Divakar Kumar Yadav et al.",
+      "topics": [
+        "llm-serving",
+        "kv-cache",
+        "speculation",
+        "benchmark",
+        "nvidia-gpu"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2612.17856v1",
+          "label": {
+            "en": "arXiv v1 and submission date",
+            "zh": "arXiv v1 与提交日期"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.17856v1",
+          "label": {
+            "en": "Paper and author affiliations",
+            "zh": "论文及作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.17856v1#S4",
+          "label": {
+            "en": "Measurement method and engine recipes",
+            "zh": "测量方法及引擎配置"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.17856v1#S5.F1",
+          "label": {
+            "en": "Figure 1 / four-engine comparison",
+            "zh": "图 1 / 四种引擎对照"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.17856v1#S5.SS3",
+          "label": {
+            "en": "Section 5.3 / throughput measurements",
+            "zh": "第 5.3 节 / 吞吐实测"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.17856v1#S5.F3",
+          "label": {
+            "en": "Figure 3 / long-context KV sweep",
+            "zh": "图 3 / 长上下文 KV 精度扫描"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.17856v1#S5.T3",
+          "label": {
+            "en": "Table 3 / within-engine MTP ablation",
+            "zh": "表 3 / 同引擎 MTP 消融"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.17856v1#A1.T6",
+          "label": {
+            "en": "Table 6 / pinned runtime versions",
+            "zh": "表 6 / 运行时版本"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "image",
+          "source": 3,
+          "asset": "qwen4-h100-fig1.svg",
+          "original_url": "https://arxiv.org/html/2612.17856v1/fig_engines_throughput.svg",
+          "license": "https://creativecommons.org/licenses/by/4.0/",
+          "title": {
+            "en": "Figure 1 · Decode throughput versus concurrency across four engines",
+            "zh": "图 1 · 四种引擎的解码吞吐随并发量变化"
+          },
+          "caption": {
+            "en": "Compare solid and dashed lines for the same engine, and read the chat and fixed-length panels separately.",
+            "zh": "比较同一引擎的实线和虚线，并分别看聊天负载与固定长度负载的子图。"
+          },
+          "alt": {
+            "en": "Author result chart for four inference engines with and without multi-token prediction.",
+            "zh": "作者原图，展示四种推理引擎开启和关闭多 token 预测的结果。"
+          },
+          "credit": {
+            "en": "Yadav et al., arXiv v1 Figure 1",
+            "zh": "Yadav 等，arXiv v1 图 1"
+          }
+        },
+        {
+          "kind": "image",
+          "source": 5,
+          "asset": "qwen4-h100-fig3.svg",
+          "original_url": "https://arxiv.org/html/2612.17856v1/fig_longctx.svg",
+          "license": "https://creativecommons.org/licenses/by/4.0/",
+          "title": {
+            "en": "Figure 3 · KV precision at prompt lengths up to 256K",
+            "zh": "图 3 · 输入最长 256K 时的 KV 精度对照"
+          },
+          "caption": {
+            "en": "Separate the logged first-token axis from decode token time and prefill rate. Dotted curves represent four concurrent NVFP4 requests.",
+            "zh": "分别读对数轴的首 token 时延、解码每 token 时延与预填充速率。点线表示四个并发 NVFP4 请求。"
+          },
+          "alt": {
+            "en": "Author curves comparing NVFP4, FP8 and BF16 caches over long inputs.",
+            "zh": "作者原图，随输入长度比较 NVFP4、FP8 与 BF16 KV 缓存。"
+          },
+          "credit": {
+            "en": "Yadav et al., arXiv v1 Figure 3",
+            "zh": "Yadav 等，arXiv v1 图 3"
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "measured",
+          "source": 6,
+          "metric": {
+            "en": "vLLM throughput with 3-token MTP versus disabled",
+            "zh": "vLLM 开启 3-token MTP 与关闭时的吞吐"
+          },
+          "result": {
+            "en": "At concurrency 64, chat throughput is 4,050 vs 3,293 tok/s with MTP off. Fixed 1,024/256 prompts give 2,595 vs 3,049 tok/s.",
+            "zh": "并发 64 时，聊天负载开启和关闭 MTP 分别为 4,050 与 3,293 tok/s。固定输入 1,024、输出 256 的负载则为 2,595 与 3,049 tok/s。"
+          },
+          "conditions": {
+            "en": "Single H100 NVL, 94 GB HBM3, Azure VM and up to 400 W board limit. Qwen4-35B-A3B FP8 weights, vLLM build f247de72b, NVFP4 KV, prefix caching disabled, n-gram weights offloaded to host. Means of three runs.",
+            "zh": "Azure 虚拟机，单张 94 GB HBM3 H100 NVL，板卡功耗上限 400 W。Qwen4-35B-A3B FP8 权重，vLLM 构建 f247de72b，NVFP4 KV，禁用前缀缓存，n-gram 权重卸载到主存。三次运行取均值。"
+          }
+        },
+        {
+          "kind": "measured",
+          "source": 5,
+          "metric": {
+            "en": "First-token time and decode over long inputs",
+            "zh": "长输入的首 token 时延与解码速度"
+          },
+          "result": {
+            "en": "At 256K input and concurrency 1, TTFT reaches 9.0 s with NVFP4 KV and 8.1 s with FP8 KV. Mean decode TPOT stays 3.2–4.1 ms over the single-request sweep.",
+            "zh": "256K 输入、单请求时，NVFP4 KV 的首 token 时延为 9.0 s，FP8 KV 为 8.1 s。单请求扫描的平均每输出 token 时延为 3.2–4.1 ms。"
+          },
+          "conditions": {
+            "en": "Same single H100 NVL and vLLM model. One request at a time, prompts from 4K to 256K, with NVFP4, FP8 and BF16 KV. Each single-request point is the mean of three repeats.",
+            "zh": "同一单张 H100 NVL 与 vLLM 模型。每次一个请求，输入从 4K 到 256K，比较 NVFP4、FP8 和 BF16 KV。每个单请求采样点重复三次取均值。"
+          }
+        }
+      ],
+      "hardware": [
+        {
+          "vendor": "nvidia",
+          "platform": "H100 NVL (94 GB)",
+          "role": "primary",
+          "evidence": 0
+        }
+      ],
+      "affiliations": {
+        "source": 1,
+        "organizations": [
+          {
+            "en": "University of Wisconsin–Milwaukee",
+            "zh": "威斯康星大学密尔沃基分校"
+          },
+          {
+            "en": "Illinois Institute of Technology",
+            "zh": "伊利诺伊理工学院"
+          }
+        ]
+      },
+      "rating": {
+        "evidence": 5,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "The paper supplies three repeats, hardware and software pins, outcomes across distinct workloads, and openly licensed figures.",
+          "zh": "论文提供三次重复测量、固定软硬件配置、不同负载的结果及可复用作者原图。"
+        }
+      },
+      "summary": {
+        "en": "The benchmark compares the same Qwen4 model across four inference engines on one H100.",
+        "zh": "基准在单张 H100 上比较四种推理引擎运行同一 Qwen4 模型的表现。"
+      },
+      "problem": {
+        "en": "Speculation can trade compute for fewer decoding steps. KV precision affects how fast long prompts are processed.",
+        "zh": "投机解码会用额外计算换取更少的解码步数。KV 精度也会改变长提示的处理速度。"
+      },
+      "method": {
+        "en": "Compare the engines’ recommended configurations and vary MTP and KV precision within vLLM.",
+        "zh": "比较各引擎的推荐配置，再在 vLLM 内改变 MTP 和 KV 精度。"
+      },
+      "outcome": {
+        "en": "At high concurrency MTP helps chat and slows the tested fixed-length vLLM workload.",
+        "zh": "高并发下，MTP 提升聊天吞吐，固定长度 vLLM 测试的吞吐则下降。"
+      },
+      "caveat": {
+        "en": "The engine recipes use different KV settings, admission limits and checkpoint formats. Within-engine ablations use matched settings for the reported parameter change.",
+        "zh": "各引擎配置涉及不同 KV 精度、并发上限和检查点格式。同引擎消融对照保持其他设置匹配。"
+      },
+      "backfill": "discovery",
+      "work_id": "arxiv:2612.17856",
+      "version": "v1"
+    },
+    {
+      "id": "cokv-b200-page-ownership",
+      "title": {
+        "en": "CoKV: Accelerating Multi-Agent Serving with KV Page Ownership",
+        "zh": "CoKV: Accelerating Multi-Agent Serving with KV Page Ownership"
+      },
+      "published": "2026-12-15",
+      "type": "paper",
+      "byline": "Zezhou Wang et al.",
+      "topics": [
+        "kv-cache",
+        "llm-serving",
+        "nvidia-gpu",
+        "benchmark"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2612.23532v1",
+          "label": {
+            "en": "arXiv v1 and submission date",
+            "zh": "arXiv v1 与提交日期"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.23532v1",
+          "label": {
+            "en": "Paper and author affiliations",
+            "zh": "论文及作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.23532v1#S5",
+          "label": {
+            "en": "Section 5 / replay setup and comparators",
+            "zh": "第 5 节 / 回放配置和基线"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.23532v1#S5.F7",
+          "label": {
+            "en": "Figure 7 / prefill throughput and TTFT",
+            "zh": "图 7 / 预填充吞吐与首 token 时延"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.23532v1#S5.F10",
+          "label": {
+            "en": "Figure 10 / physical KV footprint",
+            "zh": "图 10 / 实际 KV 占用"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 3,
+          "preview_url": "https://arxiv.org/html/2612.23532v1/tracelab-session-scaling-ttft.svg",
+          "title": {
+            "en": "Figure 7 · Scaling prefill throughput and p95 first-token time",
+            "zh": "图 7 · 随并发量变化的预填充吞吐与 p95 首 token 时延"
+          },
+          "caption": {
+            "en": "Read throughput on the top row and p95 TTFT on the bottom. Compare sticky-routing curves at 192 TraceLab sessions on B200.",
+            "zh": "上排是吞吐，下排是 p95 首 token 时延。重点看 B200 上 192 个 TraceLab 会话时的固定路由曲线。"
+          },
+          "alt": {
+            "en": "Author curves for two workloads on B200 and H200 nodes, grouped by metric.",
+            "zh": "作者原图，按指标展示 B200 和 H200 节点上的两种负载。"
+          },
+          "credit": {
+            "en": "Wang et al., arXiv v1 Figure 7",
+            "zh": "Wang 等，arXiv v1 图 7"
+          }
+        },
+        {
+          "kind": "hosted_image",
+          "source": 4,
+          "preview_url": "https://arxiv.org/html/2612.23532v1/kv-cache-footprint.svg",
+          "title": {
+            "en": "Figure 10 · KV footprint while AgentX subagents share prefixes",
+            "zh": "图 10 · AgentX 子智能体共享前缀时的 KV 占用"
+          },
+          "caption": {
+            "en": "Compare the final physical token counts with the curve for distinct generated KV tokens.",
+            "zh": "比较各方案结束时占用的实际 token 数，再对照唯一 KV token 数的曲线。"
+          },
+          "alt": {
+            "en": "Author chart of physical KV-cache footprint during one subagent trace.",
+            "zh": "作者原图，展示一次子智能体轨迹回放期间的实际 KV 缓存占用。"
+          },
+          "credit": {
+            "en": "Wang et al., arXiv v1 Figure 10",
+            "zh": "Wang 等，arXiv v1 图 10"
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "measured",
+          "source": 3,
+          "metric": {
+            "en": "B200 prefill throughput and p95 first-token time",
+            "zh": "B200 预填充吞吐与 p95 首 token 时延"
+          },
+          "result": {
+            "en": "CoKV Sticky reaches 13.12 req/s, +21% vs HiCache Sticky and +31% vs emulated LMCache Sticky. p95 TTFT falls 45.1% and 62.5%, respectively.",
+            "zh": "CoKV 固定路由为 13.12 请求/秒，比 HiCache 固定路由高 21%，比模拟实现的 LMCache 固定路由高 31%。p95 首 token 时延分别降低 45.1% 与 62.5%。"
+          },
+          "conditions": {
+            "en": "One node, 8× B200 and 2 TiB DDR5, 192 TraceLab sessions. GLM-5.3 753B prefill, DP8 attention, EP8, FP8 KV and matched cache budgets. The client emulates downstream decode at 100 tok/s.",
+            "zh": "单节点 8 张 B200、2 TiB DDR5，192 个 TraceLab 会话。GLM-5.3 753B 预填充，DP8 注意力、EP8、FP8 KV，缓存预算匹配。客户端以 100 tok/s 模拟后续解码。"
+          }
+        },
+        {
+          "kind": "measured",
+          "source": 4,
+          "metric": {
+            "en": "B200 physical KV footprint at the end of replay",
+            "zh": "B200 回放结束时的实际 KV 缓存占用"
+          },
+          "result": {
+            "en": "14.38M tokens, 22.3% below HiCache Sticky and 33.7% below emulated LMCache with load balancing.",
+            "zh": "1,438 万 token，比 HiCache 固定路由少 22.3%，比采用负载均衡的 LMCache 模拟实现少 33.7%。"
+          },
+          "conditions": {
+            "en": "Same B200 node and model, replay of 163 overlapping AgentX subagents with shared prefixes. The count includes physical copies across GPU and host memory.",
+            "zh": "同一 B200 节点及模型，回放 163 个生命周期重叠、共享前缀的 AgentX 子智能体。计数包括 GPU 显存与主存中的实际副本。"
+          }
+        }
+      ],
+      "hardware": [
+        {
+          "vendor": "nvidia",
+          "platform": "B200 (eight GPUs)",
+          "role": "primary",
+          "evidence": 0
+        }
+      ],
+      "affiliations": {
+        "source": 1,
+        "organizations": [
+          {
+            "en": "University of Washington",
+            "zh": "华盛顿大学"
+          }
+        ]
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 5,
+        "relevance": 5,
+        "rationale": {
+          "en": "The B200 experiment isolates prefix ownership across ranks. It measures prefill on hardware and simulates subsequent decoding.",
+          "zh": "B200 实验分离出跨 rank 前缀页归属的作用。预填充在硬件上实测，后续解码由客户端模拟。"
+        }
+      },
+      "summary": {
+        "en": "CoKV lets data-parallel ranks reuse prefix pages stored by a peer.",
+        "zh": "CoKV 允许数据并行的各个 rank 复用对端保存的前缀页。"
+      },
+      "problem": {
+        "en": "Private caches can duplicate prefixes while overloaded ranks evict pages.",
+        "zh": "各 rank 使用私有缓存会复制共享前缀，负载高的 rank 还可能提前逐出页面。"
+      },
+      "method": {
+        "en": "Assign one owner per KV page and transfer pages to the current prefill worker over NVLink.",
+        "zh": "每个 KV 页归一个 rank，由它经 NVLink 把数据传给当前预填充设备。"
+      },
+      "outcome": {
+        "en": "The paper measures prefill throughput, first-token time and cache footprint on B200.",
+        "zh": "论文实测 B200 的预填充吞吐、首 token 时延和缓存占用。"
+      },
+      "caveat": {
+        "en": "Low-load local cache hits can favor HiCache. The replay measures prefill on hardware with downstream decode emulated by the client.",
+        "zh": "低负载时，本地缓存命中可能让 HiCache 更快。回放在实机上测预填充，由客户端模拟后续解码。"
+      },
+      "work_id": "arxiv:2612.23532",
+      "version": "v1"
     },
     {
       "id": "pace-pcie",
@@ -392,7 +816,9 @@
           "en": "The solo run isolates overhead and a second application pair exposes the trade-off. The competing copy workload is synthetic.",
           "zh": "独占测试量化了额外开销，第二组负载展示了取舍。持续复制的干扰负载由实验构造。"
         }
-      }
+      },
+      "work_id": "arxiv:2612.23957",
+      "version": "v1"
     },
     {
       "id": "pulse-gb10",
@@ -558,7 +984,173 @@
           "en": "The shared GPU test reports both workloads and varies traffic. Dynamic radio conditions were replayed.",
           "zh": "共享 GPU 实验同时报告两类负载并改变流量，动态信道条件来自回放。"
         }
-      }
+      },
+      "work_id": "arxiv:2612.23636",
+      "version": "v1"
+    },
+    {
+      "id": "moe-decode-fabric-boundness",
+      "title": {
+        "en": "Where the Interconnect Time Goes in MoE Decode - from System-on-Wafer to Scale-Out Clusters",
+        "zh": "Where the Interconnect Time Goes in MoE Decode - from System-on-Wafer to Scale-Out Clusters"
+      },
+      "published": "2026-12-15",
+      "type": "paper",
+      "byline": "Renzo Andri et al.",
+      "topics": [
+        "architecture",
+        "llm-serving",
+        "benchmark"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2612.24012v1",
+          "label": {
+            "en": "arXiv v1 and submission date",
+            "zh": "arXiv v1 与提交日期"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.24012v1",
+          "label": {
+            "en": "Paper and author affiliations",
+            "zh": "论文及作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.24012v1#S3.F1",
+          "label": {
+            "en": "Figure 1 / modeled architectures",
+            "zh": "图 1 / 建模架构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.24012v1#S6.F9",
+          "label": {
+            "en": "Figure 9 / simulated cross-fabric comparison",
+            "zh": "图 9 / 跨互连仿真对照"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.24012v1#S6.SS6",
+          "label": {
+            "en": "Section 6.6 / cross-fabric results",
+            "zh": "第 6.6 节 / 跨互连结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.24012v1#S5.T2",
+          "label": {
+            "en": "Table 2 / published calibration anchors",
+            "zh": "表 2 / 已发表的校准参照"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 3,
+          "preview_url": "https://arxiv.org/html/2612.24012v1/crossfabric_money_plot.svg",
+          "title": {
+            "en": "Figure 9 · Simulated decode across fabric topologies",
+            "zh": "图 9 · 不同互连拓扑的解码仿真"
+          },
+          "caption": {
+            "en": "Read the left performance curves by batch size and the time components on the right at batch 2,048. Hollow points exceed the modeled per-node memory budget.",
+            "zh": "左图按批量比较性能曲线，右图看批量 2,048 的时间分解。空心点超过模型设定的单节点显存预算。"
+          },
+          "alt": {
+            "en": "Author simulation figure comparing topology trade-offs, with components of node time.",
+            "zh": "作者仿真原图，比较互连拓扑的取舍并分解节点用时。"
+          },
+          "credit": {
+            "en": "Andri et al., arXiv v1 Figure 9",
+            "zh": "Andri 等，arXiv v1 图 9"
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "simulation",
+          "source": 4,
+          "metric": {
+            "en": "Simulated aggregate DeepSeek-V3 decode throughput",
+            "zh": "DeepSeek-V3 仿真解码总吞吐"
+          },
+          "result": {
+            "en": "At batch 2,048, switched all-to-all gives 214K tok/s and fat-tree gives 52.5K tok/s (4.1× spread). At batch 1, the range across modeled fabrics is 340–710 tok/s.",
+            "zh": "批量 2,048 时，交换式全互连为 21.4 万 tok/s，胖树为 5.25 万 tok/s，相差 4.1 倍。批量 1 时，各建模互连为 340–710 tok/s。"
+          },
+          "conditions": {
+            "en": "64 modeled nodes, prefill length 2,048, HBM bandwidth 8 TB/s per node, router multicast and an eightfold replicated shared expert. Compared topologies use their own link parameters. The study uses a trace-driven discrete-event simulator.",
+            "zh": "64 个建模节点，预填充长度 2,048，每节点 HBM 带宽 8 TB/s，路由器组播，共享专家复制 8 份。各拓扑采用各自的链路参数，结果来自轨迹驱动的离散事件仿真。"
+          }
+        },
+        {
+          "kind": "simulation",
+          "source": 4,
+          "metric": {
+            "en": "Simulated throughput at similar aggregate bandwidth",
+            "zh": "总链路带宽接近时的仿真吞吐"
+          },
+          "result": {
+            "en": "Shared bus 96K tok/s vs directly linked full mesh 77K tok/s.",
+            "zh": "共享总线为 9.6 万 tok/s，直接互连的全网格为 7.7 万 tok/s。"
+          },
+          "conditions": {
+            "en": "Same 64-node DeepSeek-V3 setup at batch 2,048. Both modeled fabrics deliver roughly 600 GB/s nominal aggregate link bandwidth per node.",
+            "zh": "同一 64 节点 DeepSeek-V3 仿真，批量 2,048。两种模型的每节点标称链路总带宽均约 600 GB/s。"
+          }
+        }
+      ],
+      "hardware": [
+        {
+          "vendor": "huawei",
+          "platform": "64-node modeled fabric (simulation)",
+          "role": "prototype",
+          "evidence": 0
+        }
+      ],
+      "affiliations": {
+        "source": 1,
+        "organizations": [
+          {
+            "en": "Huawei",
+            "zh": "华为"
+          }
+        ]
+      },
+      "rating": {
+        "evidence": 3,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "The controlled simulation isolates topology and batch effects. These throughput estimates lack a matched hardware test.",
+          "zh": "受控仿真分离了拓扑和批量的作用，吞吐估计仍缺少同配置硬件验证。"
+        }
+      },
+      "summary": {
+        "en": "The simulator assigns decode time to compute, memory, network transmission, propagation and synchronization.",
+        "zh": "模拟器把解码用时分解为计算、内存、网络传输、传播与同步。"
+      },
+      "problem": {
+        "en": "Nominal link bandwidth alone cannot identify the source of an MoE decode stall.",
+        "zh": "光看标称链路带宽难以判断 MoE 解码停顿的来源。"
+      },
+      "method": {
+        "en": "Replay an expert-routing workload across fabric models while controlling node count and memory bandwidth.",
+        "zh": "在不同互连模型上回放同一专家路由负载，固定节点数和内存带宽。"
+      },
+      "outcome": {
+        "en": "The throughput spread across fabric models widens as batches grow, with contention and routing affecting the ordering.",
+        "zh": "批量增加后，互连模型间的吞吐差距扩大，争用与路由共同影响排序。"
+      },
+      "caveat": {
+        "en": "The figures report simulated systems calibrated with published component data. Cost, area, and power differ among configurations.",
+        "zh": "图中是通过已发布部件数据校准的仿真系统。各配置的成本、面积和功耗不同。"
+      },
+      "work_id": "arxiv:2612.24012",
+      "version": "v1"
     },
     {
       "id": "edma-riscv",
@@ -714,7 +1306,9 @@
           "en": "Per-resolution controls quantify the flexibility cost. Simulated timing and reconstructed baselines limit hardware conclusions.",
           "zh": "逐分辨率对照量化了灵活性的代价，仿真计时与重建的对照方案限制了真机推断。"
         }
-      }
+      },
+      "work_id": "arxiv:2612.23110",
+      "version": "v1"
     }
   ]
 }

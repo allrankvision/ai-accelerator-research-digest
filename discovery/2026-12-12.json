@@ -80,6 +80,73 @@
         "en": "Targeted Nov 22–Dec 12 arXiv searches for B200, MI355X, Ironwood, Trainium and accelerator KV caches, and a separate mobile GPU/NPU, Hexagon and Radeon inference search. Cross-checked first submission dates and archived IDs.",
         "zh": "回查 11 月 22 日至 12 月 12 日，分开检索 B200、MI355X、Ironwood、Trainium 与 KV 缓存，以及移动 GPU/NPU、Hexagon 和 Radeon 推理。按原始提交日期和归档 ID 核对命中。"
       }
+    },
+    {
+      "id": "datacenter-papers",
+      "status": "partial",
+      "window_start": "2026-11-22",
+      "urls": [
+        "https://arxiv.org/list/cs.AR/2026-12",
+        "https://arxiv.org/list/cs.DC/2026-12",
+        "https://hotchips.org/",
+        "https://arxiv.org/html/2612.09588v1",
+        "https://arxiv.org/html/2612.17137v1"
+      ],
+      "note": {
+        "en": "Targeted the rolling window and rechecked earlier storage papers against prior decisions; proceedings was checked as an index.",
+        "zh": "定向检索滚动窗口，回查较早的存储论文并去重。会议入口用于目录核对。"
+      }
+    },
+    {
+      "id": "client-edge",
+      "status": "partial",
+      "window_start": "2026-11-22",
+      "urls": [
+        "https://arxiv.org/html/2612.05714v1",
+        "https://arxiv.org/html/2612.13901v1",
+        "https://arxiv.org/abs/2612.08874v1",
+        "https://github.com/elorente2/bench-mini-m6",
+        "https://docs.openvino.ai/2026/openvino-workflow-generative/inference-with-genai/inference-with-genai-on-npu.html",
+        "https://www.mediatek.com/dimensity-9500"
+      ],
+      "note": {
+        "en": "Checked Apple Silicon, Snapdragon/Android, Intel and local GPU/edge leads. Rockchip is measured; ELIAS is emulated. Platform and community coverage is partial.",
+        "zh": "检查 Apple Silicon、Snapdragon／Android、Intel 及本地 GPU／边缘线索。Rockchip 为真机，ELIAS 归为仿真。厂商及社区结果属部分覆盖。"
+      }
+    },
+    {
+      "id": "releases",
+      "status": "partial",
+      "window_start": "2026-12-10",
+      "urls": [
+        "https://github.com/vllm-project/vllm/releases",
+        "https://github.com/sgl-project/sglang/releases",
+        "https://github.com/vllm-project/vllm-ascend/releases",
+        "https://github.com/MiniMax-AI/MFlashKV"
+      ],
+      "note": {
+        "en": "Checked public release notes and MFlashKV’s repository. The linked paper supplies the measured setup; a release note alone was not accepted as benchmark evidence.",
+        "zh": "检查公开发布记录及 MFlashKV 仓库。测量设置以论文为准，只有发布说明的候选未采用为跑分条目。"
+      }
+    },
+    {
+      "id": "vendors-benchmarks",
+      "status": "partial",
+      "window_start": "2026-12-10",
+      "urls": [
+        "https://developer.nvidia.com/ai-hardware-benchmarks",
+        "https://rocm.blogs.amd.com/artificial-intelligence/mlperf-inf-v6.1/README.html",
+        "https://docs.cloud.google.com/tpu/docs/tpu7x",
+        "https://aws.amazon.com/ec2/instance-types/trn3/",
+        "https://openai.com/index/jalapeno-first-results/",
+        "https://github.com/mlcommons/inference_results_v6.1",
+        "https://www.cerebras.ai/chip",
+        "https://sambanova.ai/"
+      ],
+      "note": {
+        "en": "Checked official entry points for Blackwell, Instinct, TPU7x, Trainium3, Jalapeño and MLPerf. The pass did not establish a qualifying new dated result for these vendor entries.",
+        "zh": "检查 Blackwell、Instinct、TPU7x、Trainium3、Jalapeño 和 MLPerf 一手入口，本轮未确认这些厂商入口上有满足条件的新日期结果。"
+      }
     }
   ],
   "candidates": [
@@ -103,7 +170,25 @@
       "reason": {
         "en": "Matched APU and checkpoint with a sustained latency trace.",
         "zh": "同一台 APU、同一模型权重，并记录了持续运行的延迟。"
-      }
+      },
+      "origins": [
+        "main",
+        "local"
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Matched APU and checkpoint with a sustained latency trace.",
+          "zh": "同一台 APU、同一模型权重，并记录了持续运行的延迟。"
+        },
+        "total": 84
+      },
+      "lab_matches": [
+        "amd"
+      ],
+      "version": "v2"
     },
     {
       "id": "helios-hbm-hdc",
@@ -123,7 +208,22 @@
       "reason": {
         "en": "Synthesis and explicit GPU baselines support a design comparison, with silicon measurements still open.",
         "zh": "论文给出了综合条件和 GPU 基线，芯片实测仍待验证。"
-      }
+      },
+      "origins": [
+        "main"
+      ],
+      "rating": {
+        "evidence": 3,
+        "contribution": 4,
+        "relevance": 4,
+        "rationale": {
+          "en": "Synthesis and explicit GPU baselines support a design comparison, with silicon measurements still open.",
+          "zh": "论文给出了综合条件和 GPU 基线，芯片实测仍待验证。"
+        },
+        "total": 70
+      },
+      "lab_matches": [],
+      "version": "v1"
     },
     {
       "id": "dell-mlperf-training-v61",
@@ -140,9 +240,24 @@
       ],
       "decision": "selected",
       "reason": {
-        "en": "The report identifies the benchmark, node configuration and training times.",
-        "zh": "报告披露了基准版本、每节点配置和训练耗时。"
-      }
+        "en": "The report specifies the MLPerf version, node configurations and training time. It covers one vendor deployment.",
+        "zh": "报告明确列出 MLPerf 版本、节点配置和训练时间，证据限于一家厂商的部署。"
+      },
+      "origins": [
+        "main"
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 3,
+        "relevance": 5,
+        "rationale": {
+          "en": "The report specifies the MLPerf version, node configurations and training time. It covers one vendor deployment.",
+          "zh": "报告明确列出 MLPerf 版本、节点配置和训练时间，证据限于一家厂商的部署。"
+        },
+        "total": 78
+      },
+      "lab_matches": [],
+      "version": "2026-11-30"
     },
     {
       "id": "hbfetch",
@@ -151,7 +266,8 @@
       "published": "2026-12-10",
       "primary_url": "https://arxiv.org/html/2612.17137v1",
       "channels": [
-        "arxiv"
+        "arxiv",
+        "datacenter-papers"
       ],
       "topics": [
         "architecture",
@@ -176,13 +292,30 @@
       ],
       "channels": [
         "datacenter",
+        "datacenter-papers",
         "rolling-arxiv"
       ],
       "decision": "selected",
       "reason": {
         "en": "The replay isolates capacity limits across three memory tiers and states its simulated decoding assumption.",
         "zh": "作者在同一回放负载上比较三种存储层级，并披露了投机解码的模拟条件。"
-      }
+      },
+      "origins": [
+        "main",
+        "local"
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 5,
+        "relevance": 5,
+        "rationale": {
+          "en": "The replay isolates capacity limits across three memory tiers and states its simulated decoding assumption.",
+          "zh": "作者在同一回放负载上比较三种存储层级，并披露了投机解码的模拟条件。"
+        },
+        "total": 90
+      },
+      "lab_matches": [],
+      "version": "v1"
     },
     {
       "id": "apro-moe-rtx6000d",
@@ -204,7 +337,22 @@
       "reason": {
         "en": "Matched hardware budgets and named baselines make the two concurrency results interpretable.",
         "zh": "同一模型内的硬件预算匹配，且给出了各模型最快的对照方案。"
-      }
+      },
+      "origins": [
+        "main"
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Matched hardware budgets and named baselines make the two concurrency results interpretable.",
+          "zh": "同一模型内的硬件预算匹配，且给出了各模型最快的对照方案。"
+        },
+        "total": 84
+      },
+      "lab_matches": [],
+      "version": "v1"
     },
     {
       "id": "engine-travelogue-qwen4",
@@ -243,11 +391,180 @@
         "en": "The dated search surfaced this paper. Its arXiv submission history starts in July, outside the rolling window.",
         "zh": "日期检索命中该论文，但 arXiv 记录的首投在 7 月，超出滚动窗口。"
       }
+    },
+    {
+      "id": "rockchip-shape-aware-npu",
+      "work_id": "arxiv:2612.05714",
+      "title": "Optimizing LLM Inference on Heterogeneous Edge SoCs with Operator-Level Controls",
+      "published": "2026-12-03",
+      "primary_url": "https://arxiv.org/abs/2612.05714v1",
+      "channels": [
+        "client-edge"
+      ],
+      "topics": [
+        "client",
+        "edge",
+        "llm-serving",
+        "energy",
+        "benchmark"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "Repeatable board measurements, explicit CPU baseline and a separate full-board power boundary.",
+        "zh": "真机重复实验、清楚的纯 CPU 基线，以及单独的整板功耗测量边界。"
+      },
+      "origins": [
+        "local"
+      ],
+      "rating": {
+        "evidence": 5,
+        "contribution": 4,
+        "relevance": 4,
+        "rationale": {
+          "en": "Repeatable board measurements, explicit CPU baseline and a separate full-board power boundary.",
+          "zh": "真机重复实验、清楚的纯 CPU 基线，以及单独的整板功耗测量边界。"
+        },
+        "total": 90
+      },
+      "lab_matches": [],
+      "version": "v1"
+    },
+    {
+      "id": "elias-edge-cloud-speculative",
+      "work_id": "arxiv:2612.13901",
+      "title": "ELIAS: Efficient LLM Inference via Adaptive Speculative Decoding in the Collaborative Edge-Cloud Continuum",
+      "published": "2026-12-08",
+      "primary_url": "https://arxiv.org/abs/2612.13901v1",
+      "channels": [
+        "client-edge"
+      ],
+      "topics": [
+        "edge",
+        "llm-serving",
+        "speculation",
+        "benchmark",
+        "nvidia-gpu"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "The evaluation states the emulation boundary and varies the network and device count. A physical edge-client replication remains open.",
+        "zh": "论文注明仿真边界并扫描网络与节点数，仍缺端侧真机复现。"
+      },
+      "origins": [
+        "local"
+      ],
+      "rating": {
+        "evidence": 3,
+        "contribution": 4,
+        "relevance": 4,
+        "rationale": {
+          "en": "The evaluation states the emulation boundary and varies the network and device count. A physical edge-client replication remains open.",
+          "zh": "论文注明仿真边界并扫描网络与节点数，仍缺端侧真机复现。"
+        },
+        "total": 70
+      },
+      "lab_matches": [],
+      "version": "v1"
+    },
+    {
+      "id": "vllm-release-0350",
+      "work_id": "github:vllm-project/vllm:v0.35.0",
+      "title": "vLLM v0.35.0",
+      "published": "2026-12-08",
+      "primary_url": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0",
+      "channels": [
+        "releases"
+      ],
+      "topics": [
+        "llm-serving",
+        "nvidia-gpu"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Release notes document new MI355X and Blackwell support. A matching workload-specific result with a complete setup and a lead figure still needs verification.",
+        "zh": "发布记录说明新增 MI355X 与 Blackwell 支持。仍需核对匹配的、有完整设置与主图的实测。"
+      }
+    },
+    {
+      "id": "looptransx-repeat",
+      "work_id": "arxiv:2612.08874",
+      "title": "LoopTransX: Lossless Acceleration of Looped Transformer Decoding on Mobile NPUs",
+      "published": "2026-12-05",
+      "primary_url": "https://arxiv.org/abs/2612.08874v1",
+      "channels": [
+        "client-edge"
+      ],
+      "topics": [
+        "client",
+        "speculation"
+      ],
+      "decision": "already_covered",
+      "reason": {
+        "en": "Already in the December 11 edition.",
+        "zh": "已收录于 12 月 11 日。"
+      }
+    },
+    {
+      "id": "jalapeno-first-benchmarks",
+      "work_id": "openai:jalapeno-first-results",
+      "title": "Jalapeño’s first results show industry-leading speed and efficiency in AI inference",
+      "published": "2026-08-25",
+      "primary_url": "https://openai.com/index/jalapeno-first-results/",
+      "channels": [
+        "vendors-benchmarks"
+      ],
+      "topics": [
+        "architecture",
+        "benchmark"
+      ],
+      "decision": "out_of_scope",
+      "reason": {
+        "en": "The original publication date is outside the 21-day window.",
+        "zh": "原始发布日期早于本次 21 天回查窗口。"
+      }
+    },
+    {
+      "id": "mac-m6-community-repo",
+      "work_id": "github:elorente2/bench-mini-m6",
+      "title": "bench-mini-m6",
+      "published": null,
+      "primary_url": "https://github.com/elorente2/bench-mini-m6",
+      "channels": [
+        "client-edge"
+      ],
+      "topics": [
+        "client",
+        "benchmark"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Repository surfaced in the local client search. A specific dated result, settings and original figure still need verification.",
+        "zh": "客户端检索发现该仓库。具体结果日期、测试设置和作者原图仍待核对。"
+      }
     }
   ],
   "note": {
-    "en": "Reconciled the three remote selections with two local selections by canonical ID. Daily overlap Dec 10–12, rolling review Nov 22–Dec 12. No new reader nomination in this project conversation. Vendor pages and paper searches were partially covered as recorded.",
-    "zh": "按 canonical ID 合并远程三条和本地两条入选记录。日检重叠窗口为 12 月 10–12 日，滚动回查为 11 月 22 日至 12 月 12 日。本项目会话未收到新的读者提名。厂商入口和论文检索的具体缺口见各渠道记录。"
+    "en": "Main. Reconciled the three remote selections with two local selections by canonical ID. Daily overlap Dec 10–12, rolling review Nov 22–Dec 12. No new reader nomination in this project conversation. Vendor pages and paper searches were partially covered as recorded. Additional scan. Rolling pass uses a December 10 overlap start, with earlier leads rechecked through November 22. All three selected papers are backfills. The source checks are targeted.",
+    "zh": "主分支。按 canonical ID 合并远程三条和本地两条入选记录。日检重叠窗口为 12 月 10–12 日，滚动回查为 11 月 22 日至 12 月 12 日。本项目会话未收到新的读者提名。厂商入口和论文检索的具体缺口见各渠道记录。 补查。滚动扫描从 12 月 10 日起重叠检索，并回查至 11 月 22 日。三篇入选均为漏项补录。本次为定向核查。"
   },
-  "cutoff": "2026-12-12T09:54:00+08:00"
+  "cutoff": "2026-12-12T09:54:00+08:00",
+  "review": {
+    "shortlists": {
+      "main": [
+        "mflashkv-minimax-m4",
+        "vla-hip-8060s",
+        "helios-hbm-hdc",
+        "dell-mlperf-training-v61",
+        "apro-moe-rtx6000d"
+      ],
+      "local": [
+        "mflashkv-minimax-m4",
+        "rockchip-shape-aware-npu",
+        "elias-edge-cloud-speculative",
+        "vla-hip-8060s"
+      ]
+    },
+    "reconciled_on": "2026-12-17",
+    "covered_elsewhere": []
+  }
 }

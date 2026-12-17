@@ -2,8 +2,8 @@
   "date": "2026-12-12",
   "window_start": "2026-12-10",
   "intro": {
-    "en": "Five studies cover local GPU inference, SSD-backed inference, memory-side classification and rack-scale training. HELIOS reports a design estimate. The other cards identify their measured workloads and baselines.",
-    "zh": "本期收录五项加速器研究：Radeon 8060S 的推理尾延迟、两种 SSD 卸载方案、HBM 内分类以及 GB300 训练扩展。HELIOS 的数字来自架构估算，其余四项给出实测负载和对照基线。"
+    "en": "Seven studies span device inference, memory and distributed training. Compare the Orange Pi board measurements with the emulated network in ELIAS.",
+    "zh": "七项研究覆盖设备推理、存储与分布式训练。对比 Orange Pi 整板实测和 ELIAS 模拟网络的测量边界。"
   },
   "briefing": [
     {
@@ -64,385 +64,35 @@
           }
         }
       ]
+    },
+    {
+      "title": {
+        "en": "Where is the energy measured?",
+        "zh": "能耗在哪个环节测量？"
+      },
+      "summary": {
+        "en": "Power traces cover a complete development board. ELIAS runs operators on physical GPUs and simulates the network and edge devices.",
+        "zh": "功耗轨迹覆盖整块开发板。ELIAS 在真实 GPU 上执行算子，用仿真模拟网络和边缘设备。"
+      },
+      "links": [
+        {
+          "id": "rockchip-shape-aware-npu",
+          "label": {
+            "en": "Orange Pi energy",
+            "zh": "Orange Pi 能耗"
+          }
+        },
+        {
+          "id": "elias-edge-cloud-speculative",
+          "label": {
+            "en": "Edge-cloud emulation",
+            "zh": "端云仿真"
+          }
+        }
+      ]
     }
   ],
   "items": [
-    {
-      "id": "vla-hip-8060s",
-      "title": {
-        "en": "vla-hip: Real-Time Vision-Language-Action Inference on an AMD APU with HIP Kernels and Reference-Gated Numerics",
-        "zh": "vla-hip: Real-Time Vision-Language-Action Inference on an AMD APU with HIP Kernels and Reference-Gated Numerics"
-      },
-      "published": "2026-12-08",
-      "byline": "Alex He and Andy Luo",
-      "type": "paper",
-      "topics": [
-        "client",
-        "edge",
-        "benchmark"
-      ],
-      "affiliations": {
-        "source": 0,
-        "organizations": [
-          {
-            "en": "Advanced Micro Devices",
-            "zh": "超威半导体（AMD）"
-          }
-        ]
-      },
-      "sources": [
-        {
-          "url": "https://arxiv.org/html/2612.13120v2",
-          "label": {
-            "en": "Paper · v2, Dec 9",
-            "zh": "论文 · 12 月 9 日 v2"
-          }
-        },
-        {
-          "url": "https://arxiv.org/html/2612.13120v2#S8.F6",
-          "label": {
-            "en": "Figure 6 · control period",
-            "zh": "图 6 · 控制周期"
-          }
-        },
-        {
-          "url": "https://arxiv.org/html/2612.13120v2#S8.T5",
-          "label": {
-            "en": "Table 5 · full-stack latency",
-            "zh": "表 5 · 全栈延迟"
-          }
-        }
-      ],
-      "summary": {
-        "en": "A robot policy running at 5 Hz has 200 ms to act. On a Radeon 8060S, a custom engine gave the rest of the stack about 135 ms of that budget.",
-        "zh": "机器人策略每秒决策 5 次，每次有 200 毫秒。在 Radeon 8060S 上，专用推理引擎把其中约 135 毫秒留给了其余环节。"
-      },
-      "problem": {
-        "en": "Small action batches leave general matrix kernels underused.",
-        "zh": "动作预测每次只处理少量数据，通用矩阵内核难以充分利用 GPU。"
-      },
-      "method": {
-        "en": "The engine keeps model state on the integrated GPU and specializes matrix multiplication and attention for short inputs.",
-        "zh": "引擎将模型状态留在集成 GPU，并针对短输入优化矩阵乘法与注意力内核。"
-      },
-      "outcome": {
-        "en": "Median observation-to-action latency fell from 123 to 64.7 ms over a 30-minute run.",
-        "zh": "在 30 分钟测试中，从观测到输出动作的中位延迟由 123 毫秒降至 64.7 毫秒。"
-      },
-      "caveat": {
-        "en": "The APU is physical. The Unitree G1 and its bus are simulated. The GMKtec NucBox EVO-X2 has 128 GB shared memory with 96 GB assigned to the GPU and runs near the upper end of the configurable power range.",
-        "zh": "测试使用 GMKtec NucBox EVO-X2 真机，宇树 G1 机器人和总线由仿真器提供。整机有 128 GB 共享内存，分给 GPU 96 GB，运行功耗接近可配置范围上限。"
-      },
-      "rating": {
-        "evidence": 4,
-        "contribution": 4,
-        "relevance": 5,
-        "rationale": {
-          "en": "Matched APU and checkpoint with a sustained latency trace.",
-          "zh": "同一台 APU、同一模型权重，并记录了持续运行的延迟。"
-        }
-      },
-      "evidence": [
-        {
-          "kind": "measured",
-          "metric": {
-            "en": "Observation to action, p50 / p99",
-            "zh": "观测到动作，p50 / p99"
-          },
-          "result": {
-            "en": "64.7 / 66.0 ms vs 123 / 177 ms",
-            "zh": "64.7 / 66.0 毫秒，对照为 123 / 177 毫秒"
-          },
-          "conditions": {
-            "en": "Ryzen AI Max+ 395, GR00T N1.7 BF16, four steps, 5 Hz for 30 min. Baseline is PyTorch ROCm on the same APU.",
-            "zh": "Ryzen AI Max+ 395，GR00T N1.7，BF16、四步，5 Hz 运行 30 分钟。对照为同一 APU 的 PyTorch ROCm。"
-          },
-          "source": 2
-        }
-      ],
-      "hardware": [
-        {
-          "vendor": "amd",
-          "platform": "Ryzen AI Max+ 395 / Radeon 8060S",
-          "role": "primary",
-          "evidence": 0
-        }
-      ],
-      "visuals": [
-        {
-          "source": 1,
-          "title": {
-            "en": "Fig. 6 · One policy period",
-            "zh": "图 6 · 一次决策周期"
-          },
-          "caption": {
-            "en": "Compare the BF16 bars against the 200 ms period. The tick marks the 99th percentile where available.",
-            "zh": "在 200 毫秒的周期内对照两条 BF16 色条；有长期记录的设置还用刻线标出第 99 百分位。"
-          },
-          "alt": {
-            "en": "Observation-to-action latency and remaining time per policy period.",
-            "zh": "各引擎的观测到动作延迟和周期剩余时间。"
-          },
-          "credit": {
-            "en": "He and Luo, v2, Fig. 6",
-            "zh": "He、Luo，v2 图 6"
-          },
-          "kind": "hosted_image",
-          "preview_url": "https://arxiv.org/html/2612.13120v2/fig_sonic_headroom.svg"
-        }
-      ],
-      "backfill": "discovery"
-    },
-    {
-      "id": "helios-hbm-hdc",
-      "title": {
-        "en": "HELIOS: An HBM-Based Architecture for End-to-End Hyperdimensional Computing",
-        "zh": "HELIOS: An HBM-Based Architecture for End-to-End Hyperdimensional Computing"
-      },
-      "published": "2026-12-09",
-      "byline": "Ahmed Mamdouh et al.",
-      "type": "paper",
-      "topics": [
-        "architecture",
-        "energy"
-      ],
-      "affiliations": {
-        "source": 0,
-        "organizations": [
-          {
-            "en": "University of South Florida",
-            "zh": "南佛罗里达大学"
-          }
-        ]
-      },
-      "sources": [
-        {
-          "url": "https://arxiv.org/html/2612.15743v1",
-          "label": {
-            "en": "Paper · v1",
-            "zh": "论文 · v1"
-          }
-        },
-        {
-          "url": "https://arxiv.org/html/2612.15743v1#S4.F9",
-          "label": {
-            "en": "Figure 9 · end-to-end evaluation",
-            "zh": "图 9 · 端到端评估"
-          }
-        },
-        {
-          "url": "https://arxiv.org/html/2612.15743v1#S4.SS1",
-          "label": {
-            "en": "Hardware model and baselines",
-            "zh": "硬件模型与基线"
-          }
-        }
-      ],
-      "summary": {
-        "en": "Moving a classifier into high-bandwidth memory gives inference a larger modeled gain than training.",
-        "zh": "把分类器移入高带宽内存后，模型估算显示，推理比训练更能利用并行性。"
-      },
-      "problem": {
-        "en": "Encoding high-dimensional vectors moves data repeatedly between processor and memory.",
-        "zh": "超维向量的编码需要在处理器和内存之间反复搬运数据。"
-      },
-      "method": {
-        "en": "Encoding runs inside DRAM. Inference uses parallel near-bank units, while training updates class vectors in sequence.",
-        "zh": "编码在 DRAM 内完成。推理由多个靠近存储体的单元并行处理，训练则顺序更新类别向量。"
-      },
-      "outcome": {
-        "en": "Against an RTX 4070 Ti, modeled speedup was 90.5–100.0× for inference and 2.6–3.2× for training.",
-        "zh": "对照 RTX 4070 Ti，推理的估算加速为 90.5–100.0 倍，训练为 2.6–3.2 倍。"
-      },
-      "caveat": {
-        "en": "The study models one HBM die and scales 45 nm synthesis estimates to 22 nm. The four classification datasets do not test LLM generation.",
-        "zh": "作者建模单片 HBM 裸片，将 45 nm 综合结果换算到 22 nm。四项任务均为超维分类，未测试大模型生成。"
-      },
-      "rating": {
-        "evidence": 3,
-        "contribution": 4,
-        "relevance": 4,
-        "rationale": {
-          "en": "Synthesis and explicit GPU baselines support a design comparison, with silicon measurements still open.",
-          "zh": "论文给出了综合条件和 GPU 基线，芯片实测仍待验证。"
-        }
-      },
-      "evidence": [
-        {
-          "kind": "projection",
-          "metric": {
-            "en": "End-to-end speedup over GPU",
-            "zh": "相对 GPU 的端到端加速"
-          },
-          "result": {
-            "en": "Training 2.6–3.2× · inference 90.5–100.0×",
-            "zh": "训练 2.6–3.2 倍，推理 90.5–100.0 倍"
-          },
-          "conditions": {
-            "en": "Torchhd on RTX 4070 Ti versus modeled HELIOS on MNIST, ISOLET, UCIHAR and LANG.",
-            "zh": "在 MNIST、ISOLET、UCIHAR、LANG 上，对照 RTX 4070 Ti 的 Torchhd 实现与建模的 HELIOS。"
-          },
-          "source": 1
-        }
-      ],
-      "hardware": [
-        {
-          "vendor": "nvidia",
-          "platform": "RTX 4070 Ti",
-          "role": "baseline",
-          "evidence": 0
-        },
-        {
-          "vendor": "usf-helios",
-          "platform": "HELIOS single HBM die",
-          "role": "prototype",
-          "evidence": 0
-        }
-      ],
-      "visuals": [
-        {
-          "source": 1,
-          "title": {
-            "en": "Fig. 9 · Training and inference",
-            "zh": "图 9 · 训练与推理"
-          },
-          "caption": {
-            "en": "Read the GPU comparisons for the same dataset, first for training and then for inference.",
-            "zh": "在同一数据集内，先找训练相对 GPU 的倍数，再读推理相对 GPU 的倍数。"
-          },
-          "alt": {
-            "en": "End-to-end speed and energy for four classification datasets.",
-            "zh": "四个分类数据集的端到端速度及能耗对比。"
-          },
-          "credit": {
-            "en": "Mamdouh et al., Fig. 9, CC BY-NC-ND 4.0",
-            "zh": "Mamdouh 等，图 9，CC BY-NC-ND 4.0"
-          },
-          "kind": "image",
-          "asset": "helios-fig9.svg",
-          "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/"
-        }
-      ],
-      "backfill": "discovery"
-    },
-    {
-      "id": "dell-mlperf-training-v61",
-      "title": {
-        "en": "Dell Technologies Scales AI Training from Single Node to 72 GPUs with MLPerf™ Training v6.1",
-        "zh": "Dell Technologies Scales AI Training from Single Node to 72 GPUs with MLPerf™ Training v6.1"
-      },
-      "published": "2026-11-30",
-      "byline": "Manpreet Sokhi, Frank Han and Naye Yoni",
-      "type": "blog",
-      "topics": [
-        "benchmark",
-        "nvidia-gpu"
-      ],
-      "affiliations": {
-        "source": 0,
-        "organizations": [
-          {
-            "en": "Dell Technologies",
-            "zh": "戴尔科技"
-          }
-        ]
-      },
-      "sources": [
-        {
-          "url": "https://www.dell.com/en-us/infohub/articles/dell-technologies-scales-ai-training-from-single-node-to-72-gpus-with-mlperf-training-v6-1",
-          "label": {
-            "en": "Dell benchmark report · Nov 30",
-            "zh": "戴尔测试报告 · 11 月 30 日"
-          }
-        },
-        {
-          "url": "https://www.dell.com/en-us/infohub/articles/dell-technologies-scales-ai-training-from-single-node-to-72-gpus-with-mlperf-training-v6-1#GUID-C072493B-54FF-4137-9654-B3CC9F648841__FIG_S1F_T5H_3LC",
-          "label": {
-            "en": "Llama 3.1 8B scaling plot",
-            "zh": "Llama 3.1 8B 扩展曲线"
-          }
-        }
-      ],
-      "summary": {
-        "en": "Adding 16 times as many GPUs brought an 8B-model training run down from about two hours to under 13 minutes.",
-        "zh": "GPU 数量增加到 16 倍后，一个 8B 模型的训练从约两小时缩短到 13 分钟以内。"
-      },
-      "problem": {
-        "en": "How much training time does adding nodes save on this workload?",
-        "zh": "在同一训练任务上，增加节点能节省多少时间？"
-      },
-      "method": {
-        "en": "Dell ran the MLPerf Training v6.1 Llama 3.1 8B workload on PowerEdge XE9712 nodes with four GB300 GPUs per node.",
-        "zh": "戴尔用每台配备四张 GB300 的 PowerEdge XE9712 运行 MLPerf Training v6.1 的 Llama 3.1 8B 任务。"
-      },
-      "outcome": {
-        "en": "At 64 GPUs the run took 12.7 min, versus 123.7 min at four GPUs.",
-        "zh": "64 张 GPU 用时 12.7 分钟，4 张用时 123.7 分钟。"
-      },
-      "caveat": {
-        "en": "This is time to the benchmark target. Dell derives scaling efficiency from elapsed time. Costs and wall energy were not compared here.",
-        "zh": "计时终点是基准规定的训练目标。扩展效率由戴尔根据耗时计算，本项对比没有衡量成本或整机耗电。"
-      },
-      "rating": {
-        "evidence": 5,
-        "contribution": 3,
-        "relevance": 5,
-        "rationale": {
-          "en": "The report identifies the benchmark, node configuration and training times.",
-          "zh": "报告披露了基准版本、每节点配置和训练耗时。"
-        }
-      },
-      "backfill": "discovery",
-      "evidence": [
-        {
-          "kind": "measured",
-          "metric": {
-            "en": "Training time",
-            "zh": "训练耗时"
-          },
-          "result": {
-            "en": "123.7 → 12.7 min · about 61% scaling efficiency",
-            "zh": "123.7 → 12.7 分钟，扩展效率约 61%"
-          },
-          "conditions": {
-            "en": "One versus 16 XE9712 nodes, 4 versus 64 GB300 GPUs, same Llama 3.1 8B benchmark.",
-            "zh": "同一 Llama 3.1 8B 基准，1 台与 16 台 XE9712 对比，分别为 4 张与 64 张 GB300。"
-          },
-          "source": 0
-        }
-      ],
-      "hardware": [
-        {
-          "vendor": "nvidia",
-          "platform": "GB300 / Dell PowerEdge XE9712",
-          "role": "primary",
-          "evidence": 0
-        }
-      ],
-      "visuals": [
-        {
-          "source": 1,
-          "title": {
-            "en": "Llama 3.1 8B scaling",
-            "zh": "Llama 3.1 8B 训练扩展"
-          },
-          "caption": {
-            "en": "Compare the one-node and 16-node endpoints against the ideal 16× time reduction.",
-            "zh": "对照单节点和 16 节点的两个端点，并与理想的 16 倍加速比较。"
-          },
-          "alt": {
-            "en": "Dell’s chart of Llama 3.1 8B training as the XE9712 node count increases.",
-            "zh": "戴尔原图展示 XE9712 节点数增加后的 Llama 3.1 8B 训练结果。"
-          },
-          "credit": {
-            "en": "Dell Technologies · MLPerf Training v6.1",
-            "zh": "戴尔科技 · MLPerf Training v6.1"
-          },
-          "kind": "hosted_image",
-          "preview_url": "https://i.dell.com/assetlink/img/global/guid-86b7eb6b-9c91-4712-838c-ff6a687c11a5-low-v1-dl12ybis-original.png"
-        }
-      ]
-    },
     {
       "id": "mflashkv-minimax-m4",
       "published": "2026-12-06",
@@ -612,7 +262,205 @@
           "zh": "作者在同一回放负载上比较三种存储层级，并披露了投机解码的模拟条件。"
         }
       },
-      "backfill": "discovery"
+      "backfill": "discovery",
+      "work_id": "arxiv:2612.09588",
+      "version": "v1"
+    },
+    {
+      "id": "rockchip-shape-aware-npu",
+      "title": {
+        "en": "Optimizing LLM Inference on Heterogeneous Edge SoCs with Operator-Level Controls",
+        "zh": "Optimizing LLM Inference on Heterogeneous Edge SoCs with Operator-Level Controls"
+      },
+      "type": "paper",
+      "published": "2026-12-03",
+      "byline": "Hanzhang Ma et al.",
+      "topics": [
+        "client",
+        "edge",
+        "llm-serving",
+        "energy",
+        "benchmark"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2612.05714v1",
+          "label": {
+            "en": "arXiv v1",
+            "zh": "arXiv v1"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.05714v1",
+          "label": {
+            "en": "Paper and affiliations",
+            "zh": "论文及作者署名"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.05714v1#S5.SS1",
+          "label": {
+            "en": "§V-A test setup",
+            "zh": "第 V-A 节 / 实验设置"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.05714v1#S5.SS2",
+          "label": {
+            "en": "§V-B throughput comparison",
+            "zh": "第 V-B 节 / 吞吐对照"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.05714v1#S5.F3",
+          "label": {
+            "en": "Figure 3 / board power",
+            "zh": "图 3 / 整板功耗"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.05714v1#S5.F2",
+          "label": {
+            "en": "Figure 2 / prompt-length sweep",
+            "zh": "图 2 / 输入长度扫描"
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Mean throughput gains vs CPU-only",
+            "zh": "相对纯 CPU 的平均吞吐增益"
+          },
+          "result": {
+            "en": "Prefill +253.8%, decode +12.6%",
+            "zh": "prefill +253.8%，decode +12.6%"
+          },
+          "conditions": {
+            "en": "Orange Pi 5 Pro RK3588S, four Cortex-A76 cores plus three-core NPU, extended llama.cpp, RKNPU 0.9.8 and librknnrt 2.3.0. Nine models in F16 and Q8_0. 100-token input, two outputs for prefill and 100 for decode. Ten process-isolated runs per value.",
+            "zh": "Orange Pi 5 Pro 的 RK3588S，4 个 Cortex-A76 核加 3 核 NPU。扩展 llama.cpp，RKNPU 0.9.8、librknnrt 2.3.0。9 个模型各测 F16 和 Q8_0。输入 100 token，prefill 测试生成 2 token，decode 生成 100 token。每个数值来自 10 次进程隔离运行。"
+          },
+          "source": 3
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Decode energy per token",
+            "zh": "每个解码 token 的整板能耗"
+          },
+          "result": {
+            "en": "0.83 → 0.51 J/token (38% lower)",
+            "zh": "0.83 → 0.51 J/token（下降 38%）"
+          },
+          "conditions": {
+            "en": "Same board, Llama-3.2-1B Q8_0, 100 input and 1000 output tokens. CPU-only vs CPU+NPU knapsack placement. External USB meter at board supply, 100 Hz. Three runs per mode starting below 50°C.",
+            "zh": "同一开发板，Llama-3.2-1B Q8_0，100 输入、1000 输出 token。纯 CPU 对照背包式 CPU＋NPU 分配。外接 USB 表在整板电源以 100 Hz 采样，每个方案三次，起跑温度低于 50°C。"
+          },
+          "source": 4
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 4,
+          "preview_url": "https://arxiv.org/html/2612.05714v1/power_trace_l1b_q8.svg",
+          "title": {
+            "en": "Figure 3 · Whole-board power on Orange Pi 5 Pro",
+            "zh": "图 3 · Orange Pi 5 Pro 整板实测功耗"
+          },
+          "caption": {
+            "en": "Read the power trace together with the decode end markers. The difference in total energy reflects both power and completion time.",
+            "zh": "结合功耗轨迹和解码结束标记看两种方案。总能耗同时受功率和完成时间影响。"
+          },
+          "alt": {
+            "en": "Original power traces comparing Cortex-A76 CPU-only against shape-aware CPU/NPU placement.",
+            "zh": "作者原图，对照 Cortex-A76 纯 CPU 与按形状分配的 CPU／NPU 方案。"
+          },
+          "credit": {
+            "en": "Ma et al., arXiv v1, Figure 3",
+            "zh": "Ma 等，arXiv v1 图 3"
+          }
+        },
+        {
+          "kind": "hosted_image",
+          "source": 5,
+          "preview_url": "https://arxiv.org/html/2612.05714v1/prefill_speed_vs_prompt_size.svg",
+          "title": {
+            "en": "Figure 2 · Prefill throughput vs prompt length",
+            "zh": "图 2 · 不同输入长度的预填充吞吐"
+          },
+          "caption": {
+            "en": "The Qwen2.5-3B F16 test holds the plan fixed while sweeping prompt length. Each point averages three runs.",
+            "zh": "Qwen2.5-3B F16 测试固定算子分配方案，再改变输入长度。每个点为三次运行均值。"
+          },
+          "alt": {
+            "en": "Four placement strategies, including CPU-only and knapsack, over 10 to 510 prompt tokens.",
+            "zh": "四种算子分配方案在 10 至 510 输入 token 的性能曲线。"
+          },
+          "credit": {
+            "en": "Ma et al., arXiv v1, Figure 2",
+            "zh": "Ma 等，arXiv v1 图 2"
+          }
+        }
+      ],
+      "hardware": [
+        {
+          "vendor": "rockchip",
+          "platform": "RK3588S / Orange Pi 5 Pro",
+          "role": "primary",
+          "evidence": 0
+        }
+      ],
+      "affiliations": {
+        "source": 1,
+        "organizations": [
+          {
+            "en": "Paderborn University",
+            "zh": "帕德博恩大学"
+          },
+          {
+            "en": "Technical University of Munich",
+            "zh": "慕尼黑工业大学"
+          },
+          {
+            "en": "Huawei Hilbert Research Center (Dresden)",
+            "zh": "华为德累斯顿 Hilbert 研究中心"
+          }
+        ]
+      },
+      "rating": {
+        "evidence": 5,
+        "contribution": 4,
+        "relevance": 4,
+        "rationale": {
+          "en": "Repeatable board measurements, explicit CPU baseline and a separate full-board power boundary.",
+          "zh": "真机重复实验、清楚的纯 CPU 基线，以及单独的整板功耗测量边界。"
+        }
+      },
+      "summary": {
+        "en": "Choosing individual matrix operations for offload yielded a much bigger relative gain in prefill than in decode on a local CPU/NPU board.",
+        "zh": "在本地 CPU／NPU 开发板上按算子选卸载目标，prefill 的相对收益远大于 decode。"
+      },
+      "problem": {
+        "en": "A single policy for every matrix shape can waste NPU memory and slow operations where the CPU is faster.",
+        "zh": "把不同形状的矩阵运算用同一种策略分配，会浪费 NPU 可用内存，也可能拖慢 CPU 更擅长的算子。"
+      },
+      "method": {
+        "en": "Profile each matrix shape and select the operations to offload within the NPU memory budget.",
+        "zh": "先测量不同矩阵形状，再在 NPU 内存预算内选择最值得卸载的算子。"
+      },
+      "outcome": {
+        "en": "Compared with CPU-only, throughput increased in prefill and decode. The separate whole-board energy test used a single small model.",
+        "zh": "相对纯 CPU，prefill 和 decode 吞吐均有改善。整板能耗是对一款小模型单独测得。"
+      },
+      "caveat": {
+        "en": "The throughput estimates cover the paper’s specific board, software versions and sequence lengths. The exact device address-space cap was 3,950 MiB in the experiment.",
+        "zh": "吞吐结果对应论文中的开发板、软件版本和序列长度。实验为 NPU 设置 3,950 MiB 可用地址空间上限。"
+      },
+      "backfill": "discovery",
+      "work_id": "arxiv:2612.05714",
+      "version": "v1"
     },
     {
       "id": "apro-moe-rtx6000d",
@@ -767,7 +615,543 @@
           "en": "Matched hardware budgets and named baselines make the two concurrency results interpretable.",
           "zh": "同一模型内的硬件预算匹配，且给出了各模型最快的对照方案。"
         }
-      }
+      },
+      "work_id": "arxiv:2612.16084",
+      "version": "v1"
+    },
+    {
+      "id": "vla-hip-8060s",
+      "title": {
+        "en": "vla-hip: Real-Time Vision-Language-Action Inference on an AMD APU with HIP Kernels and Reference-Gated Numerics",
+        "zh": "vla-hip: Real-Time Vision-Language-Action Inference on an AMD APU with HIP Kernels and Reference-Gated Numerics"
+      },
+      "published": "2026-12-08",
+      "byline": "Alex He and Andy Luo",
+      "type": "paper",
+      "topics": [
+        "client",
+        "edge",
+        "benchmark"
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Advanced Micro Devices",
+            "zh": "超威半导体（AMD）"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.13120v2",
+          "label": {
+            "en": "Paper · v2, Dec 9",
+            "zh": "论文 · 12 月 9 日 v2"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.13120v2#S8.F6",
+          "label": {
+            "en": "Figure 6 · control period",
+            "zh": "图 6 · 控制周期"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.13120v2#S8.T5",
+          "label": {
+            "en": "Table 5 · full-stack latency",
+            "zh": "表 5 · 全栈延迟"
+          }
+        }
+      ],
+      "summary": {
+        "en": "A robot policy running at 5 Hz has 200 ms to act. On a Radeon 8060S, a custom engine gave the rest of the stack about 135 ms of that budget.",
+        "zh": "机器人策略每秒决策 5 次，每次有 200 毫秒。在 Radeon 8060S 上，专用推理引擎把其中约 135 毫秒留给了其余环节。"
+      },
+      "problem": {
+        "en": "Small action batches leave general matrix kernels underused.",
+        "zh": "动作预测每次只处理少量数据，通用矩阵内核难以充分利用 GPU。"
+      },
+      "method": {
+        "en": "The engine keeps model state on the integrated GPU and specializes matrix multiplication and attention for short inputs.",
+        "zh": "引擎将模型状态留在集成 GPU，并针对短输入优化矩阵乘法与注意力内核。"
+      },
+      "outcome": {
+        "en": "Median observation-to-action latency fell from 123 to 64.7 ms over a 30-minute run.",
+        "zh": "在 30 分钟测试中，从观测到输出动作的中位延迟由 123 毫秒降至 64.7 毫秒。"
+      },
+      "caveat": {
+        "en": "The APU is physical. The Unitree G1 and its bus are simulated. The GMKtec NucBox EVO-X2 has 128 GB shared memory with 96 GB assigned to the GPU and runs near the upper end of the configurable power range.",
+        "zh": "测试使用 GMKtec NucBox EVO-X2 真机，宇树 G1 机器人和总线由仿真器提供。整机有 128 GB 共享内存，分给 GPU 96 GB，运行功耗接近可配置范围上限。"
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Matched APU and checkpoint with a sustained latency trace.",
+          "zh": "同一台 APU、同一模型权重，并记录了持续运行的延迟。"
+        }
+      },
+      "evidence": [
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Observation to action, p50 / p99",
+            "zh": "观测到动作，p50 / p99"
+          },
+          "result": {
+            "en": "64.7 / 66.0 ms vs 123 / 177 ms",
+            "zh": "64.7 / 66.0 毫秒，对照为 123 / 177 毫秒"
+          },
+          "conditions": {
+            "en": "Ryzen AI Max+ 395, GR00T N1.7 BF16, four steps, 5 Hz for 30 min. Baseline is PyTorch ROCm on the same APU.",
+            "zh": "Ryzen AI Max+ 395，GR00T N1.7，BF16、四步，5 Hz 运行 30 分钟。对照为同一 APU 的 PyTorch ROCm。"
+          },
+          "source": 2
+        }
+      ],
+      "hardware": [
+        {
+          "vendor": "amd",
+          "platform": "Ryzen AI Max+ 395 / Radeon 8060S",
+          "role": "primary",
+          "evidence": 0
+        }
+      ],
+      "visuals": [
+        {
+          "source": 1,
+          "title": {
+            "en": "Fig. 6 · One policy period",
+            "zh": "图 6 · 一次决策周期"
+          },
+          "caption": {
+            "en": "Compare the BF16 bars against the 200 ms period. The tick marks the 99th percentile where available.",
+            "zh": "在 200 毫秒的周期内对照两条 BF16 色条；有长期记录的设置还用刻线标出第 99 百分位。"
+          },
+          "alt": {
+            "en": "Observation-to-action latency and remaining time per policy period.",
+            "zh": "各引擎的观测到动作延迟和周期剩余时间。"
+          },
+          "credit": {
+            "en": "He and Luo, v2, Fig. 6",
+            "zh": "He、Luo，v2 图 6"
+          },
+          "kind": "hosted_image",
+          "preview_url": "https://arxiv.org/html/2612.13120v2/fig_sonic_headroom.svg"
+        }
+      ],
+      "backfill": "discovery",
+      "work_id": "arxiv:2612.13120",
+      "version": "v2"
+    },
+    {
+      "id": "dell-mlperf-training-v61",
+      "title": {
+        "en": "Dell Technologies Scales AI Training from Single Node to 72 GPUs with MLPerf™ Training v6.1",
+        "zh": "Dell Technologies Scales AI Training from Single Node to 72 GPUs with MLPerf™ Training v6.1"
+      },
+      "published": "2026-11-30",
+      "byline": "Manpreet Sokhi, Frank Han and Naye Yoni",
+      "type": "blog",
+      "topics": [
+        "benchmark",
+        "nvidia-gpu"
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Dell Technologies",
+            "zh": "戴尔科技"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.dell.com/en-us/infohub/articles/dell-technologies-scales-ai-training-from-single-node-to-72-gpus-with-mlperf-training-v6-1",
+          "label": {
+            "en": "Dell benchmark report · Nov 30",
+            "zh": "戴尔测试报告 · 11 月 30 日"
+          }
+        },
+        {
+          "url": "https://www.dell.com/en-us/infohub/articles/dell-technologies-scales-ai-training-from-single-node-to-72-gpus-with-mlperf-training-v6-1#GUID-C072493B-54FF-4137-9654-B3CC9F648841__FIG_S1F_T5H_3LC",
+          "label": {
+            "en": "Llama 3.1 8B scaling plot",
+            "zh": "Llama 3.1 8B 扩展曲线"
+          }
+        }
+      ],
+      "summary": {
+        "en": "Adding 16 times as many GPUs brought an 8B-model training run down from about two hours to under 13 minutes.",
+        "zh": "GPU 数量增加到 16 倍后，一个 8B 模型的训练从约两小时缩短到 13 分钟以内。"
+      },
+      "problem": {
+        "en": "How much training time does adding nodes save on this workload?",
+        "zh": "在同一训练任务上，增加节点能节省多少时间？"
+      },
+      "method": {
+        "en": "Dell ran the MLPerf Training v6.1 Llama 3.1 8B workload on PowerEdge XE9712 nodes with four GB300 GPUs per node.",
+        "zh": "戴尔用每台配备四张 GB300 的 PowerEdge XE9712 运行 MLPerf Training v6.1 的 Llama 3.1 8B 任务。"
+      },
+      "outcome": {
+        "en": "At 64 GPUs the run took 12.7 min, versus 123.7 min at four GPUs.",
+        "zh": "64 张 GPU 用时 12.7 分钟，4 张用时 123.7 分钟。"
+      },
+      "caveat": {
+        "en": "This is time to the benchmark target. Dell derives scaling efficiency from elapsed time. Costs and wall energy were not compared here.",
+        "zh": "计时终点是基准规定的训练目标。扩展效率由戴尔根据耗时计算，本项对比没有衡量成本或整机耗电。"
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 3,
+        "relevance": 5,
+        "rationale": {
+          "en": "The report specifies the MLPerf version, node configurations and training time. It covers one vendor deployment.",
+          "zh": "报告明确列出 MLPerf 版本、节点配置和训练时间，证据限于一家厂商的部署。"
+        }
+      },
+      "backfill": "discovery",
+      "evidence": [
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Training time",
+            "zh": "训练耗时"
+          },
+          "result": {
+            "en": "123.7 → 12.7 min · about 61% scaling efficiency",
+            "zh": "123.7 → 12.7 分钟，扩展效率约 61%"
+          },
+          "conditions": {
+            "en": "One versus 16 XE9712 nodes, 4 versus 64 GB300 GPUs, same Llama 3.1 8B benchmark.",
+            "zh": "同一 Llama 3.1 8B 基准，1 台与 16 台 XE9712 对比，分别为 4 张与 64 张 GB300。"
+          },
+          "source": 0
+        }
+      ],
+      "hardware": [
+        {
+          "vendor": "nvidia",
+          "platform": "GB300 / Dell PowerEdge XE9712",
+          "role": "primary",
+          "evidence": 0
+        }
+      ],
+      "visuals": [
+        {
+          "source": 1,
+          "title": {
+            "en": "Llama 3.1 8B scaling",
+            "zh": "Llama 3.1 8B 训练扩展"
+          },
+          "caption": {
+            "en": "Compare the one-node and 16-node endpoints against the ideal 16× time reduction.",
+            "zh": "对照单节点和 16 节点的两个端点，并与理想的 16 倍加速比较。"
+          },
+          "alt": {
+            "en": "Dell’s chart of Llama 3.1 8B training as the XE9712 node count increases.",
+            "zh": "戴尔原图展示 XE9712 节点数增加后的 Llama 3.1 8B 训练结果。"
+          },
+          "credit": {
+            "en": "Dell Technologies · MLPerf Training v6.1",
+            "zh": "戴尔科技 · MLPerf Training v6.1"
+          },
+          "kind": "hosted_image",
+          "preview_url": "https://i.dell.com/assetlink/img/global/guid-86b7eb6b-9c91-4712-838c-ff6a687c11a5-low-v1-dl12ybis-original.png"
+        }
+      ],
+      "work_id": "dell:mlperf-training-v6.1",
+      "version": "2026-11-30"
+    },
+    {
+      "id": "helios-hbm-hdc",
+      "title": {
+        "en": "HELIOS: An HBM-Based Architecture for End-to-End Hyperdimensional Computing",
+        "zh": "HELIOS: An HBM-Based Architecture for End-to-End Hyperdimensional Computing"
+      },
+      "published": "2026-12-09",
+      "byline": "Ahmed Mamdouh et al.",
+      "type": "paper",
+      "topics": [
+        "architecture",
+        "energy"
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "University of South Florida",
+            "zh": "南佛罗里达大学"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.15743v1",
+          "label": {
+            "en": "Paper · v1",
+            "zh": "论文 · v1"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.15743v1#S4.F9",
+          "label": {
+            "en": "Figure 9 · end-to-end evaluation",
+            "zh": "图 9 · 端到端评估"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.15743v1#S4.SS1",
+          "label": {
+            "en": "Hardware model and baselines",
+            "zh": "硬件模型与基线"
+          }
+        }
+      ],
+      "summary": {
+        "en": "Moving a classifier into high-bandwidth memory gives inference a larger modeled gain than training.",
+        "zh": "把分类器移入高带宽内存后，模型估算显示，推理比训练更能利用并行性。"
+      },
+      "problem": {
+        "en": "Encoding high-dimensional vectors moves data repeatedly between processor and memory.",
+        "zh": "超维向量的编码需要在处理器和内存之间反复搬运数据。"
+      },
+      "method": {
+        "en": "Encoding runs inside DRAM. Inference uses parallel near-bank units, while training updates class vectors in sequence.",
+        "zh": "编码在 DRAM 内完成。推理由多个靠近存储体的单元并行处理，训练则顺序更新类别向量。"
+      },
+      "outcome": {
+        "en": "Against an RTX 4070 Ti, modeled speedup was 90.5–100.0× for inference and 2.6–3.2× for training.",
+        "zh": "对照 RTX 4070 Ti，推理的估算加速为 90.5–100.0 倍，训练为 2.6–3.2 倍。"
+      },
+      "caveat": {
+        "en": "The study models one HBM die and scales 45 nm synthesis estimates to 22 nm. The four classification datasets do not test LLM generation.",
+        "zh": "作者建模单片 HBM 裸片，将 45 nm 综合结果换算到 22 nm。四项任务均为超维分类，未测试大模型生成。"
+      },
+      "rating": {
+        "evidence": 3,
+        "contribution": 4,
+        "relevance": 4,
+        "rationale": {
+          "en": "Synthesis and explicit GPU baselines support a design comparison, with silicon measurements still open.",
+          "zh": "论文给出了综合条件和 GPU 基线，芯片实测仍待验证。"
+        }
+      },
+      "evidence": [
+        {
+          "kind": "projection",
+          "metric": {
+            "en": "End-to-end speedup over GPU",
+            "zh": "相对 GPU 的端到端加速"
+          },
+          "result": {
+            "en": "Training 2.6–3.2× · inference 90.5–100.0×",
+            "zh": "训练 2.6–3.2 倍，推理 90.5–100.0 倍"
+          },
+          "conditions": {
+            "en": "Torchhd on RTX 4070 Ti versus modeled HELIOS on MNIST, ISOLET, UCIHAR and LANG.",
+            "zh": "在 MNIST、ISOLET、UCIHAR、LANG 上，对照 RTX 4070 Ti 的 Torchhd 实现与建模的 HELIOS。"
+          },
+          "source": 1
+        }
+      ],
+      "hardware": [
+        {
+          "vendor": "nvidia",
+          "platform": "RTX 4070 Ti",
+          "role": "baseline",
+          "evidence": 0
+        },
+        {
+          "vendor": "usf-helios",
+          "platform": "HELIOS single HBM die",
+          "role": "prototype",
+          "evidence": 0
+        }
+      ],
+      "visuals": [
+        {
+          "source": 1,
+          "title": {
+            "en": "Fig. 9 · Training and inference",
+            "zh": "图 9 · 训练与推理"
+          },
+          "caption": {
+            "en": "Read the GPU comparisons for the same dataset, first for training and then for inference.",
+            "zh": "在同一数据集内，先找训练相对 GPU 的倍数，再读推理相对 GPU 的倍数。"
+          },
+          "alt": {
+            "en": "End-to-end speed and energy for four classification datasets.",
+            "zh": "四个分类数据集的端到端速度及能耗对比。"
+          },
+          "credit": {
+            "en": "Mamdouh et al., Fig. 9, CC BY-NC-ND 4.0",
+            "zh": "Mamdouh 等，图 9，CC BY-NC-ND 4.0"
+          },
+          "kind": "image",
+          "asset": "helios-fig9.svg",
+          "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/"
+        }
+      ],
+      "backfill": "discovery",
+      "work_id": "arxiv:2612.15743",
+      "version": "v1"
+    },
+    {
+      "id": "elias-edge-cloud-speculative",
+      "title": {
+        "en": "ELIAS: Efficient LLM Inference via Adaptive Speculative Decoding in the Collaborative Edge-Cloud Continuum",
+        "zh": "ELIAS: Efficient LLM Inference via Adaptive Speculative Decoding in the Collaborative Edge-Cloud Continuum"
+      },
+      "type": "paper",
+      "published": "2026-12-08",
+      "byline": "Songyuan Li and Ahmed M. Abdelmoniem",
+      "topics": [
+        "edge",
+        "llm-serving",
+        "speculation",
+        "benchmark",
+        "nvidia-gpu"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2612.13901v1",
+          "label": {
+            "en": "arXiv v1",
+            "zh": "arXiv v1"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.13901v1",
+          "label": {
+            "en": "Paper and affiliations",
+            "zh": "论文及作者署名"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.13901v1#S3.F5",
+          "label": {
+            "en": "Figure 5 / bandwidth sweep",
+            "zh": "图 5 / 带宽扫描"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.13901v1#S4.F8",
+          "label": {
+            "en": "Figure 8 / scaling sensitivity",
+            "zh": "图 8 / 设备数敏感性"
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "simulation",
+          "metric": {
+            "en": "Best effective inference throughput speedup",
+            "zh": "最佳有效推理吞吐加速"
+          },
+          "result": {
+            "en": "Up to 1.48× over comparison methods",
+            "zh": "相对对照方法最高 1.48×"
+          },
+          "conditions": {
+            "en": "Emulated edge-cloud testbed. Throttled 24 GB RTX PRO 6000 MIG slices model RTX 5070 Ti Laptop and Jetson Orin NX. A native RTX PRO 6000 96 GB runs Qwen2.5-32B-Instruct verification; Qwen2.5 1.5B–14B drafts and SQuAD 1.1/2.0. Links sweep 10–80 Mbps and 20–320 ms one-way propagation.",
+            "zh": "端云仿真。以限速的 RTX PRO 6000 24 GB MIG 实例模拟 RTX 5070 Ti 笔记本和 Jetson Orin NX。96 GB RTX PRO 6000 实机运行 Qwen2.5-32B-Instruct 验证；草稿为 Qwen2.5 1.5B–14B，任务为 SQuAD 1.1/2.0。链路扫描 10–80 Mbps 和 20–320 ms 单向传播时延。"
+          },
+          "source": 0
+        },
+        {
+          "kind": "simulation",
+          "metric": {
+            "en": "Effective throughput as edge-device count rises from 10 to 60",
+            "zh": "端侧节点数从 10 增至 60 的有效吞吐"
+          },
+          "result": {
+            "en": "ELIAS roughly 100 tokens/min, while EdgeShard falls from about 85 to 73 tokens/min",
+            "zh": "ELIAS 约 100 tokens/min，EdgeShard 约从 85 降至 73 tokens/min"
+          },
+          "conditions": {
+            "en": "Author-reported scalability run on the emulated shared verification queue. Figures are approximate and specific to this experiment.",
+            "zh": "作者在模拟的共享验证队列中进行扩展实验。数值为近似值，口径限于该图的测试条件。"
+          },
+          "source": 3
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "image",
+          "source": 2,
+          "asset": "elias-network-bandwidth.png",
+          "license": "https://creativecommons.org/licenses/by/4.0/",
+          "original_url": "https://arxiv.org/html/2612.13901v1/fig-network-bandwidth.png",
+          "title": {
+            "en": "Figure 5 · Emulated throughput under different bandwidths",
+            "zh": "图 5 · 模拟带宽变化下的有效吞吐"
+          },
+          "caption": {
+            "en": "The two edge profiles have different drafting capacities. Both profiles run through throttled MIG instances and an emulated network.",
+            "zh": "两种端侧配置的草稿计算能力不同。实验用限速 MIG 实例模拟两种硬件，并模拟网路链路。"
+          },
+          "alt": {
+            "en": "Author benchmark plots compare effective verified-token throughput across network bandwidth settings.",
+            "zh": "作者结果图，比较不同链路带宽下的有效已验证 token 吞吐。"
+          },
+          "credit": {
+            "en": "Li and Abdelmoniem, arXiv v1, Figure 5",
+            "zh": "Li 与 Abdelmoniem，arXiv v1 图 5"
+          }
+        }
+      ],
+      "hardware": [],
+      "affiliations": {
+        "source": 1,
+        "organizations": [
+          {
+            "en": "Aston University",
+            "zh": "阿斯顿大学"
+          },
+          {
+            "en": "Queen Mary University of London",
+            "zh": "伦敦玛丽女王大学"
+          }
+        ]
+      },
+      "rating": {
+        "evidence": 3,
+        "contribution": 4,
+        "relevance": 4,
+        "rationale": {
+          "en": "The evaluation states the emulation boundary and varies the network and device count. A physical edge-client replication remains open.",
+          "zh": "论文注明仿真边界并扫描网络与节点数，仍缺端侧真机复现。"
+        }
+      },
+      "summary": {
+        "en": "ELIAS varies how many tokens to draft on the edge so a shared verification server can sustain more useful work under shifting network conditions.",
+        "zh": "ELIAS 随网络和排队变化调整端侧草稿长度，以提高共享验证端的有效吞吐。"
+      },
+      "problem": {
+        "en": "Longer drafts can create traffic and queueing even when they improve acceptance.",
+        "zh": "草稿变长可能提高接受率，同时增加通信和排队负担。"
+      },
+      "method": {
+        "en": "Choose a draft model per device class and adapt speculative length using network and server workload feedback.",
+        "zh": "按设备类型选择草稿模型，再用网络和验证端负载反馈调整投机长度。"
+      },
+      "outcome": {
+        "en": "The authors report up to 1.48× effective throughput on their emulated edge-cloud workload.",
+        "zh": "作者在模拟端云系统上报告最高 1.48× 的有效吞吐提升。"
+      },
+      "caveat": {
+        "en": "Physical GPUs execute model kernels, while edge hardware profiles and network conditions are emulated. The reported results do not establish laptop, Jetson or phone performance.",
+        "zh": "模型算子跑在物理 GPU 上，端侧机型和网络条件由仿真实现。因此这里的结果不能作为笔记本、Jetson 或手机真机性能。"
+      },
+      "backfill": "discovery",
+      "work_id": "arxiv:2612.13901",
+      "version": "v1"
     }
   ],
   "updated_at": "2026-12-12T09:54:00+08:00",

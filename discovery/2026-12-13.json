@@ -3,8 +3,8 @@
   "mode": "recorded",
   "cutoff": "2026-12-13T09:04:46+08:00",
   "note": {
-    "en": "Daily overlap Dec 11–13. Rolling scan Nov 23–Dec 13. Both selections are backfills. A reader follow-up on Dec 13 matched MFlashKV in the Dec 12 edition.",
-    "zh": "日检重叠窗口为 12 月 11–13 日，滚动回查为 11 月 23 日至 12 月 13 日。两项入选均为补录。12 月 13 日读者点名的 MFlashKV 已在 12 月 12 日刊收录。"
+    "en": "Main. Daily overlap Dec 11–13. Rolling scan Nov 23–Dec 13. Both selections are backfills. A reader follow-up on Dec 13 matched MFlashKV in the Dec 12 edition. Additional scan. Beijing issue dated December 13. The previous issue has no time-of-day cutoff, so overlap starts December 11 and the 21-day sweep starts November 23. Three discovered omissions qualified. Coverage was targeted.",
+    "zh": "主分支。日检重叠窗口为 12 月 11–13 日，滚动回查为 11 月 23 日至 12 月 13 日。两项入选均为补录。12 月 13 日读者点名的 MFlashKV 已在 12 月 12 日刊收录。 补查。本期为北京时间 12 月 13 日。上期未记录精确时刻，本次重叠检索从 12 月 11 日起，并回查至 11 月 23 日。三项此前漏收的研究符合入选条件，本轮为定向覆盖。"
   },
   "coverage": [
     {
@@ -84,6 +84,63 @@
         "en": "Inspected category listings and targeted title searches across the month boundary. Rechecked HBFetch Figure 8 and Ascend release metadata. Proceedings and all listing pages were not exhaustively reviewed.",
         "zh": "跨月查看分类列表并定向检索标题，复核 HBFetch 图 8 和昇腾运行时版本记录。会议及分类列表未逐页穷尽。"
       }
+    },
+    {
+      "id": "datacenter-arxiv",
+      "status": "partial",
+      "window_start": "2026-11-23",
+      "urls": [
+        "https://arxiv.org/list/cs.AR/2026-12",
+        "https://arxiv.org/list/cs.DC/2026-12",
+        "https://arxiv.org/html/2612.16196v1",
+        "https://arxiv.org/html/2612.16243v1",
+        "https://arxiv.org/abs/2612.16206",
+        "https://arxiv.org/abs/2612.15197",
+        "https://arxiv.org/html/2612.17137v1",
+        "https://hotchips.org/"
+      ],
+      "note": {
+        "en": "Targeted architecture, memory hierarchy and serving-engine discovery across the rolling window and 21-day lookback. Opened conference listings as indexes.",
+        "zh": "滚动窗口与 21 天回查内，定向检索芯片架构、内存分层和推理引擎。会议目录用于目录核对。"
+      }
+    },
+    {
+      "id": "client-edge",
+      "status": "partial",
+      "window_start": "2026-11-23",
+      "urls": [
+        "https://arxiv.org/html/2612.13120v2",
+        "https://arxiv.org/html/2612.10247v1",
+        "https://arxiv.org/abs/2612.16026",
+        "https://arxiv.org/abs/2603.23640",
+        "https://developer.apple.com/wwdc26/guides/machine-learning/",
+        "https://www.qualcomm.com/news/onq/2026/12/qualcomm-ai-research-neurips-2026",
+        "https://docs.openvino.ai/2026/openvino-workflow-generative/inference-with-genai/inference-with-genai-on-npu.html"
+      ],
+      "note": {
+        "en": "Targeted client and edge papers. Checked AMD physical APU measurements and screened Intel GPU, Apple, Qualcomm and OpenVINO leads.",
+        "zh": "定向检索客户端及边缘论文，核对 AMD APU 真机数据，并筛查 Intel GPU、Apple、高通及 OpenVINO 线索。"
+      }
+    },
+    {
+      "id": "releases-and-benchmarks",
+      "status": "partial",
+      "window_start": "2026-12-11",
+      "urls": [
+        "https://github.com/vllm-project/vllm/releases",
+        "https://github.com/sgl-project/sglang/releases",
+        "https://github.com/mlcommons/inference_results_v6.1",
+        "https://newsletter.semianalysis.com/p/agentx-inferencexv3-does-cuda-moat",
+        "https://developer.nvidia.com/ai-hardware-benchmarks",
+        "https://rocm.blogs.amd.com/artificial-intelligence/mlperf-inf-v6.1/README.html",
+        "https://docs.cloud.google.com/tpu/docs/tpu7x",
+        "https://aws.amazon.com/ec2/instance-types/trn3/",
+        "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/distributed-kv-caching.html"
+      ],
+      "note": {
+        "en": "Screened release and official benchmark entry points for Blackwell, AMD Instinct, TPU7x and Trainium3. No inspected vendor candidate established a dated qualifying result for this issue.",
+        "zh": "筛查 Blackwell、AMD Instinct、TPU7x 和 Trainium3 的发布与一手跑分入口。查到的厂商候选中，本期未确认有满足日期及证据条件的结果。"
+      }
     }
   ],
   "candidates": [
@@ -93,8 +150,14 @@
       "title": "MFlashKV: LLM Model and Storage Infrastructure Co-Design for High-Performance Sparse Attention Serving",
       "published": "2026-12-06",
       "primary_url": "https://arxiv.org/abs/2612.09588",
-      "channels": ["kv-storage"],
-      "topics": ["kv-cache", "llm-serving", "benchmark"],
+      "channels": [
+        "kv-storage"
+      ],
+      "topics": [
+        "kv-cache",
+        "llm-serving",
+        "benchmark"
+      ],
       "decision": "already_covered",
       "reason": {
         "en": "Reader nomination matched the Dec 12 MiniMax-M4 study. Its code repository releases the NVMe engine used in the system.",
@@ -107,8 +170,13 @@
       "title": "SparseHBF: Efficient KV Management for Native Sparse Attention on High-Bandwidth Flash",
       "published": "2026-12-09",
       "primary_url": "https://arxiv.org/abs/2612.15728",
-      "channels": ["kv-storage"],
-      "topics": ["architecture", "kv-cache"],
+      "channels": [
+        "kv-storage"
+      ],
+      "topics": [
+        "architecture",
+        "kv-cache"
+      ],
       "decision": "pending_verification",
       "reason": {
         "en": "A separate trace-driven HBF simulation. Check the throughput baseline and the model-specific scaling conditions before selection.",
@@ -134,7 +202,24 @@
       "reason": {
         "en": "Trace, throughput and cost parameters are documented. The baseline was collected separately.",
         "zh": "轨迹、吞吐和成本参数公开；对照数字来自独立运行。"
-      }
+      },
+      "origins": [
+        "main"
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 3,
+        "relevance": 5,
+        "rationale": {
+          "en": "Trace, throughput and cost parameters are documented. The baseline was collected separately.",
+          "zh": "轨迹、吞吐和成本参数公开；对照数字来自独立运行。"
+        },
+        "total": 78
+      },
+      "lab_matches": [
+        "amd"
+      ],
+      "version": "2026-12-09"
     },
     {
       "id": "acemagic-xdna2-local-inference",
@@ -155,7 +240,22 @@
       "reason": {
         "en": "The same-machine comparison names both weight packages. It covers two prompts and does not meter power on the F9A.",
         "zh": "同机对照披露两种权重包；测试仅覆盖两段提示，F9A 未实测功耗。"
-      }
+      },
+      "origins": [
+        "main"
+      ],
+      "rating": {
+        "evidence": 3,
+        "contribution": 3,
+        "relevance": 4,
+        "rationale": {
+          "en": "The same-machine comparison names both weight packages. It covers two prompts and does not meter power on the F9A.",
+          "zh": "同机对照披露两种权重包；测试仅覆盖两段提示，F9A 未实测功耗。"
+        },
+        "total": 64
+      },
+      "lab_matches": [],
+      "version": "2026-12-01"
     },
     {
       "id": "hbfetch",
@@ -164,6 +264,7 @@
       "published": "2026-12-10",
       "primary_url": "https://arxiv.org/html/2612.17137v1",
       "channels": [
+        "datacenter-arxiv",
         "papers"
       ],
       "topics": [
@@ -193,6 +294,229 @@
         "en": "Release date verified. A matched-device benchmark for this revision was not established in this pass.",
         "zh": "版本日期已核实，本次未核实与该修订对应的同机对照实测。"
       }
+    },
+    {
+      "id": "braidkv-bandwidth-placement",
+      "work_id": "arxiv:2612.16196",
+      "title": "BraidKV: Bandwidth-Demand-Aware KV Cache Placement for Agentic LLM Serving",
+      "published": "2026-12-10",
+      "primary_url": "https://arxiv.org/abs/2612.16196v1",
+      "topics": [
+        "llm-serving",
+        "kv-cache",
+        "nvidia-gpu",
+        "benchmark"
+      ],
+      "channels": [
+        "datacenter-arxiv"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "The H20 experiment reports time to first token across GPU, DRAM and SSD tiers. Prefix reuse in the trace affects the gain.",
+        "zh": "H20 实测覆盖 GPU、DRAM 和 SSD 分层存储的首 token 时延，收益受轨迹中的前缀复用影响。"
+      },
+      "origins": [
+        "local"
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 5,
+        "relevance": 5,
+        "rationale": {
+          "en": "The H20 experiment reports time to first token across GPU, DRAM and SSD tiers. Prefix reuse in the trace affects the gain.",
+          "zh": "H20 实测覆盖 GPU、DRAM 和 SSD 分层存储的首 token 时延，收益受轨迹中的前缀复用影响。"
+        },
+        "total": 90
+      },
+      "lab_matches": [],
+      "version": "v1"
+    },
+    {
+      "id": "kvcc-kv-cache-compiler",
+      "work_id": "arxiv:2612.16243",
+      "title": "KVCC: Compiling KV Cache Optimizations into Production Inference Engines",
+      "published": "2026-12-10",
+      "primary_url": "https://arxiv.org/abs/2612.16243v1",
+      "topics": [
+        "llm-serving",
+        "kv-cache",
+        "nvidia-gpu",
+        "benchmark"
+      ],
+      "channels": [
+        "datacenter-arxiv"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "Author comparisons give separate engine and workload conditions against the corresponding full-KV baselines.",
+        "zh": "作者对照分别给出引擎和负载条件，并使用对应的完整 KV 基线。"
+      },
+      "origins": [
+        "local"
+      ],
+      "rating": {
+        "evidence": 5,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Author comparisons give separate engine and workload conditions against the corresponding full-KV baselines.",
+          "zh": "作者对照分别给出引擎和负载条件，并使用对应的完整 KV 基线。"
+        },
+        "total": 94
+      },
+      "lab_matches": [],
+      "version": "v1"
+    },
+    {
+      "id": "vla-hip-radeon-apu",
+      "work_id": "arxiv:2612.13120",
+      "title": "vla-hip: Real-Time Vision-Language-Action Inference on an AMD APU with HIP Kernels and Reference-Gated Numerics",
+      "published": "2026-12-08",
+      "primary_url": "https://arxiv.org/abs/2612.13120v2",
+      "topics": [
+        "client",
+        "edge",
+        "architecture",
+        "benchmark"
+      ],
+      "channels": [
+        "client-edge"
+      ],
+      "decision": "already_covered",
+      "reason": {
+        "en": "Archive reconciliation retained the published card on 2026-12-12.",
+        "zh": "归档核对后保留 2026-12-12 已发布的卡片。"
+      }
+    },
+    {
+      "id": "coord-kv-cache-agentic",
+      "work_id": "arxiv:2612.16206",
+      "title": "Coordinated KV Cache Residency and Adaptive Prefix Eviction for Agentic LLM Serving",
+      "published": "2026-12-10",
+      "primary_url": "https://arxiv.org/abs/2612.16206",
+      "channels": [
+        "datacenter-arxiv"
+      ],
+      "topics": [
+        "kv-cache",
+        "llm-serving"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Title and date verified. The exact testbed and figures still need review.",
+        "zh": "已核对题名与日期，具体测试台和原图仍待核对。"
+      }
+    },
+    {
+      "id": "unifiedkv-pooling",
+      "work_id": "arxiv:2612.15197",
+      "title": "UnifiedKV: Cross-Phase KV Pooling for Disaggregated Sparse LLM Serving",
+      "published": "2026-12-09",
+      "primary_url": "https://arxiv.org/abs/2612.15197",
+      "channels": [
+        "datacenter-arxiv"
+      ],
+      "topics": [
+        "kv-cache",
+        "llm-serving"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Related discovery. The performance figure and how the pooling baseline was run still need review.",
+        "zh": "发现相关论文，性能图及池化基线的测试条件仍待核对。"
+      }
+    },
+    {
+      "id": "intel-gpu-initiated-expert-offload",
+      "work_id": "arxiv:2612.10247",
+      "title": "GPU-Initiated CPU Expert Offload on Intel GPUs: Device-Side Hand-off Pitfalls and the Exposed CPU Step",
+      "published": "2026-12-07",
+      "primary_url": "https://arxiv.org/html/2612.10247v1",
+      "channels": [
+        "client-edge"
+      ],
+      "topics": [
+        "llm-serving",
+        "architecture"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Identified an Arc Pro B60 plus Xeon experiment. Source image and the final latency comparison still need review.",
+        "zh": "已确认 Arc Pro B60 搭配 Xeon 的实验，仍待核对原图和最终时延对照。"
+      }
+    },
+    {
+      "id": "error-aware-collaborative-edge",
+      "work_id": "arxiv:2612.16026",
+      "title": "Stand Alone, Improve Together: Distributed Error-Aware Collaborative Inference for Edge Large Language Models",
+      "published": "2026-12-10",
+      "primary_url": "https://arxiv.org/abs/2612.16026",
+      "channels": [
+        "client-edge"
+      ],
+      "topics": [
+        "edge",
+        "llm-serving"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "The edge collaboration paper surfaced in the search. Its hardware-evidence boundary is still under review.",
+        "zh": "端侧协作论文在检索中命中，硬件实测边界仍待核实。"
+      }
+    },
+    {
+      "id": "mobile-sustained-edge-llm",
+      "work_id": "arxiv:2603.23640",
+      "title": "LLM Inference at the Edge: Mobile, NPU, and GPU Performance Efficiency Trade-offs Under Sustained Load",
+      "published": null,
+      "primary_url": "https://arxiv.org/abs/2603.23640",
+      "channels": [
+        "client-edge"
+      ],
+      "topics": [
+        "client",
+        "energy"
+      ],
+      "decision": "out_of_scope",
+      "reason": {
+        "en": "The original paper predates the current 21-day window.",
+        "zh": "原论文早于本次 21 天回查窗口。"
+      }
+    },
+    {
+      "id": "agentx-inferencexv3-original",
+      "work_id": "semianalysis:agentx-inferencexv3",
+      "title": "AgentX - InferenceXv3: Does the CUDA Moat Hold up in Agentic Inferencing?",
+      "published": "2026-08-24",
+      "primary_url": "https://newsletter.semianalysis.com/p/agentx-inferencexv3-does-cuda-moat",
+      "channels": [
+        "releases-and-benchmarks"
+      ],
+      "topics": [
+        "benchmark",
+        "llm-serving"
+      ],
+      "decision": "out_of_scope",
+      "reason": {
+        "en": "The original publisher dates the article to August, before the 21-day window.",
+        "zh": "发布方标注原文发布于 8 月，早于 21 天回查窗口。"
+      }
     }
-  ]
+  ],
+  "review": {
+    "shortlists": {
+      "main": [
+        "sciforium-mi355x-agentx",
+        "acemagic-xdna2-local-inference"
+      ],
+      "local": [
+        "braidkv-bandwidth-placement",
+        "kvcc-kv-cache-compiler"
+      ]
+    },
+    "reconciled_on": "2026-12-17",
+    "covered_elsewhere": [
+      "arxiv:2612.13120"
+    ]
+  }
 }

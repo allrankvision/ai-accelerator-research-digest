@@ -245,5 +245,17 @@
         "segment": "datacenter"
       }
     ]
+  },
+  "rockchip": {
+    "name": {
+      "en": "Rockchip",
+      "zh": "瑞芯微"
+    }
+  },
+  "asu-research": {
+    "name": {
+      "en": "ASU research team",
+      "zh": "ASU 研究团队"
+    }
   }
 }

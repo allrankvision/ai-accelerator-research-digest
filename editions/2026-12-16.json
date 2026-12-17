@@ -3,8 +3,8 @@
   "window_start": "2026-12-14",
   "cutoff": "2026-12-16T09:10:26+08:00",
   "intro": {
-    "en": "Today’s three studies ask when to free a cache entry, when to let a small transfer through and how to check that a phone still computes the right answer.",
-    "zh": "本期三篇研究分别回答三个问题。工具调用结束后，缓存何时可以释放？大块传输中，怎样让下一个 token 少等一会？模型编译到手机上，怎样确认它仍然算得对？"
+    "en": "Compare layer timings with workflow completion, workstation serving and cache handoff. A separate mobile study tests whether deployment preserves model accuracy.",
+    "zh": "将单层计时与工作流完成、本地服务和缓存交接对照。另一项手机研究检查部署后模型是否保持精度。"
   },
   "briefing": [
     {
@@ -48,6 +48,39 @@
           "label": {
             "en": "Device checks",
             "zh": "设备端验证"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Does an improvement survive the full workload?",
+        "zh": "局部收益能保留到完整负载吗？"
+      },
+      "summary": {
+        "en": "Follow the measurement from a fused expert layer to KV transfer and then to an entire local serving workload. These clocks cover different stages.",
+        "zh": "依次查看融合专家层、KV 交接和本地服务全程的计时，辨认每种测量覆盖的阶段。"
+      },
+      "links": [
+        {
+          "id": "bigrabbit-workstation-moe",
+          "label": {
+            "en": "Workstation MoE",
+            "zh": "工作站 MoE"
+          }
+        },
+        {
+          "id": "flydsl-megamoe-mi355x",
+          "label": {
+            "en": "MI355X layer timing",
+            "zh": "MI355X 层用时"
+          }
+        },
+        {
+          "id": "timelyrt-layerwise-kv-streaming",
+          "label": {
+            "en": "A100 KV streaming",
+            "zh": "A100 逐层传 KV"
           }
         }
       ]
@@ -221,7 +254,404 @@
           "en": "Same-path controls and reversed run order isolate the completion signal. Capacity tests show when the benefit disappears.",
           "zh": "同路径对照和逆序运行分离了完成通知的作用，容量实验也说明了何时不再受益。"
         }
-      }
+      },
+      "work_id": "arxiv:2612.20381",
+      "version": "v1"
+    },
+    {
+      "id": "flydsl-megamoe-mi355x",
+      "title": {
+        "en": "FlyDSL MegaMoE EP Kernel on AMD Instinct MI355X: Fusing Communication and Compute in One FlyDSL Kernel",
+        "zh": "FlyDSL MegaMoE EP Kernel on AMD Instinct MI355X: Fusing Communication and Compute in One FlyDSL Kernel"
+      },
+      "published": "2026-12-15",
+      "type": "blog",
+      "byline": "Bin Ding et al.",
+      "topics": [
+        "architecture",
+        "llm-serving",
+        "benchmark"
+      ],
+      "sources": [
+        {
+          "url": "https://rocm.blogs.amd.com/software-tools-optimization/flydsl_mega_moe_ep/README.html",
+          "label": {
+            "en": "ROCm technical report and byline",
+            "zh": "ROCm 技术报告与署名"
+          }
+        },
+        {
+          "url": "https://rocm.blogs.amd.com/authors/bin-ding.html",
+          "label": {
+            "en": "Bin Ding’s AMD author profile",
+            "zh": "Bin Ding 的 AMD 官方简介"
+          }
+        },
+        {
+          "url": "https://rocm.blogs.amd.com/software-tools-optimization/flydsl_mega_moe_ep/README.html#decode-ep8",
+          "label": {
+            "en": "Figure 3 / EP8 decode",
+            "zh": "图 3 / EP8 解码"
+          }
+        },
+        {
+          "url": "https://rocm.blogs.amd.com/_downloads/8258800fe75c4b4f1fc19689f0f6db0a/decode-ep8.csv",
+          "label": {
+            "en": "Author’s EP8 decode data",
+            "zh": "作者 EP8 解码原始数据"
+          }
+        },
+        {
+          "url": "https://rocm.blogs.amd.com/software-tools-optimization/flydsl_mega_moe_ep/README.html#prefill-ep4",
+          "label": {
+            "en": "Figure 5 / EP4 recorded-routing prefill",
+            "zh": "图 5 / EP4 回放路由预填充"
+          }
+        },
+        {
+          "url": "https://rocm.blogs.amd.com/software-tools-optimization/flydsl_mega_moe_ep/README.html#reproducing-the-measurements",
+          "label": {
+            "en": "Reproduction settings",
+            "zh": "复现设置"
+          }
+        },
+        {
+          "url": "https://rocm.blogs.amd.com/_downloads/b801404bc17f1aa14c53eb5166803387/prefill-ep4.csv",
+          "label": {
+            "en": "Prefill measurements · CSV",
+            "zh": "预填充原始数据 · CSV"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 2,
+          "preview_url": "https://rocm.blogs.amd.com/_images/megamoe-decode-ep8.png",
+          "title": {
+            "en": "Figure 3 · Decoding MoE layer latency at eight-way expert parallelism",
+            "zh": "图 3 · 八路专家并行的 MoE 解码层时延"
+          },
+          "caption": {
+            "en": "The left panel times routed experts alone. The right includes the shared expert in both paths.",
+            "zh": "左图只计路由专家。右图中两种实现都计入共享专家。"
+          },
+          "alt": {
+            "en": "AMD author chart showing staged and fused MoE decode layer times under recorded and uniform routing.",
+            "zh": "AMD 作者原图，对照实际回放路由和均匀路由的分阶段及融合版解码层用时。"
+          },
+          "credit": {
+            "en": "Ding et al., ROCm Blogs Figure 3",
+            "zh": "Ding 等，ROCm Blogs 图 3"
+          }
+        },
+        {
+          "kind": "hosted_image",
+          "source": 4,
+          "preview_url": "https://rocm.blogs.amd.com/_images/megamoe-prefill-recorded.png",
+          "title": {
+            "en": "Figure 5 · Prefill layer latency with recorded routing",
+            "zh": "图 5 · 回放路由时的预填充层时延"
+          },
+          "caption": {
+            "en": "Compare staged and fused bars within one precision. These are per-layer timings on four GPUs.",
+            "zh": "在同一精度下比较分阶段和融合版本。这里计量四张 GPU 上的单层用时。"
+          },
+          "alt": {
+            "en": "AMD author chart comparing two quantization formats under recorded prefill routing.",
+            "zh": "AMD 作者原图，对比回放预填充路由时两种量化格式。"
+          },
+          "credit": {
+            "en": "Ding et al., ROCm Blogs Figure 5",
+            "zh": "Ding 等，ROCm Blogs 图 5"
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "measured",
+          "source": 3,
+          "metric": {
+            "en": "MoE decode layer time at 630 rows per rank",
+            "zh": "每个 rank 630 行时的 MoE 解码层用时"
+          },
+          "result": {
+            "en": "A8W4 routed experts: staged 728.2 µs → fused 332.2 µs (2.19×). With shared expert: staged + dense 785.9 µs → fused 343.5 µs (2.29×).",
+            "zh": "A8W4 路由专家：分阶段 728.2 µs → 融合 332.2 µs（2.19×）。含共享专家：分阶段加独立稠密算子 785.9 µs → 融合 343.5 µs（2.29×）。"
+          },
+          "conditions": {
+            "en": "8× MI355X, EP8, recorded DeepSeek-V4.1-Flash routing, 40 MoE layers back to back, capacity 1,024 rows per rank, two alternating rounds. The staged baseline uses separate kernels in the same build.",
+            "zh": "8 张 MI355X，EP8，回放 DeepSeek-V4.1-Flash 的实际路由，连续执行 40 层 MoE，每个 rank 容量为 1,024 行，交替两轮取均值。分阶段基线来自同一构建版本的独立内核。"
+          }
+        },
+        {
+          "kind": "measured",
+          "source": 6,
+          "metric": {
+            "en": "MoE prefill layer time at 16,384 rows per rank",
+            "zh": "每个 rank 16,384 行时的 MoE 预填充层用时"
+          },
+          "result": {
+            "en": "A8W4: 9.896 → 4.235 ms (2.34×). A4W4: 8.476 → 3.479 ms (2.44×).",
+            "zh": "A8W4：9.896 → 4.235 ms（2.34×）。A4W4：8.476 → 3.479 ms（2.44×）。"
+          },
+          "conditions": {
+            "en": "4× MI355X, EP4, replayed routing from 2 steps × 20 layers, each timed individually over two rounds. The comparison is against the staged path of the same build.",
+            "zh": "4 张 MI355X，EP4，回放 2 步各 20 层路由，两轮中逐层独立计时。对照为同一构建版本的分阶段实现。"
+          }
+        }
+      ],
+      "hardware": [
+        {
+          "vendor": "amd",
+          "platform": "Instinct MI355X (EP8 and EP4)",
+          "role": "primary",
+          "evidence": 0
+        }
+      ],
+      "affiliations": {
+        "source": 1,
+        "organizations": [
+          {
+            "en": "AMD",
+            "zh": "AMD"
+          }
+        ]
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Matched builds and replayed routes support the comparison. Layer times alone do not predict request latency.",
+          "zh": "相同构建与路由回放支持对照，单层计时无法单独预测请求时延。"
+        }
+      },
+      "summary": {
+        "en": "FlyDSL MegaMoE EP overlaps expert dispatch, grouped matrix multiplies and combine operations in one kernel per GPU.",
+        "zh": "FlyDSL MegaMoE EP 在每张 GPU 的一个内核中重叠专家分发、分组矩阵乘和合并。"
+      },
+      "problem": {
+        "en": "Separately launched kernels make expert-parallel layers wait at communication boundaries, especially under skewed routing.",
+        "zh": "分开启动内核使专家并行层在通信边界等待，路由偏斜时尤为明显。"
+      },
+      "method": {
+        "en": "Use peer-memory writes and schedule communication and matrix work at finer row and tile boundaries.",
+        "zh": "利用对等显存写入，在更细的行与分块粒度上调度通信和矩阵计算。"
+      },
+      "outcome": {
+        "en": "The report publishes recorded-routing decode and prefill layer timings with an identical-build staged reference.",
+        "zh": "报告给出了回放实际路由时解码与预填充的层用时，基线来自相同构建版本。"
+      },
+      "caveat": {
+        "en": "These are AMD kernel and layer measurements. End-to-end token throughput depends on the rest of the serving stack.",
+        "zh": "这些是 AMD 公布的内核与单层实测，端到端 token 吞吐还取决于服务栈的其他部分。"
+      },
+      "work_id": "rocm:flydsl-megamoe-ep",
+      "version": "2026-12-15"
+    },
+    {
+      "id": "bigrabbit-workstation-moe",
+      "title": {
+        "en": "BigRabbit: Concurrent Local MoE Serving with Dynamic Right-Sized Batching",
+        "zh": "BigRabbit: Concurrent Local MoE Serving with Dynamic Right-Sized Batching"
+      },
+      "published": "2026-12-14",
+      "type": "paper",
+      "byline": "Nengneng Yu, Peiqing Chen et al.",
+      "topics": [
+        "client",
+        "llm-serving",
+        "kv-cache",
+        "nvidia-gpu",
+        "benchmark"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2612.22935v1",
+          "label": {
+            "en": "arXiv v1 and submission date",
+            "zh": "arXiv v1 与提交日期"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.22935v1",
+          "label": {
+            "en": "Paper and author affiliations",
+            "zh": "论文及作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.22935v1#S8.T1",
+          "label": {
+            "en": "Table 1 / test hardware",
+            "zh": "表 1 / 测试硬件"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.22935v1#S8.F7",
+          "label": {
+            "en": "Figure 7 / concurrent engine comparison",
+            "zh": "图 7 / 并发推理引擎对照"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.22935v1#S1.F2.fig2",
+          "label": {
+            "en": "Figure 2 / multi-agent build",
+            "zh": "图 2 / 多智能体构建"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.22935v1#S8.SS2",
+          "label": {
+            "en": "Section 8.2 / end-to-end experiments",
+            "zh": "第 8.2 节 / 端到端实验"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 3,
+          "preview_url": "https://arxiv.org/html/2612.22935v1/serving_throughput.png",
+          "title": {
+            "en": "Figure 7 · Decode throughput and request completion by GPU and model format",
+            "zh": "图 7 · 各 GPU 与模型量化格式的解码吞吐和完成时间"
+          },
+          "caption": {
+            "en": "Read the coding-agent and AIME rows separately. On RTX 5090 with UD-IQ4_XS, the AIME throughput favors Strata.",
+            "zh": "分别看代码智能体和 AIME 两组。RTX 5090 使用 UD-IQ4_XS 时，AIME 解码吞吐以 Strata 更高。"
+          },
+          "alt": {
+            "en": "Author plots comparing BigRabbit and local serving engines across RTX GPUs and quantizations.",
+            "zh": "作者原图，比较 BigRabbit 与本地推理引擎在三款 RTX GPU 和不同量化下的表现。"
+          },
+          "credit": {
+            "en": "Yu et al., arXiv v1 Figure 7",
+            "zh": "Yu 等，arXiv v1 图 7"
+          }
+        },
+        {
+          "kind": "hosted_image",
+          "source": 4,
+          "preview_url": "https://arxiv.org/html/2612.22935v1/multi_agent.png",
+          "title": {
+            "en": "Figure 2 · Completion of one eight-agent scene build",
+            "zh": "图 2 · 八智能体协作构建场景的完成进度"
+          },
+          "caption": {
+            "en": "Read the horizontal completion time for each engine. The replay includes request queues and prefill.",
+            "zh": "沿横轴看各引擎完成构建的时刻。回放计入请求排队和预填充。"
+          },
+          "alt": {
+            "en": "Author chart of scene-build progress with a visual of the completed scene.",
+            "zh": "作者原图，上部为构建进度，下部为完成的场景。"
+          },
+          "credit": {
+            "en": "Yu et al., arXiv v1 Figure 2",
+            "zh": "Yu 等，arXiv v1 图 2"
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "measured",
+          "source": 3,
+          "metric": {
+            "en": "Steady-state decode throughput on coding-agent workloads",
+            "zh": "代码智能体负载的稳态解码吞吐"
+          },
+          "result": {
+            "en": "1.39× Strata on average, up to 1.75×. On AIME the average is 1.27× the highest-throughput baseline. The RTX 5090 UD-IQ4_XS case reaches 0.93× Strata.",
+            "zh": "平均为 Strata 的 1.39×，最高 1.75×。AIME 平均为各项最快基线的 1.27×，其中 RTX 5090 的 UD-IQ4_XS 仅为 Strata 的 0.93×。"
+          },
+          "conditions": {
+            "en": "64 closed-loop sessions, 131,072-token limit, Qwen3.8-Flash-Next 125B in three GGUF quantizations. One RTX 4090 (24 GB), RTX 5090 (32 GB) or RTX A6000 (48 GB) per run. Baselines include default and tuned concurrency.",
+            "zh": "64 个闭环会话，上限 131,072 token，Qwen3.8-Flash-Next 125B 的三种 GGUF 量化。每次用单张 RTX 4090（24 GB）、RTX 5090（32 GB）或 RTX A6000（48 GB）。基线覆盖默认与调优并发。"
+          }
+        },
+        {
+          "kind": "measured",
+          "source": 5,
+          "metric": {
+            "en": "Wall-clock completion time for one multi-agent build",
+            "zh": "单次多智能体构建用时"
+          },
+          "result": {
+            "en": "BigRabbit finishes in 15.9 min, tuned Strata in 18.0 min and serial Strata in 22.8 min.",
+            "zh": "BigRabbit 用时 15.9 分钟，调优后的 Strata 为 18.0 分钟，串行 Strata 为 22.8 分钟。"
+          },
+          "conditions": {
+            "en": "One RTX 5090 with Qwen3.8-Flash-Next UD-IQ2_XS. WorldBuild Bench replay with eight agents and 953 requests, median prompt/output 24K/60 tokens. Tuned Strata uses four slots.",
+            "zh": "单张 RTX 5090，Qwen3.8-Flash-Next UD-IQ2_XS。WorldBuild Bench 回放含 8 个智能体、953 次请求，提示和输出的中位长度分别为 24K 与 60 token。调优 Strata 使用 4 个槽位。"
+          }
+        }
+      ],
+      "hardware": [
+        {
+          "vendor": "nvidia",
+          "platform": "GeForce RTX 4090 (24 GB)",
+          "role": "primary",
+          "evidence": 0
+        },
+        {
+          "vendor": "nvidia",
+          "platform": "GeForce RTX 5090 (32 GB)",
+          "role": "primary",
+          "evidence": 1
+        },
+        {
+          "vendor": "nvidia",
+          "platform": "RTX A6000 (48 GB)",
+          "role": "primary",
+          "evidence": 0
+        }
+      ],
+      "affiliations": {
+        "source": 1,
+        "organizations": [
+          {
+            "en": "University of Maryland, College Park",
+            "zh": "马里兰大学帕克分校"
+          },
+          {
+            "en": "University of California, Los Angeles",
+            "zh": "加州大学洛杉矶分校"
+          }
+        ]
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "The study reports both tuned baselines and slower cases. Gains vary with device memory and concurrent load.",
+          "zh": "论文同时给出调优基线与退化案例，收益随显存和并发负载改变。"
+        }
+      },
+      "summary": {
+        "en": "BigRabbit adjusts the active decode batch as request state grows on a workstation GPU.",
+        "zh": "BigRabbit 根据工作站 GPU 中请求状态的增长，动态调整活跃解码批量。"
+      },
+      "problem": {
+        "en": "KV cache competes with cached expert weights, so admitting more requests can reduce throughput.",
+        "zh": "KV 缓存与专家权重缓存争用显存，继续放入请求有时会降低吞吐。"
+      },
+      "method": {
+        "en": "Estimate the best active batch online, then lend unused request memory to the expert cache.",
+        "zh": "在线估计合适的活跃批量，并将请求暂时用不到的显存让给专家缓存。"
+      },
+      "outcome": {
+        "en": "The coding workload benefits most on the 48 GB RTX A6000. The separate 5090 replay also measures total job time.",
+        "zh": "代码负载在 48 GB 的 RTX A6000 上收益最大。单独的 5090 回放还实测了完整任务用时。"
+      },
+      "caveat": {
+        "en": "These measurements depend on expert residency, host memory and PCIe bandwidth. The multi-agent job is one recorded workload.",
+        "zh": "结果受专家驻留比例、主机内存及 PCIe 带宽影响。多智能体构建数据来自一项回放负载。"
+      },
+      "work_id": "arxiv:2612.22935",
+      "version": "v1"
     },
     {
       "id": "bolt-kv",
@@ -383,7 +813,171 @@
           "en": "Repeated tests distinguish runtime paths and report recovery cost. Generality beyond the H100 NVL remains open.",
           "zh": "重复实验区分了两条运行时路径，也报告了恢复成本。其他硬件上的效果尚待验证。"
         }
-      }
+      },
+      "work_id": "arxiv:2612.22447",
+      "version": "v1"
+    },
+    {
+      "id": "timelyrt-layerwise-kv-streaming",
+      "title": {
+        "en": "TimelyRT: Compiling LLM Serving Engines with Explicit Time",
+        "zh": "TimelyRT: Compiling LLM Serving Engines with Explicit Time"
+      },
+      "published": "2026-12-09",
+      "type": "paper",
+      "byline": "Zhuohang Bian et al.",
+      "topics": [
+        "architecture",
+        "llm-serving",
+        "kv-cache",
+        "nvidia-gpu",
+        "benchmark"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2612.14413v1",
+          "label": {
+            "en": "arXiv v1 and submission date",
+            "zh": "arXiv v1 与提交日期"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.14413v1",
+          "label": {
+            "en": "Paper and author affiliations",
+            "zh": "论文及作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.14413v1#S7.SS1",
+          "label": {
+            "en": "Section 7.1 / setup and baselines",
+            "zh": "第 7.1 节 / 测试设置与基线"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.14413v1#S7.F12",
+          "label": {
+            "en": "Figure 12 / disaggregated A100 timing",
+            "zh": "图 12 / A100 分离推理时延"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.14413v1#S7.SS3",
+          "label": {
+            "en": "Section 7.3 / plan and serving results",
+            "zh": "第 7.3 节 / 执行方案与结果"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "image",
+          "source": 3,
+          "asset": "timelyrt-disaggregation-figure-12.svg",
+          "license": "https://creativecommons.org/licenses/by/4.0/",
+          "original_url": "https://arxiv.org/html/2612.14413v1/streaming_1p1d_disagg.svg",
+          "title": {
+            "en": "Figure 12 · Decode and prefill tails with layer-wise KV transfer",
+            "zh": "图 12 · 逐层传 KV 时的解码和预填充尾时延"
+          },
+          "caption": {
+            "en": "The left panel shows decode token time. Read the right panel separately for prefill time to first token and the vLLM spike.",
+            "zh": "左图看解码每 token 时延，右图单独看预填充请求的首 token 时延及 vLLM 的尖峰。"
+          },
+          "alt": {
+            "en": "Author result curves for the mixed-prefill/decode replay on two A100 GPUs.",
+            "zh": "作者原图，两张 A100 上混合预填充与解码负载的结果曲线。"
+          },
+          "credit": {
+            "en": "Bian et al., arXiv v1 Figure 12",
+            "zh": "Bian 等，arXiv v1 图 12"
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "measured",
+          "source": 4,
+          "metric": {
+            "en": "p95 time per output token in streaming 1P1D",
+            "zh": "逐层流式 1P1D 的 p95 每输出 token 时延"
+          },
+          "result": {
+            "en": "14.5–15.6 ms across the sweep. The authors report 34% below disaggregated vLLM and a 7.6× ratio versus colocated SGLang.",
+            "zh": "扫描范围内为 14.5–15.6 ms。作者报告比同为分离部署的 vLLM 低 34%，同置 SGLang 的时延为其 7.6 倍。"
+          },
+          "conditions": {
+            "en": "2× A100 over PCIe PXB, Qwen3-8B BF16, one GPU for prefill and one for decode; mixed 8K–16K prefill and 512-token decode traffic. Baseline versions vLLM 0.14.1 and SGLang 0.5.8.post1.",
+            "zh": "2 张 A100 通过 PCIe PXB 连接，Qwen3-8B BF16，预填充和解码各一张。混合 8K–16K 预填充与 512-token 解码流量。基线为 vLLM 0.14.1 和 SGLang 0.5.8.post1。"
+          }
+        },
+        {
+          "kind": "measured",
+          "source": 4,
+          "metric": {
+            "en": "Throughput and sustainable request rate",
+            "zh": "吞吐与可持续请求速率"
+          },
+          "result": {
+            "en": "1.19× vLLM 1P1D throughput. At the 60 ms TPOT target, 1.33–1.45× the request rate of colocated TP2.",
+            "zh": "吞吐为 vLLM 1P1D 的 1.19×。在 60 ms 每输出 token 时延目标下，承载请求速率为同置 TP2 的 1.33–1.45×。"
+          },
+          "conditions": {
+            "en": "Same two-A100 Qwen3-8B mixed-traffic experiment. Throughput and SLO rate use their respective stated comparators.",
+            "zh": "同一两张 A100 的 Qwen3-8B 混合流量实验。吞吐与时限达标请求速率各用所列基线。"
+          }
+        }
+      ],
+      "hardware": [
+        {
+          "vendor": "nvidia",
+          "platform": "A100 (two GPUs, PCIe PXB)",
+          "role": "primary",
+          "evidence": 0
+        }
+      ],
+      "affiliations": {
+        "source": 1,
+        "organizations": [
+          {
+            "en": "Peking University",
+            "zh": "北京大学"
+          }
+        ]
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "The two-A100 ablation isolates KV handoff in one runtime configuration. Other fabrics may change the result.",
+          "zh": "双 A100 消融分离了特定运行时下 KV 交接的影响，换用其他互连后结果可能变化。"
+        }
+      },
+      "summary": {
+        "en": "TimelyRT compiles placement and timing for both data movement and compute, including KV transfer between serving phases.",
+        "zh": "TimelyRT 同时编译数据传输和计算的部署与执行时序，包括跨推理阶段的 KV 传输。"
+      },
+      "problem": {
+        "en": "Bulk KV transfer after prefill can delay decode and block other prefill work.",
+        "zh": "等到预填充全程结束才批量传 KV，会延迟解码并可能阻塞其他预填充工作。"
+      },
+      "method": {
+        "en": "Schedule transfers after each layer so remaining prefill computation overlaps PCIe copies.",
+        "zh": "在各层结束后安排传输，使剩余的预填充计算与 PCIe 拷贝重叠。"
+      },
+      "outcome": {
+        "en": "The two-A100 experiment measures the resulting change in p95 output-token time and serving throughput.",
+        "zh": "双 A100 测试计量了这一改动对 p95 每输出 token 时延和服务吞吐的影响。"
+      },
+      "caveat": {
+        "en": "The measured gains depend on topology, traffic mix and the compared engine versions. The paper reports throughput parity in several dense-model settings.",
+        "zh": "实测收益取决于互连拓扑、流量组合及引擎版本。论文在若干稠密模型设置中也报告了相近的吞吐。"
+      },
+      "backfill": "discovery",
+      "work_id": "arxiv:2612.14413",
+      "version": "v1"
     },
     {
       "id": "iteration-edge",
@@ -564,7 +1158,9 @@
           "en": "Held-out tests compare two checks across toolchains. The moderate degradation band remains hard to detect.",
           "zh": "留出测试跨工具链比较两种检查方式，中等精度退化仍难识别。"
         }
-      }
+      },
+      "work_id": "arxiv:2611.39471",
+      "version": "v2"
     }
   ]
 }

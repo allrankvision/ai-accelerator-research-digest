@@ -3,8 +3,8 @@
   "mode": "recorded",
   "cutoff": "2026-12-14T09:04:04+08:00",
   "note": {
-    "en": "Dec 12–14 daily search and Nov 24–Dec 14 backfill. Two first-time selections. The reader nomination stays linked to Dec 12.",
-    "zh": "日检 12 月 12–14 日，滚动回查 11 月 24 日至 12 月 14 日。补录两项，读者提名沿用 12 日卡片。"
+    "en": "Main. Dec 12–14 daily search and Nov 24–Dec 14 backfill. Two first-time selections. The reader nomination stays linked to Dec 12. Additional scan. The previous successful cutoff was December 13 at 09:02:33 Beijing time. The overlap starts December 12 and the 21-day lookback starts November 24. Three first-time entries qualified through the targeted lookback.",
+    "zh": "主分支。日检 12 月 12–14 日，滚动回查 11 月 24 日至 12 月 14 日。补录两项，读者提名沿用 12 日卡片。 补查。上期成功截止为北京时间 12 月 13 日 09:02:33。本轮从 12 月 12 日保留重叠，并回查至 11 月 24 日。定向回查补入三项此前未收录的材料。"
   },
   "coverage": [
     {
@@ -96,6 +96,58 @@
         "en": "Checked November and December titles plus recent submissions and targeted revision searches. Recent cs.AR and cs.DC listings ended Dec 11. Partial cs.LG and proceedings coverage.",
         "zh": "筛查 11、12 月标题及近期列表，定向查修订。cs.AR 与 cs.DC 近期列表最新显示 12 月 11 日，cs.LG 和会议论文未逐页穷尽。"
       }
+    },
+    {
+      "id": "datacenter-arxiv",
+      "status": "partial",
+      "window_start": "2026-11-24",
+      "urls": [
+        "https://arxiv.org/list/cs.AR/2026-12",
+        "https://arxiv.org/list/cs.DC/2026-12",
+        "https://arxiv.org/html/2612.15197v1",
+        "https://arxiv.org/html/2612.14543v1",
+        "https://arxiv.org/abs/2612.15728",
+        "https://hotchips.org/"
+      ],
+      "note": {
+        "en": "Covered selected serving, memory, and architecture leads in the rolling and lookback windows. Three papers had their results or evaluation method confirmed.",
+        "zh": "在滚动窗口及回查期内定向筛查推理服务、存储与架构线索，核对了三篇论文的结果或评估方式。"
+      }
+    },
+    {
+      "id": "client-edge",
+      "status": "partial",
+      "window_start": "2026-11-24",
+      "urls": [
+        "https://www.amd.com/en/developer/resources/technical-articles/2026/day-0-qwen4-35b-a3b-on-amd-ryzen-ai-max.html",
+        "https://arxiv.org/html/2602.11506v5",
+        "https://arxiv.org/html/2612.10247v1",
+        "https://developer.apple.com/wwdc26/guides/machine-learning/",
+        "https://github.com/quic/GenieX/releases",
+        "https://docs.openvino.ai/2026/openvino-workflow-generative/inference-with-genai/inference-with-genai/npu-inference.html"
+      ],
+      "note": {
+        "en": "The cross-device Roofline v5 benchmark qualified. Reviewed AMD client iGPU and Intel Arc Pro B60 measurements and screened Apple, Qualcomm and OpenVINO entry points.",
+        "zh": "跨设备 Roofline v5 基准入选。另核对 AMD 客户端核显与 Intel Arc Pro B60 实测，筛查 Apple、高通及 OpenVINO 的公开入口。"
+      }
+    },
+    {
+      "id": "releases-and-benchmarks",
+      "status": "partial",
+      "window_start": "2026-12-12",
+      "urls": [
+        "https://github.com/vllm-project/vllm/releases",
+        "https://github.com/sgl-project/sglang/releases",
+        "https://github.com/mlcommons/inference_results_v6.1",
+        "https://developer.nvidia.com/ai-hardware-benchmarks",
+        "https://rocm.blogs.amd.com/artificial-intelligence/mlperf-inf-v6.1/README.html",
+        "https://docs.cloud.google.com/tpu/docs/tpu7x",
+        "https://aws.amazon.com/ec2/instance-types/trn3/"
+      ],
+      "note": {
+        "en": "Screened release and benchmark entry points for Blackwell, AMD Instinct, TPU7x and Trainium3. The inspected pages did not add a dated qualifying entry.",
+        "zh": "筛查 Blackwell、AMD Instinct、TPU7x、Trainium3 的发布与跑分入口。本轮查看的页面暂无符合日期与实证要求的新增条目。"
+      }
     }
   ],
   "candidates": [
@@ -116,9 +168,26 @@
       ],
       "decision": "selected",
       "reason": {
-        "en": "On-device ablations and Figure 7 separate cache updates from attention costs.",
-        "zh": "真机消融与图 7 分开统计缓存更新和注意力耗时。"
-      }
+        "en": "Device measurements and incremental ablations isolate the effects of layout and scheduling. All phones use Hexagon NPUs.",
+        "zh": "真机测试和逐步消融分离了布局与调度的影响，设备均采用 Hexagon NPU。"
+      },
+      "origins": [
+        "main"
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Device measurements and incremental ablations isolate the effects of layout and scheduling. All phones use Hexagon NPUs.",
+          "zh": "真机测试和逐步消融分离了布局与调度的影响，设备均采用 Hexagon NPU。"
+        },
+        "total": 84
+      },
+      "lab_matches": [
+        "tsinghua"
+      ],
+      "version": "v1"
     },
     {
       "id": "sparsehbf",
@@ -128,8 +197,9 @@
       "primary_url": "https://arxiv.org/abs/2612.15728",
       "channels": [
         "datacenter",
-        "papers",
-        "kv-storage"
+        "datacenter-arxiv",
+        "kv-storage",
+        "papers"
       ],
       "topics": [
         "architecture",
@@ -138,9 +208,24 @@
       ],
       "decision": "selected",
       "reason": {
-        "en": "Resolved the Dec 13 lead against Table III and the matched HBFlex baseline.",
-        "zh": "按表 III 与相同硬件的 HBFlex 基线核实 13 日待查项。"
-      }
+        "en": "Matched hardware and stepwise ablation show which memory path changes. The design awaits physical validation.",
+        "zh": "同配置对照和逐步消融解释了各条存储路径的变化，仍待硬件验证。"
+      },
+      "origins": [
+        "main"
+      ],
+      "rating": {
+        "evidence": 3,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Matched hardware and stepwise ablation show which memory path changes. The design awaits physical validation.",
+          "zh": "同配置对照和逐步消融解释了各条存储路径的变化，仍待硬件验证。"
+        },
+        "total": 74
+      },
+      "lab_matches": [],
+      "version": "v1"
     },
     {
       "id": "mflashkv-minimax-m4",
@@ -218,6 +303,171 @@
         "en": "Verify the baseline, device configuration and original figure for the eviction experiment.",
         "zh": "待核实淘汰实验的对照基线、设备配置及原图。"
       }
+    },
+    {
+      "id": "roofline-on-device-llama-bench",
+      "work_id": "arxiv:2602.11506",
+      "title": "From Throughput to Deployment Decisions: Roofline-Based Diagnosis for On-Device LLM Inference",
+      "published": "2026-12-06",
+      "primary_url": "https://arxiv.org/abs/2602.11506v5",
+      "topics": [
+        "client",
+        "edge",
+        "llm-serving",
+        "benchmark"
+      ],
+      "channels": [
+        "client-edge"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "The newly presented cross-device plot is backed by a separate within-device quantization table. Revision v5 appeared December 6; the first version was filed in February.",
+        "zh": "新版跨设备图和同机量化表互为补充。v5 于 12 月 6 日发布，初版发表于 2 月。"
+      },
+      "origins": [
+        "local"
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 4,
+        "rationale": {
+          "en": "The newly presented cross-device plot is backed by a separate within-device quantization table. Revision v5 appeared December 6; the first version was filed in February.",
+          "zh": "新版跨设备图和同机量化表互为补充。v5 于 12 月 6 日发布，初版发表于 2 月。"
+        },
+        "total": 80
+      },
+      "lab_matches": [
+        "cmu"
+      ],
+      "version": "v5"
+    },
+    {
+      "id": "unifiedkv-pooling",
+      "work_id": "arxiv:2612.15197",
+      "title": "UnifiedKV: Cross-Phase KV Pooling for Disaggregated Sparse LLM Serving",
+      "published": "2026-12-09",
+      "primary_url": "https://arxiv.org/abs/2612.15197v1",
+      "topics": [
+        "llm-serving",
+        "kv-cache",
+        "nvidia-gpu",
+        "benchmark"
+      ],
+      "channels": [
+        "datacenter-arxiv"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "A matched accelerator budget and two deadlines support the comparison. Results depend on the tested NVLink topology and load mix.",
+        "zh": "相同加速器预算和两项时限支持对照，结果仍依赖节点内 NVLink 拓扑和负载配比。"
+      },
+      "origins": [
+        "local"
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 5,
+        "relevance": 5,
+        "rationale": {
+          "en": "A matched accelerator budget and two deadlines support the comparison. Results depend on the tested NVLink topology and load mix.",
+          "zh": "相同加速器预算和两项时限支持对照，结果仍依赖节点内 NVLink 拓扑和负载配比。"
+        },
+        "total": 90
+      },
+      "lab_matches": [],
+      "version": "v1"
+    },
+    {
+      "id": "asu-jumpin-jack-flash",
+      "work_id": "arxiv:2612.14543",
+      "title": "Jumpin' Jack Flash: Enabling Long-context Decoding at Scale with ASU",
+      "published": "2026-12-09",
+      "primary_url": "https://arxiv.org/abs/2612.14543v1",
+      "topics": [
+        "architecture",
+        "kv-cache",
+        "llm-serving",
+        "benchmark"
+      ],
+      "channels": [
+        "datacenter-arxiv"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "A physical storage prototype supports the latency and throughput claims. Capacity changes the feasible batch size.",
+        "zh": "存储原型实测支持时延和吞吐数据，但容量变化也改变了可用批量。"
+      },
+      "origins": [
+        "local"
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 5,
+        "relevance": 5,
+        "rationale": {
+          "en": "A physical storage prototype supports the latency and throughput claims. Capacity changes the feasible batch size.",
+          "zh": "存储原型实测支持时延和吞吐数据，但容量变化也改变了可用批量。"
+        },
+        "total": 90
+      },
+      "lab_matches": [],
+      "version": "v1"
+    },
+    {
+      "id": "amd-qwen4-strix-halo-dflash2",
+      "work_id": "amd:qwen4-35b-a3b-hip-ep",
+      "title": "Qwen4-35B-A3B on AMD Ryzen AI Max+ 395",
+      "published": "2026-12-09",
+      "primary_url": "https://www.amd.com/en/developer/resources/technical-articles/2026/day-0-qwen4-35b-a3b-on-amd-ryzen-ai-max.html",
+      "channels": [
+        "client-edge"
+      ],
+      "topics": [
+        "client",
+        "llm-serving",
+        "speculation",
+        "benchmark"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Checked AMD Table 3 on Radeon 8060S: 63.99 to 109.50 tok/s with DFlash2 and thinking on, one prompt, 256 greedy output tokens, mean of three independent runs. The publisher links the original figure, but its image request failed in browser verification.",
+        "zh": "已核对 AMD 表 3：Radeon 8060S 开启思考时，DFlash2 将吞吐从 63.99 提至 109.50 tok/s；单提示、贪婪生成 256 token、三个独立进程取均值。已找到发布方的原图入口，浏览器实际加载失败。"
+      }
+    },
+    {
+      "id": "intel-gpu-initiated-expert-offload",
+      "work_id": "arxiv:2612.10247",
+      "title": "GPU-Initiated CPU Expert Offload on Intel GPUs: Device-Side Hand-off Pitfalls and the Exposed CPU Step",
+      "published": "2026-12-07",
+      "primary_url": "https://arxiv.org/html/2612.10247v1",
+      "channels": [
+        "client-edge"
+      ],
+      "topics": [
+        "llm-serving",
+        "architecture"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "The Arc Pro B60 plus Xeon timing comparison was checked. The source figure is inline SVG and a directly loadable, reusable preview remains unverified.",
+        "zh": "已核对 Arc Pro B60 搭配 Xeon 的实测对照。原图为内联 SVG，仍待确认可直接加载且可复用的预览。"
+      }
     }
-  ]
+  ],
+  "review": {
+    "shortlists": {
+      "main": [
+        "loon-hexagon",
+        "sparsehbf"
+      ],
+      "local": [
+        "roofline-on-device-llama-bench",
+        "unifiedkv-pooling",
+        "asu-jumpin-jack-flash"
+      ]
+    },
+    "reconciled_on": "2026-12-17",
+    "covered_elsewhere": []
+  }
 }
