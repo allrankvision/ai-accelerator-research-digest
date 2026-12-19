@@ -1,0 +1,927 @@
+{
+  "date": "2026-12-19",
+  "window_start": "2026-12-17",
+  "intro": {
+    "en": "Five studies examine how to share memory, GPU time and heat capacity while keeping interactive workloads responsive.",
+    "zh": "五项研究从显存、GPU 时间和散热条件出发，考察多项任务共享资源时怎样保证交互响应。"
+  },
+  "briefing": [
+    {
+      "title": {
+        "en": "What should run while a tool is busy?",
+        "zh": "工具运行时，GPU 该做什么？"
+      },
+      "summary": {
+        "en": "ToolKV moves cache pages during the wait. CoolFill pauses near the end to protect the next response. Compare their measures of foreground delay.",
+        "zh": "ToolKV 趁等待搬运缓存，CoolFill 在等待末段暂停计算，让设备降温。读两篇时可以比较它们如何衡量用户等待时间。"
+      },
+      "links": [
+        {
+          "id": "toolkv",
+          "label": {
+            "en": "H200 cache scheduling",
+            "zh": "H200 缓存调度"
+          }
+        },
+        {
+          "id": "coolfill-m4",
+          "label": {
+            "en": "M4 thermal scheduling",
+            "zh": "M4 散热调度"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "What does a smaller cache preserve?",
+        "zh": "压缩缓存后，哪些体验要保住？"
+      },
+      "summary": {
+        "en": "On a phone, compare frame rate with token latency. For live speech, check whether a model takes the turn and what it says next.",
+        "zh": "在手机上，对照游戏帧率与逐词时延。实时语音中，既要看模型是否接话，也要看接话后说了什么。"
+      },
+      "links": [
+        {
+          "id": "argus-galaxy-s25",
+          "label": {
+            "en": "ARGUS on Galaxy S25",
+            "zh": "Galaxy S25 上的 ARGUS"
+          }
+        },
+        {
+          "id": "duplexkv",
+          "label": {
+            "en": "DuplexKV on H200",
+            "zh": "H200 上的 DuplexKV"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "When is it worth paying for overflow?",
+        "zh": "何时值得把请求转到云端？"
+      },
+      "summary": {
+        "en": "Use the live endpoint row for DGX Spark. Read the remote bill beside the share of requests missing a deadline.",
+        "zh": "看 DGX Spark 连接真实远端的那组结果，对照远端账单和超时请求比例。"
+      },
+      "links": [
+        {
+          "id": "hybrid-inference-slo",
+          "label": {
+            "en": "Nimbus routing",
+            "zh": "Nimbus 请求分流"
+          }
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "toolkv",
+      "type": "paper",
+      "work_id": "arxiv:2612.27994",
+      "version": "v1",
+      "published": "2026-12-17",
+      "title": {
+        "en": "ToolKV: Turning Tool Waits into Scheduling Opportunities for Programmatic Tool-Calling Agents",
+        "zh": "ToolKV: Turning Tool Waits into Scheduling Opportunities for Programmatic Tool-Calling Agents"
+      },
+      "byline": "Haojie Lei, Yu Zhao, Xingye Pan, Boyu Liu, Zaige Fei, Junxue Zhang",
+      "topics": [
+        "kv-cache",
+        "llm-serving",
+        "nvidia-gpu",
+        "benchmark"
+      ],
+      "hardware": [
+        {
+          "vendor": "nvidia",
+          "platform": "H200 NVL · BF16 Qwen3-32B · vLLM / LMCache",
+          "role": "primary",
+          "evidence": 0
+        }
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "University of Science and Technology of China",
+            "zh": "中国科学技术大学"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.27994v1",
+          "label": {
+            "en": "Full paper and affiliations",
+            "zh": "论文全文与作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.27994v1#S8.SS2",
+          "label": {
+            "en": "§8.2 · Replay results",
+            "zh": "§8.2 · 回放结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.27994v1#S2.F1",
+          "label": {
+            "en": "Fig. 1 · Tool orchestration",
+            "zh": "图 1 · 工具调用方式"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.27994v1#S8.SS1",
+          "label": {
+            "en": "§8.1 · Workload and timing",
+            "zh": "§8.1 · 负载与计时"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.27994",
+          "label": {
+            "en": "Submission history",
+            "zh": "提交记录"
+          }
+        }
+      ],
+      "summary": {
+        "en": "Predicting when tool code will finish cut model-serving time by about a third to nearly half. Whole tasks improved much less.",
+        "zh": "根据工具程序还要运行多久调度缓存，模型服务用时缩短约三分之一到近一半。完整任务的降幅小得多。"
+      },
+      "problem": {
+        "en": "While an agent waits for tools, its attention cache occupies memory that could serve another request. Moving the cache to host memory frees space but risks a stall on return. A program can call several tools, so the last call alone says little about the remaining wait.",
+        "zh": "智能体等待工具时，注意力缓存仍占着其他请求可用的显存。把缓存搬回主机能腾出空间，但工具返回时可能要等数据传回来。一段程序还会接连调用多个工具，单看上一次调用很难判断还得等多久。"
+      },
+      "method": {
+        "en": "ToolKV estimates the remaining work in the running program and compares feasible placements in GPU and host memory. It can fetch pages in bulk during the wait and load the rest layer by layer as new input is processed. The team replayed identical programs, timings and tokens on one H200 NVL with 32 GiB of host KV capacity.",
+        "zh": "ToolKV 根据运行中的程序还剩哪些操作，估计剩余等待时间，再比较显存和主机内存中的可行放置方案。它可以趁等待批量预取，处理新增输入时再逐层载入余下的缓存。作者用单张 H200 NVL 和 32 GiB 主机 KV 缓存，回放相同的程序、计时和词元序列。"
+      },
+      "outcome": {
+        "en": "Across four arrival rates, mean model-serving time including queueing fell 34.06–47.87% against Continuum. Mean task completion time fell 2.84–10.54% because the tool work still took time. At 0.5 jobs per second, shorter engine queues accounted for 66.40 of the 75.01 seconds saved in model service.",
+        "zh": "四档到达率下，相对 Continuum，包含排队的平均模型服务时间缩短 34.06%–47.87%。工具执行仍然耗时，完整任务的平均用时只缩短 2.84%–10.54%。每秒到达 0.5 个任务时，模型服务省下的 75.01 秒中，有 66.40 秒来自排队缩短。"
+      },
+      "caveat": {
+        "en": "The replay fixes the tool durations and covers 24 tasks on one GPU. Live tools can change their timing under load. A useful next check would vary that timing and host bandwidth together and measure tail resume latency.",
+        "zh": "实验在单卡上回放 24 个任务，固定了工具运行时长。线上工具的耗时会随负载变化。还需同时改变工具返回时间和主机带宽，测量最慢一批请求恢复生成要等多久。"
+      },
+      "evidence": [
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Mean model-serving time",
+            "zh": "平均模型服务时间"
+          },
+          "result": {
+            "en": "−34.06% to −47.87%",
+            "zh": "缩短 34.06%–47.87%"
+          },
+          "conditions": {
+            "en": "vs Continuum · 0.0167–0.5 jobs/s · Qwen3-32B",
+            "zh": "对照 Continuum · 每秒 0.0167–0.5 个任务 · Qwen3-32B"
+          },
+          "source": 1
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Mean whole-task time",
+            "zh": "平均任务总用时"
+          },
+          "result": {
+            "en": "−2.84% to −10.54%",
+            "zh": "缩短 2.84%–10.54%"
+          },
+          "conditions": {
+            "en": "Same 24 tasks and 120 program invocations, including tool time",
+            "zh": "相同的 24 个任务和 120 次程序调用，含工具用时"
+          },
+          "source": 1
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 2,
+          "preview_url": "https://arxiv.org/html/2612.27994v1/native_and_ptc.png",
+          "credit": {
+            "en": "Lei et al. · v1, Fig. 1",
+            "zh": "Lei 等 · v1 图 1"
+          },
+          "title": {
+            "en": "When will the model be needed again?",
+            "zh": "模型下一次何时参与？"
+          },
+          "caption": {
+            "en": "Compare the model round trips on the left with the tool sequence inside the runtime on the right. The second path gives the scheduler a view of unfinished work.",
+            "zh": "比较左侧模型的多次往返和右侧运行时内部的工具序列。后一条路径让调度器看到尚未执行的步骤。"
+          },
+          "alt": {
+            "en": "Native and programmatic tool calling paths",
+            "zh": "原生调用与程序化工具调用路径"
+          }
+        }
+      ],
+      "rating": {
+        "evidence": 5,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Matched traces separate queue savings from end-to-end gains. Live tool variability remains open.",
+          "zh": "同轨迹回放区分了排队收益与整项任务收益，仍需验证在线工具的波动。"
+        },
+        "total": 94
+      }
+    },
+    {
+      "id": "argus-galaxy-s25",
+      "type": "paper",
+      "work_id": "arxiv:2612.27983",
+      "version": "v1",
+      "published": "2026-12-17",
+      "title": {
+        "en": "Contention-Aware On-Device LLM Inference with Quality-Predicted KV Cache Compression",
+        "zh": "Contention-Aware On-Device LLM Inference with Quality-Predicted KV Cache Compression"
+      },
+      "byline": "Minyoung Go, Taehyeong Park, MinJae Suh, Soeun Uhm, Jinkyu Lee, Yongjun Park",
+      "topics": [
+        "client",
+        "edge",
+        "kv-cache",
+        "benchmark"
+      ],
+      "hardware": [
+        {
+          "vendor": "qualcomm",
+          "platform": "Galaxy S25 · Snapdragon 8 Elite · Adreno GPU / CPU · 12 GB · llama.cpp F16",
+          "role": "primary",
+          "evidence": 0
+        }
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Yonsei University",
+            "zh": "延世大学"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.27983v1",
+          "label": {
+            "en": "Full paper and affiliations",
+            "zh": "论文全文与作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.27983v1#S5.SS5",
+          "label": {
+            "en": "§5.5 · Concurrent workloads",
+            "zh": "§5.5 · 并发负载"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.27983v1#S1.F1",
+          "label": {
+            "en": "Fig. 1 · Contention on Galaxy S25",
+            "zh": "图 1 · Galaxy S25 资源争用"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.27983v1#A4.T2",
+          "label": {
+            "en": "Table A2 · Devices",
+            "zh": "表 A2 · 设备条件"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.27983v1#S5.SS4",
+          "label": {
+            "en": "§5.4 · Quality threshold",
+            "zh": "§5.4 · 质量阈值"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.27983",
+          "label": {
+            "en": "Submission history",
+            "zh": "提交记录"
+          }
+        }
+      ],
+      "summary": {
+        "en": "When a phone runs a game and an LLM together, ARGUS protects frame rate by adjusting where inference runs and how much history it keeps.",
+        "zh": "游戏和大模型共用一部手机时，ARGUS 调整推理计算的分配和历史缓存的保留量，减少游戏掉帧。"
+      },
+      "problem": {
+        "en": "As generation progresses, the model needs more memory for its history. The game competes for the same memory, GPU time and thermal budget. Aggressive compression can damage the answer even if the display stays smooth.",
+        "zh": "模型生成越长，保存历史所需的内存越多。游戏和推理要争用内存、GPU 时间，还受同一散热条件约束。即使画面流畅，过度压缩也可能影响模型回答。"
+      },
+      "method": {
+        "en": "ARGUS shifts some work to the CPU, yields GPU time and selects a KV compression policy using predicted quality loss. An optional threshold can block compression. The team tested Qwen2.5-1.5B in F16 on a 12 GB Galaxy S25 with a modified llama.cpp runtime and compared against standard llama.cpp.",
+        "zh": "ARGUS 把部分工作移到 CPU，适时让出 GPU，并根据预测的质量损失选择 KV 压缩策略。可选阈值还能阻止风险过高的压缩。作者在 12 GB 的 Galaxy S25 上，用改造过的 llama.cpp 运行 F16 的 Qwen2.5-1.5B，与标准 llama.cpp 对照。"
+      },
+      "outcome": {
+        "en": "After a 128-token prompt and 8K tokens of decoding, PUBG with standard llama.cpp retained 41.9% of its standalone frame rate. ARGUS kept at least 95.6% across the four tested co-runner scenarios. On the S25, time between tokens was 0.36–0.87× the baseline in most cases.",
+        "zh": "输入 128 个词元、解码 8K 时，标准 llama.cpp 与 PUBG 同时运行，游戏帧率只剩单独运行的 41.9%。在四种并发场景中，ARGUS 都保留了至少 95.6% 的前台帧率。S25 多数测试中，生成相邻词元的时间间隔为基线的 0.36–0.87 倍。"
+      },
+      "caveat": {
+        "en": "The frame-rate runs disabled the quality refusal threshold. They do not tell us how often the phone could protect frame rate under a strict answer-quality target. That requires simultaneous quality, thermal and frame-time measurements with the threshold enabled.",
+        "zh": "帧率实验关闭了按质量阈值拒绝压缩的功能。若要求回答质量始终达标，手机还能多长时间维持这样的帧率，目前无法判断。需要开启阈值，持续记录回答质量、温度与每帧耗时。"
+      },
+      "evidence": [
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "PUBG frame rate with llama.cpp",
+            "zh": "与 llama.cpp 并行时的 PUBG 帧率"
+          },
+          "result": {
+            "en": "41.9% of standalone",
+            "zh": "单独运行的 41.9%"
+          },
+          "conditions": {
+            "en": "S25 · 128-token prompt · 8K decode",
+            "zh": "S25 · 输入 128 个词元 · 解码 8K"
+          },
+          "source": 1
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "ARGUS frame-rate floor",
+            "zh": "ARGUS 前台帧率下限"
+          },
+          "result": {
+            "en": "≥95.6% of standalone",
+            "zh": "至少为单独运行的 95.6%"
+          },
+          "conditions": {
+            "en": "Four co-runner scenarios · quality threshold disabled",
+            "zh": "四种并发场景 · 未启用质量拒绝阈值"
+          },
+          "source": 1
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "image",
+          "source": 2,
+          "credit": {
+            "en": "Go et al. · v1, Fig. 1 · CC BY 4.0",
+            "zh": "Go 等 · v1 图 1 · CC BY 4.0"
+          },
+          "title": {
+            "en": "A game and a model share a phone",
+            "zh": "游戏和模型共用一部手机"
+          },
+          "caption": {
+            "en": "Read frame rate alongside time between tokens. This measurement establishes the initial contention before the scheduling comparison.",
+            "zh": "对照游戏帧率和模型逐词间隔。这张实测图说明调度优化前的资源争用。"
+          },
+          "alt": {
+            "en": "PUBG frame rate and Qwen decode interval on Galaxy S25",
+            "zh": "Galaxy S25 上的 PUBG 帧率与 Qwen 解码间隔"
+          },
+          "asset": "argus-galaxy-s25-fig1.png",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "rating": {
+        "evidence": 5,
+        "contribution": 4,
+        "relevance": 4,
+        "rationale": {
+          "en": "Phone measurements track both workloads. Quality gating was evaluated separately.",
+          "zh": "真机同时测量两种负载，质量阈值另行评测。"
+        },
+        "total": 90
+      }
+    },
+    {
+      "id": "coolfill-m4",
+      "type": "paper",
+      "work_id": "arxiv:2612.28004",
+      "version": "v1",
+      "published": "2026-12-17",
+      "title": {
+        "en": "Harvest Early, Cool Late: Thermal-Aware LLM Co-Serving for Tool-Calling Agents on Fanless Devices",
+        "zh": "Harvest Early, Cool Late: Thermal-Aware LLM Co-Serving for Tool-Calling Agents on Fanless Devices"
+      },
+      "byline": "Difan Tan, Hua Wang, Changlin Wan, Ke Zhou",
+      "topics": [
+        "client",
+        "edge",
+        "llm-serving",
+        "benchmark"
+      ],
+      "hardware": [
+        {
+          "vendor": "apple",
+          "platform": "M4 MacBook Air · 24 GB · MLX GPU · 4-bit Qwen2.5-7B",
+          "role": "primary",
+          "evidence": 0
+        }
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Huazhong University of Science and Technology",
+            "zh": "华中科技大学"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.28004v1",
+          "label": {
+            "en": "Full paper and affiliations",
+            "zh": "论文全文与作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.28004v1#S3.T1",
+          "label": {
+            "en": "Table I · Measured timings",
+            "zh": "表 I · 实测时间"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.28004v1#S1.F1",
+          "label": {
+            "en": "Fig. 1 · Scheduling timeline",
+            "zh": "图 1 · 调度时间线"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.28004v1#S4.SS1",
+          "label": {
+            "en": "§IV-A · Test protocol",
+            "zh": "§IV-A · 测试规程"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.28004",
+          "label": {
+            "en": "Submission history",
+            "zh": "提交记录"
+          }
+        }
+      ],
+      "summary": {
+        "en": "A short pause near the end of a tool call let an M4 MacBook Air deliver the next token sooner. Background jobs took longer.",
+        "zh": "在工具即将返回时暂停后台计算，M4 MacBook Air 能更早给出下一个词元，代价是后台任务更晚交付。"
+      },
+      "problem": {
+        "en": "A laptop can use tool waits to summarize documents in the background. On a fanless machine, that work heats the GPU. Even after the foreground gets control back, reduced clock speed can delay its first token.",
+        "zh": "笔记本可以趁工具运行时在后台做文档摘要。无风扇设备上，这些计算会使 GPU 升温。即使控制权已交还前台，降频也可能让首词迟迟不出现。"
+      },
+      "method": {
+        "en": "CoolFill starts background work early and estimates when to stop using elapsed wait and observed processing speed. The authors replayed 33 foreground steps with 24 background summaries on an M4 MacBook Air using MLX. They compared continuous backfilling, periodic pauses and deferring all background work.",
+        "zh": "CoolFill 在等待初期运行后台任务，再根据已等待时长和实测处理速度决定何时停下来散热。作者在 M4 MacBook Air 上用 MLX 回放 33 个前台步骤和 24 个后台摘要任务，对照持续填充、定时暂停和全部推迟三种做法。"
+      },
+      "outcome": {
+        "en": "With λ = 0.0024, the median wait for the first token after tool return fell from 6.36 to 5.14 seconds versus continuous backfilling, a 19.2% drop. Background delivery rose from 619.3 to 676.9 seconds. Deferring all background work gave a 4.51-second foreground median but took 1,299.4 seconds for background delivery.",
+        "zh": "λ 为 0.0024 时，工具返回后的首词等待中位数从持续填充的 6.36 秒降到 5.14 秒，缩短 19.2%。后台交付时延从 619.3 秒增至 676.9 秒。若把后台任务全部推迟，前台中位数可降到 4.51 秒，后台交付却要 1,299.4 秒。"
+      },
+      "caveat": {
+        "en": "The team cooled the laptop before each replay, waited 120 seconds with the fan off and disabled Low Power Mode. Repeated warm starts and battery-powered tests would show how much of the gain survives a long work session.",
+        "zh": "每轮回放前都用外置风扇冷却，关风扇静置 120 秒，并关闭低电量模式。若要估计连续工作时的收益，还应在机身已有余热和电池供电条件下反复测试。"
+      },
+      "evidence": [
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Median time to first token",
+            "zh": "首词时延中位数"
+          },
+          "result": {
+            "en": "6.36 → 5.14 s",
+            "zh": "6.36 → 5.14 秒"
+          },
+          "conditions": {
+            "en": "Full Backfill → CoolFill · M4 GPU · λ = 0.0024",
+            "zh": "持续填充 → CoolFill · M4 GPU · λ = 0.0024"
+          },
+          "source": 1
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Background delivery",
+            "zh": "后台交付时延"
+          },
+          "result": {
+            "en": "619.3 → 676.9 s",
+            "zh": "619.3 → 676.9 秒"
+          },
+          "conditions": {
+            "en": "Same run · 14 vs 12 of 24 tasks finished during waits",
+            "zh": "相同回放 · 等待期间完成的任务从 24 项中的 14 项降至 12 项"
+          },
+          "source": 1
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 2,
+          "preview_url": "https://arxiv.org/html/2612.28004v1/fig1_overview.png",
+          "credit": {
+            "en": "Tan et al. · v1, Fig. 1",
+            "zh": "Tan 等 · v1 图 1"
+          },
+          "title": {
+            "en": "When should the GPU rest?",
+            "zh": "GPU 应该何时休息？"
+          },
+          "caption": {
+            "en": "Follow each timeline up to tool return. The important difference is how recently the GPU was busy.",
+            "zh": "沿各条时间线看到工具返回的时刻，比较 GPU 最后一次忙碌距返回还有多久。"
+          },
+          "alt": {
+            "en": "Timelines of foreground and background work on a fanless laptop",
+            "zh": "无风扇笔记本上的前后台工作时间线"
+          }
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 5,
+        "relevance": 4,
+        "rationale": {
+          "en": "Carefully controlled thermal measurements cover one laptop and a limited replay.",
+          "zh": "温度条件控制细致，实测集中在一台笔记本和有限的会话回放上。"
+        },
+        "total": 86
+      }
+    },
+    {
+      "id": "duplexkv",
+      "type": "paper",
+      "work_id": "arxiv:2612.29415",
+      "version": "v1",
+      "published": "2026-12-17",
+      "title": {
+        "en": "DuplexKV: Understanding and Learning KV Cache Eviction in Full-Duplex Speech Models",
+        "zh": "DuplexKV: Understanding and Learning KV Cache Eviction in Full-Duplex Speech Models"
+      },
+      "byline": "Jungwon Choi, Saehoon Kim, Byungseok Roh, Juho Lee",
+      "topics": [
+        "kv-cache",
+        "nvidia-gpu",
+        "llm-serving"
+      ],
+      "hardware": [
+        {
+          "vendor": "nvidia",
+          "platform": "H200 · Raon-SpeechChat / MiniCPM-o 4.5 · one session per GPU",
+          "role": "primary",
+          "evidence": 0
+        }
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "KAIST AI",
+            "zh": "韩国科学技术院人工智能学院"
+          },
+          {
+            "en": "Kakao",
+            "zh": "Kakao"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.29415v1",
+          "label": {
+            "en": "Full paper and affiliations",
+            "zh": "论文全文与作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.29415v1#S5.SS4.SSS0.Px2",
+          "label": {
+            "en": "§5.4 · Inference cost",
+            "zh": "§5.4 · 推理开销"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.29415v1#A3.F7",
+          "label": {
+            "en": "Fig. 7 · Cache mask",
+            "zh": "图 7 · 缓存掩码"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.29415v1#S5.T1",
+          "label": {
+            "en": "Table 1 · Interruption tests",
+            "zh": "表 1 · 用户打断测试"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.29415",
+          "label": {
+            "en": "Submission history",
+            "zh": "提交记录"
+          }
+        }
+      ],
+      "summary": {
+        "en": "Three policies kept memory growth below 43 MB in 20-minute conversations. They differed most in how well the model responded to interruptions.",
+        "zh": "20 分钟对话中，三种缓存淘汰策略都把显存增量控制在 43 MB 以内。用户中途打断时，模型如何回应更能体现差别。"
+      },
+      "problem": {
+        "en": "A full-duplex model listens while it speaks. Even silence adds cached states, and a growing history can push processing time past the duration of an audio frame. Evicting a cue that the speaker wants to interrupt can also change who takes the next turn.",
+        "zh": "全双工语音模型边说边听，静音也会增加缓存。历史越长，处理一帧的时间就越可能超过音频帧本身的时长。若把表示用户想插话的线索删掉，还会影响下一轮由谁接话。"
+      },
+      "method": {
+        "en": "DuplexKV learns a score for each token alongside the speech model and combines it with attention and recency at inference. The authors ran five 20-minute sessions per model, one per H200. They compared full caching with DuplexKV, H2O and StreamingLLM at a shared budget of 64.",
+        "zh": "DuplexKV 与语音模型一起学习每个词元的保留分数，推理时再结合注意力和新近程度。作者为每个模型运行五段 20 分钟会话，每张 H200 承载一段。对照包括完整缓存，以及同用 64 预算的 DuplexKV、H2O 和 StreamingLLM。"
+      },
+      "outcome": {
+        "en": "By minute 20, median memory growth from minute one reached 10.3 GB with full caching on Raon-SpeechChat. All three bounded policies stayed within 0.042 GB across both models. On a separate interruption test at the same budget, DuplexKV and H2O both took the turn 98% of the time, but their judged replies scored 4.07 and 2.10 respectively on Raon.",
+        "zh": "以第 1 分钟为基准，Raon-SpeechChat 使用完整缓存时，到第 20 分钟显存增量中位数为 10.3 GB。两种模型上，三种限额策略的增量都不超过 0.042 GB。在独立的打断测试中，同一预算下 DuplexKV 和 H2O 在 Raon 上的接话率都是 98%，接话后的回复评分分别为 4.07 和 2.10。"
+      },
+      "caveat": {
+        "en": "The memory figure is growth after the first minute and excludes the initial allocation. The score also covers only episodes in which the model took the turn. Capacity planning still needs absolute peak memory and latency with several simultaneous speakers on one GPU.",
+        "zh": "显存增量没有计入第一分钟已有的分配量，回复评分也只统计模型实际接话的样本。若要据此规划服务容量，还应测量单卡并发多段对话时的显存峰值和时延。"
+      },
+      "evidence": [
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Median VRAM increase",
+            "zh": "显存增量中位数"
+          },
+          "result": {
+            "en": "10.3 GB vs ≤0.042 GB",
+            "zh": "10.3 GB vs ≤0.042 GB"
+          },
+          "conditions": {
+            "en": "Raon · minute 1 to 20 · full vs bounded caches on H200",
+            "zh": "Raon · 第 1 至 20 分钟 · H200 上完整缓存对照限额缓存"
+          },
+          "source": 1
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Judged reply score",
+            "zh": "接话后回复评分"
+          },
+          "result": {
+            "en": "DuplexKV 4.07 · H2O 2.10",
+            "zh": "DuplexKV 4.07 · H2O 2.10"
+          },
+          "conditions": {
+            "en": "Raon · FDB v1.0 interruptions · M = 64 · both TOR 0.98",
+            "zh": "Raon · FDB v1.0 打断测试 · M = 64 · 接话率均为 0.98"
+          },
+          "source": 3
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 2,
+          "preview_url": "https://arxiv.org/html/2612.29415v1/fig_budget_mask_half.png",
+          "credit": {
+            "en": "Choi et al. · v1, Fig. 7",
+            "zh": "Choi 等 · v1 图 7"
+          },
+          "title": {
+            "en": "Which tokens survive?",
+            "zh": "哪些词元留了下来？"
+          },
+          "caption": {
+            "en": "Read down the query steps. Gray cells show evictions in a 12-second training example, separate from the long-session measurements.",
+            "zh": "按查询步从上往下读，灰色表示已淘汰。图中展示 12 秒训练样例，长会话实测见结果表。"
+          },
+          "alt": {
+            "en": "Budget mask over the first 12 seconds at M = 64",
+            "zh": "预算为 64 时前 12 秒的保留掩码"
+          }
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Matched budgets distinguish cache cost from reply quality. Concurrent sessions remain untested here.",
+          "zh": "相同预算下能区分缓存开销和回复质量，本组实验未覆盖单卡并发会话。"
+        },
+        "total": 84
+      }
+    },
+    {
+      "id": "hybrid-inference-slo",
+      "type": "paper",
+      "work_id": "arxiv:2612.26123",
+      "version": "v1",
+      "published": "2026-12-16",
+      "title": {
+        "en": "Hybrid Inference: Serving LLMs on Local GPUs with SLO-Aware Remote Offloading",
+        "zh": "Hybrid Inference: Serving LLMs on Local GPUs with SLO-Aware Remote Offloading"
+      },
+      "byline": "Glen Liu, Muxin Tian, Yiyu Liu, Zhaoyuan Su, Juncheng Yang",
+      "topics": [
+        "client",
+        "llm-serving",
+        "nvidia-gpu",
+        "benchmark"
+      ],
+      "hardware": [
+        {
+          "vendor": "nvidia",
+          "platform": "DGX Spark · GPT-OSS-20B MXFP4 · llama.cpp v0.9.0 · 4 slots",
+          "role": "primary",
+          "evidence": 0
+        }
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Harvard University",
+            "zh": "哈佛大学"
+          },
+          {
+            "en": "University of Toronto",
+            "zh": "多伦多大学"
+          },
+          {
+            "en": "Snowflake AI Research",
+            "zh": "Snowflake AI Research"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.26123v1",
+          "label": {
+            "en": "Full paper and affiliations",
+            "zh": "论文全文与作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.26123v1#S5.T4",
+          "label": {
+            "en": "Table 4 · Costs and violations",
+            "zh": "表 4 · 费用和超时比例"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.26123v1#S5.F16",
+          "label": {
+            "en": "Fig. 16 · Chat routing",
+            "zh": "图 16 · 聊天请求分流"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.26123v1#S5.T2",
+          "label": {
+            "en": "Table 2 · Coding workload",
+            "zh": "表 2 · 编程负载"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.26123v1#S5.SS1",
+          "label": {
+            "en": "§5.1 · Local and remote engines",
+            "zh": "§5.1 · 本地与远端引擎"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.26123",
+          "label": {
+            "en": "Submission history",
+            "zh": "提交记录"
+          }
+        }
+      ],
+      "summary": {
+        "en": "On a DGX Spark coding replay, Nimbus sent some requests to a paid endpoint. Its remote bill was 13.8% of the all-remote baseline at target load 1.0.",
+        "zh": "DGX Spark 回放编程请求时，Nimbus 将部分请求交给付费服务。目标负载为 1.0 时，远端费用为全部交给远端的 13.8%。"
+      },
+      "problem": {
+        "en": "Local hardware can be economical until a burst creates a queue. Sending every waiting request away pays for work the local GPU might still finish on time. Waiting too long can leave the remote provider too little time to respond.",
+        "zh": "本地设备遇到突发流量时容易排队。一旦排队就转给云端，会为本地 GPU 来得及完成的工作付费。若迟迟不分流，远端也可能赶不上响应时限。"
+      },
+      "method": {
+        "en": "Nimbus uses measured timing to check whether a local schedule can meet first-token and decode deadlines. It can reserve local capacity and leave a request queued beyond its last safe remote dispatch time. The personal setup ran GPT-OSS-20B in MXFP4 on a DGX Spark using four llama.cpp slots, with Parasail serving overflow at load 1.0.",
+        "zh": "Nimbus 用实测耗时判断本地排程能否满足首词与逐词时限。若能预留本地容量，请求即使过了最晚安全转发时刻，也可以留在本地排队。个人设备实验在 DGX Spark 上用 llama.cpp 的四个槽位运行 MXFP4 的 GPT-OSS-20B，负载为 1.0 时由 Parasail 处理溢出请求。"
+      },
+      "outcome": {
+        "en": "Over three runs with the live endpoint, Nimbus incurred 13.8% of the all-remote bill and reported 0.00% violations. Lazy, which waits until the remote cutoff, incurred 19.9% with 13.89% violations. Both figures concern the personal coding replay of 384 requests.",
+        "zh": "在连接真实远端的三次运行中，Nimbus 的远端费用为全远端方案的 13.8%，违反时限的请求占比报告为 0.00%。等到转发截止时刻再决定的 Lazy 对应为 19.9% 和 13.89%。这些结果来自个人设备上的 384 个编程请求。"
+      },
+      "caveat": {
+        "en": "The bill excludes hardware and electricity. The replay omitted 350 requests that exceeded the model context, and the lower personal loads used a mock endpoint. Results should be checked with a complete request mix and current provider prices before budgeting.",
+        "zh": "远端账单没有计入本地设备和用电成本。个人设备回放排除了 350 个超出上下文上限的请求，较低负载也采用模拟远端。做预算前需要按真实请求分布和实际服务价格复测。"
+      },
+      "evidence": [
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Remote bill relative to all-remote",
+            "zh": "远端费用占全远端方案比例"
+          },
+          "result": {
+            "en": "Nimbus 13.8% · Lazy 19.9%",
+            "zh": "Nimbus 13.8% · Lazy 19.9%"
+          },
+          "conditions": {
+            "en": "DGX Spark · target load 1.0 · live endpoint · three runs",
+            "zh": "DGX Spark · 目标负载 1.0 · 真实远端 · 三次均值"
+          },
+          "source": 1
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Requests missing a deadline",
+            "zh": "违反时限的请求占比"
+          },
+          "result": {
+            "en": "Nimbus 0.00% · Lazy 13.89%",
+            "zh": "Nimbus 0.00% · Lazy 13.89%"
+          },
+          "conditions": {
+            "en": "Personal coding replay · same load and endpoint",
+            "zh": "个人设备编程回放 · 同负载、同远端"
+          },
+          "source": 1
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 2,
+          "preview_url": "https://arxiv.org/html/2612.26123v1/slack_a.png",
+          "credit": {
+            "en": "Liu et al. · v1, Fig. 16a",
+            "zh": "Liu 等 · v1 图 16a"
+          },
+          "title": {
+            "en": "Lazy waits until the cutoff",
+            "zh": "Lazy 等到转发截止时刻"
+          },
+          "caption": {
+            "en": "Read waiting time against prompt length. These two panels show a separate datacenter chat trace. The table reports the personal coding replay.",
+            "zh": "按提示长度查看等待时间。两张子图使用数据中心聊天轨迹，表中则是个人设备编程回放。"
+          },
+          "alt": {
+            "en": "Lazy dispatch delay versus prompt length",
+            "zh": "Lazy 分流延迟与提示长度"
+          }
+        },
+        {
+          "kind": "hosted_image",
+          "source": 2,
+          "preview_url": "https://arxiv.org/html/2612.26123v1/slack_b.png",
+          "credit": {
+            "en": "Liu et al. · v1, Fig. 16b",
+            "zh": "Liu 等 · v1 图 16b"
+          },
+          "title": {
+            "en": "Nimbus can commit locally",
+            "zh": "Nimbus 可预留本地容量"
+          },
+          "caption": {
+            "en": "Compare the points beyond the cutoff with panel a. These requests have a local reservation.",
+            "zh": "对照图 a 查看超过转发期限的点，这些请求已获得本地资源承诺。"
+          },
+          "alt": {
+            "en": "Nimbus dispatch delay versus prompt length",
+            "zh": "Nimbus 分流延迟与提示长度"
+          }
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 4,
+        "rationale": {
+          "en": "The personal load-1.0 comparison uses a live provider. Other load points rely on a mock.",
+          "zh": "个人设备在负载 1.0 下连接真实服务，其余负载依赖模拟端点。"
+        },
+        "total": 80
+      },
+      "backfill": "discovery"
+    }
+  ],
+  "cutoff": "2026-12-19T09:10:54+08:00"
+}
