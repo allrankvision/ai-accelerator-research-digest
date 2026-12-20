@@ -1,0 +1,954 @@
+{
+  "date": "2026-12-20",
+  "window_start": "2026-12-18",
+  "intro": {
+    "en": "One new Ascend benchmark and four studies from the rolling review examine how inference systems handle scarce memory, uneven demand and slow links.",
+    "zh": "今天收录一项昇腾新评测和四篇回查论文，关注推理系统如何应对显存不足、负载不均和链路变慢。"
+  },
+  "briefing": [
+    {
+      "title": {
+        "en": "Which requests fit in memory?",
+        "zh": "显存还能装下多少请求？"
+      },
+      "summary": {
+        "en": "RetroInferV2 reads selected KV blocks. Allotrope stores pages at several precisions. Compare their batch and concurrency limits before comparing speed.",
+        "zh": "RetroInferV2 有选择地读取 KV 块，Allotrope 用不同精度存放缓存页。先看批量和并发怎样改变空间需求，再看提速幅度。"
+      },
+      "links": [
+        {
+          "id": "retroinferv2",
+          "label": {
+            "en": "A100 sparse decoding",
+            "zh": "A100 稀疏解码"
+          }
+        },
+        {
+          "id": "allotrope-kv",
+          "label": {
+            "en": "RTX PRO 6000 cache pool",
+            "zh": "RTX PRO 6000 缓存池"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Two ways to shorten a wait on Ascend",
+        "zh": "昇腾上两种不同的等待"
+      },
+      "summary": {
+        "en": "Expert placement affects the gap between generated tokens. Prefix transfer affects the time before the first token appears.",
+        "zh": "专家放置会影响连续输出两个词元的间隔，前缀搬运则会影响首个词元出现前的等待。"
+      },
+      "links": [
+        {
+          "id": "ascend-async-eplb",
+          "label": {
+            "en": "A5 expert routing",
+            "zh": "A5 专家路由"
+          }
+        },
+        {
+          "id": "cloudmatrix-layer-first",
+          "label": {
+            "en": "CloudMatrix prefix loading",
+            "zh": "CloudMatrix 前缀加载"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "What if the link slows down?",
+        "zh": "链路突然变慢怎么办？"
+      },
+      "summary": {
+        "en": "EdgeVisor reserves memory before a disruption. Check the steady-state cost alongside the recovery time.",
+        "zh": "EdgeVisor 在故障前预留内存。读恢复时间时，也要看平时多付出的内存和计算成本。"
+      },
+      "links": [
+        {
+          "id": "edgevisor",
+          "label": {
+            "en": "EdgeVisor device cluster",
+            "zh": "EdgeVisor 设备集群"
+          }
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "retroinferv2",
+      "type": "paper",
+      "work_id": "arxiv:2612.25912",
+      "version": "v1",
+      "published": "2026-12-16",
+      "title": {
+        "en": "RetroInferV2: A Faster and More Accurate Sparse Attention Engine via Second-Order Estimation and GPU-Centric Fused Execution",
+        "zh": "RetroInferV2: A Faster and More Accurate Sparse Attention Engine via Second-Order Estimation and GPU-Centric Fused Execution"
+      },
+      "byline": "Yaoqi Chen, Baotong Lu, Qianxi Zhang, Qi Chen",
+      "topics": [
+        "kv-cache",
+        "llm-serving",
+        "nvidia-gpu",
+        "benchmark"
+      ],
+      "hardware": [
+        {
+          "vendor": "nvidia",
+          "platform": "A100 80 GB · PCIe 4.0 ×16 · AMD EPYC 7V12 · Llama3-8B-1048K",
+          "role": "primary",
+          "evidence": 0
+        }
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Microsoft",
+            "zh": "微软"
+          },
+          {
+            "en": "University of Science and Technology of China",
+            "zh": "中国科学技术大学"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.25912v1",
+          "label": {
+            "en": "Full paper and affiliations",
+            "zh": "论文全文与作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.25912v1#S4.T4",
+          "label": {
+            "en": "Table 4 · Decode performance",
+            "zh": "表 4 · 解码性能"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.25912v1#S4.F4",
+          "label": {
+            "en": "Fig. 4 · Accuracy on two tasks",
+            "zh": "图 4 · 两项任务的准确率"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.25912v1#S4.T1",
+          "label": {
+            "en": "Table 1 · Quality across four models",
+            "zh": "表 1 · 四种模型的质量"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.25912v1#S4.SS1",
+          "label": {
+            "en": "§4.1 · Hardware and tests",
+            "zh": "§4.1 · 硬件与测试"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.25912",
+          "label": {
+            "en": "Submission history",
+            "zh": "提交记录"
+          }
+        },
+        {
+          "url": "https://arxiv.org/pdf/2612.25912v1#page=10",
+          "label": {
+            "en": "Original PDF · page 10",
+            "zh": "原始 PDF · 第 10 页"
+          }
+        }
+      ],
+      "summary": {
+        "en": "On a single A100 with a 120K context and batch four, RetroInferV2 cut time per decode step from 32.58 to 20.75 ms versus V1.",
+        "zh": "单张 A100 上，上下文为 120K、批量为 4 时，RetroInferV2 将每步解码耗时从上一版的 32.58 毫秒降至 20.75 毫秒。"
+      },
+      "problem": {
+        "en": "Keeping long histories in host memory saves GPU space, but consulting the CPU about every cache miss adds a round trip. Sparse attention also has to account for the keys it skips. A single cluster average can hide a few keys that match the query particularly well.",
+        "zh": "把长历史留在主机内存能省下显存，但每层都让 CPU 判定缓存命中会增加往返开销。稀疏注意力还要估计跳过的键对结果有多大影响。只看一组键的平均值，可能漏掉其中少数与查询高度匹配的键。"
+      },
+      "method": {
+        "en": "V2 uses within-cluster variance to correct the estimate for keys it does not fetch. A GPU-resident CLOCK replacement policy and a fused kernel let attention consume selected blocks without first assembling a separate buffer in GPU memory. The authors compared V2, V1 and full FlashAttention on the same long-context retrieval workload.",
+        "zh": "V2 用组内方差修正未取回键的贡献估计。GPU 上的 CLOCK 替换策略负责管理缓存，融合内核直接处理选中的块，省去先在显存中拼接临时缓冲区的步骤。作者在相同的长上下文检索负载上对照 V2、V1 和完整 FlashAttention。"
+      },
+      "outcome": {
+        "en": "At batch four and 120K tokens, V2 delivered 192.77 tokens/s against 122.77 for V1 and 78.20 for full attention. At 30K and batch one, full attention took 16.64 ms per step against 14.41 ms for V2. The smaller difference shows why the batch and context matter when estimating gains.",
+        "zh": "120K 上下文、批量 4 时，V2 每秒生成 192.77 个词元，V1 为 122.77，完整注意力为 78.20。换成 30K、批量 1，完整注意力每步用时 16.64 毫秒，V2 为 14.41 毫秒。小批量下的差距明显缩小，估算收益时要同时考虑上下文和批量。"
+      },
+      "caveat": {
+        "en": "Quality did not improve on every model. On RULER-128K, Llama3-8B-1048K scored 77.35 with V2 and 77.39 with V1, below full attention at 79.00. A deployment should measure quality and latency on its own query mix before choosing a retrieval budget.",
+        "zh": "质量收益并不覆盖所有模型。Llama3-8B-1048K 在 RULER-128K 上用 V2 得 77.35 分，V1 为 77.39 分，完整注意力为 79.00 分。确定检索预算前，还应在实际查询分布上一起测量质量和时延。"
+      },
+      "evidence": [
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Decode time per step",
+            "zh": "每步解码时间"
+          },
+          "result": {
+            "en": "51.15 → 32.58 → 20.75 ms",
+            "zh": "51.15 → 32.58 → 20.75 毫秒"
+          },
+          "conditions": {
+            "en": "Full → V1 → V2 · A100 · 120K · batch 4 · NIAH",
+            "zh": "完整注意力 → V1 → V2 · A100 · 120K · 批量 4 · NIAH"
+          },
+          "source": 1
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Decode throughput",
+            "zh": "解码吞吐"
+          },
+          "result": {
+            "en": "78.20 → 122.77 → 192.77 tokens/s",
+            "zh": "78.20 → 122.77 → 192.77 词元/秒"
+          },
+          "conditions": {
+            "en": "Same workload and order · Llama3-8B-1048K",
+            "zh": "同一负载和顺序 · Llama3-8B-1048K"
+          },
+          "source": 1
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "RULER-128K score",
+            "zh": "RULER-128K 得分"
+          },
+          "result": {
+            "en": "79.00 → 77.39 → 77.35",
+            "zh": "79.00 → 77.39 → 77.35"
+          },
+          "conditions": {
+            "en": "Same model and order · separate accuracy test",
+            "zh": "相同模型和顺序 · 单独测量准确率"
+          },
+          "source": 3
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "image",
+          "source": 6,
+          "credit": {
+            "en": "Chen et al. · v1, Fig. 4, p. 10 · extracted from PDF · CC BY 4.0",
+            "zh": "Chen 等 · v1 第 10 页图 4 · 从 PDF 提取 · CC BY 4.0"
+          },
+          "title": {
+            "en": "Which cases benefit from the variance correction?",
+            "zh": "方差修正在哪些任务上有帮助？"
+          },
+          "caption": {
+            "en": "Compare orange with green within each group. The labels show relative gains on two RULER tasks. The panels have different vertical scales.",
+            "zh": "在每组内比较橙柱与绿柱。标注是两项 RULER 子任务上的相对增幅，左右纵轴刻度不同。"
+          },
+          "alt": {
+            "en": "Three estimation strategies on two RULER tasks for three models",
+            "zh": "三种模型在两项 RULER 子任务上使用不同估计策略的准确率"
+          },
+          "asset": "retroinferv2-fig4.png",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "rating": {
+        "evidence": 5,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Matched throughput tests and separate quality tables expose small regressions as well as gains. Live serving latency remains open.",
+          "zh": "同条件吞吐测试和独立质量表同时呈现了收益与小幅回退，线上请求时延仍待验证。"
+        },
+        "total": 94
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "allotrope-kv",
+      "type": "paper",
+      "work_id": "arxiv:2612.14202",
+      "version": "v1",
+      "published": "2026-12-09",
+      "title": {
+        "en": "Unifying Mixed-Precision KV Cache Policies for LLM Serving with Allotrope",
+        "zh": "Unifying Mixed-Precision KV Cache Policies for LLM Serving with Allotrope"
+      },
+      "byline": "Minghao Gan, He Sun, Yapeng Jiang, Chuan Wu, Shinan Liu",
+      "topics": [
+        "client",
+        "kv-cache",
+        "llm-serving",
+        "nvidia-gpu",
+        "benchmark"
+      ],
+      "hardware": [
+        {
+          "vendor": "nvidia",
+          "platform": "RTX PRO 6000 Blackwell 96 GB · Qwen3-32B-FP8 · vLLM 0.28.0",
+          "role": "primary",
+          "evidence": 0
+        }
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "The University of Hong Kong",
+            "zh": "香港大学"
+          },
+          {
+            "en": "Sun Yat-sen University",
+            "zh": "中山大学"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.14202v1",
+          "label": {
+            "en": "Full paper and affiliations",
+            "zh": "论文全文与作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.14202v1#S7.T4",
+          "label": {
+            "en": "Table 4 · Long decode test",
+            "zh": "表 4 · 长解码测试"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.14202v1#S4.F4",
+          "label": {
+            "en": "Fig. 4 · Allotrope architecture",
+            "zh": "图 4 · Allotrope 架构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.14202v1#S7.T2",
+          "label": {
+            "en": "Table 2 · Workstations and servers",
+            "zh": "表 2 · 工作站与服务器"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.14202",
+          "label": {
+            "en": "Submission history",
+            "zh": "提交记录"
+          }
+        }
+      ],
+      "summary": {
+        "en": "On one RTX PRO 6000, mixed-precision KV storage mattered most when 80 concurrent generations exhausted the FP8 cache pool.",
+        "zh": "单张 RTX PRO 6000 上，80 路并发生成挤满 FP8 缓存池时，混合精度 KV 存储的收益最明显。"
+      },
+      "problem": {
+        "en": "Different layers and tokens can tolerate different precision, so their cache pages need different amounts of space. A runtime that expects a single page format may waste memory or interrupt active requests. The question is how much that costs as more requests decode at once.",
+        "zh": "不同层和词元能接受的精度不同，缓存页所需的空间也不同。只支持固定页面格式的运行时可能浪费显存，甚至要中断正在生成的请求。当越来越多的请求同时解码时，这一限制会付出多大代价？"
+      },
+      "method": {
+        "en": "Allotrope separates precision selection from storage. It maps variable-size pages into fixed-size memory regions and combines attention results computed over different formats. The authors tested KVTuner on top of this layer against standard vLLM with FP8 KV, keeping Qwen3-32B-FP8 and the workstation fixed.",
+        "zh": "Allotrope 将精度选择和存储分开，把大小不同的页映射到等大的内存区，再合并各格式分别计算的注意力结果。作者固定工作站和 Qwen3-32B-FP8 模型，用 Allotrope 上的 KVTuner 对照采用 FP8 缓存的标准 vLLM。"
+      },
+      "outcome": {
+        "en": "At 24 simultaneous requests, output rose from 573 to 595 tokens/s. At 80 it rose from 743 to 1,261 tokens/s, while preemptions fell from 29 to zero. The larger gain coincided with avoiding interruptions once the baseline ran short of space.",
+        "zh": "并发 24 时，输出从每秒 573 个词元增至 595 个。并发 80 时，输出从每秒 743 个增至 1,261 个，抢占次数从 29 降至 0。高并发下基线的空间开始不足，避免中断带来的收益也随之放大。"
+      },
+      "caveat": {
+        "en": "These requests had 4K input and 4K output tokens with prefix caching disabled. Shared prefixes can reduce memory demand and shift the point at which preemption starts. A replay with realistic reuse and a matched accuracy target would test the benefit for conversational traffic.",
+        "zh": "这组请求的输入和输出各为 4K 词元，且关闭前缀缓存。共享前缀可能降低显存需求，改变首次出现抢占的并发数。要判断多轮对话的收益，还需按真实复用率回放并统一准确率目标。"
+      },
+      "evidence": [
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Output at concurrency 80",
+            "zh": "并发 80 的输出吞吐"
+          },
+          "result": {
+            "en": "743 → 1,261 tokens/s",
+            "zh": "743 → 1,261 词元/秒"
+          },
+          "conditions": {
+            "en": "vLLM-FP8 → Allotrope + KVTuner · RTX PRO 6000",
+            "zh": "vLLM-FP8 → Allotrope + KVTuner · RTX PRO 6000"
+          },
+          "source": 1
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Mean time per output token",
+            "zh": "平均逐词时延"
+          },
+          "result": {
+            "en": "80.2 → 56.9 ms",
+            "zh": "80.2 → 56.9 毫秒"
+          },
+          "conditions": {
+            "en": "Same order · 80 concurrent · no prefix cache",
+            "zh": "相同顺序 · 并发 80 · 无前缀缓存"
+          },
+          "source": 1
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Output at concurrency 24",
+            "zh": "并发 24 的输出吞吐"
+          },
+          "result": {
+            "en": "573 → 595 tokens/s",
+            "zh": "573 → 595 词元/秒"
+          },
+          "conditions": {
+            "en": "Same configurations · 4K in and 4K out",
+            "zh": "相同配置 · 输入输出各 4K"
+          },
+          "source": 1
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 2,
+          "preview_url": "https://arxiv.org/html/2612.14202v1/overview.png",
+          "credit": {
+            "en": "Gan et al. · v1, Fig. 4",
+            "zh": "Gan 等 · v1 图 4"
+          },
+          "title": {
+            "en": "Where does precision change?",
+            "zh": "精度在何处切换？"
+          },
+          "caption": {
+            "en": "Follow a policy decision through the storage layer to the attention backend. This explains how the same engine accepts more than one page format.",
+            "zh": "从策略决策沿存储层看到注意力后端，理解同一引擎如何接纳多种页格式。"
+          },
+          "alt": {
+            "en": "Allotrope policy, storage and attention interfaces",
+            "zh": "Allotrope 策略、存储与注意力接口"
+          }
+        }
+      ],
+      "rating": {
+        "evidence": 5,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "The same workstation exposes a concurrency-dependent benefit. Prefix reuse is absent from this test.",
+          "zh": "同一工作站上的并发对照揭示收益何时出现，该实验没有前缀复用。"
+        },
+        "total": 94
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "cloudmatrix-layer-first",
+      "type": "paper",
+      "work_id": "arxiv:2612.05370",
+      "version": "v1",
+      "published": "2026-12-03",
+      "title": {
+        "en": "Layer-first Prefix KV Cache Loading for Low-latency Inference on Huawei CloudMatrix",
+        "zh": "Layer-first Prefix KV Cache Loading for Low-latency Inference on Huawei CloudMatrix"
+      },
+      "byline": "Runzhuo Gan, Yuedong Xu",
+      "topics": [
+        "kv-cache",
+        "llm-serving",
+        "benchmark"
+      ],
+      "hardware": [
+        {
+          "vendor": "huawei",
+          "platform": "CloudMatrix384 · Ascend 910 · TP8 Qwen3-32B · INT8 KV · Mooncake / vLLM-Ascend",
+          "role": "primary",
+          "evidence": 0
+        }
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "University of Electronic Science and Technology of China",
+            "zh": "电子科技大学"
+          },
+          {
+            "en": "Fudan University",
+            "zh": "复旦大学"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.05370v1",
+          "label": {
+            "en": "Full paper and affiliations",
+            "zh": "论文全文与作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.05370v1#S5.SS5",
+          "label": {
+            "en": "§5.5 · Warm-start measurements",
+            "zh": "§5.5 · 热启动实测"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.05370v1#S5.F9",
+          "label": {
+            "en": "Fig. 9 · First-token latency",
+            "zh": "图 9 · 首词时延"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.05370v1#S3.F3",
+          "label": {
+            "en": "Fig. 3 · KV layout",
+            "zh": "图 3 · KV 布局"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.05370",
+          "label": {
+            "en": "Submission history",
+            "zh": "提交记录"
+          }
+        },
+        {
+          "url": "https://arxiv.org/pdf/2612.05370v1#page=1",
+          "label": {
+            "en": "PDF byline · Runzhuo Gan (metadata lists Ruozhuo)",
+            "zh": "PDF 署名为 Runzhuo Gan，摘要页元数据作 Ruozhuo"
+          }
+        }
+      ],
+      "summary": {
+        "en": "On CloudMatrix384, a layer-wise copy beat the same schedule using SDMA but still trailed a bulk copy at 3,840 tokens. A separate fused test won at 6,912.",
+        "zh": "CloudMatrix384 上，3,840 词元时逐层复制快过相同调度的 SDMA，却仍慢于整批复制。另一次 6,912 词元测试中，跨层融合取得了优势。"
+      },
+      "problem": {
+        "en": "A prefix hit still leaves data to move if the KV cache resides in host memory. Copying one layer at a time lets computation start sooner, but dozens of small transfers per layer can consume the time saved. The useful comparison is when the first token reaches the user.",
+        "zh": "前缀命中后，若 KV 缓存还在主机内存中，数据仍要搬到加速器。逐层搬运能让计算更早开始，但每层几十次小传输可能抵消这段收益。最终要看首个词元何时到达用户。"
+      },
+      "method": {
+        "en": "The team reorganized the cache by layer and used Ascend vector cores to copy many slices in one launch. On a TP8 Qwen3-32B instance they compared bulk SDMA, layer-wise SDMA and vector copies with INT8 KV already in host memory. An additional variant launches once per rank for all 64 layers.",
+        "zh": "作者按层重排缓存，用昇腾向量核一次启动复制多段数据。在八路张量并行的 Qwen3-32B 实例上，INT8 缓存已在主机内存中，实验对照整批 SDMA、逐层 SDMA 与向量核复制。另一个版本把 64 层合并到每个并行分片的一次启动中。"
+      },
+      "outcome": {
+        "en": "For a 3,840-token full-block hit, layer-wise AIV took 118.99 ms at the median, ahead of layer-wise SDMA at 126.54 ms but behind bulk SDMA at 113.19 ms. At 6,912 tokens a separate comparison put cross-layer AIV at 141.53 ms against 159.77 ms for bulk SDMA, saving 18.24 ms.",
+        "zh": "3,840 词元整块命中时，逐层 AIV 的首词时延中位数是 118.99 毫秒，快于逐层 SDMA 的 126.54 毫秒，却慢于整批 SDMA 的 113.19 毫秒。另一次 6,912 词元对照中，跨层 AIV 用时 141.53 毫秒，整批 SDMA 为 159.77 毫秒，节省 18.24 毫秒。"
+      },
+      "caveat": {
+        "en": "The authors report 12 paired rounds per comparison on one warm instance. The longer-prefix result changes the launch strategy as well as the transfer size. A sweep of both strategies at every length and under concurrent misses would help locate the crossover.",
+        "zh": "每项对照只有单个热实例上的 12 轮配对测试。长前缀测试除了搬运量不同，还更换了启动策略。要定位收益转折点，需要在每档长度下都测试两种启动策略，并加入并发未命中请求。"
+      },
+      "evidence": [
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Median first-token time · 3,840",
+            "zh": "首词时延中位数 · 3,840 词元"
+          },
+          "result": {
+            "en": "113.19 / 126.54 / 118.99 ms",
+            "zh": "113.19 / 126.54 / 118.99 毫秒"
+          },
+          "conditions": {
+            "en": "Bulk SDMA / layer SDMA / layer AIV · 480 MiB INT8 KV",
+            "zh": "整批 SDMA / 逐层 SDMA / 逐层 AIV · 480 MiB INT8 KV"
+          },
+          "source": 1
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Median first-token time · 6,912",
+            "zh": "首词时延中位数 · 6,912 词元"
+          },
+          "result": {
+            "en": "159.77 → 141.53 ms",
+            "zh": "159.77 → 141.53 毫秒"
+          },
+          "conditions": {
+            "en": "Bulk SDMA → cross-layer AIV · 864 MiB INT8 KV",
+            "zh": "整批 SDMA → 跨层 AIV · 864 MiB INT8 KV"
+          },
+          "source": 1
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 2,
+          "preview_url": "https://arxiv.org/html/2612.05370v1/img/qwen3_32b_ttft.png",
+          "credit": {
+            "en": "Gan and Xu · v1, Fig. 9",
+            "zh": "Gan、Xu · v1 图 9"
+          },
+          "title": {
+            "en": "Which transfer path wins?",
+            "zh": "哪条搬运路径更快？"
+          },
+          "caption": {
+            "en": "Compare all three bars for 3,840 tokens. The separate cross-layer result at 6,912 tokens comes from the text below this figure.",
+            "zh": "比较 3,840 词元下的三根柱子。6,912 词元的跨层结果另见图下正文。"
+          },
+          "alt": {
+            "en": "Measured warm-start time to first token for Qwen3-32B",
+            "zh": "Qwen3-32B 热启动首词时延实测"
+          }
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Paired tests expose the importance of the bulk baseline, but cover only one warm instance.",
+          "zh": "配对实验保留了整批复制这一关键基线，测试仅覆盖一个热实例。"
+        },
+        "total": 84
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "edgevisor",
+      "type": "paper",
+      "work_id": "arxiv:2612.08632",
+      "version": "v1",
+      "published": "2026-12-05",
+      "title": {
+        "en": "EdgeVisor: Breaking the Optimization Deadlock in Collaborative LLM Inference across Mobile Devices",
+        "zh": "EdgeVisor: Breaking the Optimization Deadlock in Collaborative LLM Inference across Mobile Devices"
+      },
+      "byline": "Yanhui Bian, Weihong Wu, Can Chen, Jiayi He, Caiqi Zhou, Zonghang Li, Yingsheng Geng, Hongfang Yu, Hongke Zhang",
+      "topics": [
+        "client",
+        "edge",
+        "kv-cache",
+        "llm-serving"
+      ],
+      "hardware": [
+        {
+          "vendor": "nvidia",
+          "platform": "2× Jetson Orin NX 16 GB + 2× Orin Nano 8 GB · Raspberry Pi 4B · Xiaomi 13 · llama.cpp INT4",
+          "role": "primary",
+          "evidence": 0
+        }
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "University of Electronic Science and Technology of China",
+            "zh": "电子科技大学"
+          },
+          {
+            "en": "Mohamed bin Zayed University of Artificial Intelligence",
+            "zh": "穆罕默德·本·扎耶德人工智能大学"
+          },
+          {
+            "en": "Beijing University of Posts and Telecommunications",
+            "zh": "北京邮电大学"
+          },
+          {
+            "en": "Beijing Jiaotong University",
+            "zh": "北京交通大学"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.08632v1",
+          "label": {
+            "en": "Full paper and affiliations",
+            "zh": "论文全文与作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.08632v1#S6.SS2",
+          "label": {
+            "en": "§6.2 · Injected disruptions",
+            "zh": "§6.2 · 注入扰动"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.08632v1#S6.F5",
+          "label": {
+            "en": "Fig. 5 · Test network",
+            "zh": "图 5 · 测试网络"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.08632v1#S6.SS5",
+          "label": {
+            "en": "§6.5 · Overhead",
+            "zh": "§6.5 · 额外开销"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.08632v1#S6.T3",
+          "label": {
+            "en": "Table 3 · Device inventory",
+            "zh": "表 3 · 设备清单"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.08632",
+          "label": {
+            "en": "Submission history",
+            "zh": "提交记录"
+          }
+        }
+      ],
+      "summary": {
+        "en": "EdgeVisor keeps extra attention state on nearby devices so that a network slowdown can trigger a local switch instead of a full cache transfer.",
+        "zh": "EdgeVisor 在相邻设备上多保留一部分注意力状态，网络变慢时可直接切换本地分工，省去整份缓存迁移。"
+      },
+      "problem": {
+        "en": "When several small devices share a model, a slow link can stall generation. Moving a large cache across the same link to rebalance the work can take longer than finishing the request. How much spare memory is worth reserving to avoid that delay?",
+        "zh": "几台小设备协同运行模型时，一条慢链路就可能卡住生成。若为重新分工而沿这条链路搬运大块缓存，耗时甚至可能超过完成当前请求。为避免这段等待，值得预留多少内存？"
+      },
+      "method": {
+        "en": "Each device keeps KV state for some neighboring attention heads in addition to the heads it computes. When a slowdown persists, the runtime changes index ranges to reassign work. Tests used INT4 llama.cpp, batch one, an 8,192-token prompt and 128 generated tokens on four Jetsons, three Raspberry Pis and a Xiaomi 13.",
+        "zh": "各设备除自己负责的注意力头外，还为邻近的一些头保留 KV 状态。检测到持续减速时，运行时修改索引范围来重新分工。实验使用四台 Jetson、三台树莓派和一部小米 13，运行 INT4 的 llama.cpp，批量为 1，输入 8,192 个词元，生成 128 个。"
+      },
+      "outcome": {
+        "en": "Under injected disruptions the team reports roughly 6–7 seconds for EdgeVisor to detect the change and activate a new plan. LinguaLinked stalled for 224.43 seconds in the 8B test. The extra state raised memory footprint by 12.9–21.5% across the 3B and 8B models.",
+        "zh": "人工注入扰动时，作者报告 EdgeVisor 检测变化并启用新方案约需 6–7 秒。对照系统 LinguaLinked 在 8B 测试中停顿了 224.43 秒。在 3B 和 8B 两种模型上，额外状态使内存占用增加 12.9%–21.5%。"
+      },
+      "caveat": {
+        "en": "The switch interval and the baseline stall have different start and end events. They cannot establish an equal-factor improvement in end-to-end speed. The paper also leaves the CPU/GPU split per device unclear. A field test should log token gaps and device utilization under actual wireless changes.",
+        "zh": "切换区间和基线停顿的计时起止点不同，不能直接相除来推断端到端加速倍数。论文也没有明确各设备的 CPU 与 GPU 分工。还需在真实无线波动下记录逐词间隔和设备利用率。"
+      },
+      "evidence": [
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Response to disruption",
+            "zh": "扰动后的响应"
+          },
+          "result": {
+            "en": "EdgeVisor ≈6–7 s · LinguaLinked 224.43 s",
+            "zh": "EdgeVisor 约 6–7 秒 · LinguaLinked 224.43 秒"
+          },
+          "conditions": {
+            "en": "Detection plus switch vs 8B baseline stall · distinct timers",
+            "zh": "检测加切换时间，对照 8B 基线停顿时间 · 计时口径不同"
+          },
+          "source": 1
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Extra memory",
+            "zh": "额外内存"
+          },
+          "result": {
+            "en": "+12.9%–21.5%",
+            "zh": "+12.9%–21.5%"
+          },
+          "conditions": {
+            "en": "Shadow cache and preloaded weights · 3B and 8B",
+            "zh": "影子缓存和预加载权重 · 3B 与 8B"
+          },
+          "source": 3
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 2,
+          "preview_url": "https://arxiv.org/html/2612.08632v1/Experiment_Environment.png",
+          "credit": {
+            "en": "Bian et al. · v1, Fig. 5",
+            "zh": "Bian 等 · v1 图 5"
+          },
+          "title": {
+            "en": "Where does the cache move?",
+            "zh": "缓存要经过哪些链路？"
+          },
+          "caption": {
+            "en": "Locate the wired edge boards and the phone on Wi-Fi. Link disruptions were injected on the test network.",
+            "zh": "先找到有线连接的开发板和通过 Wi-Fi 接入的手机。测试中的链路扰动由实验人员注入。"
+          },
+          "alt": {
+            "en": "EdgeVisor hardware and network topology",
+            "zh": "EdgeVisor 的硬件和网络拓扑"
+          }
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 4,
+        "rationale": {
+          "en": "The real device cluster exposes memory costs, but the disruptions are scripted and recovery metrics differ.",
+          "zh": "实机集群给出了内存成本，扰动为人工注入，恢复指标口径不同。"
+        },
+        "total": 80
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "ascend-async-eplb",
+      "work_id": "vllm:ascend-async-eplb",
+      "version": "2026-12-18",
+      "type": "blog",
+      "published": "2026-12-18",
+      "title": {
+        "en": "Don't Let One NPU Stall Your MoE Cluster: Inside vLLM Ascend's Async EPLB",
+        "zh": "Don't Let One NPU Stall Your MoE Cluster: Inside vLLM Ascend's Async EPLB"
+      },
+      "byline": "Fuwei Tian · vLLM Blog",
+      "topics": [
+        "llm-serving",
+        "benchmark"
+      ],
+      "hardware": [
+        {
+          "vendor": "huawei",
+          "platform": "8× Ascend A5 · CANN 9.3.0 · DP8 / TP1 / EP8 · MXFP · vLLM Ascend",
+          "role": "primary",
+          "evidence": 0
+        }
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": []
+      },
+      "sources": [
+        {
+          "url": "https://vllm.ai/blog/2026-12-18-vllm-ascend-eplb",
+          "label": {
+            "en": "Original benchmark and byline",
+            "zh": "原始评测与作者署名"
+          }
+        },
+        {
+          "url": "https://vllm.ai/blog/2026-12-18-vllm-ascend-eplb#3-end-to-end-benchmark-results",
+          "label": {
+            "en": "§3 · AISBench results and Fig. 6",
+            "zh": "第 3 节 · AISBench 结果与图 6"
+          }
+        },
+        {
+          "url": "https://vllm.ai/blog/2026-12-18-vllm-ascend-eplb#1-stair-default-placement-policy-built-for-bursty-traffic",
+          "label": {
+            "en": "STAIR placement policy",
+            "zh": "STAIR 放置策略"
+          }
+        },
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/17506",
+          "label": {
+            "en": "Engineering proposal",
+            "zh": "工程设计提案"
+          }
+        }
+      ],
+      "summary": {
+        "en": "Redistributing experts in the background raised output throughput by 7.5% on one eight-NPU Ascend A5 node. The slowest token intervals also improved.",
+        "zh": "在单台八卡昇腾 A5 上，后台重新分配专家让输出吞吐提高 7.5%，长尾词元间隔也有所缩短。"
+      },
+      "problem": {
+        "en": "Two popular experts on the same NPU can make other devices wait at synchronization points. Moving experts while the model serves requests can itself create stalls. Can the runtime rebalance work without stretching the longest gaps between tokens?",
+        "zh": "两个热门专家同时落在一张 NPU 上，其他设备就可能在同步点等待。服务期间搬运专家权重又可能引起停顿。运行时能否调匀工作量，同时避免拉长用户看到的逐词等待？"
+      },
+      "method": {
+        "en": "STAIR separates experts whose loads tend to spike together. A background worker transfers weights one layer at a time using HIXL, and the main thread updates routing between forward passes. The team toggled asynchronous expert balancing for DeepSeek-V4.1-Flash with MXFP and five-token speculative decoding on eight A5 NPUs.",
+        "zh": "STAIR 将负载容易同时激增的专家分开放置。后台线程通过 HIXL 逐层搬运权重，主线程在两次前向计算之间更新路由。团队在八张 A5 上运行 MXFP 的 DeepSeek-V4.1-Flash，使用五词元投机解码，对比开启和关闭异步专家负载均衡的表现。"
+      },
+      "outcome": {
+        "en": "With 64 concurrent requests, 16K input and 1K output, output throughput rose from 562.5 to 604.5 tokens/s. P99 inter-token latency fell from 726.3 to 603.1 ms as the worker completed 11 rearrangements. All 256 requests finished in 433.7 seconds with balancing versus 466.0 seconds without it.",
+        "zh": "并发 64、输入 16K、输出 1K 时，输出吞吐从每秒 562.5 个词元增至 604.5 个。测量期间后台完成 11 次重排，词元间隔的第 99 百分位从 726.3 毫秒降至 603.1 毫秒。完成 256 个请求的总时间从 466.0 秒降到 433.7 秒。"
+      },
+      "caveat": {
+        "en": "This benchmark fixes concurrency and request lengths on a single node. The switch enables several mechanisms together, so the result cannot isolate the contribution of expert placement. Multi-node traces with bursty arrivals and separate transfer ablations would clarify the trade-off.",
+        "zh": "测试固定并发和请求长度，只覆盖一台机器。开关同时启用了多项机制，无法从总收益中分离出专家放置策略的贡献。还需用突发到达的多节点流量回放，并单独切换权重搬运方式。"
+      },
+      "evidence": [
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Output throughput",
+            "zh": "输出吞吐"
+          },
+          "result": {
+            "en": "562.5 → 604.5 tokens/s",
+            "zh": "562.5 → 604.5 词元/秒"
+          },
+          "conditions": {
+            "en": "8× A5 · EPLB off → STAIR + HIXL · 64 concurrent",
+            "zh": "8 张 A5 · 关闭 EPLB → STAIR + HIXL · 并发 64"
+          },
+          "source": 1
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "P99 inter-token latency",
+            "zh": "词元间隔 P99"
+          },
+          "result": {
+            "en": "726.3 → 603.1 ms",
+            "zh": "726.3 → 603.1 毫秒"
+          },
+          "conditions": {
+            "en": "AISBench · 256 requests · 16K in / 1K out",
+            "zh": "AISBench · 256 请求 · 输入 16K / 输出 1K"
+          },
+          "source": 1
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 1,
+          "preview_url": "https://vllm.ai/blog-assets/figures/vllm-ascend-eplb/fig6_e2e_a5_benchmark.png",
+          "credit": {
+            "en": "Fuwei Tian · vLLM Blog · Fig. 6",
+            "zh": "Fuwei Tian · vLLM 博客图 6"
+          },
+          "title": {
+            "en": "Can the busiest device catch up?",
+            "zh": "最忙的设备能跟上吗？"
+          },
+          "caption": {
+            "en": "Compare output throughput with tail latency. Total throughput also counts input tokens, so it has a different scale.",
+            "zh": "对照输出吞吐和尾部时延。总吞吐还包含输入词元，读数时需分开。"
+          },
+          "alt": {
+            "en": "Eight-A5 benchmark with expert balancing disabled and enabled",
+            "zh": "八张 A5 开启与关闭专家负载均衡的实测对照"
+          }
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "total": 84,
+        "rationale": {
+          "en": "A matched workload reports throughput and tail intervals. Results cover a single node and one concurrency level.",
+          "zh": "同负载下同时报告吞吐和尾部间隔，限于单节点和一个并发档位。"
+        }
+      }
+    }
+  ],
+  "cutoff": "2026-12-20T09:07:18+08:00"
+}
