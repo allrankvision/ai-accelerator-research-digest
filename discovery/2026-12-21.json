@@ -1,0 +1,2716 @@
+{
+  "date": "2026-12-21",
+  "mode": "recorded",
+  "cutoff": "2026-12-21T09:07:38+08:00",
+  "note": {
+    "en": "Five rolling backfills including two prior leads. No new listing after Dec 18 was visible on the four arXiv feeds. Scan IDs are raw title hits and referrals before date review, including month overlap, replacements and reader requests. Only flagged records advance to individual review. Release times use Beijing time for inclusion.",
+    "zh": "回查补入五项研究，其中两篇来自待核队列。四个 arXiv 分类均未见 12 月 18 日之后的新列表。检索 ID 保留日期审核前的标题命中和转入线索，包括整月预筛重叠、修订和读者提名。标记项逐条复核，发布时刻换算为北京时间筛选。"
+  },
+  "coverage": [
+    {
+      "id": "datacenter",
+      "status": "partial",
+      "window_start": "2026-12-01",
+      "urls": [
+        "https://arxiv.org/list/cs.AR/new",
+        "https://arxiv.org/list/cs.AR/recent?skip=0&show=2000",
+        "https://arxiv.org/list/cs.DC/new",
+        "https://arxiv.org/list/cs.DC/recent?skip=0&show=2000",
+        "https://arxiv.org/list/cs.LG/new",
+        "https://arxiv.org/list/cs.LG/recent?skip=0&show=2000",
+        "https://arxiv.org/list/cs.OS/new",
+        "https://arxiv.org/list/cs.OS/recent?skip=0&show=2000",
+        "https://developer.nvidia.com/ai-hardware-benchmarks",
+        "https://www.amd.com/en/products/accelerators/instinct/mi350.html",
+        "https://www.amd.com/en/products/accelerators/instinct/mi300/platform.html",
+        "https://docs.cloud.google.com/tpu/docs/tpu7x",
+        "https://aws.amazon.com/ec2/instance-types/trn3/",
+        "https://openai.com/index/openai-broadcom-jalapeno-inference-chip/",
+        "https://github.com/vllm-project/vllm-ascend/releases",
+        "https://www.intel.com/content/www/us/en/products/details/processors/ai-accelerators/gaudi.html",
+        "https://www.cerebras.ai/chip",
+        "https://sambanova.ai/",
+        "https://www.metax-tech.com/prod.html?cid=107&id=35",
+        "https://github.com/MiniMax-AI/MFlashKV",
+        "https://arxiv.org/list/cs.AR/2026-12?skip=0&show=2000",
+        "https://arxiv.org/list/cs.DC/2026-12?skip=0&show=2000",
+        "https://arxiv.org/list/cs.LG/2026-12?skip=0&show=2000",
+        "https://arxiv.org/list/cs.LG/2026-12?skip=2000&show=2000",
+        "https://arxiv.org/list/cs.LG/2026-12?skip=4000&show=2000",
+        "https://arxiv.org/list/cs.LG/2026-12?skip=6000&show=2000",
+        "https://arxiv.org/list/cs.OS/2026-12?skip=0&show=2000",
+        "https://arxiv.org/abs/2612.28227",
+        "https://arxiv.org/html/2612.28227v1",
+        "https://arxiv.org/abs/2612.27311",
+        "https://arxiv.org/html/2612.27311v1",
+        "https://arxiv.org/abs/2612.12081",
+        "https://arxiv.org/html/2612.12081v1",
+        "https://rocm.blogs.amd.com/artificial-intelligence/triton-r26-10/README.html",
+        "https://arxiv.org/abs/2612.26616",
+        "https://arxiv.org/html/2612.26616v2",
+        "https://arxiv.org/abs/2612.26085",
+        "https://arxiv.org/abs/2612.28716",
+        "https://arxiv.org/abs/2612.29390",
+        "https://arxiv.org/abs/2612.28884",
+        "https://arxiv.org/abs/2612.28330",
+        "https://arxiv.org/abs/2612.28329",
+        "https://vllm.ai/blog/2026-12-18-zero-mismatch-gb200-h200-deepseek-v41",
+        "https://arxiv.org/abs/2612.15049",
+        "https://arxiv.org/abs/2612.21735",
+        "https://arxiv.org/abs/2612.25078"
+      ],
+      "note": {
+        "en": "Checked server hardware, interconnect and inference papers. AMD Instinct pages timed out twice and the Jalapeño page returned 403. Vendor specifications alone do not establish gains.",
+        "zh": "核查机房硬件、互连和推理论文。AMD Instinct 产品页两次超时，Jalapeño 页面返回 403，厂商规格不能单独证明性能提升。"
+      }
+    },
+    {
+      "id": "client",
+      "status": "partial",
+      "window_start": "2026-12-01",
+      "urls": [
+        "https://arxiv.org/list/cs.AR/new",
+        "https://arxiv.org/list/cs.AR/recent?skip=0&show=2000",
+        "https://arxiv.org/list/cs.DC/new",
+        "https://arxiv.org/list/cs.DC/recent?skip=0&show=2000",
+        "https://arxiv.org/list/cs.LG/new",
+        "https://arxiv.org/list/cs.LG/recent?skip=0&show=2000",
+        "https://arxiv.org/list/cs.OS/new",
+        "https://arxiv.org/list/cs.OS/recent?skip=0&show=2000",
+        "https://developer.nvidia.com/topics/ai/local-ai",
+        "https://www.amd.com/en/technologies/xdna.html",
+        "https://blog.google/products-and-platforms/devices/pixel/google-pixel-10-ai-features-updates/",
+        "https://docs.openvino.ai/2026/openvino-workflow-generative/inference-with-genai/inference-with-genai-on-npu.html",
+        "https://developer.apple.com/videos/play/wwdc2025/315/",
+        "https://developer.apple.com/videos/play/wwdc2024/10161/",
+        "https://www.qualcomm.com/laptops/products/snapdragon-x-elite",
+        "https://www.qualcomm.com/smartphones/products/8-series/snapdragon-8-elite-mobile-platform",
+        "https://www.mediatek.com/dimensity-9500",
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13526",
+        "https://github.com/ggml-org/llama.cpp/pull/33995",
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13524",
+        "https://github.com/ggml-org/llama.cpp/pull/35103",
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13521",
+        "https://github.com/ggml-org/llama.cpp/pull/34011",
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13558",
+        "https://github.com/ggml-org/llama.cpp/pull/35324",
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13557",
+        "https://github.com/ggml-org/llama.cpp/pull/30183",
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13554",
+        "https://github.com/ggml-org/llama.cpp/pull/30184",
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13551",
+        "https://github.com/ggml-org/llama.cpp/pull/35307",
+        "https://arxiv.org/list/cs.AR/2026-12?skip=0&show=2000",
+        "https://arxiv.org/list/cs.DC/2026-12?skip=0&show=2000",
+        "https://arxiv.org/list/cs.LG/2026-12?skip=0&show=2000",
+        "https://arxiv.org/list/cs.LG/2026-12?skip=2000&show=2000",
+        "https://arxiv.org/list/cs.LG/2026-12?skip=4000&show=2000",
+        "https://arxiv.org/list/cs.LG/2026-12?skip=6000&show=2000",
+        "https://arxiv.org/list/cs.OS/2026-12?skip=0&show=2000",
+        "https://arxiv.org/abs/2612.08817",
+        "https://arxiv.org/html/2612.08817v1",
+        "https://arxiv.org/abs/2612.24005",
+        "https://arxiv.org/html/2612.23092v1",
+        "https://751k.github.io/Apple-Neural-Engine-Microarchitecture-Study-M6/en/",
+        "https://arxiv.org/abs/2612.28716",
+        "https://arxiv.org/abs/2612.28329",
+        "https://arxiv.org/abs/2612.27649",
+        "https://github.com/ml-explore/mlx/releases/tag/v0.33.0",
+        "https://github.com/ml-explore/mlx/pull/4802"
+      ],
+      "note": {
+        "en": "Checked phone, PC and local GPU inference. Snapdragon pages returned 403 and Ryzen AI timed out. Apple M6 study date remains unresolved.",
+        "zh": "检查手机、PC 和本地 GPU 推理。骁龙入口返回 403，Ryzen AI 超时，Apple M6 研究的发布日期仍待核实。"
+      }
+    },
+    {
+      "id": "kv-storage",
+      "status": "partial",
+      "window_start": "2026-12-01",
+      "urls": [
+        "https://arxiv.org/list/cs.AR/new",
+        "https://arxiv.org/list/cs.AR/recent?skip=0&show=2000",
+        "https://arxiv.org/list/cs.DC/new",
+        "https://arxiv.org/list/cs.DC/recent?skip=0&show=2000",
+        "https://arxiv.org/list/cs.LG/new",
+        "https://arxiv.org/list/cs.LG/recent?skip=0&show=2000",
+        "https://arxiv.org/list/cs.OS/new",
+        "https://arxiv.org/list/cs.OS/recent?skip=0&show=2000",
+        "https://arxiv.org/abs/2612.09588",
+        "https://www.minimax.cn/blog/mflashkv-open",
+        "https://github.com/MiniMax-AI/MFlashKV",
+        "https://api.github.com/repos/MiniMax-AI/MFlashKV/commits?per_page=5",
+        "https://api.github.com/repos/MiniMax-AI/MFlashKV/releases?per_page=100",
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13526",
+        "https://github.com/ggml-org/llama.cpp/pull/33995",
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13558",
+        "https://github.com/ggml-org/llama.cpp/pull/35324",
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13557",
+        "https://github.com/ggml-org/llama.cpp/pull/30183",
+        "https://arxiv.org/list/cs.AR/2026-12?skip=0&show=2000",
+        "https://arxiv.org/list/cs.DC/2026-12?skip=0&show=2000",
+        "https://arxiv.org/list/cs.LG/2026-12?skip=0&show=2000",
+        "https://arxiv.org/list/cs.LG/2026-12?skip=2000&show=2000",
+        "https://arxiv.org/list/cs.LG/2026-12?skip=4000&show=2000",
+        "https://arxiv.org/list/cs.LG/2026-12?skip=6000&show=2000",
+        "https://arxiv.org/list/cs.OS/2026-12?skip=0&show=2000",
+        "https://arxiv.org/abs/2612.28227",
+        "https://arxiv.org/html/2612.28227v1",
+        "https://arxiv.org/abs/2612.27311",
+        "https://arxiv.org/html/2612.27311v1",
+        "https://arxiv.org/html/2612.17137v1",
+        "https://arxiv.org/abs/2612.20134",
+        "https://arxiv.org/abs/2611.00391",
+        "https://arxiv.org/abs/2612.26616",
+        "https://arxiv.org/html/2612.26616v2",
+        "https://arxiv.org/abs/2612.26085",
+        "https://arxiv.org/abs/2612.29390",
+        "https://arxiv.org/abs/2612.28330",
+        "https://arxiv.org/abs/2612.15049",
+        "https://arxiv.org/abs/2612.21735"
+      ],
+      "note": {
+        "en": "Checked sparse attention, KV offload, prefetch and storage across papers, proceedings search, MiniMax and GitHub. Some papers lack directly accessible figures. Conference indexing is incomplete.",
+        "zh": "独立查看稀疏注意力、KV 卸载、预取与存储，交叉检查论文、会议检索、MiniMax 和 GitHub。部分论文缺少可直接预览的原图，会议索引覆盖不全。"
+      }
+    },
+    {
+      "id": "papers",
+      "status": "partial",
+      "window_start": "2026-12-01",
+      "urls": [
+        "https://arxiv.org/list/cs.AR/new",
+        "https://arxiv.org/list/cs.AR/recent?skip=0&show=2000",
+        "https://arxiv.org/list/cs.DC/new",
+        "https://arxiv.org/list/cs.DC/recent?skip=0&show=2000",
+        "https://arxiv.org/list/cs.LG/new",
+        "https://arxiv.org/list/cs.LG/recent?skip=0&show=2000",
+        "https://arxiv.org/list/cs.OS/new",
+        "https://arxiv.org/list/cs.OS/recent?skip=0&show=2000",
+        "https://arxiv.org/abs/2612.09588",
+        "https://arxiv.org/list/cs.AR/2026-12?skip=0&show=2000",
+        "https://arxiv.org/list/cs.DC/2026-12?skip=0&show=2000",
+        "https://arxiv.org/list/cs.LG/2026-12?skip=0&show=2000",
+        "https://arxiv.org/list/cs.LG/2026-12?skip=2000&show=2000",
+        "https://arxiv.org/list/cs.LG/2026-12?skip=4000&show=2000",
+        "https://arxiv.org/list/cs.LG/2026-12?skip=6000&show=2000",
+        "https://arxiv.org/list/cs.OS/2026-12?skip=0&show=2000",
+        "https://arxiv.org/abs/2612.28227",
+        "https://arxiv.org/html/2612.28227v1",
+        "https://arxiv.org/abs/2612.27311",
+        "https://arxiv.org/html/2612.27311v1",
+        "https://arxiv.org/abs/2612.08817",
+        "https://arxiv.org/html/2612.08817v1",
+        "https://arxiv.org/abs/2612.12081",
+        "https://arxiv.org/html/2612.12081v1",
+        "https://arxiv.org/html/2612.17137v1",
+        "https://arxiv.org/abs/2612.20134",
+        "https://arxiv.org/abs/2612.24005",
+        "https://arxiv.org/abs/2611.00391",
+        "https://arxiv.org/html/2612.23092v1",
+        "https://arxiv.org/html/2612.24686v1",
+        "https://arxiv.org/abs/2612.26616",
+        "https://arxiv.org/html/2612.26616v2",
+        "https://arxiv.org/abs/2612.26085",
+        "https://arxiv.org/abs/2612.28716",
+        "https://arxiv.org/abs/2612.29390",
+        "https://arxiv.org/abs/2612.28884",
+        "https://arxiv.org/abs/2612.28330",
+        "https://arxiv.org/abs/2612.28329",
+        "https://arxiv.org/abs/2612.27649",
+        "https://arxiv.org/abs/2612.15049",
+        "https://arxiv.org/abs/2612.21735",
+        "https://arxiv.org/abs/2612.25078"
+      ],
+      "note": {
+        "en": "cs.AR, cs.DC, cs.OS and cs.LG new and recent listings all stop at Dec 18. December monthly pages cover the rolling dates available. The replacement feed only shows the latest listing.",
+        "zh": "cs.AR、cs.DC、cs.OS、cs.LG 的新稿和近期列表均停在 12 月 18 日。回查使用 12 月月表，修订列表仅见最近一个公布日。"
+      }
+    },
+    {
+      "id": "releases",
+      "status": "partial",
+      "window_start": "2026-12-01",
+      "urls": [
+        "https://arxiv.org/abs/2612.09588",
+        "https://www.minimax.cn/blog/mflashkv-open",
+        "https://github.com/MiniMax-AI/MFlashKV",
+        "https://api.github.com/repos/MiniMax-AI/MFlashKV/commits?per_page=5",
+        "https://api.github.com/repos/MiniMax-AI/MFlashKV/releases?per_page=100",
+        "https://api.github.com/repos/vllm-project/vllm/releases?per_page=100",
+        "https://api.github.com/repos/vllm-project/vllm-ascend/releases?per_page=100",
+        "https://api.github.com/repos/ml-explore/mlx/releases?per_page=100",
+        "https://api.github.com/repos/sgl-project/sglang/releases?per_page=100",
+        "https://api.github.com/repos/ggml-org/llama.cpp/releases?per_page=100",
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13526",
+        "https://github.com/ggml-org/llama.cpp/pull/33995",
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13524",
+        "https://github.com/ggml-org/llama.cpp/pull/35103",
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13521",
+        "https://github.com/ggml-org/llama.cpp/pull/34011",
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13558",
+        "https://github.com/ggml-org/llama.cpp/pull/35324",
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13557",
+        "https://github.com/ggml-org/llama.cpp/pull/30183",
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13554",
+        "https://github.com/ggml-org/llama.cpp/pull/30184",
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13551",
+        "https://github.com/ggml-org/llama.cpp/pull/35307",
+        "https://api.github.com/repos/ggml-org/llama.cpp/releases?per_page=100&page=2",
+        "https://api.github.com/repos/ggml-org/llama.cpp/releases?per_page=100&page=3",
+        "https://github.com/ml-explore/mlx/releases/tag/v0.33.0",
+        "https://github.com/ml-explore/mlx/pull/4802"
+      ],
+      "note": {
+        "en": "Checked dated releases for six repositories. Release tags do not cover untagged changes. MFlashKV separately checked through commit 839b452.",
+        "zh": "核查六个仓库的正式发布，标签不能覆盖未打标的更新。另核对 MFlashKV 至 839b452。"
+      }
+    },
+    {
+      "id": "benchmarks",
+      "status": "partial",
+      "window_start": "2026-12-01",
+      "urls": [
+        "https://arxiv.org/list/cs.AR/new",
+        "https://arxiv.org/list/cs.AR/recent?skip=0&show=2000",
+        "https://arxiv.org/list/cs.DC/new",
+        "https://arxiv.org/list/cs.DC/recent?skip=0&show=2000",
+        "https://arxiv.org/list/cs.LG/new",
+        "https://arxiv.org/list/cs.LG/recent?skip=0&show=2000",
+        "https://arxiv.org/list/cs.OS/new",
+        "https://arxiv.org/list/cs.OS/recent?skip=0&show=2000",
+        "https://inferencex.semianalysis.com/infx/agentx",
+        "https://mlcommons.org/benchmarks/inference-datacenter/",
+        "https://inferencex.com/",
+        "https://arxiv.org/list/cs.AR/2026-12?skip=0&show=2000",
+        "https://arxiv.org/list/cs.DC/2026-12?skip=0&show=2000",
+        "https://arxiv.org/list/cs.LG/2026-12?skip=0&show=2000",
+        "https://arxiv.org/list/cs.LG/2026-12?skip=2000&show=2000",
+        "https://arxiv.org/list/cs.LG/2026-12?skip=4000&show=2000",
+        "https://arxiv.org/list/cs.LG/2026-12?skip=6000&show=2000",
+        "https://arxiv.org/list/cs.OS/2026-12?skip=0&show=2000",
+        "https://arxiv.org/abs/2612.28227",
+        "https://arxiv.org/html/2612.28227v1",
+        "https://arxiv.org/abs/2612.27311",
+        "https://arxiv.org/html/2612.27311v1",
+        "https://arxiv.org/abs/2612.08817",
+        "https://arxiv.org/html/2612.08817v1",
+        "https://arxiv.org/abs/2612.12081",
+        "https://arxiv.org/html/2612.12081v1",
+        "https://rocm.blogs.amd.com/artificial-intelligence/triton-r26-10/README.html"
+      ],
+      "note": {
+        "en": "Checked AgentX methodology and primary measurements. The MLCommons data center page returned 403 on direct retrieval. No complete submission export verified.",
+        "zh": "查看 AgentX 方法和论文实测。MLCommons 数据中心页直接取回时返回 403，未核实完整提交清单。"
+      }
+    },
+    {
+      "id": "lab-watch",
+      "status": "partial",
+      "urls": [
+        "https://crfm.stanford.edu/",
+        "https://sky.cs.berkeley.edu/",
+        "https://www.csail.mit.edu/",
+        "https://www.cs.cmu.edu/",
+        "https://www.cs.tsinghua.edu.cn/",
+        "https://www.microsoft.com/en-us/research/",
+        "https://deepmind.google/research/",
+        "https://dawn.cs.stanford.edu/",
+        "https://hanlab.mit.edu/",
+        "https://syslab.cs.washington.edu/",
+        "https://research.nvidia.com/",
+        "https://rocm.blogs.amd.com/",
+        "https://research.google/blog/",
+        "https://engineering.fb.com/",
+        "https://mlcommons.org/benchmarks/",
+        "https://blog.vllm.ai/",
+        "https://lmsys.org/blog/",
+        "https://machinelearning.apple.com/research"
+      ],
+      "window_start": "2026-12-01",
+      "note": {
+        "en": "18 groups checked. Five yielded no matching links and CMU timed out. Rechecked directly, with MIT returning 403 and CMU still timing out.",
+        "zh": "核查 18 个入口，5 个未提取到匹配链接，CMU 超时。逐一重访，MIT 返回 403，CMU 再次超时。"
+      }
+    }
+  ],
+  "candidates": [
+    {
+      "id": "composable-cp",
+      "work_id": "arxiv:2612.28227",
+      "title": "Composable and Exact Context Parallelism for Million-Token LLM Training",
+      "published": "2026-12-17",
+      "primary_url": "https://arxiv.org/abs/2612.28227",
+      "channels": [
+        "datacenter",
+        "papers",
+        "benchmarks",
+        "kv-storage"
+      ],
+      "topics": [
+        "architecture",
+        "kv-cache",
+        "benchmark"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "A fixed-length comparison isolates the gain. Layer subsets limit conclusions about million-token training.",
+        "zh": "同长度对照能看清收益，部分长序列实验只覆盖少数模型层。"
+      },
+      "origins": [
+        "datacenter",
+        "papers",
+        "benchmarks",
+        "kv-storage"
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 5,
+        "relevance": 5,
+        "rationale": {
+          "en": "A fixed-length comparison isolates the gain. Layer subsets limit conclusions about million-token training.",
+          "zh": "同长度对照能看清收益，部分长序列实验只覆盖少数模型层。"
+        },
+        "total": 90
+      },
+      "lab_matches": [],
+      "version": "v1"
+    },
+    {
+      "id": "evoserve",
+      "work_id": "arxiv:2612.27311",
+      "title": "EvoServe: Evolving LLM Inference Serving Systems through Recursive Self-Improvement",
+      "published": "2026-12-16",
+      "primary_url": "https://arxiv.org/abs/2612.27311",
+      "channels": [
+        "datacenter",
+        "papers",
+        "benchmarks",
+        "kv-storage"
+      ],
+      "topics": [
+        "llm-serving",
+        "kv-cache",
+        "nvidia-gpu",
+        "benchmark"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "The trial history includes regressions and separate loads. Reproduction needs the internal workload and checkpoints.",
+        "zh": "保留了失败试验和分负载测试，完整复现仍依赖内部负载与模型。"
+      },
+      "origins": [
+        "datacenter",
+        "papers",
+        "benchmarks",
+        "kv-storage"
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "The trial history includes regressions and separate loads. Reproduction needs the internal workload and checkpoints.",
+          "zh": "保留了失败试验和分负载测试，完整复现仍依赖内部负载与模型。"
+        },
+        "total": 84
+      },
+      "lab_matches": [],
+      "version": "v1"
+    },
+    {
+      "id": "reglut",
+      "work_id": "arxiv:2612.08817",
+      "title": "RegLUT: Register-Blocked Lookup for Batched Ternary LLM Inference on Edge CPUs",
+      "published": "2026-12-05",
+      "primary_url": "https://arxiv.org/abs/2612.08817",
+      "channels": [
+        "client",
+        "papers",
+        "benchmarks"
+      ],
+      "topics": [
+        "client",
+        "edge",
+        "energy",
+        "benchmark"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "Multiple CPUs and competing kernels expose the crossover. The benchmark targets batched forward passes.",
+        "zh": "多种 CPU 和对照内核呈现了性能转折点，结论限定在批量前向计算。"
+      },
+      "origins": [
+        "client",
+        "papers",
+        "benchmarks"
+      ],
+      "rating": {
+        "evidence": 5,
+        "contribution": 4,
+        "relevance": 4,
+        "rationale": {
+          "en": "Multiple CPUs and competing kernels expose the crossover. The benchmark targets batched forward passes.",
+          "zh": "多种 CPU 和对照内核呈现了性能转折点，结论限定在批量前向计算。"
+        },
+        "total": 90
+      },
+      "lab_matches": [],
+      "version": "v1"
+    },
+    {
+      "id": "spartan-sparse-mlp",
+      "work_id": "arxiv:2612.12081",
+      "title": "Spartan: An IO-Aware Block-Sparse Kernel for Transformer MLP Inference on A100 and H100",
+      "published": "2026-12-07",
+      "primary_url": "https://arxiv.org/abs/2612.12081",
+      "channels": [
+        "datacenter",
+        "papers",
+        "benchmarks"
+      ],
+      "topics": [
+        "nvidia-gpu",
+        "architecture",
+        "benchmark"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "A reduced-width control makes the memory effect visible. Larger batches lack repeats and model quality was evaluated at another scale.",
+        "zh": "缩窄稠密层的对照帮助判断访存影响，大批量缺少重复测试，质量验证使用另一规模模型。"
+      },
+      "origins": [
+        "datacenter",
+        "papers",
+        "benchmarks"
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "A reduced-width control makes the memory effect visible. Larger batches lack repeats and model quality was evaluated at another scale.",
+          "zh": "缩窄稠密层的对照帮助判断访存影响，大批量缺少重复测试，质量验证使用另一规模模型。"
+        },
+        "total": 84
+      },
+      "lab_matches": [
+        "stanford"
+      ],
+      "version": "v1"
+    },
+    {
+      "id": "triton-vit-mi355x",
+      "work_id": "rocm:triton-r26-10-vit-b16",
+      "title": "Triton Inference Server 26.10 on AMD Instinct™ MI355X GPU: ViT-B/16 Benchmarks Against NVIDIA® B200 and GB300",
+      "published": "2026-12-18",
+      "primary_url": "https://rocm.blogs.amd.com/artificial-intelligence/triton-r26-10/README.html",
+      "channels": [
+        "datacenter",
+        "benchmarks"
+      ],
+      "topics": [
+        "benchmark",
+        "nvidia-gpu"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "The vendor publishes settings and sweeps. Different hosts limit attribution to the GPU alone.",
+        "zh": "厂商公布了配置和多档实测，主机差异限制了对 GPU 本身的归因。"
+      },
+      "origins": [
+        "datacenter",
+        "benchmarks"
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 3,
+        "relevance": 5,
+        "total": 78,
+        "rationale": {
+          "en": "The vendor publishes settings and sweeps. Different hosts limit attribution to the GPU alone.",
+          "zh": "厂商公布了配置和多档实测，主机差异限制了对 GPU 本身的归因。"
+        }
+      },
+      "lab_matches": [
+        "amd"
+      ],
+      "version": "2026-12-18"
+    },
+    {
+      "id": "mflashkv-minimax-m4",
+      "work_id": "arxiv:2612.09588",
+      "title": "MFlashKV: LLM Model and Storage Infrastructure Co-Design for High-Performance Sparse Attention Serving",
+      "published": "2026-12-06",
+      "primary_url": "https://arxiv.org/abs/2612.09588",
+      "channels": [
+        "kv-storage",
+        "papers",
+        "releases"
+      ],
+      "topics": [
+        "kv-cache",
+        "llm-serving",
+        "benchmark"
+      ],
+      "decision": "already_covered",
+      "reason": {
+        "en": "The Dec 12 card already connects the preprint, blog and code. The paper remains at v1. Commit 839b452 documents CUDA targets and the releases list is empty.",
+        "zh": "12 月 12 日原卡已关联论文、博客和仓库。论文仍为 v1，839b452 补充 CUDA 目标说明，正式发布列表为空。"
+      }
+    },
+    {
+      "id": "hbfetch",
+      "work_id": "arxiv:2612.17137",
+      "title": "Latency Tolerant Integration of High-Bandwidth Flash for Capacity-Intensive LLM Inference on a Single GPU",
+      "published": "2026-12-10",
+      "primary_url": "https://arxiv.org/html/2612.17137v1",
+      "channels": [
+        "papers",
+        "kv-storage"
+      ],
+      "topics": [
+        "architecture",
+        "llm-serving"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "The arXiv HTML still has an empty source for the Figure 8 image. A verified preview remains outstanding.",
+        "zh": "arXiv HTML 的图 8 仍缺图片地址，待核实可展示的作者原图。"
+      }
+    },
+    {
+      "id": "scaleshift",
+      "work_id": "arxiv:2612.20134",
+      "title": "ScaleShift: Shifting Block Scales to Accelerate Decode Attention on NVFP4 KV Caches",
+      "published": "2026-12-12",
+      "primary_url": "https://arxiv.org/abs/2612.20134",
+      "channels": [
+        "kv-storage",
+        "papers"
+      ],
+      "topics": [
+        "kv-cache",
+        "llm-serving"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "The HTML figures lack standalone preview URLs. Check an author-hosted original or demo.",
+        "zh": "HTML 图没有可独立预览的图片地址，待查作者托管原图或演示。"
+      }
+    },
+    {
+      "id": "cape-moe",
+      "work_id": "arxiv:2612.24005",
+      "title": "CAPE-MoE: Context-Adaptive Pooling of Experts for On-Device Language Models",
+      "published": "2026-12-15",
+      "primary_url": "https://arxiv.org/abs/2612.24005",
+      "channels": [
+        "client",
+        "papers"
+      ],
+      "topics": [
+        "client",
+        "edge"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "The throughput model uses assumed bandwidth utilization. Seek an author preview and matched phone measurements.",
+        "zh": "吞吐模型采用假设的带宽利用率，待核实原图和同机实测。"
+      }
+    },
+    {
+      "id": "agentic-eviction",
+      "work_id": "arxiv:2611.00391",
+      "title": "Rethinking KV Cache Eviction for Agentic LLM Serving",
+      "published": "2026-10-30",
+      "primary_url": "https://arxiv.org/abs/2611.00391",
+      "channels": [
+        "kv-storage",
+        "papers"
+      ],
+      "topics": [
+        "kv-cache",
+        "llm-serving"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Dec 15 v2 identified. HTML returned 404. Compare versions for substantive new results.",
+        "zh": "查到 12 月 15 日 v2，HTML 返回 404，待对照两版是否有实质新结果。"
+      }
+    },
+    {
+      "id": "bitvla-kv260",
+      "work_id": "arxiv:2612.23092",
+      "title": "BitVLA on an Edge FPGA: Ternary Vision-Language-Action Inference End to End",
+      "published": "2026-12-14",
+      "primary_url": "https://arxiv.org/html/2612.23092v1",
+      "topics": [
+        "architecture",
+        "edge",
+        "client",
+        "benchmark"
+      ],
+      "channels": [
+        "papers",
+        "client"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Board timing and GPU-emulated task success are reported separately. A reusable original figure preview still needs verification.",
+        "zh": "原文分别报告板卡计时和 GPU 仿真的任务成功率，仍待核对可复用的原图预览。"
+      }
+    },
+    {
+      "id": "asymmetric-optical-broadcast-prefill",
+      "work_id": "arxiv:2612.24686",
+      "title": "Asymmetric Optical Broadcast Memory: Slow Fiber for Fast Prefill",
+      "published": "2026-12-15",
+      "primary_url": "https://arxiv.org/html/2612.24686v1",
+      "topics": [
+        "architecture",
+        "llm-serving",
+        "energy"
+      ],
+      "channels": [
+        "papers"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "The paper presents a modeled multi-accelerator deployment. Reviewed the design and identified inline figures. Figure reuse and metric assumptions need closer review.",
+        "zh": "已查阅论文建模的大规模加速器部署并定位内联图，图像复用条件与指标假设待详细复核。"
+      }
+    },
+    {
+      "id": "apple-m6-ane-empirical",
+      "work_id": "github:751K/Apple-Neural-Engine-Microarchitecture-Study-M6",
+      "title": "Microarchitecture of the Apple M6 Neural Engine",
+      "published": null,
+      "primary_url": "https://751k.github.io/Apple-Neural-Engine-Microarchitecture-Study-M6/en/",
+      "topics": [
+        "architecture",
+        "client",
+        "benchmark"
+      ],
+      "channels": [
+        "client"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Found original plots and a public repository. The report lacks a verified in-window release date in the material inspected.",
+        "zh": "已找到作者原图和公开仓库。本轮查看的材料仍不足以确认报告在窗口内的发布日期。"
+      }
+    },
+    {
+      "id": "cp-kv-sharding",
+      "work_id": "arxiv:2612.26616",
+      "title": "CP-KV Sharding: Breaking the KV Capacity Wall in Context Parallelism for Long-Context LLM Serving",
+      "primary_url": "https://arxiv.org/abs/2612.26616",
+      "published": "2026-12-16",
+      "channels": [
+        "datacenter",
+        "kv-storage",
+        "papers"
+      ],
+      "topics": [
+        "kv-cache"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Dec 17 v2 HTML now opens. No standalone preview identified. Verify revisions and original plots before inclusion.",
+        "zh": "12 月 17 日 v2 已有 HTML 正文，未找到独立原图链接，待核实版本差异和可展示的作者原图。"
+      },
+      "version": "v2"
+    },
+    {
+      "id": "evodp",
+      "work_id": "arxiv:2612.26085",
+      "title": "EvoDP: Capacity- and Prefix-Aware Decode Rank Scheduling for Disaggregated LLM Serving",
+      "primary_url": "https://arxiv.org/abs/2612.26085",
+      "published": "2026-12-16",
+      "channels": [
+        "datacenter",
+        "papers",
+        "kv-storage"
+      ],
+      "topics": [
+        "llm-serving"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "No standalone figure located in HTML. Verify prefix routing results against the authors’ original plots.",
+        "zh": "HTML 未找到独立原图地址，待用作者图表核对前缀调度收益。"
+      }
+    },
+    {
+      "id": "twincore",
+      "work_id": "arxiv:2612.28716",
+      "title": "TwinCore: Native-Exact Heterogeneous CPU-GPU Serving for Memory-Constrained MoE Models",
+      "primary_url": "https://arxiv.org/abs/2612.28716",
+      "published": "2026-12-17",
+      "channels": [
+        "client",
+        "datacenter",
+        "papers"
+      ],
+      "topics": [
+        "client"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check native reference parity across RTX devices and secure an original figure.",
+        "zh": "待核对不同 RTX 平台的原生对照一致性与作者原图。"
+      }
+    },
+    {
+      "id": "prefix-cache-thrashing",
+      "work_id": "arxiv:2612.29390",
+      "title": "Prefix-Cache Thrashing: Stability Limits and Admission Control in LLM Agent Serving",
+      "primary_url": "https://arxiv.org/abs/2612.29390",
+      "published": "2026-12-17",
+      "channels": [
+        "datacenter",
+        "kv-storage",
+        "papers"
+      ],
+      "topics": [
+        "kv-cache"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Supersedes 2611.08902. Check overlap with the earlier study and a figure for the admission experiments.",
+        "zh": "文章扩展 2611.08902，需比对前稿并核对准入实验原图。"
+      }
+    },
+    {
+      "id": "sievetok",
+      "work_id": "arxiv:2612.28884",
+      "title": "SieveTok: Stateless, Exact GPU Tokenization for Batch and Online Workloads",
+      "primary_url": "https://arxiv.org/abs/2612.28884",
+      "published": "2026-12-17",
+      "channels": [
+        "datacenter",
+        "papers"
+      ],
+      "topics": [
+        "nvidia-gpu"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Verify original figures for batch and online tests and isolate tokenization from end-to-end serving.",
+        "zh": "待确认在线与批量测试原图，区分分词和完整服务时延。"
+      }
+    },
+    {
+      "id": "faithkv",
+      "work_id": "arxiv:2612.28330",
+      "title": "FaithKV: Diagnosing and Mitigating Faithfulness Collapse in Heterogeneous KV-Cache Collaboration",
+      "primary_url": "https://arxiv.org/abs/2612.28330",
+      "published": "2026-12-17",
+      "channels": [
+        "datacenter",
+        "kv-storage",
+        "papers"
+      ],
+      "topics": [
+        "kv-cache"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check primary hardware and transfer measurements alongside quality.",
+        "zh": "待在质量结果外核对实测平台及传输数据。"
+      }
+    },
+    {
+      "id": "early-reduction",
+      "work_id": "arxiv:2612.28329",
+      "title": "Hiding the MoE All-Reduce Behind the CPU Experts: Early Reduction for Multi-GPU Tensor-Parallel Hybrid Inference",
+      "primary_url": "https://arxiv.org/abs/2612.28329",
+      "published": "2026-12-17",
+      "channels": [
+        "datacenter",
+        "client",
+        "papers"
+      ],
+      "topics": [
+        "llm-serving"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check CPU expert placement, timing variation and original figures.",
+        "zh": "待核实 CPU 专家放置、运行间波动及原图。"
+      }
+    },
+    {
+      "id": "two-stage-decompilation",
+      "work_id": "arxiv:2612.27649",
+      "title": "Energy-Efficient LLM-Based Decompilation via a Two-Stage Pipeline on Constrained Hardware",
+      "primary_url": "https://arxiv.org/abs/2612.27649",
+      "published": "2026-12-16",
+      "channels": [
+        "client",
+        "papers"
+      ],
+      "topics": [
+        "energy"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check energy accounting and hardware boundaries before comparing implementations.",
+        "zh": "待核对能耗统计和测试设备边界。"
+      }
+    },
+    {
+      "id": "gb200-h200-mismatch",
+      "work_id": "vllm:zero-mismatch-gb200-h200",
+      "title": "Toward Zero-Mismatch RL on Any Mix of NVIDIA GPUs",
+      "published": "2026-12-18",
+      "primary_url": "https://vllm.ai/blog/2026-12-18-zero-mismatch-gb200-h200-deepseek-v41",
+      "channels": [
+        "datacenter",
+        "lab-watch"
+      ],
+      "topics": [
+        "nvidia-gpu",
+        "architecture"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Interactive HTML panels lack a direct image preview. Check measured throughput separately from numerical equivalence and cross-reference Dec 18 MMA results.",
+        "zh": "交互图仅有 HTML，待核可用原图，并区分吞吐与数值一致性，对照 18 日矩阵乘加研究。"
+      }
+    },
+    {
+      "id": "mlx-v0.33.0",
+      "work_id": "github:ml-explore/mlx:v0.33.0",
+      "title": "v0.33.0 · [Metal] Add int8 NAX path for affine quantized_matmul",
+      "primary_url": "https://github.com/ml-explore/mlx/releases/tag/v0.33.0",
+      "implementation": "https://github.com/ml-explore/mlx/pull/4802",
+      "published": "2026-12-18",
+      "channels": [
+        "client",
+        "releases"
+      ],
+      "topics": [
+        "client"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Release and implementation PR checked. Performance tables are present but an original visual or demo has not been verified. Recheck test scope before publication.",
+        "zh": "已核对发布说明与实现 PR。原文提供性能表，仍待核实作者原图或演示及测试适用范围。"
+      }
+    },
+    {
+      "id": "llama-b13526",
+      "work_id": "github:ggml-org/llama.cpp:b13526",
+      "title": "b13526 · CUDA: group the Q heads for the indexed bias in the mma FA kernel on Turing and newer",
+      "primary_url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13526",
+      "implementation": "https://github.com/ggml-org/llama.cpp/pull/33995",
+      "published": "2026-12-19",
+      "channels": [
+        "client",
+        "releases",
+        "kv-storage"
+      ],
+      "topics": [
+        "client"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Release and implementation PR checked. Performance tables are present but an original visual or demo has not been verified. Recheck test scope before publication.",
+        "zh": "已核对发布说明与实现 PR。原文提供性能表，仍待核实作者原图或演示及测试适用范围。"
+      }
+    },
+    {
+      "id": "llama-b13524",
+      "work_id": "github:ggml-org/llama.cpp:b13524",
+      "title": "b13524 · CUDA: MMQ re-quant of q2_k to q8_0 on load",
+      "primary_url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13524",
+      "implementation": "https://github.com/ggml-org/llama.cpp/pull/35103",
+      "published": "2026-12-19",
+      "channels": [
+        "client",
+        "releases"
+      ],
+      "topics": [
+        "client"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Release and implementation PR checked. Performance tables are present but an original visual or demo has not been verified. Recheck test scope before publication.",
+        "zh": "已核对发布说明与实现 PR。原文提供性能表，仍待核实作者原图或演示及测试适用范围。"
+      }
+    },
+    {
+      "id": "llama-b13521",
+      "work_id": "github:ggml-org/llama.cpp:b13521",
+      "title": "b13521 · vulkan: capture and reuse command buffers",
+      "primary_url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13521",
+      "implementation": "https://github.com/ggml-org/llama.cpp/pull/34011",
+      "published": "2026-12-19",
+      "channels": [
+        "client",
+        "releases"
+      ],
+      "topics": [
+        "client"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Release and implementation PR checked. Performance tables are present but an original visual or demo has not been verified. Recheck test scope before publication.",
+        "zh": "已核对发布说明与实现 PR。原文提供性能表，仍待核实作者原图或演示及测试适用范围。"
+      }
+    },
+    {
+      "id": "check-15049",
+      "work_id": "arxiv:2612.15049",
+      "title": "KFC: A Language and Compiler for Overlapping Compute and I/O on Hybrid HBM-HBF GPUs",
+      "published": "2026-12-09",
+      "primary_url": "https://arxiv.org/abs/2612.15049",
+      "channels": [
+        "papers",
+        "datacenter",
+        "kv-storage"
+      ],
+      "topics": [
+        "benchmark"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Distinguish hardware calibration from projected HBF results before publishing.",
+        "zh": "待将实机校准结果与 HBF 系统投影拆分核对。"
+      }
+    },
+    {
+      "id": "check-21735",
+      "work_id": "arxiv:2612.21735",
+      "title": "Virtualizing Long-Context KV Caches with Multipole Far-Field Approximations: Zero-Sync GPU-LRU Offloading Beyond VRAM Limits",
+      "published": "2026-12-14",
+      "primary_url": "https://arxiv.org/abs/2612.21735",
+      "channels": [
+        "papers",
+        "datacenter",
+        "kv-storage"
+      ],
+      "topics": [
+        "benchmark"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Verify memory accounting and reusable figure rights alongside approximation error.",
+        "zh": "待联合复核内存计量、近似误差和原图许可。"
+      }
+    },
+    {
+      "id": "check-25078",
+      "work_id": "arxiv:2612.25078",
+      "title": "Estimating LLM Serving Latency Near and Beyond the Training Data",
+      "published": "2026-12-15",
+      "primary_url": "https://arxiv.org/abs/2612.25078",
+      "channels": [
+        "papers",
+        "datacenter"
+      ],
+      "topics": [
+        "benchmark"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check error aggregation inside and outside the calibration region.",
+        "zh": "待核实训练数据范围内外的预测误差统计口径。"
+      }
+    },
+    {
+      "id": "llama-b13558",
+      "work_id": "github:ggml-org/llama.cpp:b13558",
+      "title": "b13558 · opencl: perf optimization, int8 attention scores for head 512, shared score work at head 256 on Adreno 850",
+      "primary_url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13558",
+      "implementation": "https://github.com/ggml-org/llama.cpp/pull/35324",
+      "published": "2026-12-20",
+      "channels": [
+        "client",
+        "releases",
+        "kv-storage"
+      ],
+      "topics": [
+        "client"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Checked the release and merged PR. No independently verified original figure or demo. Check device scope and quality comparisons before selection.",
+        "zh": "已查看发布标签和合并 PR，尚未核实可展示的作者原图或演示，待查适用设备及质量对照。"
+      }
+    },
+    {
+      "id": "llama-b13557",
+      "work_id": "github:ggml-org/llama.cpp:b13557",
+      "title": "b13557 · opencl: gated delta net chunked prefill and recurrent-cache fusions, mamba2 ssm_scan row fold",
+      "primary_url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13557",
+      "implementation": "https://github.com/ggml-org/llama.cpp/pull/30183",
+      "published": "2026-12-20",
+      "channels": [
+        "client",
+        "releases",
+        "kv-storage"
+      ],
+      "topics": [
+        "client"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Checked the release and merged PR. No independently verified original figure or demo. Check device scope and quality comparisons before selection.",
+        "zh": "已查看发布标签和合并 PR，尚未核实可展示的作者原图或演示，待查适用设备及质量对照。"
+      }
+    },
+    {
+      "id": "llama-b13554",
+      "work_id": "github:ggml-org/llama.cpp:b13554",
+      "title": "b13554 · opencl: fuse the residual add into the following rms_norm * w",
+      "primary_url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13554",
+      "implementation": "https://github.com/ggml-org/llama.cpp/pull/30184",
+      "published": "2026-12-20",
+      "channels": [
+        "client",
+        "releases"
+      ],
+      "topics": [
+        "client"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Checked the release and merged PR. No independently verified original figure or demo. Check device scope and quality comparisons before selection.",
+        "zh": "已查看发布标签和合并 PR，尚未核实可展示的作者原图或演示，待查适用设备及质量对照。"
+      }
+    },
+    {
+      "id": "llama-b13551",
+      "work_id": "github:ggml-org/llama.cpp:b13551",
+      "title": "b13551 · CUDA: MMQ re-quant iq2_s to q8_0 on load",
+      "primary_url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13551",
+      "implementation": "https://github.com/ggml-org/llama.cpp/pull/35307",
+      "published": "2026-12-20",
+      "channels": [
+        "client",
+        "releases"
+      ],
+      "topics": [
+        "client"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Checked the release and merged PR. No independently verified original figure or demo. Check device scope and quality comparisons before selection.",
+        "zh": "已查看发布标签和合并 PR，尚未核实可展示的作者原图或演示，待查适用设备及质量对照。"
+      }
+    }
+  ],
+  "review": {
+    "labs": {
+      "stanford": {
+        "url": "https://crfm.stanford.edu/",
+        "status": "partial",
+        "links_found": 0
+      },
+      "berkeley": {
+        "url": "https://sky.cs.berkeley.edu/",
+        "status": "retrieved",
+        "links_found": 7
+      },
+      "mit": {
+        "url": "https://www.csail.mit.edu/",
+        "status": "partial",
+        "links_found": 0
+      },
+      "cmu": {
+        "url": "https://www.cs.cmu.edu/",
+        "status": "unavailable",
+        "links_found": 0
+      },
+      "tsinghua": {
+        "url": "https://www.cs.tsinghua.edu.cn/",
+        "status": "retrieved",
+        "links_found": 1
+      },
+      "microsoft": {
+        "url": "https://www.microsoft.com/en-us/research/",
+        "status": "retrieved",
+        "links_found": 1
+      },
+      "deepmind": {
+        "url": "https://deepmind.google/research/",
+        "status": "retrieved",
+        "links_found": 3
+      },
+      "stanford-systems": {
+        "url": "https://dawn.cs.stanford.edu/",
+        "status": "partial",
+        "links_found": 0
+      },
+      "mit-han": {
+        "url": "https://hanlab.mit.edu/",
+        "status": "retrieved",
+        "links_found": 66
+      },
+      "uw": {
+        "url": "https://syslab.cs.washington.edu/",
+        "status": "partial",
+        "links_found": 0
+      },
+      "nvidia": {
+        "url": "https://research.nvidia.com/",
+        "status": "retrieved",
+        "links_found": 33
+      },
+      "amd": {
+        "url": "https://rocm.blogs.amd.com/",
+        "status": "retrieved",
+        "links_found": 15
+      },
+      "google": {
+        "url": "https://research.google/blog/",
+        "status": "retrieved",
+        "links_found": 4
+      },
+      "meta": {
+        "url": "https://engineering.fb.com/",
+        "status": "retrieved",
+        "links_found": 2
+      },
+      "mlcommons": {
+        "url": "https://mlcommons.org/benchmarks/",
+        "status": "retrieved",
+        "links_found": 19
+      },
+      "vllm": {
+        "url": "https://blog.vllm.ai/",
+        "status": "retrieved",
+        "links_found": 176
+      },
+      "sglang": {
+        "url": "https://lmsys.org/blog/",
+        "status": "partial",
+        "links_found": 0
+      },
+      "apple": {
+        "url": "https://machinelearning.apple.com/research",
+        "status": "retrieved",
+        "links_found": 94
+      }
+    },
+    "shortlists": {
+      "datacenter": [
+        "composable-cp",
+        "evoserve",
+        "spartan-sparse-mlp",
+        "triton-vit-mi355x"
+      ],
+      "papers": [
+        "composable-cp",
+        "evoserve",
+        "reglut",
+        "spartan-sparse-mlp"
+      ],
+      "benchmarks": [
+        "composable-cp",
+        "evoserve",
+        "reglut",
+        "spartan-sparse-mlp",
+        "triton-vit-mi355x"
+      ],
+      "kv-storage": [
+        "composable-cp",
+        "evoserve"
+      ],
+      "client": [
+        "reglut"
+      ]
+    },
+    "scans": {
+      "datacenter": {
+        "daily": {
+          "start": "2026-12-19",
+          "end": "2026-12-21",
+          "queries": [
+            "B200 B300 MI355X MI300X inference LLM benchmark kernel Ironwood TPU7x AWS Trainium3 昇腾 Gaudi Cerebras 曦云 C550 after:2026-12-18 before:2026-12-22",
+            "Title regex (case insensitive) + editorial referrals: GPU|MoE serving|prefill|disaggregated|inference engine|parallelism.*inference|NPU kernel|LLM serving|TPU|Ascend|NVLink"
+          ],
+          "urls": [
+            "https://arxiv.org/list/cs.AR/new",
+            "https://arxiv.org/list/cs.AR/recent?skip=0&show=2000",
+            "https://arxiv.org/list/cs.DC/new",
+            "https://arxiv.org/list/cs.DC/recent?skip=0&show=2000",
+            "https://arxiv.org/list/cs.LG/new",
+            "https://arxiv.org/list/cs.LG/recent?skip=0&show=2000",
+            "https://arxiv.org/list/cs.OS/new",
+            "https://arxiv.org/list/cs.OS/recent?skip=0&show=2000",
+            "https://developer.nvidia.com/ai-hardware-benchmarks",
+            "https://www.amd.com/en/products/accelerators/instinct/mi350.html",
+            "https://www.amd.com/en/products/accelerators/instinct/mi300/platform.html",
+            "https://docs.cloud.google.com/tpu/docs/tpu7x",
+            "https://aws.amazon.com/ec2/instance-types/trn3/",
+            "https://openai.com/index/openai-broadcom-jalapeno-inference-chip/",
+            "https://github.com/vllm-project/vllm-ascend/releases",
+            "https://www.intel.com/content/www/us/en/products/details/processors/ai-accelerators/gaudi.html",
+            "https://www.cerebras.ai/chip",
+            "https://sambanova.ai/",
+            "https://www.metax-tech.com/prod.html?cid=107&id=35",
+            "https://github.com/MiniMax-AI/MFlashKV"
+          ],
+          "ids": [],
+          "flagged": [],
+          "total": null,
+          "pagination": "arXiv new incl. replacements + recent (show=2000), no daily-window postings visible (latest Dec 18).",
+          "gaps": {
+            "en": "Checked server hardware, interconnect and inference papers. AMD Instinct pages timed out twice and the Jalapeño page returned 403. Vendor specifications alone do not establish gains.",
+            "zh": "核查机房硬件、互连和推理论文。AMD Instinct 产品页两次超时，Jalapeño 页面返回 403，厂商规格不能单独证明性能提升。"
+          }
+        },
+        "rolling": {
+          "start": "2026-12-01",
+          "end": "2026-12-21",
+          "queries": [
+            "B200 B300 MI355X MI300X inference LLM benchmark kernel Ironwood TPU7x AWS Trainium3 昇腾 Gaudi Cerebras 曦云 C550 after:2026-11-30 before:2026-12-22",
+            "Title regex (case insensitive) + editorial referrals: GPU|MoE serving|prefill|disaggregated|inference engine|parallelism.*inference|NPU kernel|LLM serving|TPU|Ascend|NVLink"
+          ],
+          "urls": [
+            "https://arxiv.org/list/cs.AR/new",
+            "https://arxiv.org/list/cs.AR/recent?skip=0&show=2000",
+            "https://arxiv.org/list/cs.AR/2026-12?skip=0&show=2000",
+            "https://arxiv.org/list/cs.DC/new",
+            "https://arxiv.org/list/cs.DC/recent?skip=0&show=2000",
+            "https://arxiv.org/list/cs.DC/2026-12?skip=0&show=2000",
+            "https://arxiv.org/list/cs.LG/new",
+            "https://arxiv.org/list/cs.LG/recent?skip=0&show=2000",
+            "https://arxiv.org/list/cs.LG/2026-12?skip=0&show=2000",
+            "https://arxiv.org/list/cs.LG/2026-12?skip=2000&show=2000",
+            "https://arxiv.org/list/cs.LG/2026-12?skip=4000&show=2000",
+            "https://arxiv.org/list/cs.LG/2026-12?skip=6000&show=2000",
+            "https://arxiv.org/list/cs.OS/new",
+            "https://arxiv.org/list/cs.OS/recent?skip=0&show=2000",
+            "https://arxiv.org/list/cs.OS/2026-12?skip=0&show=2000",
+            "https://developer.nvidia.com/ai-hardware-benchmarks",
+            "https://www.amd.com/en/products/accelerators/instinct/mi350.html",
+            "https://www.amd.com/en/products/accelerators/instinct/mi300/platform.html",
+            "https://docs.cloud.google.com/tpu/docs/tpu7x",
+            "https://aws.amazon.com/ec2/instance-types/trn3/",
+            "https://openai.com/index/openai-broadcom-jalapeno-inference-chip/",
+            "https://github.com/vllm-project/vllm-ascend/releases",
+            "https://www.intel.com/content/www/us/en/products/details/processors/ai-accelerators/gaudi.html",
+            "https://www.cerebras.ai/chip",
+            "https://sambanova.ai/",
+            "https://www.metax-tech.com/prod.html?cid=107&id=35",
+            "https://github.com/MiniMax-AI/MFlashKV",
+            "https://arxiv.org/abs/2612.28227",
+            "https://arxiv.org/html/2612.28227v1",
+            "https://arxiv.org/abs/2612.27311",
+            "https://arxiv.org/html/2612.27311v1",
+            "https://arxiv.org/abs/2612.12081",
+            "https://arxiv.org/html/2612.12081v1",
+            "https://rocm.blogs.amd.com/artificial-intelligence/triton-r26-10/README.html",
+            "https://arxiv.org/abs/2612.26616",
+            "https://arxiv.org/html/2612.26616v2",
+            "https://arxiv.org/abs/2612.26085",
+            "https://arxiv.org/abs/2612.28716",
+            "https://arxiv.org/abs/2612.29390",
+            "https://arxiv.org/abs/2612.28884",
+            "https://arxiv.org/abs/2612.28330",
+            "https://arxiv.org/abs/2612.28329",
+            "https://vllm.ai/blog/2026-12-18-zero-mismatch-gb200-h200-deepseek-v41",
+            "https://arxiv.org/abs/2612.15049",
+            "https://arxiv.org/abs/2612.21735",
+            "https://arxiv.org/abs/2612.25078"
+          ],
+          "ids": [
+            "arxiv:2502.03589",
+            "arxiv:2512.09685",
+            "arxiv:2601.08976",
+            "arxiv:2610.01967",
+            "arxiv:2610.09757",
+            "arxiv:2612.00096",
+            "arxiv:2612.00416",
+            "arxiv:2612.00960",
+            "arxiv:2612.00970",
+            "arxiv:2612.01085",
+            "arxiv:2612.02693",
+            "arxiv:2612.02898",
+            "arxiv:2612.03021",
+            "arxiv:2612.03585",
+            "arxiv:2612.03685",
+            "arxiv:2612.03963",
+            "arxiv:2612.04162",
+            "arxiv:2612.04294",
+            "arxiv:2612.04377",
+            "arxiv:2612.05145",
+            "arxiv:2612.05210",
+            "arxiv:2612.05654",
+            "arxiv:2612.05716",
+            "arxiv:2612.05921",
+            "arxiv:2612.05954",
+            "arxiv:2612.06132",
+            "arxiv:2612.06692",
+            "arxiv:2612.06699",
+            "arxiv:2612.06990",
+            "arxiv:2612.07221",
+            "arxiv:2612.07583",
+            "arxiv:2612.07603",
+            "arxiv:2612.07691",
+            "arxiv:2612.07960",
+            "arxiv:2612.08359",
+            "arxiv:2612.09389",
+            "arxiv:2612.09790",
+            "arxiv:2612.09930",
+            "arxiv:2612.10012",
+            "arxiv:2612.10092",
+            "arxiv:2612.10129",
+            "arxiv:2612.10178",
+            "arxiv:2612.10247",
+            "arxiv:2612.10291",
+            "arxiv:2612.11196",
+            "arxiv:2612.11374",
+            "arxiv:2612.11502",
+            "arxiv:2612.11575",
+            "arxiv:2612.11674",
+            "arxiv:2612.11707",
+            "arxiv:2612.11733",
+            "arxiv:2612.12029",
+            "arxiv:2612.12081",
+            "arxiv:2612.12161",
+            "arxiv:2612.12789",
+            "arxiv:2612.12957",
+            "arxiv:2612.13541",
+            "arxiv:2612.13607",
+            "arxiv:2612.13770",
+            "arxiv:2612.13943",
+            "arxiv:2612.14168",
+            "arxiv:2612.14202",
+            "arxiv:2612.14413",
+            "arxiv:2612.14422",
+            "arxiv:2612.14635",
+            "arxiv:2612.14893",
+            "arxiv:2612.15049",
+            "arxiv:2612.15161",
+            "arxiv:2612.15163",
+            "arxiv:2612.15197",
+            "arxiv:2612.15332",
+            "arxiv:2612.15521",
+            "arxiv:2612.15731",
+            "arxiv:2612.15982",
+            "arxiv:2612.16000",
+            "arxiv:2612.16084",
+            "arxiv:2612.16178",
+            "arxiv:2612.16196",
+            "arxiv:2612.16206",
+            "arxiv:2612.16214",
+            "arxiv:2612.16243",
+            "arxiv:2612.16457",
+            "arxiv:2612.16928",
+            "arxiv:2612.17039",
+            "arxiv:2612.17080",
+            "arxiv:2612.17137",
+            "arxiv:2612.17465",
+            "arxiv:2612.17570",
+            "arxiv:2612.17590",
+            "arxiv:2612.17776",
+            "arxiv:2612.18060",
+            "arxiv:2612.18591",
+            "arxiv:2612.18616",
+            "arxiv:2612.18765",
+            "arxiv:2612.18788",
+            "arxiv:2612.18795",
+            "arxiv:2612.19178",
+            "arxiv:2612.19468",
+            "arxiv:2612.19598",
+            "arxiv:2612.19616",
+            "arxiv:2612.19637",
+            "arxiv:2612.19820",
+            "arxiv:2612.20395",
+            "arxiv:2612.21036",
+            "arxiv:2612.21127",
+            "arxiv:2612.21457",
+            "arxiv:2612.21630",
+            "arxiv:2612.21735",
+            "arxiv:2612.22140",
+            "arxiv:2612.22271",
+            "arxiv:2612.22447",
+            "arxiv:2612.22465",
+            "arxiv:2612.22688",
+            "arxiv:2612.22935",
+            "arxiv:2612.22967",
+            "arxiv:2612.22986",
+            "arxiv:2612.22988",
+            "arxiv:2612.23026",
+            "arxiv:2612.23559",
+            "arxiv:2612.23636",
+            "arxiv:2612.23651",
+            "arxiv:2612.23957",
+            "arxiv:2612.24154",
+            "arxiv:2612.24683",
+            "arxiv:2612.24686",
+            "arxiv:2612.24831",
+            "arxiv:2612.25078",
+            "arxiv:2612.25206",
+            "arxiv:2612.25258",
+            "arxiv:2612.25381",
+            "arxiv:2612.25419",
+            "arxiv:2612.25912",
+            "arxiv:2612.26085",
+            "arxiv:2612.26123",
+            "arxiv:2612.26494",
+            "arxiv:2612.26528",
+            "arxiv:2612.26609",
+            "arxiv:2612.26616",
+            "arxiv:2612.26766",
+            "arxiv:2612.27245",
+            "arxiv:2612.27311",
+            "arxiv:2612.27778",
+            "arxiv:2612.27817",
+            "arxiv:2612.28219",
+            "arxiv:2612.28227",
+            "arxiv:2612.28236",
+            "arxiv:2612.28329",
+            "arxiv:2612.28330",
+            "arxiv:2612.28716",
+            "arxiv:2612.28755",
+            "arxiv:2612.28874",
+            "arxiv:2612.28884",
+            "arxiv:2612.29390",
+            "rocm:triton-r26-10-vit-b16",
+            "vllm:zero-mismatch-gb200-h200"
+          ],
+          "flagged": [
+            "arxiv:2612.28227",
+            "arxiv:2612.27311",
+            "arxiv:2612.12081",
+            "rocm:triton-r26-10-vit-b16",
+            "arxiv:2612.26616",
+            "arxiv:2612.26085",
+            "arxiv:2612.28716",
+            "arxiv:2612.29390",
+            "arxiv:2612.28884",
+            "arxiv:2612.28330",
+            "arxiv:2612.28329",
+            "vllm:zero-mismatch-gb200-h200",
+            "arxiv:2612.15049",
+            "arxiv:2612.21735",
+            "arxiv:2612.25078"
+          ],
+          "total": null,
+          "pagination": "December monthly pages, skip 0, 2000, 4000, 6000 for cs.LG and 0 for cs.AR/DC, show=2000. Plus new incl. replacements.",
+          "gaps": {
+            "en": "Checked server hardware, interconnect and inference papers. AMD Instinct pages timed out twice and the Jalapeño page returned 403. Vendor specifications alone do not establish gains.",
+            "zh": "核查机房硬件、互连和推理论文。AMD Instinct 产品页两次超时，Jalapeño 页面返回 403，厂商规格不能单独证明性能提升。"
+          }
+        }
+      },
+      "client": {
+        "daily": {
+          "start": "2026-12-19",
+          "end": "2026-12-21",
+          "queries": [
+            "MLX Apple Silicon RTX llama.cpp Snapdragon local LLM inference benchmarks after:2026-12-18 before:2026-12-22",
+            "端侧推理 Hexagon NPU Ryzen AI XDNA OpenVINO Pixel Tensor Dimensity after:2026-12-18 before:2026-12-22",
+            "Title regex (case insensitive) + editorial referrals: on.device|mobile (GUI|inference)|local GPU|local LLM|llama.cpp|Snapdragon|Jetson|Apple silicon|edge inference|RTX |NPU inference"
+          ],
+          "urls": [
+            "https://arxiv.org/list/cs.AR/new",
+            "https://arxiv.org/list/cs.AR/recent?skip=0&show=2000",
+            "https://arxiv.org/list/cs.DC/new",
+            "https://arxiv.org/list/cs.DC/recent?skip=0&show=2000",
+            "https://arxiv.org/list/cs.LG/new",
+            "https://arxiv.org/list/cs.LG/recent?skip=0&show=2000",
+            "https://arxiv.org/list/cs.OS/new",
+            "https://arxiv.org/list/cs.OS/recent?skip=0&show=2000",
+            "https://developer.nvidia.com/topics/ai/local-ai",
+            "https://www.amd.com/en/technologies/xdna.html",
+            "https://blog.google/products-and-platforms/devices/pixel/google-pixel-10-ai-features-updates/",
+            "https://docs.openvino.ai/2026/openvino-workflow-generative/inference-with-genai/inference-with-genai-on-npu.html",
+            "https://developer.apple.com/videos/play/wwdc2025/315/",
+            "https://developer.apple.com/videos/play/wwdc2024/10161/",
+            "https://www.qualcomm.com/laptops/products/snapdragon-x-elite",
+            "https://www.qualcomm.com/smartphones/products/8-series/snapdragon-8-elite-mobile-platform",
+            "https://www.mediatek.com/dimensity-9500",
+            "https://github.com/ggml-org/llama.cpp/releases/tag/b13526",
+            "https://github.com/ggml-org/llama.cpp/pull/33995",
+            "https://github.com/ggml-org/llama.cpp/releases/tag/b13524",
+            "https://github.com/ggml-org/llama.cpp/pull/35103",
+            "https://github.com/ggml-org/llama.cpp/releases/tag/b13521",
+            "https://github.com/ggml-org/llama.cpp/pull/34011",
+            "https://github.com/ggml-org/llama.cpp/releases/tag/b13558",
+            "https://github.com/ggml-org/llama.cpp/pull/35324",
+            "https://github.com/ggml-org/llama.cpp/releases/tag/b13557",
+            "https://github.com/ggml-org/llama.cpp/pull/30183",
+            "https://github.com/ggml-org/llama.cpp/releases/tag/b13554",
+            "https://github.com/ggml-org/llama.cpp/pull/30184",
+            "https://github.com/ggml-org/llama.cpp/releases/tag/b13551",
+            "https://github.com/ggml-org/llama.cpp/pull/35307"
+          ],
+          "ids": [
+            "github:ggml-org/llama.cpp:b13521",
+            "github:ggml-org/llama.cpp:b13524",
+            "github:ggml-org/llama.cpp:b13526",
+            "github:ggml-org/llama.cpp:b13551",
+            "github:ggml-org/llama.cpp:b13554",
+            "github:ggml-org/llama.cpp:b13557",
+            "github:ggml-org/llama.cpp:b13558"
+          ],
+          "flagged": [
+            "github:ggml-org/llama.cpp:b13526",
+            "github:ggml-org/llama.cpp:b13524",
+            "github:ggml-org/llama.cpp:b13521",
+            "github:ggml-org/llama.cpp:b13558",
+            "github:ggml-org/llama.cpp:b13557",
+            "github:ggml-org/llama.cpp:b13554",
+            "github:ggml-org/llama.cpp:b13551"
+          ],
+          "total": null,
+          "pagination": "arXiv new incl. replacements + recent (show=2000), no daily-window postings visible (latest Dec 18).",
+          "gaps": {
+            "en": "Checked phone, PC and local GPU inference. Snapdragon pages returned 403 and Ryzen AI timed out. Apple M6 study date remains unresolved.",
+            "zh": "检查手机、PC 和本地 GPU 推理。骁龙入口返回 403，Ryzen AI 超时，Apple M6 研究的发布日期仍待核实。"
+          }
+        },
+        "rolling": {
+          "start": "2026-12-01",
+          "end": "2026-12-21",
+          "queries": [
+            "MLX Apple Silicon RTX llama.cpp Snapdragon local LLM inference benchmarks after:2026-11-30 before:2026-12-22",
+            "端侧推理 Hexagon NPU Ryzen AI XDNA OpenVINO Pixel Tensor Dimensity after:2026-11-30 before:2026-12-22",
+            "Title regex (case insensitive) + editorial referrals: on.device|mobile (GUI|inference)|local GPU|local LLM|llama.cpp|Snapdragon|Jetson|Apple silicon|edge inference|RTX |NPU inference"
+          ],
+          "urls": [
+            "https://arxiv.org/list/cs.AR/new",
+            "https://arxiv.org/list/cs.AR/recent?skip=0&show=2000",
+            "https://arxiv.org/list/cs.AR/2026-12?skip=0&show=2000",
+            "https://arxiv.org/list/cs.DC/new",
+            "https://arxiv.org/list/cs.DC/recent?skip=0&show=2000",
+            "https://arxiv.org/list/cs.DC/2026-12?skip=0&show=2000",
+            "https://arxiv.org/list/cs.LG/new",
+            "https://arxiv.org/list/cs.LG/recent?skip=0&show=2000",
+            "https://arxiv.org/list/cs.LG/2026-12?skip=0&show=2000",
+            "https://arxiv.org/list/cs.LG/2026-12?skip=2000&show=2000",
+            "https://arxiv.org/list/cs.LG/2026-12?skip=4000&show=2000",
+            "https://arxiv.org/list/cs.LG/2026-12?skip=6000&show=2000",
+            "https://arxiv.org/list/cs.OS/new",
+            "https://arxiv.org/list/cs.OS/recent?skip=0&show=2000",
+            "https://arxiv.org/list/cs.OS/2026-12?skip=0&show=2000",
+            "https://developer.nvidia.com/topics/ai/local-ai",
+            "https://www.amd.com/en/technologies/xdna.html",
+            "https://blog.google/products-and-platforms/devices/pixel/google-pixel-10-ai-features-updates/",
+            "https://docs.openvino.ai/2026/openvino-workflow-generative/inference-with-genai/inference-with-genai-on-npu.html",
+            "https://developer.apple.com/videos/play/wwdc2025/315/",
+            "https://developer.apple.com/videos/play/wwdc2024/10161/",
+            "https://www.qualcomm.com/laptops/products/snapdragon-x-elite",
+            "https://www.qualcomm.com/smartphones/products/8-series/snapdragon-8-elite-mobile-platform",
+            "https://www.mediatek.com/dimensity-9500",
+            "https://arxiv.org/abs/2612.08817",
+            "https://arxiv.org/html/2612.08817v1",
+            "https://arxiv.org/abs/2612.24005",
+            "https://arxiv.org/html/2612.23092v1",
+            "https://751k.github.io/Apple-Neural-Engine-Microarchitecture-Study-M6/en/",
+            "https://arxiv.org/abs/2612.28716",
+            "https://arxiv.org/abs/2612.28329",
+            "https://arxiv.org/abs/2612.27649",
+            "https://github.com/ml-explore/mlx/releases/tag/v0.33.0",
+            "https://github.com/ml-explore/mlx/pull/4802",
+            "https://github.com/ggml-org/llama.cpp/releases/tag/b13526",
+            "https://github.com/ggml-org/llama.cpp/pull/33995",
+            "https://github.com/ggml-org/llama.cpp/releases/tag/b13524",
+            "https://github.com/ggml-org/llama.cpp/pull/35103",
+            "https://github.com/ggml-org/llama.cpp/releases/tag/b13521",
+            "https://github.com/ggml-org/llama.cpp/pull/34011",
+            "https://github.com/ggml-org/llama.cpp/releases/tag/b13558",
+            "https://github.com/ggml-org/llama.cpp/pull/35324",
+            "https://github.com/ggml-org/llama.cpp/releases/tag/b13557",
+            "https://github.com/ggml-org/llama.cpp/pull/30183",
+            "https://github.com/ggml-org/llama.cpp/releases/tag/b13554",
+            "https://github.com/ggml-org/llama.cpp/pull/30184",
+            "https://github.com/ggml-org/llama.cpp/releases/tag/b13551",
+            "https://github.com/ggml-org/llama.cpp/pull/35307"
+          ],
+          "ids": [
+            "arxiv:2612.02497",
+            "arxiv:2612.02758",
+            "arxiv:2612.03052",
+            "arxiv:2612.03838",
+            "arxiv:2612.08817",
+            "arxiv:2612.13071",
+            "arxiv:2612.14958",
+            "arxiv:2612.17480",
+            "arxiv:2612.18323",
+            "arxiv:2612.18788",
+            "arxiv:2612.19731",
+            "arxiv:2612.20735",
+            "arxiv:2612.21580",
+            "arxiv:2612.23092",
+            "arxiv:2612.23110",
+            "arxiv:2612.24005",
+            "arxiv:2612.26032",
+            "arxiv:2612.26123",
+            "arxiv:2612.27649",
+            "arxiv:2612.27983",
+            "arxiv:2612.28329",
+            "arxiv:2612.28386",
+            "arxiv:2612.28716",
+            "arxiv:2612.28910",
+            "arxiv:2612.29011",
+            "github:751K/Apple-Neural-Engine-Microarchitecture-Study-M6",
+            "github:ggml-org/llama.cpp:b13521",
+            "github:ggml-org/llama.cpp:b13524",
+            "github:ggml-org/llama.cpp:b13526",
+            "github:ggml-org/llama.cpp:b13551",
+            "github:ggml-org/llama.cpp:b13554",
+            "github:ggml-org/llama.cpp:b13557",
+            "github:ggml-org/llama.cpp:b13558",
+            "github:ml-explore/mlx:v0.33.0"
+          ],
+          "flagged": [
+            "arxiv:2612.08817",
+            "arxiv:2612.24005",
+            "arxiv:2612.23092",
+            "github:751K/Apple-Neural-Engine-Microarchitecture-Study-M6",
+            "arxiv:2612.28716",
+            "arxiv:2612.28329",
+            "arxiv:2612.27649",
+            "github:ml-explore/mlx:v0.33.0",
+            "github:ggml-org/llama.cpp:b13526",
+            "github:ggml-org/llama.cpp:b13524",
+            "github:ggml-org/llama.cpp:b13521",
+            "github:ggml-org/llama.cpp:b13558",
+            "github:ggml-org/llama.cpp:b13557",
+            "github:ggml-org/llama.cpp:b13554",
+            "github:ggml-org/llama.cpp:b13551"
+          ],
+          "total": null,
+          "pagination": "December monthly pages, skip 0, 2000, 4000, 6000 for cs.LG and 0 for cs.AR/DC, show=2000. Plus new incl. replacements.",
+          "gaps": {
+            "en": "Checked phone, PC and local GPU inference. Snapdragon pages returned 403 and Ryzen AI timed out. Apple M6 study date remains unresolved.",
+            "zh": "检查手机、PC 和本地 GPU 推理。骁龙入口返回 403，Ryzen AI 超时，Apple M6 研究的发布日期仍待核实。"
+          }
+        }
+      },
+      "kv-storage": {
+        "daily": {
+          "start": "2026-12-19",
+          "end": "2026-12-21",
+          "queries": [
+            "sparse attention KV cache SSD NVMe HBF offload prefetch after:2026-12-18 before:2026-12-22",
+            "KV 缓存 稀疏注意力 SSD 卸载 长上下文 预取 after:2026-12-18 before:2026-12-22",
+            "site:usenix.org OR site:acm.org KV cache offloading after:2026-12-18 before:2026-12-22",
+            "site:arxiv.org revised KV cache inference GPU mobile NPU after:2026-12-18 before:2026-12-22",
+            "Title regex (case insensitive) + editorial referrals: KV[ -]?(cache|caching|shard|offload)|sparse.attention|NVMe|HBF|SSD.offload|prefix.aware decode|MFlashKV|long.context.*(serving|inference)"
+          ],
+          "urls": [
+            "https://arxiv.org/list/cs.AR/new",
+            "https://arxiv.org/list/cs.AR/recent?skip=0&show=2000",
+            "https://arxiv.org/list/cs.DC/new",
+            "https://arxiv.org/list/cs.DC/recent?skip=0&show=2000",
+            "https://arxiv.org/list/cs.LG/new",
+            "https://arxiv.org/list/cs.LG/recent?skip=0&show=2000",
+            "https://arxiv.org/list/cs.OS/new",
+            "https://arxiv.org/list/cs.OS/recent?skip=0&show=2000",
+            "https://arxiv.org/abs/2612.09588",
+            "https://www.minimax.cn/blog/mflashkv-open",
+            "https://github.com/MiniMax-AI/MFlashKV",
+            "https://api.github.com/repos/MiniMax-AI/MFlashKV/commits?per_page=5",
+            "https://api.github.com/repos/MiniMax-AI/MFlashKV/releases?per_page=100",
+            "https://github.com/ggml-org/llama.cpp/releases/tag/b13526",
+            "https://github.com/ggml-org/llama.cpp/pull/33995",
+            "https://github.com/ggml-org/llama.cpp/releases/tag/b13558",
+            "https://github.com/ggml-org/llama.cpp/pull/35324",
+            "https://github.com/ggml-org/llama.cpp/releases/tag/b13557",
+            "https://github.com/ggml-org/llama.cpp/pull/30183"
+          ],
+          "ids": [
+            "arxiv:2612.09588",
+            "github:ggml-org/llama.cpp:b13526",
+            "github:ggml-org/llama.cpp:b13557",
+            "github:ggml-org/llama.cpp:b13558"
+          ],
+          "flagged": [
+            "arxiv:2612.09588",
+            "github:ggml-org/llama.cpp:b13526",
+            "github:ggml-org/llama.cpp:b13558",
+            "github:ggml-org/llama.cpp:b13557"
+          ],
+          "total": null,
+          "pagination": "arXiv new incl. replacements + recent (show=2000), no daily-window postings visible (latest Dec 18).",
+          "gaps": {
+            "en": "Checked sparse attention, KV offload, prefetch and storage across papers, proceedings search, MiniMax and GitHub. Some papers lack directly accessible figures. Conference indexing is incomplete.",
+            "zh": "独立查看稀疏注意力、KV 卸载、预取与存储，交叉检查论文、会议检索、MiniMax 和 GitHub。部分论文缺少可直接预览的原图，会议索引覆盖不全。"
+          }
+        },
+        "rolling": {
+          "start": "2026-12-01",
+          "end": "2026-12-21",
+          "queries": [
+            "sparse attention KV cache SSD NVMe HBF offload prefetch after:2026-11-30 before:2026-12-22",
+            "KV 缓存 稀疏注意力 SSD 卸载 长上下文 预取 after:2026-11-30 before:2026-12-22",
+            "site:usenix.org OR site:acm.org KV cache offloading after:2026-11-30 before:2026-12-22",
+            "site:arxiv.org revised KV cache inference GPU mobile NPU after:2026-11-30 before:2026-12-22",
+            "Title regex (case insensitive) + editorial referrals: KV[ -]?(cache|caching|shard|offload)|sparse.attention|NVMe|HBF|SSD.offload|prefix.aware decode|MFlashKV|long.context.*(serving|inference)"
+          ],
+          "urls": [
+            "https://arxiv.org/list/cs.AR/new",
+            "https://arxiv.org/list/cs.AR/recent?skip=0&show=2000",
+            "https://arxiv.org/list/cs.AR/2026-12?skip=0&show=2000",
+            "https://arxiv.org/list/cs.DC/new",
+            "https://arxiv.org/list/cs.DC/recent?skip=0&show=2000",
+            "https://arxiv.org/list/cs.DC/2026-12?skip=0&show=2000",
+            "https://arxiv.org/list/cs.LG/new",
+            "https://arxiv.org/list/cs.LG/recent?skip=0&show=2000",
+            "https://arxiv.org/list/cs.LG/2026-12?skip=0&show=2000",
+            "https://arxiv.org/list/cs.LG/2026-12?skip=2000&show=2000",
+            "https://arxiv.org/list/cs.LG/2026-12?skip=4000&show=2000",
+            "https://arxiv.org/list/cs.LG/2026-12?skip=6000&show=2000",
+            "https://arxiv.org/list/cs.OS/new",
+            "https://arxiv.org/list/cs.OS/recent?skip=0&show=2000",
+            "https://arxiv.org/list/cs.OS/2026-12?skip=0&show=2000",
+            "https://arxiv.org/abs/2612.09588",
+            "https://www.minimax.cn/blog/mflashkv-open",
+            "https://github.com/MiniMax-AI/MFlashKV",
+            "https://api.github.com/repos/MiniMax-AI/MFlashKV/commits?per_page=5",
+            "https://api.github.com/repos/MiniMax-AI/MFlashKV/releases?per_page=100",
+            "https://arxiv.org/abs/2612.28227",
+            "https://arxiv.org/html/2612.28227v1",
+            "https://arxiv.org/abs/2612.27311",
+            "https://arxiv.org/html/2612.27311v1",
+            "https://arxiv.org/html/2612.17137v1",
+            "https://arxiv.org/abs/2612.20134",
+            "https://arxiv.org/abs/2611.00391",
+            "https://arxiv.org/abs/2612.26616",
+            "https://arxiv.org/html/2612.26616v2",
+            "https://arxiv.org/abs/2612.26085",
+            "https://arxiv.org/abs/2612.29390",
+            "https://arxiv.org/abs/2612.28330",
+            "https://github.com/ggml-org/llama.cpp/releases/tag/b13526",
+            "https://github.com/ggml-org/llama.cpp/pull/33995",
+            "https://arxiv.org/abs/2612.15049",
+            "https://arxiv.org/abs/2612.21735",
+            "https://github.com/ggml-org/llama.cpp/releases/tag/b13558",
+            "https://github.com/ggml-org/llama.cpp/pull/35324",
+            "https://github.com/ggml-org/llama.cpp/releases/tag/b13557",
+            "https://github.com/ggml-org/llama.cpp/pull/30183"
+          ],
+          "ids": [
+            "arxiv:2608.04893",
+            "arxiv:2611.00391",
+            "arxiv:2611.01022",
+            "arxiv:2612.01233",
+            "arxiv:2612.01902",
+            "arxiv:2612.03029",
+            "arxiv:2612.03240",
+            "arxiv:2612.04377",
+            "arxiv:2612.05370",
+            "arxiv:2612.05921",
+            "arxiv:2612.07388",
+            "arxiv:2612.07395",
+            "arxiv:2612.07778",
+            "arxiv:2612.08134",
+            "arxiv:2612.09048",
+            "arxiv:2612.09221",
+            "arxiv:2612.09588",
+            "arxiv:2612.09642",
+            "arxiv:2612.10092",
+            "arxiv:2612.10105",
+            "arxiv:2612.10360",
+            "arxiv:2612.11620",
+            "arxiv:2612.11674",
+            "arxiv:2612.12029",
+            "arxiv:2612.13607",
+            "arxiv:2612.13790",
+            "arxiv:2612.14019",
+            "arxiv:2612.14202",
+            "arxiv:2612.14951",
+            "arxiv:2612.15049",
+            "arxiv:2612.15728",
+            "arxiv:2612.15818",
+            "arxiv:2612.16070",
+            "arxiv:2612.16196",
+            "arxiv:2612.16206",
+            "arxiv:2612.16243",
+            "arxiv:2612.16389",
+            "arxiv:2612.16402",
+            "arxiv:2612.16864",
+            "arxiv:2612.16987",
+            "arxiv:2612.17137",
+            "arxiv:2612.17357",
+            "arxiv:2612.17467",
+            "arxiv:2612.17590",
+            "arxiv:2612.17856",
+            "arxiv:2612.18394",
+            "arxiv:2612.19087",
+            "arxiv:2612.19178",
+            "arxiv:2612.19709",
+            "arxiv:2612.20134",
+            "arxiv:2612.20381",
+            "arxiv:2612.21620",
+            "arxiv:2612.21735",
+            "arxiv:2612.22271",
+            "arxiv:2612.22688",
+            "arxiv:2612.22988",
+            "arxiv:2612.25912",
+            "arxiv:2612.26085",
+            "arxiv:2612.26137",
+            "arxiv:2612.26609",
+            "arxiv:2612.26616",
+            "arxiv:2612.27311",
+            "arxiv:2612.27321",
+            "arxiv:2612.27765",
+            "arxiv:2612.27983",
+            "arxiv:2612.28227",
+            "arxiv:2612.28330",
+            "arxiv:2612.29390",
+            "arxiv:2612.29415",
+            "github:ggml-org/llama.cpp:b13526",
+            "github:ggml-org/llama.cpp:b13557",
+            "github:ggml-org/llama.cpp:b13558"
+          ],
+          "flagged": [
+            "arxiv:2612.28227",
+            "arxiv:2612.27311",
+            "arxiv:2612.09588",
+            "arxiv:2612.17137",
+            "arxiv:2612.20134",
+            "arxiv:2611.00391",
+            "arxiv:2612.26616",
+            "arxiv:2612.26085",
+            "arxiv:2612.29390",
+            "arxiv:2612.28330",
+            "github:ggml-org/llama.cpp:b13526",
+            "arxiv:2612.15049",
+            "arxiv:2612.21735",
+            "github:ggml-org/llama.cpp:b13558",
+            "github:ggml-org/llama.cpp:b13557"
+          ],
+          "total": null,
+          "pagination": "December monthly pages, skip 0, 2000, 4000, 6000 for cs.LG and 0 for cs.AR/DC, show=2000. Plus new incl. replacements.",
+          "gaps": {
+            "en": "Checked sparse attention, KV offload, prefetch and storage across papers, proceedings search, MiniMax and GitHub. Some papers lack directly accessible figures. Conference indexing is incomplete.",
+            "zh": "独立查看稀疏注意力、KV 卸载、预取与存储，交叉检查论文、会议检索、MiniMax 和 GitHub。部分论文缺少可直接预览的原图，会议索引覆盖不全。"
+          }
+        }
+      },
+      "papers": {
+        "daily": {
+          "start": "2026-12-19",
+          "end": "2026-12-21",
+          "queries": [
+            "site:arxiv.org revised KV cache inference GPU mobile NPU after:2026-12-18 before:2026-12-22",
+            "Title regex (case insensitive) + editorial referrals: LLM serving|accelerator|KV[ -]?cache|sparse.attention|on.device|GPU.*inference|inference.*GPU|parallelism.*inference|FP8|NPU kernel"
+          ],
+          "urls": [
+            "https://arxiv.org/list/cs.AR/new",
+            "https://arxiv.org/list/cs.AR/recent?skip=0&show=2000",
+            "https://arxiv.org/list/cs.DC/new",
+            "https://arxiv.org/list/cs.DC/recent?skip=0&show=2000",
+            "https://arxiv.org/list/cs.LG/new",
+            "https://arxiv.org/list/cs.LG/recent?skip=0&show=2000",
+            "https://arxiv.org/list/cs.OS/new",
+            "https://arxiv.org/list/cs.OS/recent?skip=0&show=2000",
+            "https://arxiv.org/abs/2612.09588"
+          ],
+          "ids": [
+            "arxiv:2612.09588"
+          ],
+          "flagged": [
+            "arxiv:2612.09588"
+          ],
+          "total": null,
+          "pagination": "arXiv new incl. replacements + recent (show=2000), no daily-window postings visible (latest Dec 18).",
+          "gaps": {
+            "en": "cs.AR, cs.DC, cs.OS and cs.LG new and recent listings all stop at Dec 18. December monthly pages cover the rolling dates available. The replacement feed only shows the latest listing.",
+            "zh": "cs.AR、cs.DC、cs.OS、cs.LG 的新稿和近期列表均停在 12 月 18 日。回查使用 12 月月表，修订列表仅见最近一个公布日。"
+          }
+        },
+        "rolling": {
+          "start": "2026-12-01",
+          "end": "2026-12-21",
+          "queries": [
+            "site:arxiv.org revised KV cache inference GPU mobile NPU after:2026-11-30 before:2026-12-22",
+            "Title regex (case insensitive) + editorial referrals: LLM serving|accelerator|KV[ -]?cache|sparse.attention|on.device|GPU.*inference|inference.*GPU|parallelism.*inference|FP8|NPU kernel"
+          ],
+          "urls": [
+            "https://arxiv.org/list/cs.AR/new",
+            "https://arxiv.org/list/cs.AR/recent?skip=0&show=2000",
+            "https://arxiv.org/list/cs.AR/2026-12?skip=0&show=2000",
+            "https://arxiv.org/list/cs.DC/new",
+            "https://arxiv.org/list/cs.DC/recent?skip=0&show=2000",
+            "https://arxiv.org/list/cs.DC/2026-12?skip=0&show=2000",
+            "https://arxiv.org/list/cs.LG/new",
+            "https://arxiv.org/list/cs.LG/recent?skip=0&show=2000",
+            "https://arxiv.org/list/cs.LG/2026-12?skip=0&show=2000",
+            "https://arxiv.org/list/cs.LG/2026-12?skip=2000&show=2000",
+            "https://arxiv.org/list/cs.LG/2026-12?skip=4000&show=2000",
+            "https://arxiv.org/list/cs.LG/2026-12?skip=6000&show=2000",
+            "https://arxiv.org/list/cs.OS/new",
+            "https://arxiv.org/list/cs.OS/recent?skip=0&show=2000",
+            "https://arxiv.org/list/cs.OS/2026-12?skip=0&show=2000",
+            "https://arxiv.org/abs/2612.28227",
+            "https://arxiv.org/html/2612.28227v1",
+            "https://arxiv.org/abs/2612.27311",
+            "https://arxiv.org/html/2612.27311v1",
+            "https://arxiv.org/abs/2612.08817",
+            "https://arxiv.org/html/2612.08817v1",
+            "https://arxiv.org/abs/2612.12081",
+            "https://arxiv.org/html/2612.12081v1",
+            "https://arxiv.org/abs/2612.09588",
+            "https://arxiv.org/html/2612.17137v1",
+            "https://arxiv.org/abs/2612.20134",
+            "https://arxiv.org/abs/2612.24005",
+            "https://arxiv.org/abs/2611.00391",
+            "https://arxiv.org/html/2612.23092v1",
+            "https://arxiv.org/html/2612.24686v1",
+            "https://arxiv.org/abs/2612.26616",
+            "https://arxiv.org/html/2612.26616v2",
+            "https://arxiv.org/abs/2612.26085",
+            "https://arxiv.org/abs/2612.28716",
+            "https://arxiv.org/abs/2612.29390",
+            "https://arxiv.org/abs/2612.28884",
+            "https://arxiv.org/abs/2612.28330",
+            "https://arxiv.org/abs/2612.28329",
+            "https://arxiv.org/abs/2612.27649",
+            "https://arxiv.org/abs/2612.15049",
+            "https://arxiv.org/abs/2612.21735",
+            "https://arxiv.org/abs/2612.25078"
+          ],
+          "ids": [
+            "arxiv:2608.04893",
+            "arxiv:2611.00391",
+            "arxiv:2611.01022",
+            "arxiv:2612.01233",
+            "arxiv:2612.01391",
+            "arxiv:2612.01902",
+            "arxiv:2612.02758",
+            "arxiv:2612.02898",
+            "arxiv:2612.02939",
+            "arxiv:2612.03021",
+            "arxiv:2612.03029",
+            "arxiv:2612.03240",
+            "arxiv:2612.03685",
+            "arxiv:2612.04294",
+            "arxiv:2612.04296",
+            "arxiv:2612.04377",
+            "arxiv:2612.04439",
+            "arxiv:2612.05145",
+            "arxiv:2612.05370",
+            "arxiv:2612.05921",
+            "arxiv:2612.07221",
+            "arxiv:2612.07395",
+            "arxiv:2612.07603",
+            "arxiv:2612.07778",
+            "arxiv:2612.08075",
+            "arxiv:2612.08134",
+            "arxiv:2612.08359",
+            "arxiv:2612.08817",
+            "arxiv:2612.09048",
+            "arxiv:2612.09186",
+            "arxiv:2612.09221",
+            "arxiv:2612.09494",
+            "arxiv:2612.09588",
+            "arxiv:2612.09642",
+            "arxiv:2612.10092",
+            "arxiv:2612.10105",
+            "arxiv:2612.10291",
+            "arxiv:2612.10324",
+            "arxiv:2612.10360",
+            "arxiv:2612.10378",
+            "arxiv:2612.10972",
+            "arxiv:2612.11196",
+            "arxiv:2612.11374",
+            "arxiv:2612.11575",
+            "arxiv:2612.11620",
+            "arxiv:2612.11674",
+            "arxiv:2612.12029",
+            "arxiv:2612.12081",
+            "arxiv:2612.12358",
+            "arxiv:2612.12438",
+            "arxiv:2612.12722",
+            "arxiv:2612.12957",
+            "arxiv:2612.13541",
+            "arxiv:2612.13607",
+            "arxiv:2612.13790",
+            "arxiv:2612.13943",
+            "arxiv:2612.14019",
+            "arxiv:2612.14202",
+            "arxiv:2612.14413",
+            "arxiv:2612.14865",
+            "arxiv:2612.14893",
+            "arxiv:2612.14958",
+            "arxiv:2612.15049",
+            "arxiv:2612.15197",
+            "arxiv:2612.15521",
+            "arxiv:2612.15728",
+            "arxiv:2612.15798",
+            "arxiv:2612.15818",
+            "arxiv:2612.15982",
+            "arxiv:2612.16070",
+            "arxiv:2612.16196",
+            "arxiv:2612.16206",
+            "arxiv:2612.16214",
+            "arxiv:2612.16243",
+            "arxiv:2612.16389",
+            "arxiv:2612.16402",
+            "arxiv:2612.16457",
+            "arxiv:2612.16864",
+            "arxiv:2612.16928",
+            "arxiv:2612.17137",
+            "arxiv:2612.17465",
+            "arxiv:2612.17467",
+            "arxiv:2612.17480",
+            "arxiv:2612.17570",
+            "arxiv:2612.17590",
+            "arxiv:2612.17776",
+            "arxiv:2612.17856",
+            "arxiv:2612.17900",
+            "arxiv:2612.18060",
+            "arxiv:2612.18162",
+            "arxiv:2612.18394",
+            "arxiv:2612.18788",
+            "arxiv:2612.18973",
+            "arxiv:2612.19087",
+            "arxiv:2612.19709",
+            "arxiv:2612.19731",
+            "arxiv:2612.20134",
+            "arxiv:2612.20381",
+            "arxiv:2612.20395",
+            "arxiv:2612.20499",
+            "arxiv:2612.20735",
+            "arxiv:2612.21580",
+            "arxiv:2612.21620",
+            "arxiv:2612.21735",
+            "arxiv:2612.22271",
+            "arxiv:2612.22383",
+            "arxiv:2612.22447",
+            "arxiv:2612.22688",
+            "arxiv:2612.22735",
+            "arxiv:2612.22988",
+            "arxiv:2612.23092",
+            "arxiv:2612.23110",
+            "arxiv:2612.23651",
+            "arxiv:2612.24005",
+            "arxiv:2612.24686",
+            "arxiv:2612.24764",
+            "arxiv:2612.25078",
+            "arxiv:2612.25206",
+            "arxiv:2612.25255",
+            "arxiv:2612.25258",
+            "arxiv:2612.25912",
+            "arxiv:2612.26032",
+            "arxiv:2612.26085",
+            "arxiv:2612.26123",
+            "arxiv:2612.26609",
+            "arxiv:2612.26616",
+            "arxiv:2612.27245",
+            "arxiv:2612.27311",
+            "arxiv:2612.27649",
+            "arxiv:2612.27765",
+            "arxiv:2612.27983",
+            "arxiv:2612.28227",
+            "arxiv:2612.28236",
+            "arxiv:2612.28329",
+            "arxiv:2612.28330",
+            "arxiv:2612.28716",
+            "arxiv:2612.28884",
+            "arxiv:2612.29390",
+            "arxiv:2612.29415"
+          ],
+          "flagged": [
+            "arxiv:2612.28227",
+            "arxiv:2612.27311",
+            "arxiv:2612.08817",
+            "arxiv:2612.12081",
+            "arxiv:2612.09588",
+            "arxiv:2612.17137",
+            "arxiv:2612.20134",
+            "arxiv:2612.24005",
+            "arxiv:2611.00391",
+            "arxiv:2612.23092",
+            "arxiv:2612.24686",
+            "arxiv:2612.26616",
+            "arxiv:2612.26085",
+            "arxiv:2612.28716",
+            "arxiv:2612.29390",
+            "arxiv:2612.28884",
+            "arxiv:2612.28330",
+            "arxiv:2612.28329",
+            "arxiv:2612.27649",
+            "arxiv:2612.15049",
+            "arxiv:2612.21735",
+            "arxiv:2612.25078"
+          ],
+          "total": null,
+          "pagination": "December monthly pages, skip 0, 2000, 4000, 6000 for cs.LG and 0 for cs.AR/DC, show=2000. Plus new incl. replacements.",
+          "gaps": {
+            "en": "cs.AR, cs.DC, cs.OS and cs.LG new and recent listings all stop at Dec 18. December monthly pages cover the rolling dates available. The replacement feed only shows the latest listing.",
+            "zh": "cs.AR、cs.DC、cs.OS、cs.LG 的新稿和近期列表均停在 12 月 18 日。回查使用 12 月月表，修订列表仅见最近一个公布日。"
+          }
+        }
+      },
+      "releases": {
+        "daily": {
+          "start": "2026-12-19",
+          "end": "2026-12-21",
+          "queries": [
+            "site:github.com llama.cpp MLX vLLM sglang releases CUDA after:2026-12-18 before:2026-12-22"
+          ],
+          "urls": [
+            "https://arxiv.org/abs/2612.09588",
+            "https://www.minimax.cn/blog/mflashkv-open",
+            "https://github.com/MiniMax-AI/MFlashKV",
+            "https://api.github.com/repos/MiniMax-AI/MFlashKV/commits?per_page=5",
+            "https://api.github.com/repos/MiniMax-AI/MFlashKV/releases?per_page=100",
+            "https://api.github.com/repos/vllm-project/vllm/releases?per_page=100",
+            "https://api.github.com/repos/vllm-project/vllm-ascend/releases?per_page=100",
+            "https://api.github.com/repos/ml-explore/mlx/releases?per_page=100",
+            "https://api.github.com/repos/sgl-project/sglang/releases?per_page=100",
+            "https://api.github.com/repos/ggml-org/llama.cpp/releases?per_page=100",
+            "https://github.com/ggml-org/llama.cpp/releases/tag/b13526",
+            "https://github.com/ggml-org/llama.cpp/pull/33995",
+            "https://github.com/ggml-org/llama.cpp/releases/tag/b13524",
+            "https://github.com/ggml-org/llama.cpp/pull/35103",
+            "https://github.com/ggml-org/llama.cpp/releases/tag/b13521",
+            "https://github.com/ggml-org/llama.cpp/pull/34011",
+            "https://github.com/ggml-org/llama.cpp/releases/tag/b13558",
+            "https://github.com/ggml-org/llama.cpp/pull/35324",
+            "https://github.com/ggml-org/llama.cpp/releases/tag/b13557",
+            "https://github.com/ggml-org/llama.cpp/pull/30183",
+            "https://github.com/ggml-org/llama.cpp/releases/tag/b13554",
+            "https://github.com/ggml-org/llama.cpp/pull/30184",
+            "https://github.com/ggml-org/llama.cpp/releases/tag/b13551",
+            "https://github.com/ggml-org/llama.cpp/pull/35307"
+          ],
+          "ids": [
+            "arxiv:2612.09588",
+            "github:ggml-org/llama.cpp:b13465",
+            "github:ggml-org/llama.cpp:b13467",
+            "github:ggml-org/llama.cpp:b13468",
+            "github:ggml-org/llama.cpp:b13489",
+            "github:ggml-org/llama.cpp:b13491",
+            "github:ggml-org/llama.cpp:b13492",
+            "github:ggml-org/llama.cpp:b13494",
+            "github:ggml-org/llama.cpp:b13501",
+            "github:ggml-org/llama.cpp:b13502",
+            "github:ggml-org/llama.cpp:b13504",
+            "github:ggml-org/llama.cpp:b13505",
+            "github:ggml-org/llama.cpp:b13506",
+            "github:ggml-org/llama.cpp:b13507",
+            "github:ggml-org/llama.cpp:b13508",
+            "github:ggml-org/llama.cpp:b13509",
+            "github:ggml-org/llama.cpp:b13510",
+            "github:ggml-org/llama.cpp:b13511",
+            "github:ggml-org/llama.cpp:b13512",
+            "github:ggml-org/llama.cpp:b13513",
+            "github:ggml-org/llama.cpp:b13514",
+            "github:ggml-org/llama.cpp:b13515",
+            "github:ggml-org/llama.cpp:b13516",
+            "github:ggml-org/llama.cpp:b13517",
+            "github:ggml-org/llama.cpp:b13518",
+            "github:ggml-org/llama.cpp:b13519",
+            "github:ggml-org/llama.cpp:b13520",
+            "github:ggml-org/llama.cpp:b13521",
+            "github:ggml-org/llama.cpp:b13522",
+            "github:ggml-org/llama.cpp:b13523",
+            "github:ggml-org/llama.cpp:b13524",
+            "github:ggml-org/llama.cpp:b13525",
+            "github:ggml-org/llama.cpp:b13526",
+            "github:ggml-org/llama.cpp:b13527",
+            "github:ggml-org/llama.cpp:b13528",
+            "github:ggml-org/llama.cpp:b13529",
+            "github:ggml-org/llama.cpp:b13530",
+            "github:ggml-org/llama.cpp:b13531",
+            "github:ggml-org/llama.cpp:b13532",
+            "github:ggml-org/llama.cpp:b13533",
+            "github:ggml-org/llama.cpp:b13534",
+            "github:ggml-org/llama.cpp:b13535",
+            "github:ggml-org/llama.cpp:b13536",
+            "github:ggml-org/llama.cpp:b13537",
+            "github:ggml-org/llama.cpp:b13538",
+            "github:ggml-org/llama.cpp:b13539",
+            "github:ggml-org/llama.cpp:b13540",
+            "github:ggml-org/llama.cpp:b13541",
+            "github:ggml-org/llama.cpp:b13542",
+            "github:ggml-org/llama.cpp:b13543",
+            "github:ggml-org/llama.cpp:b13544",
+            "github:ggml-org/llama.cpp:b13545",
+            "github:ggml-org/llama.cpp:b13546",
+            "github:ggml-org/llama.cpp:b13547",
+            "github:ggml-org/llama.cpp:b13548",
+            "github:ggml-org/llama.cpp:b13549",
+            "github:ggml-org/llama.cpp:b13550",
+            "github:ggml-org/llama.cpp:b13551",
+            "github:ggml-org/llama.cpp:b13552",
+            "github:ggml-org/llama.cpp:b13554",
+            "github:ggml-org/llama.cpp:b13555",
+            "github:ggml-org/llama.cpp:b13556",
+            "github:ggml-org/llama.cpp:b13557",
+            "github:ggml-org/llama.cpp:b13558",
+            "github:ggml-org/llama.cpp:b13559"
+          ],
+          "flagged": [
+            "arxiv:2612.09588",
+            "github:ggml-org/llama.cpp:b13526",
+            "github:ggml-org/llama.cpp:b13524",
+            "github:ggml-org/llama.cpp:b13521",
+            "github:ggml-org/llama.cpp:b13558",
+            "github:ggml-org/llama.cpp:b13557",
+            "github:ggml-org/llama.cpp:b13554",
+            "github:ggml-org/llama.cpp:b13551"
+          ],
+          "total": null,
+          "pagination": "GitHub releases, 100 per page. Page 1 for six repos. MiniMax latest five commits.",
+          "gaps": {
+            "en": "Checked dated releases for six repositories. Release tags do not cover untagged changes. MFlashKV separately checked through commit 839b452.",
+            "zh": "核查六个仓库的正式发布，标签不能覆盖未打标的更新。另核对 MFlashKV 至 839b452。"
+          }
+        },
+        "rolling": {
+          "start": "2026-12-01",
+          "end": "2026-12-21",
+          "queries": [
+            "site:github.com llama.cpp MLX vLLM sglang releases CUDA after:2026-11-30 before:2026-12-22"
+          ],
+          "urls": [
+            "https://arxiv.org/abs/2612.09588",
+            "https://www.minimax.cn/blog/mflashkv-open",
+            "https://github.com/MiniMax-AI/MFlashKV",
+            "https://api.github.com/repos/MiniMax-AI/MFlashKV/commits?per_page=5",
+            "https://api.github.com/repos/MiniMax-AI/MFlashKV/releases?per_page=100",
+            "https://api.github.com/repos/vllm-project/vllm/releases?per_page=100",
+            "https://api.github.com/repos/vllm-project/vllm-ascend/releases?per_page=100",
+            "https://api.github.com/repos/ml-explore/mlx/releases?per_page=100",
+            "https://api.github.com/repos/sgl-project/sglang/releases?per_page=100",
+            "https://api.github.com/repos/ggml-org/llama.cpp/releases?per_page=100",
+            "https://api.github.com/repos/ggml-org/llama.cpp/releases?per_page=100&page=2",
+            "https://api.github.com/repos/ggml-org/llama.cpp/releases?per_page=100&page=3",
+            "https://github.com/ml-explore/mlx/releases/tag/v0.33.0",
+            "https://github.com/ml-explore/mlx/pull/4802",
+            "https://github.com/ggml-org/llama.cpp/releases/tag/b13526",
+            "https://github.com/ggml-org/llama.cpp/pull/33995",
+            "https://github.com/ggml-org/llama.cpp/releases/tag/b13524",
+            "https://github.com/ggml-org/llama.cpp/pull/35103",
+            "https://github.com/ggml-org/llama.cpp/releases/tag/b13521",
+            "https://github.com/ggml-org/llama.cpp/pull/34011",
+            "https://github.com/ggml-org/llama.cpp/releases/tag/b13558",
+            "https://github.com/ggml-org/llama.cpp/pull/35324",
+            "https://github.com/ggml-org/llama.cpp/releases/tag/b13557",
+            "https://github.com/ggml-org/llama.cpp/pull/30183",
+            "https://github.com/ggml-org/llama.cpp/releases/tag/b13554",
+            "https://github.com/ggml-org/llama.cpp/pull/30184",
+            "https://github.com/ggml-org/llama.cpp/releases/tag/b13551",
+            "https://github.com/ggml-org/llama.cpp/pull/35307"
+          ],
+          "ids": [
+            "arxiv:2612.09588",
+            "github:ggml-org/llama.cpp:b12867",
+            "github:ggml-org/llama.cpp:b12868",
+            "github:ggml-org/llama.cpp:b12870",
+            "github:ggml-org/llama.cpp:b12887",
+            "github:ggml-org/llama.cpp:b12892",
+            "github:ggml-org/llama.cpp:b12893",
+            "github:ggml-org/llama.cpp:b12894",
+            "github:ggml-org/llama.cpp:b12897",
+            "github:ggml-org/llama.cpp:b12898",
+            "github:ggml-org/llama.cpp:b12900",
+            "github:ggml-org/llama.cpp:b12902",
+            "github:ggml-org/llama.cpp:b12903",
+            "github:ggml-org/llama.cpp:b12904",
+            "github:ggml-org/llama.cpp:b12905",
+            "github:ggml-org/llama.cpp:b12907",
+            "github:ggml-org/llama.cpp:b12909",
+            "github:ggml-org/llama.cpp:b12910",
+            "github:ggml-org/llama.cpp:b12911",
+            "github:ggml-org/llama.cpp:b12912",
+            "github:ggml-org/llama.cpp:b12913",
+            "github:ggml-org/llama.cpp:b12914",
+            "github:ggml-org/llama.cpp:b12916",
+            "github:ggml-org/llama.cpp:b12917",
+            "github:ggml-org/llama.cpp:b12918",
+            "github:ggml-org/llama.cpp:b12919",
+            "github:ggml-org/llama.cpp:b12921",
+            "github:ggml-org/llama.cpp:b12923",
+            "github:ggml-org/llama.cpp:b12924",
+            "github:ggml-org/llama.cpp:b12925",
+            "github:ggml-org/llama.cpp:b12926",
+            "github:ggml-org/llama.cpp:b12927",
+            "github:ggml-org/llama.cpp:b12928",
+            "github:ggml-org/llama.cpp:b12929",
+            "github:ggml-org/llama.cpp:b12930",
+            "github:ggml-org/llama.cpp:b12931",
+            "github:ggml-org/llama.cpp:b12932",
+            "github:ggml-org/llama.cpp:b12934",
+            "github:ggml-org/llama.cpp:b12935",
+            "github:ggml-org/llama.cpp:b12936",
+            "github:ggml-org/llama.cpp:b12937",
+            "github:ggml-org/llama.cpp:b12938",
+            "github:ggml-org/llama.cpp:b12939",
+            "github:ggml-org/llama.cpp:b12942",
+            "github:ggml-org/llama.cpp:b12945",
+            "github:ggml-org/llama.cpp:b12946",
+            "github:ggml-org/llama.cpp:b12948",
+            "github:ggml-org/llama.cpp:b12950",
+            "github:ggml-org/llama.cpp:b12951",
+            "github:ggml-org/llama.cpp:b12952",
+            "github:ggml-org/llama.cpp:b12957",
+            "github:ggml-org/llama.cpp:b12962",
+            "github:ggml-org/llama.cpp:b12963",
+            "github:ggml-org/llama.cpp:b12966",
+            "github:ggml-org/llama.cpp:b12969",
+            "github:ggml-org/llama.cpp:b12971",
+            "github:ggml-org/llama.cpp:b12972",
+            "github:ggml-org/llama.cpp:b12973",
+            "github:ggml-org/llama.cpp:b12974",
+            "github:ggml-org/llama.cpp:b12977",
+            "github:ggml-org/llama.cpp:b12986",
+            "github:ggml-org/llama.cpp:b12987",
+            "github:ggml-org/llama.cpp:b12988",
+            "github:ggml-org/llama.cpp:b12991",
+            "github:ggml-org/llama.cpp:b12992",
+            "github:ggml-org/llama.cpp:b12994",
+            "github:ggml-org/llama.cpp:b12995",
+            "github:ggml-org/llama.cpp:b12997",
+            "github:ggml-org/llama.cpp:b12999",
+            "github:ggml-org/llama.cpp:b13000",
+            "github:ggml-org/llama.cpp:b13001",
+            "github:ggml-org/llama.cpp:b13002",
+            "github:ggml-org/llama.cpp:b13004",
+            "github:ggml-org/llama.cpp:b13005",
+            "github:ggml-org/llama.cpp:b13006",
+            "github:ggml-org/llama.cpp:b13007",
+            "github:ggml-org/llama.cpp:b13016",
+            "github:ggml-org/llama.cpp:b13017",
+            "github:ggml-org/llama.cpp:b13018",
+            "github:ggml-org/llama.cpp:b13019",
+            "github:ggml-org/llama.cpp:b13023",
+            "github:ggml-org/llama.cpp:b13024",
+            "github:ggml-org/llama.cpp:b13026",
+            "github:ggml-org/llama.cpp:b13028",
+            "github:ggml-org/llama.cpp:b13029",
+            "github:ggml-org/llama.cpp:b13030",
+            "github:ggml-org/llama.cpp:b13032",
+            "github:ggml-org/llama.cpp:b13033",
+            "github:ggml-org/llama.cpp:b13034",
+            "github:ggml-org/llama.cpp:b13035",
+            "github:ggml-org/llama.cpp:b13036",
+            "github:ggml-org/llama.cpp:b13037",
+            "github:ggml-org/llama.cpp:b13039",
+            "github:ggml-org/llama.cpp:b13040",
+            "github:ggml-org/llama.cpp:b13041",
+            "github:ggml-org/llama.cpp:b13042",
+            "github:ggml-org/llama.cpp:b13043",
+            "github:ggml-org/llama.cpp:b13044",
+            "github:ggml-org/llama.cpp:b13045",
+            "github:ggml-org/llama.cpp:b13046",
+            "github:ggml-org/llama.cpp:b13047",
+            "github:ggml-org/llama.cpp:b13048",
+            "github:ggml-org/llama.cpp:b13050",
+            "github:ggml-org/llama.cpp:b13051",
+            "github:ggml-org/llama.cpp:b13053",
+            "github:ggml-org/llama.cpp:b13054",
+            "github:ggml-org/llama.cpp:b13056",
+            "github:ggml-org/llama.cpp:b13059",
+            "github:ggml-org/llama.cpp:b13065",
+            "github:ggml-org/llama.cpp:b13067",
+            "github:ggml-org/llama.cpp:b13068",
+            "github:ggml-org/llama.cpp:b13069",
+            "github:ggml-org/llama.cpp:b13070",
+            "github:ggml-org/llama.cpp:b13071",
+            "github:ggml-org/llama.cpp:b13072",
+            "github:ggml-org/llama.cpp:b13074",
+            "github:ggml-org/llama.cpp:b13075",
+            "github:ggml-org/llama.cpp:b13077",
+            "github:ggml-org/llama.cpp:b13079",
+            "github:ggml-org/llama.cpp:b13081",
+            "github:ggml-org/llama.cpp:b13082",
+            "github:ggml-org/llama.cpp:b13083",
+            "github:ggml-org/llama.cpp:b13084",
+            "github:ggml-org/llama.cpp:b13085",
+            "github:ggml-org/llama.cpp:b13086",
+            "github:ggml-org/llama.cpp:b13088",
+            "github:ggml-org/llama.cpp:b13089",
+            "github:ggml-org/llama.cpp:b13090",
+            "github:ggml-org/llama.cpp:b13091",
+            "github:ggml-org/llama.cpp:b13093",
+            "github:ggml-org/llama.cpp:b13095",
+            "github:ggml-org/llama.cpp:b13097",
+            "github:ggml-org/llama.cpp:b13098",
+            "github:ggml-org/llama.cpp:b13099",
+            "github:ggml-org/llama.cpp:b13101",
+            "github:ggml-org/llama.cpp:b13104",
+            "github:ggml-org/llama.cpp:b13105",
+            "github:ggml-org/llama.cpp:b13107",
+            "github:ggml-org/llama.cpp:b13111",
+            "github:ggml-org/llama.cpp:b13115",
+            "github:ggml-org/llama.cpp:b13120",
+            "github:ggml-org/llama.cpp:b13121",
+            "github:ggml-org/llama.cpp:b13122",
+            "github:ggml-org/llama.cpp:b13129",
+            "github:ggml-org/llama.cpp:b13132",
+            "github:ggml-org/llama.cpp:b13141",
+            "github:ggml-org/llama.cpp:b13144",
+            "github:ggml-org/llama.cpp:b13145",
+            "github:ggml-org/llama.cpp:b13146",
+            "github:ggml-org/llama.cpp:b13159",
+            "github:ggml-org/llama.cpp:b13170",
+            "github:ggml-org/llama.cpp:b13171",
+            "github:ggml-org/llama.cpp:b13263",
+            "github:ggml-org/llama.cpp:b13264",
+            "github:ggml-org/llama.cpp:b13265",
+            "github:ggml-org/llama.cpp:b13267",
+            "github:ggml-org/llama.cpp:b13269",
+            "github:ggml-org/llama.cpp:b13298",
+            "github:ggml-org/llama.cpp:b13299",
+            "github:ggml-org/llama.cpp:b13302",
+            "github:ggml-org/llama.cpp:b13304",
+            "github:ggml-org/llama.cpp:b13327",
+            "github:ggml-org/llama.cpp:b13331",
+            "github:ggml-org/llama.cpp:b13332",
+            "github:ggml-org/llama.cpp:b13333",
+            "github:ggml-org/llama.cpp:b13334",
+            "github:ggml-org/llama.cpp:b13335",
+            "github:ggml-org/llama.cpp:b13338",
+            "github:ggml-org/llama.cpp:b13340",
+            "github:ggml-org/llama.cpp:b13341",
+            "github:ggml-org/llama.cpp:b13342",
+            "github:ggml-org/llama.cpp:b13343",
+            "github:ggml-org/llama.cpp:b13344",
+            "github:ggml-org/llama.cpp:b13345",
+            "github:ggml-org/llama.cpp:b13346",
+            "github:ggml-org/llama.cpp:b13350",
+            "github:ggml-org/llama.cpp:b13355",
+            "github:ggml-org/llama.cpp:b13356",
+            "github:ggml-org/llama.cpp:b13357",
+            "github:ggml-org/llama.cpp:b13358",
+            "github:ggml-org/llama.cpp:b13359",
+            "github:ggml-org/llama.cpp:b13360",
+            "github:ggml-org/llama.cpp:b13361",
+            "github:ggml-org/llama.cpp:b13362",
+            "github:ggml-org/llama.cpp:b13363",
+            "github:ggml-org/llama.cpp:b13364",
+            "github:ggml-org/llama.cpp:b13368",
+            "github:ggml-org/llama.cpp:b13369",
+            "github:ggml-org/llama.cpp:b13370",
+            "github:ggml-org/llama.cpp:b13372",
+            "github:ggml-org/llama.cpp:b13373",
+            "github:ggml-org/llama.cpp:b13375",
+            "github:ggml-org/llama.cpp:b13377",
+            "github:ggml-org/llama.cpp:b13378",
+            "github:ggml-org/llama.cpp:b13382",
+            "github:ggml-org/llama.cpp:b13385",
+            "github:ggml-org/llama.cpp:b13391",
+            "github:ggml-org/llama.cpp:b13392",
+            "github:ggml-org/llama.cpp:b13393",
+            "github:ggml-org/llama.cpp:b13394",
+            "github:ggml-org/llama.cpp:b13396",
+            "github:ggml-org/llama.cpp:b13397",
+            "github:ggml-org/llama.cpp:b13398",
+            "github:ggml-org/llama.cpp:b13399",
+            "github:ggml-org/llama.cpp:b13400",
+            "github:ggml-org/llama.cpp:b13401",
+            "github:ggml-org/llama.cpp:b13403",
+            "github:ggml-org/llama.cpp:b13404",
+            "github:ggml-org/llama.cpp:b13405",
+            "github:ggml-org/llama.cpp:b13406",
+            "github:ggml-org/llama.cpp:b13407",
+            "github:ggml-org/llama.cpp:b13408",
+            "github:ggml-org/llama.cpp:b13409",
+            "github:ggml-org/llama.cpp:b13410",
+            "github:ggml-org/llama.cpp:b13411",
+            "github:ggml-org/llama.cpp:b13412",
+            "github:ggml-org/llama.cpp:b13413",
+            "github:ggml-org/llama.cpp:b13414",
+            "github:ggml-org/llama.cpp:b13415",
+            "github:ggml-org/llama.cpp:b13417",
+            "github:ggml-org/llama.cpp:b13418",
+            "github:ggml-org/llama.cpp:b13432",
+            "github:ggml-org/llama.cpp:b13433",
+            "github:ggml-org/llama.cpp:b13435",
+            "github:ggml-org/llama.cpp:b13465",
+            "github:ggml-org/llama.cpp:b13467",
+            "github:ggml-org/llama.cpp:b13468",
+            "github:ggml-org/llama.cpp:b13489",
+            "github:ggml-org/llama.cpp:b13491",
+            "github:ggml-org/llama.cpp:b13492",
+            "github:ggml-org/llama.cpp:b13494",
+            "github:ggml-org/llama.cpp:b13501",
+            "github:ggml-org/llama.cpp:b13502",
+            "github:ggml-org/llama.cpp:b13504",
+            "github:ggml-org/llama.cpp:b13505",
+            "github:ggml-org/llama.cpp:b13506",
+            "github:ggml-org/llama.cpp:b13507",
+            "github:ggml-org/llama.cpp:b13508",
+            "github:ggml-org/llama.cpp:b13509",
+            "github:ggml-org/llama.cpp:b13510",
+            "github:ggml-org/llama.cpp:b13511",
+            "github:ggml-org/llama.cpp:b13512",
+            "github:ggml-org/llama.cpp:b13513",
+            "github:ggml-org/llama.cpp:b13514",
+            "github:ggml-org/llama.cpp:b13515",
+            "github:ggml-org/llama.cpp:b13516",
+            "github:ggml-org/llama.cpp:b13517",
+            "github:ggml-org/llama.cpp:b13518",
+            "github:ggml-org/llama.cpp:b13519",
+            "github:ggml-org/llama.cpp:b13520",
+            "github:ggml-org/llama.cpp:b13521",
+            "github:ggml-org/llama.cpp:b13522",
+            "github:ggml-org/llama.cpp:b13523",
+            "github:ggml-org/llama.cpp:b13524",
+            "github:ggml-org/llama.cpp:b13525",
+            "github:ggml-org/llama.cpp:b13526",
+            "github:ggml-org/llama.cpp:b13527",
+            "github:ggml-org/llama.cpp:b13528",
+            "github:ggml-org/llama.cpp:b13529",
+            "github:ggml-org/llama.cpp:b13530",
+            "github:ggml-org/llama.cpp:b13531",
+            "github:ggml-org/llama.cpp:b13532",
+            "github:ggml-org/llama.cpp:b13533",
+            "github:ggml-org/llama.cpp:b13534",
+            "github:ggml-org/llama.cpp:b13535",
+            "github:ggml-org/llama.cpp:b13536",
+            "github:ggml-org/llama.cpp:b13537",
+            "github:ggml-org/llama.cpp:b13538",
+            "github:ggml-org/llama.cpp:b13539",
+            "github:ggml-org/llama.cpp:b13540",
+            "github:ggml-org/llama.cpp:b13541",
+            "github:ggml-org/llama.cpp:b13542",
+            "github:ggml-org/llama.cpp:b13543",
+            "github:ggml-org/llama.cpp:b13544",
+            "github:ggml-org/llama.cpp:b13545",
+            "github:ggml-org/llama.cpp:b13546",
+            "github:ggml-org/llama.cpp:b13547",
+            "github:ggml-org/llama.cpp:b13548",
+            "github:ggml-org/llama.cpp:b13549",
+            "github:ggml-org/llama.cpp:b13550",
+            "github:ggml-org/llama.cpp:b13551",
+            "github:ggml-org/llama.cpp:b13552",
+            "github:ggml-org/llama.cpp:b13554",
+            "github:ggml-org/llama.cpp:b13555",
+            "github:ggml-org/llama.cpp:b13556",
+            "github:ggml-org/llama.cpp:b13557",
+            "github:ggml-org/llama.cpp:b13558",
+            "github:ggml-org/llama.cpp:b13559",
+            "github:ggml-org/llama.cpp:v1.1.1",
+            "github:ggml-org/llama.cpp:v1.2.0",
+            "github:ml-explore/mlx:v0.33.0",
+            "github:sgl-project/sglang:v1.0.0",
+            "github:vllm-project/vllm-ascend:v0.30.0.post1",
+            "github:vllm-project/vllm-ascend:v0.30.0.post2",
+            "github:vllm-project/vllm-ascend:v0.34.0rc1",
+            "github:vllm-project/vllm:v0.35.0"
+          ],
+          "flagged": [
+            "arxiv:2612.09588",
+            "github:ml-explore/mlx:v0.33.0",
+            "github:ggml-org/llama.cpp:b13526",
+            "github:ggml-org/llama.cpp:b13524",
+            "github:ggml-org/llama.cpp:b13521",
+            "github:ggml-org/llama.cpp:b13558",
+            "github:ggml-org/llama.cpp:b13557",
+            "github:ggml-org/llama.cpp:b13554",
+            "github:ggml-org/llama.cpp:b13551"
+          ],
+          "total": null,
+          "pagination": "GitHub releases, 100 per page. Page 1 for six repos and pages 2–3 of llama.cpp. MiniMax latest five commits.",
+          "gaps": {
+            "en": "Checked dated releases for six repositories. Release tags do not cover untagged changes. MFlashKV separately checked through commit 839b452.",
+            "zh": "核查六个仓库的正式发布，标签不能覆盖未打标的更新。另核对 MFlashKV 至 839b452。"
+          }
+        }
+      },
+      "benchmarks": {
+        "daily": {
+          "start": "2026-12-19",
+          "end": "2026-12-21",
+          "queries": [
+            "AI accelerator MLPerf InferenceX benchmark LLM performance GPU after:2026-12-18 before:2026-12-22",
+            "Title regex (case insensitive) + editorial referrals: (benchmark|measuring|characterizing|evaluation).*(hardware|GPU|LLM inference|accelerator|NPU|KV cache)|(GPU|NPU|LLM inference|accelerator).*(benchmark|measurement)"
+          ],
+          "urls": [
+            "https://arxiv.org/list/cs.AR/new",
+            "https://arxiv.org/list/cs.AR/recent?skip=0&show=2000",
+            "https://arxiv.org/list/cs.DC/new",
+            "https://arxiv.org/list/cs.DC/recent?skip=0&show=2000",
+            "https://arxiv.org/list/cs.LG/new",
+            "https://arxiv.org/list/cs.LG/recent?skip=0&show=2000",
+            "https://arxiv.org/list/cs.OS/new",
+            "https://arxiv.org/list/cs.OS/recent?skip=0&show=2000",
+            "https://inferencex.semianalysis.com/infx/agentx",
+            "https://mlcommons.org/benchmarks/inference-datacenter/",
+            "https://inferencex.com/"
+          ],
+          "ids": [],
+          "flagged": [],
+          "total": null,
+          "pagination": "arXiv new incl. replacements + recent (show=2000), no daily-window postings visible (latest Dec 18).",
+          "gaps": {
+            "en": "Checked AgentX methodology and primary measurements. The MLCommons data center page returned 403 on direct retrieval. No complete submission export verified.",
+            "zh": "查看 AgentX 方法和论文实测。MLCommons 数据中心页直接取回时返回 403，未核实完整提交清单。"
+          }
+        },
+        "rolling": {
+          "start": "2026-12-01",
+          "end": "2026-12-21",
+          "queries": [
+            "AI accelerator MLPerf InferenceX benchmark LLM performance GPU after:2026-11-30 before:2026-12-22",
+            "Title regex (case insensitive) + editorial referrals: (benchmark|measuring|characterizing|evaluation).*(hardware|GPU|LLM inference|accelerator|NPU|KV cache)|(GPU|NPU|LLM inference|accelerator).*(benchmark|measurement)"
+          ],
+          "urls": [
+            "https://arxiv.org/list/cs.AR/new",
+            "https://arxiv.org/list/cs.AR/recent?skip=0&show=2000",
+            "https://arxiv.org/list/cs.AR/2026-12?skip=0&show=2000",
+            "https://arxiv.org/list/cs.DC/new",
+            "https://arxiv.org/list/cs.DC/recent?skip=0&show=2000",
+            "https://arxiv.org/list/cs.DC/2026-12?skip=0&show=2000",
+            "https://arxiv.org/list/cs.LG/new",
+            "https://arxiv.org/list/cs.LG/recent?skip=0&show=2000",
+            "https://arxiv.org/list/cs.LG/2026-12?skip=0&show=2000",
+            "https://arxiv.org/list/cs.LG/2026-12?skip=2000&show=2000",
+            "https://arxiv.org/list/cs.LG/2026-12?skip=4000&show=2000",
+            "https://arxiv.org/list/cs.LG/2026-12?skip=6000&show=2000",
+            "https://arxiv.org/list/cs.OS/new",
+            "https://arxiv.org/list/cs.OS/recent?skip=0&show=2000",
+            "https://arxiv.org/list/cs.OS/2026-12?skip=0&show=2000",
+            "https://inferencex.semianalysis.com/infx/agentx",
+            "https://mlcommons.org/benchmarks/inference-datacenter/",
+            "https://inferencex.com/",
+            "https://arxiv.org/abs/2612.28227",
+            "https://arxiv.org/html/2612.28227v1",
+            "https://arxiv.org/abs/2612.27311",
+            "https://arxiv.org/html/2612.27311v1",
+            "https://arxiv.org/abs/2612.08817",
+            "https://arxiv.org/html/2612.08817v1",
+            "https://arxiv.org/abs/2612.12081",
+            "https://arxiv.org/html/2612.12081v1",
+            "https://rocm.blogs.amd.com/artificial-intelligence/triton-r26-10/README.html"
+          ],
+          "ids": [
+            "arxiv:2612.00970",
+            "arxiv:2612.01085",
+            "arxiv:2612.08817",
+            "arxiv:2612.09904",
+            "arxiv:2612.10129",
+            "arxiv:2612.12081",
+            "arxiv:2612.14015",
+            "arxiv:2612.17570",
+            "arxiv:2612.21036",
+            "arxiv:2612.21630",
+            "arxiv:2612.27311",
+            "arxiv:2612.28227",
+            "rocm:triton-r26-10-vit-b16"
+          ],
+          "flagged": [
+            "arxiv:2612.28227",
+            "arxiv:2612.27311",
+            "arxiv:2612.08817",
+            "arxiv:2612.12081",
+            "rocm:triton-r26-10-vit-b16"
+          ],
+          "total": null,
+          "pagination": "December monthly pages, skip 0, 2000, 4000, 6000 for cs.LG and 0 for cs.AR/DC, show=2000. Plus new incl. replacements.",
+          "gaps": {
+            "en": "Checked AgentX methodology and primary measurements. The MLCommons data center page returned 403 on direct retrieval. No complete submission export verified.",
+            "zh": "查看 AgentX 方法和论文实测。MLCommons 数据中心页直接取回时返回 403，未核实完整提交清单。"
+          }
+        }
+      }
+    }
+  }
+}

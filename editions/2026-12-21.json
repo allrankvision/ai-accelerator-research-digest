@@ -1,0 +1,1039 @@
+{
+  "date": "2026-12-21",
+  "window_start": "2026-12-19",
+  "intro": {
+    "en": "Five studies from the 21-day review cover long-context training, inference tuning, CPU lookup tables, sparse GPU execution and vision serving.",
+    "zh": "本期从 21 天回查中补录五项研究，涵盖长上下文训练、推理调优、端侧查表、GPU 稀疏计算与图像服务。"
+  },
+  "briefing": [
+    {
+      "title": {
+        "en": "How much of the model ran?",
+        "zh": "百万词元实验跑了多少层？"
+      },
+      "summary": {
+        "en": "Check layers and experts before reading the million-token results. For inference, compare completed requests and first-token time at their respective loads.",
+        "zh": "读百万词元训练结果前，先核对运行的层数与专家数。看推理服务时，则要对照各自负载下的吞吐和首词时间。"
+      },
+      "links": [
+        {
+          "id": "composable-cp",
+          "label": {
+            "en": "Ascend context parallelism",
+            "zh": "昇腾上下文并行"
+          }
+        },
+        {
+          "id": "evoserve",
+          "label": {
+            "en": "H20 serving trials",
+            "zh": "H20 服务调优"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Which baseline changes the answer?",
+        "zh": "换个基线，结论会变吗？"
+      },
+      "summary": {
+        "en": "RegLUT faces a 4-bit CPU kernel as well as another ternary kernel. Spartan competes with a narrower dense layer as well as the original network.",
+        "zh": "RegLUT 同时对照三值和 4 位 CPU 内核。Spartan 在原始稠密网络之外，还对照了直接缩窄的稠密层。"
+      },
+      "links": [
+        {
+          "id": "reglut",
+          "label": {
+            "en": "RegLUT on edge CPUs",
+            "zh": "端侧 CPU 查表"
+          }
+        },
+        {
+          "id": "spartan-sparse-mlp",
+          "label": {
+            "en": "Spartan on GPUs",
+            "zh": "GPU 块稀疏计算"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "One image per request, how many per batch?",
+        "zh": "每次发一张图，服务端一次处理几张？"
+      },
+      "summary": {
+        "en": "Triton batches requests dynamically. Read the three single-GPU systems alongside their host and software differences.",
+        "zh": "Triton 会动态组批。比较三套单卡系统时，别漏看主机和软件栈的差异。"
+      },
+      "links": [
+        {
+          "id": "triton-vit-mi355x",
+          "label": {
+            "en": "ViT-B/16 benchmark",
+            "zh": "ViT-B/16 对照"
+          }
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "composable-cp",
+      "type": "paper",
+      "work_id": "arxiv:2612.28227",
+      "version": "v1",
+      "published": "2026-12-17",
+      "title": {
+        "en": "Composable and Exact Context Parallelism for Million-Token LLM Training",
+        "zh": "Composable and Exact Context Parallelism for Million-Token LLM Training"
+      },
+      "byline": "Honghao Ma, Hengmao Zhang",
+      "topics": [
+        "architecture",
+        "kv-cache",
+        "benchmark"
+      ],
+      "hardware": [
+        {
+          "vendor": "huawei",
+          "platform": "Ascend A3 · MindSpeed-LLM · DeepSeek-V4-Flash · CP16",
+          "role": "primary",
+          "evidence": 0
+        }
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Huawei Technologies",
+            "zh": "华为技术"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.28227v1",
+          "label": {
+            "en": "Full paper and affiliations",
+            "zh": "论文全文与作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.28227v1#S9.T8",
+          "label": {
+            "en": "Table 8 · Matched 256K run",
+            "zh": "表 8 · 256K 同长度对照"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.28227v1#S8.F6",
+          "label": {
+            "en": "Fig. 6 · Per-rank memory",
+            "zh": "图 6 · 各分片的内存开销"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.28227v1#S9.T4",
+          "label": {
+            "en": "Table 4 · Layers and experts",
+            "zh": "表 4 · 层数和专家数"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.28227v1#S9.T6",
+          "label": {
+            "en": "Table 6 · Full Qwen runs",
+            "zh": "表 6 · 完整 Qwen 模型实验"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.28227v1#S5.SS3",
+          "label": {
+            "en": "§5.3 · Sparse and compressed attention",
+            "zh": "第 5.3 节 · 稀疏与压缩注意力"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.28227",
+          "label": {
+            "en": "Submission history",
+            "zh": "提交记录"
+          }
+        },
+        {
+          "url": "https://arxiv.org/pdf/2612.28227v1#page=14",
+          "label": {
+            "en": "Original PDF · page 14",
+            "zh": "原始 PDF · 第 14 页"
+          }
+        }
+      ],
+      "summary": {
+        "en": "In a matched 256K training test on Ascend, changing how devices exchanged key and value states halved step time and cut memory use from 57 to 29 GB.",
+        "zh": "在昇腾上以相同的 256K 序列长度训练，改变设备间交换键值状态的方式后，单步时间减半，内存占用从 57 GB 降至 29 GB。"
+      },
+      "problem": {
+        "en": "A long sequence can be split across devices, but each attention layer needs a different view of its history. Selecting keys only within a local shard can miss the best matches elsewhere. Gathering everything on every device can consume the memory the split was meant to save.",
+        "zh": "训练时可以把长序列切到多台设备上，但不同注意力层需要的历史信息各不相同。只在本地分片里选键，会漏掉其他分片中更匹配的项。若每台设备都收齐全量数据，切分省下的内存又会被占满。"
+      },
+      "method": {
+        "en": "The authors specify what information each module must see and choose communication separately for attention, recurrent states and sparse selection. They compare gathering KV across 16 ranks with a compression-aware scheme, KVCmp, at the same sequence length and shard count. Separate runs test how far the design scales.",
+        "zh": "作者先明确各模块必须看到哪些数据，再分别为注意力、递归状态和稀疏筛选选择通信方式。在相同序列长度和分片数下，他们对比了在 16 个进程间汇集 KV 的方案与利用 KV 压缩结构的 KVCmp。另设长序列实验检验扩展能力。"
+      },
+      "outcome": {
+        "en": "In the DeepSeek-V4-Flash 256K comparison, KVCmp took 2.65 seconds per step against 5.30 seconds for KV-AllGather. Memory fell by 28 GB. In a separate full-parameter Qwen3.5-35B run, a fixed 1024K sequence took 56.51 seconds per step on 64 dies.",
+        "zh": "DeepSeek-V4-Flash 的 256K 对照中，KVCmp 单步用时 2.65 秒，KV-AllGather 为 5.30 秒，内存少用 28 GB。另一次完整参数的 Qwen3.5-35B 实验中，固定长度 1024K 序列在 64 个计算芯粒上每步用时 56.51 秒。"
+      },
+      "caveat": {
+        "en": "The DeepSeek 1024K run used only 4 of 43 layers and 16 of 256 routed experts. Numerical agreement was checked over 2,000 steps at 8K. Full-model, million-token training curves would be needed to test long-run agreement at that length.",
+        "zh": "DeepSeek 的 1024K 实验仅使用 43 层中的 4 层和 256 个路由专家中的 16 个。数值一致性验证则在 8K 长度下持续了 2,000 步。要判断百万词元下能否长期保持一致，还需观察完整模型在该长度上的训练曲线。"
+      },
+      "evidence": [
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Training step",
+            "zh": "训练单步"
+          },
+          "result": {
+            "en": "5.30 → 2.65 s",
+            "zh": "5.30 → 2.65 秒"
+          },
+          "conditions": {
+            "en": "DeepSeek-V4-Flash · 256K · 16 shards · KV-AllGather → KVCmp",
+            "zh": "DeepSeek-V4-Flash · 256K · 16 分片 · KV-AllGather → KVCmp"
+          },
+          "source": 1
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Memory",
+            "zh": "内存占用"
+          },
+          "result": {
+            "en": "57 → 29 GB",
+            "zh": "57 → 29 GB"
+          },
+          "conditions": {
+            "en": "Same comparison · 256K",
+            "zh": "同一组 256K 对照"
+          },
+          "source": 1
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Full-model training step",
+            "zh": "完整模型单步"
+          },
+          "result": {
+            "en": "56.51 s",
+            "zh": "56.51 秒"
+          },
+          "conditions": {
+            "en": "Qwen3.5-35B · 1024K fixed · 64 dies",
+            "zh": "Qwen3.5-35B · 固定长度 1024K · 64 个芯粒"
+          },
+          "source": 3
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "image",
+          "source": 7,
+          "credit": {
+            "en": "Ma and Zhang · v1, Fig. 6, p. 14 · CC BY 4.0",
+            "zh": "Ma、Zhang · v1 第 14 页图 6 · CC BY 4.0"
+          },
+          "title": {
+            "en": "What still occupies memory after splitting a sequence?",
+            "zh": "切分序列后，哪些数据还占内存？"
+          },
+          "caption": {
+            "en": "Panel f follows sparse attention from scoring to fetching rows. The panels show design choices across models, not a single configuration.",
+            "zh": "看右下图如何从计算稀疏注意力分数走到读取选中行。各子图汇总了不同模型使用的设计。"
+          },
+          "alt": {
+            "en": "Six ways of controlling local memory after context partitioning",
+            "zh": "切分上下文后控制本地内存的六种方式"
+          },
+          "asset": "composable-cp-fig6.png",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 5,
+        "relevance": 5,
+        "rationale": {
+          "en": "A fixed-length comparison isolates the gain. Layer subsets limit conclusions about million-token training.",
+          "zh": "同长度对照能看清收益，部分长序列实验只覆盖少数模型层。"
+        },
+        "total": 90
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "evoserve",
+      "type": "paper",
+      "work_id": "arxiv:2612.27311",
+      "version": "v1",
+      "published": "2026-12-16",
+      "title": {
+        "en": "EvoServe: Evolving LLM Inference Serving Systems through Recursive Self-Improvement",
+        "zh": "EvoServe: Evolving LLM Inference Serving Systems through Recursive Self-Improvement"
+      },
+      "byline": "Daili Hua, Guoqing Jiang, Liwei Chen, Zhiheng Qin, Xuanping Li, Wentao Zhang",
+      "topics": [
+        "llm-serving",
+        "kv-cache",
+        "nvidia-gpu",
+        "benchmark"
+      ],
+      "hardware": [
+        {
+          "vendor": "nvidia",
+          "platform": "4× H20 · SGLang · Qwen3.6-35B-A3B derivative · 3 prefill / 1 decode",
+          "role": "primary",
+          "evidence": 0
+        }
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Peking University",
+            "zh": "北京大学"
+          },
+          {
+            "en": "Kuaishou Technology",
+            "zh": "快手科技"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.27311v1",
+          "label": {
+            "en": "Full paper and affiliations",
+            "zh": "论文全文与作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.27311v1#S4.T2",
+          "label": {
+            "en": "Table 2 · H20 trials",
+            "zh": "表 2 · H20 实验"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.27311v1#S3.F3",
+          "label": {
+            "en": "Fig. 3 · Trial history",
+            "zh": "图 3 · 调优记录"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.27311v1#S4.SS1",
+          "label": {
+            "en": "§4.1 · Experimental setup",
+            "zh": "第 4.1 节 · 实验设置"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.27311v1#S4.SS3",
+          "label": {
+            "en": "§4.3 · Deployment trade-offs",
+            "zh": "第 4.3 节 · 部署取舍"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.27311",
+          "label": {
+            "en": "Submission history",
+            "zh": "提交记录"
+          }
+        },
+        {
+          "url": "https://arxiv.org/pdf/2612.27311v1#page=6",
+          "label": {
+            "en": "Original PDF · page 6",
+            "zh": "原始 PDF · 第 6 页"
+          }
+        }
+      ],
+      "summary": {
+        "en": "An agent tuning an already optimized H20 deployment increased completed requests from 28.81 to 34.34 per second under heavy load. One earlier change raised capacity but delayed the first token.",
+        "zh": "在工程师已调优的 H20 服务上，智能体把高负载下每秒完成的请求数从 28.81 提至 34.34。一次较早的改动虽然提高了容量，却让用户更晚看到首词。"
+      },
+      "problem": {
+        "en": "A faster kernel can shift the bottleneck to another serving stage. Larger prefill chunks can also delay short requests. How can a tuning agent tell which changes to keep when throughput and response time diverge?",
+        "zh": "一个内核变快后，瓶颈可能转移到其他服务阶段。更大的预填充分块也可能拖慢短请求。当吞吐和响应时间的变化方向不同，调优智能体该保留哪些改动？"
+      },
+      "method": {
+        "en": "EvoServe uses profiles and prior experiments to propose code and configuration changes, then tests them against the deployment. Researchers set constraints and review deployment decisions. The 35B test used an internal Qwen derivative on four H20s with three workers for prefill and one for decoding.",
+        "zh": "EvoServe 根据性能剖析和历次实验提出代码与配置改动，再到实际服务上测试。研究人员设定约束并参与上线决策。35B 实验采用内部改造的 Qwen 模型，四张 H20 中三张处理预填充，一张负责解码。"
+      },
+      "outcome": {
+        "en": "At 44 incoming requests/s, H37 completed 34.34 requests/s versus 28.81 initially. In a different run at 28 requests/s, mean first-token time fell from 670.14 to 518.90 ms. Earlier trial H10 reached 31.43 requests/s under the heavier load but raised mean first-token time to 985.62 ms at the lighter load.",
+        "zh": "每秒送入 44 个请求时，H37 配置每秒完成 34.34 个，初始配置完成 28.81 个。在另一次每秒送入 28 个请求的测试中，平均首词时间从 670.14 降至 518.90 毫秒。早期 H10 配置在高负载下每秒完成 31.43 个，但低负载下首词时间反而升至 985.62 毫秒。"
+      },
+      "caveat": {
+        "en": "The two gains come from different loads and reflect a sequence of changes. The internal checkpoint and researcher interventions make it difficult to isolate the agent’s contribution. Independent repeated runs on an open checkpoint would help quantify it.",
+        "zh": "两项收益来自不同负载，也包含一系列改动的共同效果。内部模型和研究人员干预使智能体本身的贡献难以分离。需要在公开模型上独立重复调优，才能估计收益的稳定程度。"
+      },
+      "evidence": [
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Completed requests/s",
+            "zh": "每秒完成请求数"
+          },
+          "result": {
+            "en": "28.81 → 34.34",
+            "zh": "28.81 → 34.34"
+          },
+          "conditions": {
+            "en": "H01 → H37 · 44 offered/s · 2,560 requests",
+            "zh": "H01 → H37 · 每秒送入 44 个 · 共 2,560 个请求"
+          },
+          "source": 1
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Mean time to first token",
+            "zh": "平均首词时间"
+          },
+          "result": {
+            "en": "670.14 → 518.90 ms",
+            "zh": "670.14 → 518.90 毫秒"
+          },
+          "conditions": {
+            "en": "H01 → H37 · 28 offered/s · 2,560 requests",
+            "zh": "H01 → H37 · 每秒送入 28 个 · 共 2,560 个请求"
+          },
+          "source": 1
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "image",
+          "source": 6,
+          "credit": {
+            "en": "Hua et al. · v1, Fig. 3, p. 6 · PDF excerpt · CC BY 4.0",
+            "zh": "Hua 等 · v1 第 6 页图 3 · PDF 原图 · CC BY 4.0"
+          },
+          "title": {
+            "en": "Which experiments were carried forward?",
+            "zh": "哪些实验结果被沿用？"
+          },
+          "caption": {
+            "en": "Start with the H20 panel at top right. The connected points trace retained trials. Lighter dots show alternatives, including regressions.",
+            "zh": "先看右上角 H20 子图。连线表示后续沿用的试验，浅色点中也有让性能倒退的方案。"
+          },
+          "alt": {
+            "en": "Serving throughput by trial on RTX PRO 5000 and H20",
+            "zh": "RTX PRO 5000 和 H20 各轮服务吞吐"
+          },
+          "asset": "evoserve-fig3.png",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "The trial history includes regressions and separate loads. Reproduction needs the internal workload and checkpoints.",
+          "zh": "保留了失败试验和分负载测试，完整复现仍依赖内部负载与模型。"
+        },
+        "total": 84
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "reglut",
+      "type": "paper",
+      "work_id": "arxiv:2612.08817",
+      "version": "v1",
+      "published": "2026-12-05",
+      "title": {
+        "en": "RegLUT: Register-Blocked Lookup for Batched Ternary LLM Inference on Edge CPUs",
+        "zh": "RegLUT: Register-Blocked Lookup for Batched Ternary LLM Inference on Edge CPUs"
+      },
+      "byline": "Bao Q. Tran, Cuong D. Do",
+      "topics": [
+        "client",
+        "edge",
+        "energy",
+        "benchmark"
+      ],
+      "hardware": [
+        {
+          "vendor": "apple",
+          "platform": "MacBook M1 Pro CPU · Falcon3-1B · ternary weights · INT8 activations",
+          "role": "primary",
+          "evidence": 0
+        },
+        {
+          "vendor": "nvidia",
+          "platform": "Jetson Orin Nano 8 GB · Cortex-A78AE CPU · 6 threads",
+          "role": "primary",
+          "evidence": 1
+        }
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "VinUniversity",
+            "zh": "越南 VinUniversity"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.08817v1",
+          "label": {
+            "en": "Full paper and affiliations",
+            "zh": "论文全文与作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.08817v1#S5.T3",
+          "label": {
+            "en": "Table 3 · Forward-pass throughput",
+            "zh": "表 3 · 前向计算吞吐"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.08817v1#S5.F5",
+          "label": {
+            "en": "Fig. 5 · Tokens per forward pass",
+            "zh": "图 5 · 单次前向的词元数"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.08817v1#S5.T5",
+          "label": {
+            "en": "Table 5 · Energy per token",
+            "zh": "表 5 · 每词元能耗"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.08817v1#A1.T7",
+          "label": {
+            "en": "Table 7 · CPU platforms",
+            "zh": "表 7 · CPU 平台"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.08817",
+          "label": {
+            "en": "Submission history",
+            "zh": "提交记录"
+          }
+        },
+        {
+          "url": "https://arxiv.org/pdf/2612.08817v1#page=9",
+          "label": {
+            "en": "Original PDF · page 9",
+            "zh": "原始 PDF · 第 9 页"
+          }
+        }
+      ],
+      "summary": {
+        "en": "On the M1 Pro CPU, RegLUT more than doubled throughput against a ternary llama.cpp kernel at 16 tokens per pass. A 4-bit kernel was still slightly faster at that size.",
+        "zh": "在 M1 Pro CPU 上，每次前向处理 16 个词元时，RegLUT 的吞吐是 llama.cpp 三值内核的两倍多。这个规模下，4 位内核仍稍快。"
+      },
+      "problem": {
+        "en": "Ternary weights take less space, but looking up their contributions can create traffic elsewhere. If partial sums spill from the CPU’s fastest cache, repeatedly reading them can cost more than multiplying larger weights. The study asks whether keeping the sums in registers changes that balance.",
+        "zh": "三值权重占用空间少，但查表求和也会搬运数据。若中间和放不进 CPU 的一级缓存，反复读写它们可能比用更大的权重直接做乘法还慢。作者检验了把中间和留在寄存器里能否扭转这个局面。"
+      },
+      "method": {
+        "en": "RegLUT packs five ternary weights into a byte and reorders the codes at load time. It quantizes activations to INT8 and accumulates lookup results in register blocks. The authors compared Falcon3-1B forward passes against llama.cpp TQ2_0 and Q4_0 while varying how many tokens shared each pass.",
+        "zh": "RegLUT 把五个三值权重打包成一个字节，在加载时按计算顺序重排。运行时将激活量化到 INT8，在寄存器内分块累加查表结果。作者改变每次处理的词元数，在 Falcon3-1B 上与 llama.cpp 的 TQ2_0 和 Q4_0 进行前向计算对照。"
+      },
+      "outcome": {
+        "en": "At 16 tokens on the M1 Pro, TQ2_0 reached 422 GOPS, RegLUT 901 and Q4_0 941. On the Orin Nano CPU the same three kernels reached 142, 296 and 282 GOPS. The faster choice therefore depends on the processor even at a fixed token count.",
+        "zh": "每次处理 16 个词元时，M1 Pro 上 TQ2_0、RegLUT 和 Q4_0 的吞吐依次为 422、901 和 941 GOPS。Orin Nano CPU 上三者依次为 142、296 和 282 GOPS。即使每次处理的词元数相同，最快的内核也随处理器变化。"
+      },
+      "caveat": {
+        "en": "GOPS here uses the paper’s forward-pass operation count. It cannot predict the pace of a single streaming conversation. The separate energy test measures CPU power on the Mac and whole-board power on Orin, so energy comparisons should stay within one device.",
+        "zh": "这里的 GOPS 按论文定义的前向计算量折算，无法直接预测单路逐词生成的速度。能耗实验在 Mac 上统计 CPU，在 Orin 上统计整板，适合在同一设备内比较不同内核。"
+      },
+      "evidence": [
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "M1 Pro CPU throughput",
+            "zh": "M1 Pro CPU 吞吐"
+          },
+          "result": {
+            "en": "422 / 901 / 941 GOPS",
+            "zh": "422 / 901 / 941 GOPS"
+          },
+          "conditions": {
+            "en": "TQ2_0 / RegLUT / Q4_0 · 16 tokens · Falcon3-1B",
+            "zh": "TQ2_0 / RegLUT / Q4_0 · 16 词元 · Falcon3-1B"
+          },
+          "source": 1
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Orin Nano CPU throughput",
+            "zh": "Orin Nano CPU 吞吐"
+          },
+          "result": {
+            "en": "142 / 296 / 282 GOPS",
+            "zh": "142 / 296 / 282 GOPS"
+          },
+          "conditions": {
+            "en": "Same order · 6 threads · 8 GB board",
+            "zh": "相同顺序 · 6 线程 · 8 GB 开发板"
+          },
+          "source": 1
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "M1 Pro CPU prefill energy",
+            "zh": "M1 Pro CPU 预填充能耗"
+          },
+          "result": {
+            "en": "102.6 / 42.3 / 46.7 mJ/token",
+            "zh": "102.6 / 42.3 / 46.7 毫焦/词元"
+          },
+          "conditions": {
+            "en": "Same order · 512-token prompt · 4 threads",
+            "zh": "相同顺序 · 512 词元提示 · 4 线程"
+          },
+          "source": 3
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "image",
+          "source": 6,
+          "credit": {
+            "en": "Tran and Do · v1, Fig. 5, p. 9 · CC BY 4.0",
+            "zh": "Tran、Do · v1 第 9 页图 5 · CC BY 4.0"
+          },
+          "title": {
+            "en": "When does lookup overtake multiplication?",
+            "zh": "查表从何时起快过乘法？"
+          },
+          "caption": {
+            "en": "Compare red and brown at the same horizontal position. The crossover moves when the M1 Pro uses four threads instead of one.",
+            "zh": "在相同横坐标比较红线和棕线。M1 Pro 从单线程换到四线程后，两条曲线的交叉位置发生了变化。"
+          },
+          "alt": {
+            "en": "CPU throughput across token counts and thread settings",
+            "zh": "不同词元数和线程设置下的 CPU 吞吐"
+          },
+          "asset": "reglut-fig5.png",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "rating": {
+        "evidence": 5,
+        "contribution": 4,
+        "relevance": 4,
+        "rationale": {
+          "en": "Multiple CPUs and competing kernels expose the crossover. The benchmark targets batched forward passes.",
+          "zh": "多种 CPU 和对照内核呈现了性能转折点，结论限定在批量前向计算。"
+        },
+        "total": 90
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "spartan-sparse-mlp",
+      "type": "paper",
+      "work_id": "arxiv:2612.12081",
+      "version": "v1",
+      "published": "2026-12-07",
+      "title": {
+        "en": "Spartan: An IO-Aware Block-Sparse Kernel for Transformer MLP Inference on A100 and H100",
+        "zh": "Spartan: An IO-Aware Block-Sparse Kernel for Transformer MLP Inference on A100 and H100"
+      },
+      "byline": "Nadim Isaac, Nikhil Raman",
+      "topics": [
+        "nvidia-gpu",
+        "architecture",
+        "benchmark"
+      ],
+      "hardware": [
+        {
+          "vendor": "nvidia",
+          "platform": "H100 · Qwen3-8B · CUDA Graph · 64-weight blocks",
+          "role": "primary",
+          "evidence": 0
+        }
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Stanford University",
+            "zh": "斯坦福大学"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.12081v1",
+          "label": {
+            "en": "Full paper and affiliations",
+            "zh": "论文全文与作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.12081v1#S4.T2",
+          "label": {
+            "en": "Table 2 · Decode throughput",
+            "zh": "表 2 · 解码吞吐"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.12081v1#S4.F2",
+          "label": {
+            "en": "Fig. 2 · Relative throughput",
+            "zh": "图 2 · 相对吞吐"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.12081v1#S4.T7",
+          "label": {
+            "en": "Table 7 · Recovery perplexity",
+            "zh": "表 7 · 恢复训练后的困惑度"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.12081v1#S4.SS2",
+          "label": {
+            "en": "§4.2 · Timers and replay",
+            "zh": "第 4.2 节 · 计时与回放"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.12081",
+          "label": {
+            "en": "Submission history",
+            "zh": "提交记录"
+          }
+        },
+        {
+          "url": "https://arxiv.org/pdf/2612.12081v1#page=7",
+          "label": {
+            "en": "Original PDF · page 7",
+            "zh": "原始 PDF · 第 7 页"
+          }
+        }
+      ],
+      "summary": {
+        "en": "Skipping half of the MLP weights raised Qwen3-8B decode throughput by 21.3% at batch one on H100. A narrower dense network came within 1.4 tokens/s of the sparse result.",
+        "zh": "H100 上，跳过一半前馈网络权重让 Qwen3-8B 在批量 1 时的解码吞吐提高 21.3%。把稠密网络直接缩窄，吞吐也只差每秒 1.4 个词元。"
+      },
+      "problem": {
+        "en": "Pruning weights to zero does not save memory traffic if a dense kernel still loads every block. Indexing sparse blocks costs time too. A practical test must compare sparse execution with a smaller dense layer that reads a similar amount of data.",
+        "zh": "把部分权重剪成零后，若稠密内核仍读取所有块，访存量就不会减少。查找稀疏块的位置也有开销。要判断这种做法是否值得，还需对照读取相近数据量的窄版稠密层。"
+      },
+      "method": {
+        "en": "Spartan stores surviving weight blocks with indices and skips removed blocks during the matrix product. The authors replayed one Qwen3-8B decode step from a CUDA graph on A100 and H100. They compared 64-weight blocks with the original dense layer and a reduced-width dense control.",
+        "zh": "Spartan 只存储保留的权重块及其索引，做矩阵乘法时跳过已移除的块。作者在 A100 和 H100 上用 CUDA 图回放 Qwen3-8B 的一个解码步，将每块 64 个权重的稀疏方案与原始稠密层及缩窄的稠密层对照。"
+      },
+      "outcome": {
+        "en": "At batch one on H100, dense, 50% block-sparse and reduced-width variants produced 98.7, 119.8 and 118.4 tokens/s. At batch 64 the narrower dense control reached 3,145 tokens/s against 3,124 for Spartan. The savings against the original layer mostly persisted with a simpler layout.",
+        "zh": "H100 批量 1 时，原始稠密、50% 块稀疏和缩窄稠密方案每秒分别生成 98.7、119.8 和 118.4 个词元。批量 64 时，缩窄稠密方案每秒达到 3,145 个，Spartan 为 3,124 个。相对原始层的提速，大部分也能用更简单的布局实现。"
+      },
+      "caveat": {
+        "en": "The batch-one comparison uses repeated runs, while the larger batches are single runs. Quality recovery was evaluated on Qwen3-1.7B. Choosing a deployment requires repeating that check on the 8B model at matched quality and measuring whole requests.",
+        "zh": "批量 1 的核心对照做了重复测试，较大批量只测了一次。恢复训练后的质量实验使用 Qwen3-1.7B。用于部署前，需要在 8B 模型上对齐质量并测量完整请求。"
+      },
+      "evidence": [
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Batch 1 output",
+            "zh": "批量 1 输出"
+          },
+          "result": {
+            "en": "98.7 / 119.8 / 118.4 tokens/s",
+            "zh": "98.7 / 119.8 / 118.4 词元/秒"
+          },
+          "conditions": {
+            "en": "H100 · dense / 50% blocks / reduced width",
+            "zh": "H100 · 原始稠密 / 50% 块稀疏 / 缩窄稠密"
+          },
+          "source": 1
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Batch 64 output",
+            "zh": "批量 64 输出"
+          },
+          "result": {
+            "en": "2,864 / 3,124 / 3,145 tokens/s",
+            "zh": "2,864 / 3,124 / 3,145 词元/秒"
+          },
+          "conditions": {
+            "en": "H100 · same order · single runs",
+            "zh": "H100 · 同一顺序 · 各测一次"
+          },
+          "source": 1
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "image",
+          "source": 6,
+          "credit": {
+            "en": "Isaac and Raman · v1, Fig. 2, p. 7 · CC BY 4.0",
+            "zh": "Isaac、Raman · v1 第 7 页图 2 · CC BY 4.0"
+          },
+          "title": {
+            "en": "A second baseline changes the reading",
+            "zh": "换一个基线看稀疏收益"
+          },
+          "caption": {
+            "en": "Within one color, compare the solid sparse line with the dashed reduced-width line. Both are normalized by the original dense model.",
+            "zh": "在同一颜色内对比块稀疏实线与缩窄稠密虚线。两者均以原始稠密模型为基准。"
+          },
+          "alt": {
+            "en": "H100 and A100 relative decode speed by batch size",
+            "zh": "H100、A100 上相对解码速度随批量的变化"
+          },
+          "asset": "spartan-fig2.png",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "A reduced-width control makes the memory effect visible. Larger batches lack repeats and model quality was evaluated at another scale.",
+          "zh": "缩窄稠密层的对照帮助判断访存影响，大批量缺少重复测试，质量验证使用另一规模模型。"
+        },
+        "total": 84
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "triton-vit-mi355x",
+      "type": "blog",
+      "work_id": "rocm:triton-r26-10-vit-b16",
+      "version": "2026-12-18",
+      "published": "2026-12-18",
+      "backfill": "discovery",
+      "title": {
+        "en": "Triton Inference Server 26.10 on AMD Instinct™ MI355X GPU: ViT-B/16 Benchmarks Against NVIDIA® B200 and GB300",
+        "zh": "Triton Inference Server 26.10 on AMD Instinct™ MI355X GPU: ViT-B/16 Benchmarks Against NVIDIA® B200 and GB300"
+      },
+      "byline": "Satya Jandhyala, Nima Poulad, Yao Liu, Phani Vaddadi, Vish Vadlamani",
+      "topics": [
+        "benchmark",
+        "nvidia-gpu"
+      ],
+      "hardware": [
+        {
+          "vendor": "amd",
+          "platform": "Instinct MI355X · ROCm 10.2.0 · Triton 26.10 · PyTorch 2.14.0",
+          "role": "primary",
+          "evidence": 0
+        },
+        {
+          "vendor": "nvidia",
+          "platform": "B200 / GB300 · CUDA 13.4.3 · Triton 26.10 · PyTorch 2.15.0a0",
+          "role": "baseline",
+          "evidence": 0
+        }
+      ],
+      "affiliations": {
+        "source": 4,
+        "organizations": [
+          {
+            "en": "AMD",
+            "zh": "AMD（超威半导体）"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://rocm.blogs.amd.com/artificial-intelligence/triton-r26-10/README.html",
+          "label": {
+            "en": "Original AMD ROCm post",
+            "zh": "AMD ROCm 原文"
+          }
+        },
+        {
+          "url": "https://rocm.blogs.amd.com/artificial-intelligence/triton-r26-10/README.html#detailed-results-for-vit-b-16",
+          "label": {
+            "en": "ViT-B/16 throughput table",
+            "zh": "ViT-B/16 吞吐表"
+          }
+        },
+        {
+          "url": "https://rocm.blogs.amd.com/artificial-intelligence/triton-r26-10/README.html#amd-instinct-mi355x-vs-nvidia-b200-and-gb300",
+          "label": {
+            "en": "Fig. 1 · Concurrency sweep",
+            "zh": "图 1 · 并发测试"
+          }
+        },
+        {
+          "url": "https://rocm.blogs.amd.com/artificial-intelligence/triton-r26-10/README.html#benchmark-methodology",
+          "label": {
+            "en": "Systems and batching",
+            "zh": "平台与批处理设置"
+          }
+        },
+        {
+          "url": "https://rocm.blogs.amd.com/authors/satya-jandhyala.html",
+          "label": {
+            "en": "Author profile · Satya Jandhyala",
+            "zh": "作者简介 · Satya Jandhyala"
+          }
+        },
+        {
+          "url": "https://rocm.blogs.amd.com/authors/nima-poulad.html",
+          "label": {
+            "en": "Author profile · Nima Poulad",
+            "zh": "作者简介 · Nima Poulad"
+          }
+        },
+        {
+          "url": "https://rocm.blogs.amd.com/authors/yao-liu.html",
+          "label": {
+            "en": "Author profile · Yao Liu",
+            "zh": "作者简介 · Yao Liu"
+          }
+        },
+        {
+          "url": "https://rocm.blogs.amd.com/authors/phani-vaddadi.html",
+          "label": {
+            "en": "Author profile · Phani Vaddadi",
+            "zh": "作者简介 · Phani Vaddadi"
+          }
+        },
+        {
+          "url": "https://rocm.blogs.amd.com/authors/vish-vadlamani.html",
+          "label": {
+            "en": "Author profile · Vish Vadlamani",
+            "zh": "作者简介 · Vish Vadlamani"
+          }
+        }
+      ],
+      "summary": {
+        "en": "In AMD’s single-GPU Triton test, MI355X handled 2,525 images/s at 128 concurrent requests. The results include the software stack and server-side batching.",
+        "zh": "AMD 的 Triton 单卡测试中，并发 128 时 MI355X 每秒处理约 2,525 张图像。这个结果包含软件栈和服务端动态批处理的影响。"
+      },
+      "problem": {
+        "en": "An image service may receive one image per request but process many images in a single GPU batch. The rate depends on how quickly requests arrive and how the server groups them. A useful comparison must keep client batch size separate from server concurrency.",
+        "zh": "图像服务可能每次只收到一张图，却让 GPU 一次处理多张。吞吐取决于请求到达速度和服务端组批方式。比较平台时要分清客户端每次发送的图片数和并发请求数。"
+      },
+      "method": {
+        "en": "AMD served TorchScript ViT-B/16 on one GPU per host using the PyTorch backend in Triton 26.10. The client sent zero-filled FP32 inputs over HTTP, one image per request, with dynamic batching up to 128. Each point is the median of three trials with 15-second windows.",
+        "zh": "AMD 在每台主机上各用一张 GPU，通过 Triton 26.10 的 PyTorch 后端运行 TorchScript 版 ViT-B/16。客户端经 HTTP 每次发送一张全零 FP32 输入，服务端动态组批上限为 128。各点取三次试验的中位数，测量窗口为 15 秒。"
+      },
+      "outcome": {
+        "en": "At concurrency 32, MI355X, B200 and GB300 delivered 2,129.6, 1,040.2 and 1,173.2 inferences/s. At 128 the corresponding rates were 2,525.3, 1,198.8 and 1,292.4. AMD reports a 2.11× ratio against B200 and 1.95× against GB300 at the latter point.",
+        "zh": "并发 32 时，MI355X、B200 与 GB300 每秒分别完成 2,129.6、1,040.2 和 1,173.2 次推理。并发 128 时，对应数值为 2,525.3、1,198.8 和 1,292.4。按 AMD 报告，后一档中 MI355X 的吞吐为 B200 的 2.11 倍、GB300 的 1.95 倍。"
+      },
+      "caveat": {
+        "en": "The B200 ran in a virtual machine. CPU platforms and PyTorch builds differed, and the test used synthetic input. Matching the software, testing real images and imposing the same tail-latency target would help separate hardware effects from serving overhead.",
+        "zh": "B200 在虚拟机中运行，主机 CPU 和 PyTorch 构建也不一致，输入使用合成数据。要分离硬件和服务开销的影响，需要尽量统一软件版本，换用真实图像并设定相同的尾部时延目标。"
+      },
+      "evidence": [
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Images/s · concurrency 8",
+            "zh": "每秒图像数 · 并发 8"
+          },
+          "result": {
+            "en": "1,429.4 / 697.6 / 774.7",
+            "zh": "1,429.4 / 697.6 / 774.7"
+          },
+          "conditions": {
+            "en": "MI355X / B200 / GB300 · one image per request",
+            "zh": "MI355X / B200 / GB300 · 每个请求一张图"
+          },
+          "source": 1
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Images/s · concurrency 32",
+            "zh": "每秒图像数 · 并发 32"
+          },
+          "result": {
+            "en": "2,129.6 / 1,040.2 / 1,173.2",
+            "zh": "2,129.6 / 1,040.2 / 1,173.2"
+          },
+          "conditions": {
+            "en": "MI355X / B200 / GB300 · one image per request",
+            "zh": "MI355X / B200 / GB300 · 每个请求一张图"
+          },
+          "source": 1
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Images/s · concurrency 128",
+            "zh": "每秒图像数 · 并发 128"
+          },
+          "result": {
+            "en": "2,525.3 / 1,198.8 / 1,292.4",
+            "zh": "2,525.3 / 1,198.8 / 1,292.4"
+          },
+          "conditions": {
+            "en": "MI355X / B200 / GB300 · one image per request",
+            "zh": "MI355X / B200 / GB300 · 每个请求一张图"
+          },
+          "source": 1
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 2,
+          "preview_url": "https://rocm.blogs.amd.com/_images/throughput-mi355x-vs-b200-gb300-vit-b-16-pytorch.png",
+          "credit": {
+            "en": "Jandhyala et al. · AMD ROCm Blog · Fig. 1",
+            "zh": "Jandhyala 等 · AMD ROCm 博客图 1"
+          },
+          "title": {
+            "en": "Throughput at three concurrency levels",
+            "zh": "三档并发下的吞吐"
+          },
+          "caption": {
+            "en": "Compare bar heights within a group. The percentages on the green bars use MI355X as the denominator, the reverse of the ratios in the text.",
+            "zh": "在同组内比较柱高。绿柱百分比以 MI355X 为分母，与正文报告的倍数方向相反。"
+          },
+          "alt": {
+            "en": "ViT-B/16 throughput on three single-GPU systems",
+            "zh": "三套单 GPU 系统的 ViT-B/16 吞吐"
+          }
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 3,
+        "relevance": 5,
+        "total": 78,
+        "rationale": {
+          "en": "The vendor publishes settings and sweeps. Different hosts limit attribution to the GPU alone.",
+          "zh": "厂商公布了配置和多档实测，主机差异限制了对 GPU 本身的归因。"
+        }
+      }
+    }
+  ],
+  "cutoff": "2026-12-21T09:07:38+08:00"
+}
