@@ -1,0 +1,806 @@
+{
+  "date": "2026-12-22",
+  "window_start": "2026-12-20",
+  "intro": {
+    "en": "One Dec 21 serving report and three Dec 18 preprints from the rolling review cover cache transfer, speculative decoding and NPU compilation.",
+    "zh": "本期收录 12 月 21 日的推理实测，并回查补入三篇 12 月 18 日提交的预印本，关注缓存传输、投机解码和 NPU 编译。"
+  },
+  "briefing": [
+    {
+      "title": {
+        "en": "What did the stopwatch measure?",
+        "zh": "计时器测了哪一段？"
+      },
+      "summary": {
+        "en": "The B200 test times cache decoding directly. Check which steps the authors add to estimate the first token.",
+        "zh": "B200 实测的是缓存解码时间。看作者又计入了哪些步骤来估算首词时间。"
+      },
+      "links": [
+        {
+          "id": "embedkv",
+          "label": {
+            "en": "EmbedKV on B200",
+            "zh": "B200 上的 EmbedKV"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "When does the ranking change?",
+        "zh": "负载怎样改变排名？"
+      },
+      "summary": {
+        "en": "Compare one and three arrivals per second on H200. Then see why the fastest single-user GPU can lose the throughput lead.",
+        "zh": "先比较 H200 每秒收到一个和三个请求时的延迟，再看单用户解码更快的 GPU 为何在高并发下失去领先。"
+      },
+      "links": [
+        {
+          "id": "padding-adaptive",
+          "label": {
+            "en": "Adaptive verification",
+            "zh": "自适应验证"
+          }
+        },
+        {
+          "id": "glimmer-vllm",
+          "label": {
+            "en": "Glimmer on five GPUs",
+            "zh": "五款 GPU 运行 Glimmer"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "How much tuning remains?",
+        "zh": "自动调度后还差多少？"
+      },
+      "summary": {
+        "en": "Read the code savings alongside the gap to hand-tuned matrix multiplication on each NPU.",
+        "zh": "对照两代 NPU 的手调矩阵乘成绩，看少写代码后还留下多大的性能差距。"
+      },
+      "links": [
+        {
+          "id": "aiehalide",
+          "label": {
+            "en": "AIEHalide",
+            "zh": "AIEHalide 编译器"
+          }
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "embedkv",
+      "type": "paper",
+      "work_id": "arxiv:2612.30841",
+      "version": "v1",
+      "published": "2026-12-18",
+      "title": {
+        "en": "EmbedKV: Scalable KV Cache Compression via Embedded Transform Coding",
+        "zh": "EmbedKV: Scalable KV Cache Compression via Embedded Transform Coding"
+      },
+      "byline": "Xiaobo Zhao, Peng Yuan Zhou, Daniel E. Lucani",
+      "topics": [
+        "kv-cache",
+        "llm-serving",
+        "nvidia-gpu",
+        "benchmark"
+      ],
+      "hardware": [
+        {
+          "vendor": "nvidia",
+          "platform": "B200 · Qwen2.5-7B · 31.5k GovReport",
+          "role": "primary",
+          "evidence": 0
+        }
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Aarhus University",
+            "zh": "奥胡斯大学"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.30841v1",
+          "label": {
+            "en": "Full paper and affiliations",
+            "zh": "论文全文与作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.30841v1#S4.T5",
+          "label": {
+            "en": "Table V · Bytes and latency",
+            "zh": "表 V · 数据量和时延"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.30841v1#S4.F6",
+          "label": {
+            "en": "Fig. 6 · Retrieval",
+            "zh": "图 6 · 长文检索"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.30841v1#S4.T2",
+          "label": {
+            "en": "Table II · Eight tasks",
+            "zh": "表 II · 八项任务"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.30841v1#S4.SS7",
+          "label": {
+            "en": "GPU test and link model",
+            "zh": "GPU 实测与链路模型"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.30841",
+          "label": {
+            "en": "Submission history",
+            "zh": "提交记录"
+          }
+        }
+      ],
+      "summary": {
+        "en": "EmbedKV stores one cache stream and sends as much as the link allows. On a B200, restoring a 118 MB stream took 40 ms.",
+        "zh": "EmbedKV 只存一份缓存码流，按带宽决定传多少。在 B200 上，解码 118 MB 的码流用时 40 毫秒。"
+      },
+      "problem": {
+        "en": "Two requests for the same document can reach a remote cache over very different links. A fixed compression rate can waste bandwidth on one path or degrade quality on another. Keeping a copy at each rate also consumes storage.",
+        "zh": "两个请求读取同一篇文档的远程缓存时，可用带宽可能相差很大。固定压缩率可能让慢链路多等，也可能让快链路白白损失精度。为每个速率单存一份又会增加存储开销。"
+      },
+      "method": {
+        "en": "The authors transform correlated channels and encode coefficients in bit planes. They put segments with larger quality gains per bit first, so a receiver can stop at a segment boundary. They compare prefixes on eight LongBench tasks and time GPU decoding separately.",
+        "zh": "作者先对通道做去相关变换，再把系数按二进制位分层编码。每多传一位能更大幅度降低失真的片段排在前面，接收端拿到完整片段就可以停止。团队用八项 LongBench 任务比较截短程度对质量的影响，另测 GPU 解码时间。"
+      },
+      "outcome": {
+        "en": "For Qwen2.5-7B on a 31.5k-token sample, the 1-bit target produced 118 MB and decoded in 40 ms, versus 252 MB and 180 ms for CacheGen L2. At a target of 0.5 bits per element the stream shrank to 59 MB. Across the eight tasks that setting scored 59.7 versus 60.2 for BF16.",
+        "zh": "在 Qwen2.5-7B 的 3.15 万词元样本上，目标为每元素 1 位时得到 118 MB，解码耗时 40 毫秒，CacheGen L2 则为 252 MB 和 180 毫秒。目标减半后码流缩至 59 MB。该设置在八项任务上的平均分为 59.7，BF16 为 60.2。"
+      },
+      "caveat": {
+        "en": "The 150 ms first-token estimate at 10 Gbit/s uses a link model and an idle GPU measurement. Shared GPU queues and variable bandwidth could change the result. A live multi-tenant test should also match quality across codecs.",
+        "zh": "10 Gbit/s 下的 150 毫秒首词时间来自链路模型和空闲 GPU 的测量值。共享 GPU 的排队和带宽波动都可能改变结果。还需在多租户网络上对齐任务质量，实测不同编码器的首词延迟。"
+      },
+      "evidence": [
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Stream and decode time",
+            "zh": "码流大小与解码时间"
+          },
+          "result": {
+            "en": "118 MB · 40 ms vs 252 MB · 180 ms",
+            "zh": "118 MB、40 毫秒 对 252 MB、180 毫秒"
+          },
+          "conditions": {
+            "en": "EmbedKV 1.04 bpe vs CacheGen L2 · Qwen · 31.5k",
+            "zh": "EmbedKV 实际每元素 1.04 位对比 CacheGen L2 · Qwen · 3.15 万词元"
+          },
+          "source": 1
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "LongBench mean",
+            "zh": "LongBench 平均分"
+          },
+          "result": {
+            "en": "59.7 vs 60.2",
+            "zh": "59.7 对 60.2"
+          },
+          "conditions": {
+            "en": "0.5 bpe target vs BF16 · Qwen · 8 tasks",
+            "zh": "目标每元素 0.5 位对比 BF16 · Qwen · 八项任务"
+          },
+          "source": 3
+        },
+        {
+          "kind": "projection",
+          "metric": {
+            "en": "Modeled time to first token",
+            "zh": "估算首词时间"
+          },
+          "result": {
+            "en": "0.15 s vs 0.39 s",
+            "zh": "0.15 秒对 0.39 秒"
+          },
+          "conditions": {
+            "en": "1 bpe target vs CacheGen L2 · 10 Gbit/s · Qwen",
+            "zh": "目标每元素 1 位对比 CacheGen L2 · 10 Gbit/s · Qwen"
+          },
+          "source": 1
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 2,
+          "preview_url": "https://arxiv.org/html/2612.30841v1/niah.png",
+          "credit": {
+            "en": "Zhao et al. · v1, Fig. 6",
+            "zh": "Zhao 等 · v1 图 6"
+          },
+          "title": {
+            "en": "Can a shorter stream still recover a fact?",
+            "zh": "码流截短后还能找回细节吗？"
+          },
+          "caption": {
+            "en": "Compare red misses across rates. At 0.5 bits per element all tested positions are blue, even though scores still vary by task.",
+            "zh": "对比各码率下表示漏检的红格。每元素 0.5 位时实测位置全部命中，但不同下游任务仍有分差。"
+          },
+          "alt": {
+            "en": "Retrieval by context length and needle depth",
+            "zh": "不同上下文长度和信息位置的检索命中情况"
+          }
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 5,
+        "relevance": 5,
+        "rationale": {
+          "en": "Direct timing and per-task scores support rate adaptation. Network latency remains modeled.",
+          "zh": "有解码计时和分任务质量对照，网络延迟仍依赖建模。"
+        },
+        "total": 90
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "padding-adaptive",
+      "type": "paper",
+      "work_id": "arxiv:2612.31105",
+      "version": "v1",
+      "published": "2026-12-18",
+      "title": {
+        "en": "Padding-Aware Adaptive Speculative Decoding for Efficient Deterministic LLM Serving",
+        "zh": "Padding-Aware Adaptive Speculative Decoding for Efficient Deterministic LLM Serving"
+      },
+      "byline": "Jaeyeong Park, Changjo Lee, Myeonggyun Han",
+      "topics": [
+        "llm-serving",
+        "speculation",
+        "nvidia-gpu",
+        "benchmark"
+      ],
+      "hardware": [
+        {
+          "vendor": "nvidia",
+          "platform": "H200 SXM 141 GB · SGLang 0.5.21 · Qwen3-32B BF16 · TP1",
+          "role": "primary",
+          "evidence": 0
+        }
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Kyungpook National University",
+            "zh": "庆北大学"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.31105v1",
+          "label": {
+            "en": "Full paper and affiliations",
+            "zh": "论文全文与作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.31105v1#S4",
+          "label": {
+            "en": "§4 · Serving trials",
+            "zh": "第 4 节 · 服务实验"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.31105v1#S3.F3",
+          "label": {
+            "en": "Fig. 3 · Verification plan",
+            "zh": "图 3 · 验证计划"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.31105v1#S4.F4",
+          "label": {
+            "en": "Fig. 4 · Mean latency",
+            "zh": "图 4 · 平均延迟"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.31105",
+          "label": {
+            "en": "Submission history",
+            "zh": "提交记录"
+          }
+        }
+      ],
+      "summary": {
+        "en": "Reusing padding for speculative verification cut latency at moderate load on H200. At one request per second the planning overhead mattered.",
+        "zh": "在 H200 上用填充位置验证候选词元，中等负载下降低了延迟。每秒只有一个请求时，调度成本就显现出来。"
+      },
+      "problem": {
+        "en": "A serving engine can keep the target model’s input shape fixed to make repeated runs reproducible. Small batches then leave many rows idle. Filling every row with speculative work may also waste time if the model rejects the drafts.",
+        "zh": "为了让多次运行的输出可复现，服务端可以固定目标模型的输入形状。小批量下大量行只能用来填充。若草稿大多被拒绝，强行填满这些行也会浪费时间。"
+      },
+      "method": {
+        "en": "The planner estimates acceptance and round cost, then selects a shared draft depth and a verification length for each request. The authors calibrated a depth cap of three separately. They replayed the same 1,320 mixed requests at each load with 128 fixed positions in their system.",
+        "zh": "规划器估算候选被接受的概率和每轮开销，先选整个批次的草稿深度，再分配各请求的验证长度。作者用独立样本把深度上限定为三。在各档负载下，团队用同一批 1,320 个混合请求比较各方法，本文系统固定使用 128 个位置。"
+      },
+      "outcome": {
+        "en": "Against fixed-shape CoRun, mean end-to-end latency fell 37.9–59.6% across 1–5 requests/s. Against batch-invariant speculative decoding (BI-SD), latency rose 8.7% at one request/s but fell 78.9% at three. The authors attribute part of the low-load penalty to prediction and planning.",
+        "zh": "每秒 1 至 5 个请求时，平均端到端延迟比同样固定形状的 CoRun 低 37.9% 至 59.6%。改与批次不变的投机解码 BI-SD 比，每秒 1 个请求时延迟上升 8.7%，每秒 3 个时却降低 78.9%。作者认为低负载劣势部分来自预测和调度。"
+      },
+      "caveat": {
+        "en": "The largest reduction is specific to one baseline and arrival rate on a single H200. Different kernels or multi-GPU communication can move that crossover. A deployment needs its own load sweep and tail-latency checks.",
+        "zh": "最大降幅对应单张 H200 上特定的基线与到达率。更换内核或加入多卡通信都可能改变两种方案的胜负分界。部署前需要按实际流量逐档测试，并核对尾延迟。"
+      },
+      "evidence": [
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Mean latency vs BI-SD",
+            "zh": "相对 BI-SD 的平均延迟"
+          },
+          "result": {
+            "en": "+8.7% / −78.9%",
+            "zh": "+8.7% / −78.9%"
+          },
+          "conditions": {
+            "en": "1 / 3 requests per second · Qwen3-32B",
+            "zh": "每秒 1 / 3 个请求 · Qwen3-32B"
+          },
+          "source": 3
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Mean latency vs CoRun",
+            "zh": "相对 CoRun 的平均延迟"
+          },
+          "result": {
+            "en": "−37.9% to −59.6%",
+            "zh": "降低 37.9% 至 59.6%"
+          },
+          "conditions": {
+            "en": "1–5 requests/s · single H200",
+            "zh": "每秒 1 至 5 个请求 · 单张 H200"
+          },
+          "source": 3
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 2,
+          "preview_url": "https://arxiv.org/html/2612.31105v1/overall_arch.png",
+          "credit": {
+            "en": "Park et al. · v1, Fig. 3",
+            "zh": "Park 等 · v1 图 3"
+          },
+          "title": {
+            "en": "Who gets the spare rows?",
+            "zh": "空出的行分给谁？"
+          },
+          "caption": {
+            "en": "Follow the planning step into verification. The number of candidates per request can change inside a fixed row budget.",
+            "zh": "沿调度步骤看向验证阶段。总行数固定，每个请求分到的候选数量仍能变化。"
+          },
+          "alt": {
+            "en": "Fixed-shape verification and adaptive drafting",
+            "zh": "固定形状验证与自适应草稿分配"
+          }
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Matched traffic shows where the gain reverses. Only one model and GPU setup were tested.",
+          "zh": "相同流量下能看到收益反转，模型和硬件组合仍有限。"
+        },
+        "total": 84
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "aiehalide",
+      "type": "paper",
+      "work_id": "arxiv:2612.30896",
+      "version": "v1",
+      "published": "2026-12-18",
+      "title": {
+        "en": "AIEHalide: Compiling Halide to Spatial NPU Dataflow with Constrained Autoscheduling",
+        "zh": "AIEHalide: Compiling Halide to Spatial NPU Dataflow with Constrained Autoscheduling"
+      },
+      "byline": "Abnikant Singh, Suresh Purini",
+      "topics": [
+        "client",
+        "amd-npu",
+        "benchmark",
+        "architecture"
+      ],
+      "hardware": [
+        {
+          "vendor": "amd",
+          "platform": "XDNA 2 · 32 AIE2P tiles · INT8 GEMM",
+          "role": "primary",
+          "evidence": 0
+        },
+        {
+          "vendor": "amd",
+          "platform": "XDNA · 16 AIE2 tiles · INT8 GEMM",
+          "role": "primary",
+          "evidence": 1
+        }
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "International Institute of Information Technology Hyderabad",
+            "zh": "海得拉巴国际信息技术学院"
+          },
+          {
+            "en": "AMD",
+            "zh": "AMD（超威半导体）"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.30896v1",
+          "label": {
+            "en": "Full paper and affiliations",
+            "zh": "论文全文与作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.30896v1#S5.T9",
+          "label": {
+            "en": "Table 9 · Hand-tuned comparison",
+            "zh": "表 9 · 手工调优对照"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.30896v1#S3.F2",
+          "label": {
+            "en": "Fig. 2 · Compilation",
+            "zh": "图 2 · 编译流程"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.30896v1#S5.F5",
+          "label": {
+            "en": "Fig. 5 · Code volume",
+            "zh": "图 5 · 代码行数"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.30896v1#S5.SS1",
+          "label": {
+            "en": "§5.1 · Test setup",
+            "zh": "第 5.1 节 · 测试条件"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.30896v1#S5.T8",
+          "label": {
+            "en": "Table 8 · Matrix sizes",
+            "zh": "表 8 · 矩阵尺寸"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.30896",
+          "label": {
+            "en": "Submission history",
+            "zh": "提交记录"
+          }
+        },
+        {
+          "url": "https://arxiv.org/pdf/2612.30896v1#page=4",
+          "label": {
+            "en": "Original figure · p. 4",
+            "zh": "论文原图 · 第 4 页"
+          }
+        }
+      ],
+      "summary": {
+        "en": "AIEHalide generates code for two AMD NPU generations from the same source. It reduces handwritten code, with a throughput gap to tuned kernels on both chips.",
+        "zh": "AIEHalide 用同一份源代码适配两代 AMD NPU，减少了手写代码量。两代芯片上的矩阵乘吞吐都与手调内核有差距。"
+      },
+      "problem": {
+        "en": "On a tiled NPU the programmer has to arrange transfers and local buffers as well as compute. A schedule that fits one generation can leave the next underused. How much work can the compiler take over while keeping the array busy?",
+        "zh": "在由多个计算单元组成的 NPU 上，开发者还得安排数据搬运和本地缓冲区。为上一代硬件写好的调度可能让新一代单元闲置。编译器能代劳多少，又能维持多高的利用率？"
+      },
+      "method": {
+        "en": "AIEHalide extracts a dataflow graph from Halide and generates tile kernels and host code. It searches candidate schedules subject to hardware limits. The team measured matrix multiplication after five warmups, averaging ten runs, and compared with published hand-tuned IRON results.",
+        "zh": "AIEHalide 从 Halide 程序恢复数据流图，生成计算单元内核和主机程序。调度器按硬件限制筛选分块和数据搬运方案。团队预热五次后取十次矩阵乘测试的平均值，再与已发表的手调 IRON 结果比较。"
+      },
+      "outcome": {
+        "en": "On 32 XDNA 2 tiles the selected INT8 case delivered 25.46 TOPS, or 62% of peak, against a published best of 38.05 TOPS. On 16 XDNA tiles the figures were 5.42 and 6.76 TOPS. Across seven examples, handwritten IRON used about 2.8 times as many source lines on average.",
+        "zh": "在 XDNA 2 的 32 个计算单元上，所选 INT8 算例达到 25.46 TOPS，即峰值的 62%，手调方案公开最佳值为 38.05 TOPS。在 XDNA 的 16 个单元上，两者分别为 5.42 和 6.76 TOPS。另看七个程序，手写 IRON 的代码行数平均约为 AIEHalide 的 2.8 倍。"
+      },
+      "caveat": {
+        "en": "The paper compares against best reported runs with different layouts. Matching matrix dimensions, layout and power settings would help isolate compiler overhead. The preprint appeared in December after the October PACT event, and the operator results cannot predict whole-model latency on a laptop.",
+        "zh": "论文引用手调方案的最佳成绩，数据布局也有差异。需要统一矩阵尺寸、布局和功耗设置，才能分离编译器本身带来的开销。该成果对应 10 月的 PACT，12 月上传预印本，算子结果尚不能预测笔记本整模型时延。"
+      },
+      "evidence": [
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "INT8 GEMM · XDNA 2",
+            "zh": "INT8 矩阵乘 · XDNA 2"
+          },
+          "result": {
+            "en": "25.46 vs 38.05 TOPS",
+            "zh": "25.46 对 38.05 TOPS"
+          },
+          "conditions": {
+            "en": "4032 × 4320 × 4608 vs StB best · 32 tiles",
+            "zh": "4032 × 4320 × 4608 对比 StB 最佳值 · 32 单元"
+          },
+          "source": 1
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "INT8 GEMM · XDNA",
+            "zh": "INT8 矩阵乘 · XDNA"
+          },
+          "result": {
+            "en": "5.42 vs 6.76 TOPS",
+            "zh": "5.42 对 6.76 TOPS"
+          },
+          "conditions": {
+            "en": "4032 square vs StB best · 16 tiles",
+            "zh": "4032 阶方阵对比 StB 最佳值 · 16 单元"
+          },
+          "source": 1
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "image",
+          "source": 7,
+          "credit": {
+            "en": "Singh and Purini · Fig. 2, p. 4 · CC BY 4.0",
+            "zh": "Singh、Purini · 第 4 页图 2 · CC BY 4.0"
+          },
+          "title": {
+            "en": "Where does a hand-tuned kernel fit?",
+            "zh": "手调内核可以接在哪里？"
+          },
+          "caption": {
+            "en": "Trace the two routes in the green block. Either a generated kernel or external C++ can feed the same dataflow compiler.",
+            "zh": "看绿色区域的两条路径。自动生成的内核和外部 C++ 内核都能接入同一套数据流编译流程。"
+          },
+          "alt": {
+            "en": "Dataflow, tile compute and host code generation",
+            "zh": "数据流、计算内核与主机代码的生成路径"
+          },
+          "asset": "aiehalide-fig2.png",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Two generations and explicit utilization figures. Baseline layouts vary.",
+          "zh": "有两代硬件的实测利用率，基线布局有所不同。"
+        },
+        "total": 84
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "glimmer-vllm",
+      "type": "blog",
+      "work_id": "vllm:muse-glimmer-1-5",
+      "version": "2026-12-21",
+      "published": "2026-12-21",
+      "title": {
+        "en": "Muse Glimmer 1.5 on vLLM: From DGX Spark to the Datacenter",
+        "zh": "Muse Glimmer 1.5 on vLLM: From DGX Spark to the Datacenter"
+      },
+      "byline": "vLLM Team and Inferact",
+      "topics": [
+        "client",
+        "nvidia-gpu",
+        "llm-serving",
+        "speculation",
+        "benchmark"
+      ],
+      "hardware": [
+        {
+          "vendor": "nvidia",
+          "platform": "GB200 / GB300 · NVFP4 · DFlash2",
+          "role": "primary",
+          "evidence": 0
+        },
+        {
+          "vendor": "nvidia",
+          "platform": "RTX 5090 · 400 W / DGX Spark · NVFP4",
+          "role": "primary",
+          "evidence": 2
+        },
+        {
+          "vendor": "amd",
+          "platform": "Instinct MI355X · MXFP4 MLPs",
+          "role": "primary",
+          "evidence": 3
+        }
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "vLLM Team",
+            "zh": "vLLM 团队"
+          },
+          {
+            "en": "Inferact",
+            "zh": "Inferact"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://vllm.ai/blog/2026-12-21-muse-glimmer-1-5",
+          "label": {
+            "en": "vLLM and Inferact · launch report",
+            "zh": "vLLM 与 Inferact · 发布报告"
+          }
+        },
+        {
+          "url": "https://vllm.ai/blog/2026-12-21-muse-glimmer-1-5#performance",
+          "label": {
+            "en": "Performance · five GPUs",
+            "zh": "性能表 · 五款 GPU"
+          }
+        },
+        {
+          "url": "https://vllm.ai/blog/2026-12-21-muse-glimmer-1-5#serving-muse-glimmer-15-in-vllm",
+          "label": {
+            "en": "Fig. 1 · Draft count",
+            "zh": "图 1 · 候选数量"
+          }
+        }
+      ],
+      "summary": {
+        "en": "GB200 led GB300 for a single user, while GB300 produced more tokens at 128 requests. The same report measures local inference on RTX 5090 and DGX Spark.",
+        "zh": "单用户解码时 GB200 领先 GB300，并发 128 时 GB300 总吞吐更高。报告也给出了 RTX 5090 与 DGX Spark 的本地推理成绩。"
+      },
+      "problem": {
+        "en": "A developer waiting for one reply cares about streaming speed. A server operator also needs total throughput with many prompts in flight. Which GPU leads when the workload shifts?",
+        "zh": "等一条回复的开发者关心文字出现得多快。服务端还要考虑同时处理多条提示时的总吞吐。并发量变化后，哪张卡更占优势？"
+      },
+      "method": {
+        "en": "The teams ran mixed coding and math prompts on one GPU at a time with NVFP4 weights, DFlash2, medium reasoning and a 1,024-token output limit. On GB200, GB300 and RTX 5090 the verifier checks fewer drafts per request as the batch grows. MI355X uses MXFP4 for MLPs.",
+        "zh": "团队在每台机器上用单张 GPU 处理编程和数学提示，采用 NVFP4 权重、DFlash2、中等推理强度，输出上限为 1,024 个词元。GB200、GB300 和 RTX 5090 随批量增大减少每个请求验证的草稿数量。MI355X 的多层感知机部分使用 MXFP4。"
+      },
+      "outcome": {
+        "en": "After the first token, GB200 delivered 838.9 tokens/s for one user versus 804.3 on GB300. At 128 requests, including prompt processing, GB300 reached 9,919 tokens/s in total versus 8,805 for GB200. At 32 requests the 400 W RTX 5090 delivered 1,454 tokens/s versus 393 on DGX Spark.",
+        "zh": "从首词之后算起，单用户在 GB200 上每秒得到 838.9 个词元，GB300 为 804.3 个。并发 128 时计入提示处理，GB300 每秒合计输出 9,919 个词元，GB200 为 8,805 个。并发 32 时，限功耗 400 W 的 RTX 5090 和 DGX Spark 每秒分别输出 1,454 和 393 个词元。"
+      },
+      "caveat": {
+        "en": "Single-user and aggregate rates use different clocks. Local devices lack some high-concurrency rows, and the report gives no matched energy measurements. Compare first-token time, sustained power and tail latency on the intended prompt mix before choosing hardware.",
+        "zh": "单用户与并发吞吐的计时起点不同。本地设备缺少部分高并发数据，报告也没有同口径能耗对照。选型前还需在实际提示分布下测量首词时间、持续功耗和尾延迟。"
+      },
+      "evidence": [
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Single-user decode · tokens/s",
+            "zh": "单用户解码 · 词元/秒"
+          },
+          "result": {
+            "en": "838.9 / 804.3",
+            "zh": "838.9 / 804.3"
+          },
+          "conditions": {
+            "en": "GB200 / GB300 · after first token",
+            "zh": "GB200 / GB300 · 首词后计时"
+          },
+          "source": 1
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Aggregate · tokens/s",
+            "zh": "总吞吐 · 词元/秒"
+          },
+          "result": {
+            "en": "8,805 / 9,919",
+            "zh": "8,805 / 9,919"
+          },
+          "conditions": {
+            "en": "GB200 / GB300 · 128 requests",
+            "zh": "GB200 / GB300 · 并发 128"
+          },
+          "source": 1
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Local aggregate · tokens/s",
+            "zh": "本地总吞吐 · 词元/秒"
+          },
+          "result": {
+            "en": "1,454 / 393",
+            "zh": "1,454 / 393"
+          },
+          "conditions": {
+            "en": "RTX 5090 (400 W) / DGX Spark · 32 requests",
+            "zh": "RTX 5090（400 W）/ DGX Spark · 并发 32"
+          },
+          "source": 1
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Aggregate · tokens/s",
+            "zh": "总吞吐 · 词元/秒"
+          },
+          "result": {
+            "en": "5,072",
+            "zh": "5,072"
+          },
+          "conditions": {
+            "en": "MI355X · 128 requests",
+            "zh": "MI355X · 并发 128"
+          },
+          "source": 1
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 2,
+          "preview_url": "https://vllm.ai/blog-assets/figures/muse-glimmer-1-5/verification.png",
+          "credit": {
+            "en": "vLLM Team and Inferact · Fig. 1",
+            "zh": "vLLM 团队与 Inferact · 图 1"
+          },
+          "title": {
+            "en": "How many drafts per request?",
+            "zh": "每个请求验证几个草稿词元？"
+          },
+          "caption": {
+            "en": "Read across the batch sizes. The schedule drops from 15 to 7 to 3 on the three GPUs shown. Spark and MI355X use separate schedules.",
+            "zh": "沿批量增大的方向读图。图中三款 GPU 每次验证的数量从 15 降至 7 再降至 3，Spark 和 MI355X 另有调度方案。"
+          },
+          "alt": {
+            "en": "Verification count by batch size",
+            "zh": "各批量对应的验证数量"
+          }
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 3,
+        "relevance": 5,
+        "total": 78,
+        "rationale": {
+          "en": "Five platforms share prompts, but timing definitions and power limits need care.",
+          "zh": "五个平台共用提示集，计时口径和功耗上限仍需分别看待。"
+        }
+      }
+    }
+  ],
+  "cutoff": "2026-12-22T09:04:41+08:00"
+}
