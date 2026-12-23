@@ -1,0 +1,1105 @@
+{
+  "date": "2026-12-23",
+  "window_start": "2026-12-21",
+  "intro": {
+    "en": "Two new reports, a revised study and three backfills examine KV transfers, expert weights and deadline scheduling on hardware from B200 to Jetson Orin.",
+    "zh": "两项新成果、一项实质修订、三项回查补录。从 B200 到 Jetson Orin，本期看 KV 数据搬运、专家权重和限时调度如何影响推理。"
+  },
+  "briefing": [
+    {
+      "title": {
+        "en": "Where does the history live?",
+        "zh": "历史缓存放在哪里？"
+      },
+      "summary": {
+        "en": "Compare lossless write-back into host memory with selective reads from flash. Look at first-token latency in one case and retrieval quality in the other.",
+        "zh": "对照主机内存的无损写回与闪存的选择性读回。前者看首词延迟，后者还要看检索质量。"
+      },
+      "links": [
+        {
+          "id": "zipback",
+          "label": {
+            "en": "ZipBack",
+            "zh": "ZipBack 写回"
+          }
+        },
+        {
+          "id": "nexkv",
+          "label": {
+            "en": "NexKV",
+            "zh": "NexKV 取回"
+          }
+        },
+        {
+          "id": "asu-flash-v2",
+          "label": {
+            "en": "ASU v2 hit rates",
+            "zh": "ASU 新增命中率实测"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Which weights can stay put?",
+        "zh": "哪些权重可以少搬？"
+      },
+      "summary": {
+        "en": "Ergo skips rows when inputs are zero. MoE-Suika uses a resident draft to reduce the bytes needed for exact reconstruction.",
+        "zh": "Ergo 遇到零输入就跳过相应权重行。MoE-Suika 借用常驻草稿，减少精确还原专家权重所需的传输量。"
+      },
+      "links": [
+        {
+          "id": "ergo-sparse",
+          "label": {
+            "en": "Ergo demo",
+            "zh": "Ergo 交互图"
+          }
+        },
+        {
+          "id": "moe-suika",
+          "label": {
+            "en": "MoE-Suika on RTX",
+            "zh": "RTX 上的 MoE-Suika"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Can a frame finish on time?",
+        "zh": "这一帧能按时完成吗？"
+      },
+      "summary": {
+        "en": "On Jetson Orin, compare the two scheduling controls and count how many requests still miss their deadlines.",
+        "zh": "在 Jetson Orin 上对照调度时机与算力分配，再看还有多少请求超时。"
+      },
+      "links": [
+        {
+          "id": "elasticsched",
+          "label": {
+            "en": "ElasticSched",
+            "zh": "ElasticSched 调度"
+          }
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "zipback",
+      "type": "paper",
+      "work_id": "arxiv:2612.34404",
+      "version": "v1",
+      "published": "2026-12-21",
+      "title": {
+        "en": "ZipBack: Agentic LLM Serving with Lossless KV Compression and Write-Back",
+        "zh": "ZipBack: Agentic LLM Serving with Lossless KV Compression and Write-Back"
+      },
+      "byline": "Chanyoung Moon, Jinwoo Jeong, Jeongseob Ahn",
+      "topics": [
+        "kv-cache",
+        "llm-serving",
+        "nvidia-gpu",
+        "benchmark"
+      ],
+      "hardware": [
+        {
+          "vendor": "nvidia",
+          "platform": "2× RTX A5000 24 GB · SGLang HiCache · Qwen3-14B-AWQ · BF16 KV · TP2",
+          "role": "primary",
+          "evidence": 0
+        }
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Korea University",
+            "zh": "高丽大学"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.34404v1",
+          "label": {
+            "en": "Full paper and affiliations",
+            "zh": "论文全文与作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.34404v1#S5.SS2",
+          "label": {
+            "en": "§V-B · Serving results",
+            "zh": "第 V-B 节 · 服务结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.34404v1#S3.F3",
+          "label": {
+            "en": "Fig. 3 · Hit rate and throughput",
+            "zh": "图 3 · 命中率与吞吐"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.34404v1#S5.T4",
+          "label": {
+            "en": "Table IV · Replay setup",
+            "zh": "表 IV · 回放环境"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.34404v1#S4",
+          "label": {
+            "en": "§IV · Eviction and compression",
+            "zh": "第 IV 节 · 淘汰与压缩"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.34404",
+          "label": {
+            "en": "Submission history",
+            "zh": "提交记录"
+          }
+        }
+      ],
+      "summary": {
+        "en": "At 16 concurrent coding sessions with 18 GiB of host cache, delaying writes cut mean first-token time from 35.9 to 7.9 seconds. Lossless compression brought it to 4.8 seconds.",
+        "zh": "16 路编程会话共用 18 GiB 主机缓存时，延迟写回将平均首词时间从 35.9 秒降至 7.9 秒。再加无损压缩后降至 4.8 秒。"
+      },
+      "problem": {
+        "en": "An agent resends a growing history after each tool call. Copying every fresh cache block straight to host memory leaves duplicates on both sides of PCIe. When the host pool is smaller than the GPU pool, older turns may be displaced and require another prefill.",
+        "zh": "智能体每次调用工具后都会重发不断增长的历史。若新缓存块立即写入主机，主机与显卡就会各留一份。主机缓存池比显存池小时，旧轮次容易被挤出，下一次请求就得重新预填充。"
+      },
+      "method": {
+        "en": "The authors replayed SWE-bench sessions through SGLang on two RTX A5000s. They compared immediate writes with copying blocks only at GPU eviction. ZipBack adds fixed-length GPU compression at eviction and checks that restored BF16 blocks match the originals bit for bit.",
+        "zh": "作者在两张 RTX A5000 上通过 SGLang 回放 SWE-bench 会话，对比即时写入和显存淘汰时才写回两种策略。ZipBack 在淘汰时增加 GPU 定长压缩。团队另用校验模式逐位检查还原的 BF16 缓存块。"
+      },
+      "outcome": {
+        "en": "At 18 GiB and 16 sessions, write-through, write-back and ZipBack averaged 35.9, 7.9 and 4.8 seconds to first token. The largest drop came from changing when blocks moved. At 25 GiB the same policies supported 8, 16 and 20 sessions with at least 95% of requests meeting both latency limits.",
+        "zh": "18 GiB、16 路会话下，直写、写回和 ZipBack 的平均首词时间依次为 35.9、7.9 和 4.8 秒。最大降幅来自改变搬运时机。主机缓存增至 25 GiB 后，三种策略分别能支持 8、16 和 20 路会话，让至少 95% 的请求同时满足两项时延要求。"
+      },
+      "caveat": {
+        "en": "The replay used one model and 1,000 requests per run. The targets allow 30 seconds for the first token and 100 ms per output token. A chat service with a tighter first-token budget should repeat the sweep with its own reuse pattern.",
+        "zh": "回放只用一种模型，每轮 1,000 个请求。达标条件允许首词等待 30 秒、后续每个词元耗时 100 毫秒。首词要求更严的对话服务还需按实际历史复用率重测容量。"
+      },
+      "evidence": [
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Mean first-token time",
+            "zh": "平均首词时间"
+          },
+          "result": {
+            "en": "35.9 / 7.9 / 4.8 s",
+            "zh": "35.9 / 7.9 / 4.8 秒"
+          },
+          "conditions": {
+            "en": "Write-through / write-back / ZipBack · 18 GiB · 16 sessions",
+            "zh": "直写 / 写回 / ZipBack · 18 GiB · 16 路会话"
+          },
+          "source": 1
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Sessions at ≥95% attainment",
+            "zh": "达标率至少 95% 的会话数"
+          },
+          "result": {
+            "en": "8 / 16 / 20",
+            "zh": "8 / 16 / 20"
+          },
+          "conditions": {
+            "en": "Same order · 25 GiB · TTFT ≤30 s and TPOT ≤100 ms",
+            "zh": "同序 · 25 GiB · 首词 ≤30 秒且每词元 ≤100 毫秒"
+          },
+          "source": 1
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 2,
+          "preview_url": "https://arxiv.org/html/2612.34404v1/03_regimes.png",
+          "credit": {
+            "en": "Moon et al. · v1, Fig. 3",
+            "zh": "Moon 等 · v1 图 3"
+          },
+          "title": {
+            "en": "When does a cache miss hurt?",
+            "zh": "何时缓存未命中最伤吞吐？"
+          },
+          "caption": {
+            "en": "Read the hit rates above the corresponding replay throughput. This figure diagnoses the original policies. The three-way comparison is in §V-B.",
+            "zh": "上下对照命中率和回放吞吐。这张图分析原有策略，加入压缩后的三方比较见第 V-B 节。"
+          },
+          "alt": {
+            "en": "Cache hits and serving throughput for each run",
+            "zh": "每轮回放的缓存命中率与服务吞吐"
+          }
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 5,
+        "relevance": 5,
+        "rationale": {
+          "en": "Three policies separate eviction from compression. Transferability depends on reuse and latency targets.",
+          "zh": "三组对照分离写回与压缩的贡献，收益取决于复用模式与时延门槛。"
+        },
+        "total": 90
+      }
+    },
+    {
+      "id": "nexkv",
+      "type": "paper",
+      "work_id": "arxiv:2612.33383",
+      "version": "v1",
+      "published": "2026-12-20",
+      "title": {
+        "en": "NexKV: Cost-Efficient Long-Context LLM Serving with SmartNIC-Based Context Memory Storage",
+        "zh": "NexKV: Cost-Efficient Long-Context LLM Serving with SmartNIC-Based Context Memory Storage"
+      },
+      "byline": "Benjamin Reidys, Shaobo Li, Yirui Eric Zhou, Jian Huang",
+      "topics": [
+        "kv-cache",
+        "llm-serving",
+        "nvidia-gpu",
+        "benchmark"
+      ],
+      "hardware": [
+        {
+          "vendor": "nvidia",
+          "platform": "2× H100 NVL · BlueField-2 · 100 Gbit/s InfiniBand · 4× 2 TB NVMe",
+          "role": "primary",
+          "evidence": 0
+        }
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "University of Illinois Urbana-Champaign",
+            "zh": "伊利诺伊大学厄巴纳-香槟分校"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.33383v1",
+          "label": {
+            "en": "Full paper and affiliations",
+            "zh": "论文全文与作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.33383v1#S4.SS2",
+          "label": {
+            "en": "§4.2 · Retrieval performance",
+            "zh": "第 4.2 节 · 取回性能"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.33383v1#S4.F9",
+          "label": {
+            "en": "Fig. 9 · First-token speedup",
+            "zh": "图 9 · 首词加速比"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.33383v1#S4.T2",
+          "label": {
+            "en": "Table 2 · RULER quality",
+            "zh": "表 2 · RULER 质量"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.33383v1#S4.SS1",
+          "label": {
+            "en": "§4.1 · Hardware",
+            "zh": "第 4.1 节 · 硬件设置"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.33383",
+          "label": {
+            "en": "Submission history",
+            "zh": "提交记录"
+          }
+        }
+      ],
+      "summary": {
+        "en": "A BlueField-2 selects which cached tokens to fetch from flash. On a 128K test the share of first-token time spent waiting for KV fell from 92% to 53%.",
+        "zh": "BlueField-2 智能网卡先选出要从闪存取回的词元。在一组 128K 测试中，等待 KV 的时间占首词总时长的比例从 92% 降至 53%。"
+      },
+      "problem": {
+        "en": "Moving long histories to flash frees GPU memory, but a full reload can saturate the network. Short follow-up questions leave little computation to overlap with the transfer. How much history can the system omit without losing important evidence?",
+        "zh": "把长历史放入闪存能释放显存，但全量读回会占满网络。追问越短，可用来掩盖传输时间的计算就越少。系统能省去多少历史数据，又会漏掉多少有用信息？"
+      },
+      "method": {
+        "en": "NexKV uses the SmartNIC’s Arm cores to index cache segments and select pages within a per-layer transfer budget. The authors compared selective and full retrieval over a 100 Gbit/s link, timing ten warmed requests per configuration. A separate RULER test varied the selection budget.",
+        "zh": "NexKV 在智能网卡的 Arm 核上索引缓存段，再按各层的传输预算选择页面。作者通过 100 Gbit/s 链路对比选择性读取与全量读取，每种配置预热后测十次并取中位数。另用 RULER 改变读取预算，观察准确率。"
+      },
+      "outcome": {
+        "en": "With Qwen3-30B-A3B, 128K context and 64 new tokens, the stall share fell by 39 percentage points. Even then, waiting took over half the time. In the separate 128K quality test, a 10% budget scored 83.4% versus 88.0% for dense attention.",
+        "zh": "Qwen3-30B-A3B 在 128K 上下文、64 个新词元下，等待占比下降 39 个百分点，仍占首词时间的一半以上。单独的 128K 质量测试中，预算为 10% 时准确率为 83.4%。稠密注意力基线为 88.0%，相差 4.6 个百分点。"
+      },
+      "caveat": {
+        "en": "A smaller stall fraction alone does not give the absolute latency saved. The SSDs were reached over NVMe-oF, and the quality experiment fixed its own budgets. A production comparison should record latency and accuracy together under shared network load.",
+        "zh": "只看等待占比无法换算出节省的秒数。原型通过 NVMe-oF 访问固态盘，质量实验另设固定预算。生产环境还需要在共享链路上对同一批请求同时测量时延和准确率。"
+      },
+      "evidence": [
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "KV wait share of first-token time",
+            "zh": "等待 KV 占首词时间比例"
+          },
+          "result": {
+            "en": "92% → 53%",
+            "zh": "92% → 53%"
+          },
+          "conditions": {
+            "en": "Full retrieval → NexKV · Qwen3 · 128K + 64 new",
+            "zh": "全量读取 → NexKV · Qwen3 · 128K 加 64 个新词元"
+          },
+          "source": 1
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "RULER accuracy",
+            "zh": "RULER 准确率"
+          },
+          "result": {
+            "en": "88.0% → 83.4%",
+            "zh": "88.0% → 83.4%"
+          },
+          "conditions": {
+            "en": "Dense → 10% budget · Qwen3 · 128K · 13 tasks",
+            "zh": "稠密 → 10% 预算 · Qwen3 · 128K · 13 项任务"
+          },
+          "source": 3
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 2,
+          "preview_url": "https://arxiv.org/html/2612.33383v1/ttft_speedup_C_over_B.png",
+          "credit": {
+            "en": "Reidys et al. · v1, Fig. 9",
+            "zh": "Reidys 等 · v1 图 9"
+          },
+          "title": {
+            "en": "How much new work can hide a transfer?",
+            "zh": "多少新增计算可以掩盖传输？"
+          },
+          "caption": {
+            "en": "Hold cached length fixed and compare different numbers of new tokens. More new work gives full retrieval longer to overlap with computation.",
+            "zh": "固定已缓存长度，比较不同新增词元数。新增计算越多，全量取回就有越长时间与计算重叠。"
+          },
+          "alt": {
+            "en": "First-token speedup by cached and new token counts",
+            "zh": "不同缓存长度和新增词元数下的首词加速比"
+          }
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 5,
+        "relevance": 5,
+        "rationale": {
+          "en": "Reports both real network stalls and task accuracy, measured in separate tests.",
+          "zh": "同时给出真实网络等待与任务准确率，两者来自独立测试。"
+        },
+        "total": 90
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "moe-suika",
+      "type": "paper",
+      "work_id": "arxiv:2612.32217",
+      "version": "v1",
+      "published": "2026-12-19",
+      "title": {
+        "en": "MoE-Suika: Reusing Quantized Draft Weights for Lossless MoE Expert Offloading",
+        "zh": "MoE-Suika: Reusing Quantized Draft Weights for Lossless MoE Expert Offloading"
+      },
+      "byline": "Peirui Liu, Jiacheng Liu, Han Yang, Haozhe Wei, Wenfeng Wang, Xiaofeng Hou",
+      "topics": [
+        "client",
+        "nvidia-gpu",
+        "speculation",
+        "llm-serving",
+        "benchmark"
+      ],
+      "hardware": [
+        {
+          "vendor": "nvidia",
+          "platform": "RTX 4090 · 24 GiB · PCIe 4.0 ×16 · Qwen3-30B-A3B",
+          "role": "primary",
+          "evidence": 0
+        },
+        {
+          "vendor": "nvidia",
+          "platform": "RTX 5090 · 32 GiB · PCIe 5.0 ×16 · Qwen3-30B-A3B",
+          "role": "primary",
+          "evidence": 1
+        }
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Shanghai Jiao Tong University",
+            "zh": "上海交通大学"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.32217v1",
+          "label": {
+            "en": "Full paper and affiliations",
+            "zh": "论文全文与作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.32217v1#S5.SS2",
+          "label": {
+            "en": "§5.2 · Request throughput",
+            "zh": "第 5.2 节 · 请求吞吐"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.32217v1#S5.F9",
+          "label": {
+            "en": "Fig. 9 · Nine comparisons",
+            "zh": "图 9 · 九组对比"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.32217v1#S5.T1",
+          "label": {
+            "en": "Table 1 · Host links",
+            "zh": "表 1 · 主机链路"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.32217v1#S5.SS6",
+          "label": {
+            "en": "§5.6 · Exactness checks",
+            "zh": "第 5.6 节 · 还原校验"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.32217",
+          "label": {
+            "en": "Submission history",
+            "zh": "提交记录"
+          }
+        },
+        {
+          "url": "https://arxiv.org/pdf/2612.32217v1#page=8",
+          "label": {
+            "en": "Original figure · p. 8",
+            "zh": "论文原图 · 第 8 页"
+          }
+        }
+      ],
+      "summary": {
+        "en": "MoE-Suika uses a low-bit draft already on the GPU to reconstruct full experts. Qwen3 throughput on a 24 GiB RTX 4090 rose from 8.58 to 12.96 tokens/s.",
+        "zh": "MoE-Suika 借用显卡上已有的低位宽草稿模型还原专家权重。在 24 GiB 的 RTX 4090 上，Qwen3 吞吐从每秒 8.58 个词元增至 12.96 个。"
+      },
+      "problem": {
+        "en": "When experts do not fit in GPU memory, every miss can put a large weight transfer on the critical path. A draft model used to anticipate expert choices already contains an approximate copy. Could it reduce the bytes needed to fetch the original?",
+        "zh": "专家权重装不进显存时，每次未命中都可能让推理停下来等权重。用于预测专家选择的草稿模型已在显卡上保留近似副本。能否借它少传一些数据，同时完整还原原始权重？"
+      },
+      "method": {
+        "en": "The GPU uses the draft’s quantization codes and group scales to predict weight bits. The host sends the missing information for exact reconstruction. The authors tested three models on three GPUs, dividing committed tokens by total request time including prefill and decode.",
+        "zh": "GPU 根据草稿模型的量化编码和分组缩放系数预测权重的二进制表示，主机只发送逐位还原还缺的信息。作者在三款显卡上分别测试三个模型。吞吐用最终确认的词元总数除以请求总耗时，包含预填充与解码。"
+      },
+      "outcome": {
+        "en": "On Qwen3-30B-A3B the native C++ implementation reached 12.96 tokens/s against 8.58 for stock llama.cpp at 24 GiB on RTX 4090. With a 32 GiB budget on RTX 5090, the comparison was 16.90 against 15.74 for Specter with DFloat11. The advantage over the fastest alternative narrowed from 51% to 7%.",
+        "zh": "在 RTX 4090 的 24 GiB 预算下，Qwen3-30B-A3B 原生 C++ 实现达到每秒 12.96 个词元，原版 llama.cpp 为 8.58 个。换到 32 GiB 的 RTX 5090，实测为 16.90 个，搭配 DFloat11 的 Specter 为 15.74 个。相对各自最快基线的优势从 51% 缩至 7%。"
+      },
+      "caveat": {
+        "en": "Both the baseline and device change between panels. The reported 7.82 bits per target weight for the compact format exclude the resident draft. A capacity decision needs the total footprint and a matched runtime sweep on the intended host link.",
+        "zh": "两组对比的显卡和最快基线都变了，不能只用容量解释差别。紧凑格式每个目标权重 7.82 位的统计未计入常驻草稿。选型还需计入全部显存，并在同一运行时和目标主机链路上逐档测试。"
+      },
+      "evidence": [
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Request throughput · tokens/s",
+            "zh": "完整请求吞吐 · 词元/秒"
+          },
+          "result": {
+            "en": "8.58 → 12.96",
+            "zh": "8.58 → 12.96"
+          },
+          "conditions": {
+            "en": "RTX 4090 · 24 GiB · llama.cpp → MoE-Suika",
+            "zh": "RTX 4090 · 24 GiB · llama.cpp → MoE-Suika"
+          },
+          "source": 1
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Request throughput · tokens/s",
+            "zh": "完整请求吞吐 · 词元/秒"
+          },
+          "result": {
+            "en": "15.74 → 16.90",
+            "zh": "15.74 → 16.90"
+          },
+          "conditions": {
+            "en": "RTX 5090 · 32 GiB · Specter + DFloat11 → MoE-Suika",
+            "zh": "RTX 5090 · 32 GiB · Specter + DFloat11 → MoE-Suika"
+          },
+          "source": 1
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "image",
+          "source": 6,
+          "credit": {
+            "en": "Liu et al. · v1, Fig. 9, p. 8 · PDF excerpt · CC BY 4.0",
+            "zh": "Liu 等 · v1 第 8 页图 9 · PDF 原图 · CC BY 4.0"
+          },
+          "title": {
+            "en": "Which competitor sets the bar?",
+            "zh": "哪种基线最快？"
+          },
+          "caption": {
+            "en": "Compare the AVG bars at the right of each Qwen3 panel. The strongest baseline changes between the two RTX cards.",
+            "zh": "看最右列 Qwen3 各子图中的 AVG 柱。两款 RTX 显卡上最快的基线不同。"
+          },
+          "alt": {
+            "en": "Measured throughput on three GPUs and three MoE models",
+            "zh": "三款 GPU 和三个 MoE 模型的实测吞吐"
+          },
+          "asset": "moe-suika-fig9.png",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Nine comparisons with explicit memory budgets. The runtime changes across baselines.",
+          "zh": "九组实测列明显存预算，不同基线的运行时有差异。"
+        },
+        "total": 84
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "elasticsched",
+      "type": "paper",
+      "work_id": "arxiv:2612.32288",
+      "version": "v1",
+      "published": "2026-12-19",
+      "title": {
+        "en": "ElasticSched: SLO-Aware Spatio-Temporal Scheduling for Concurrent Edge GPU Inference",
+        "zh": "ElasticSched: SLO-Aware Spatio-Temporal Scheduling for Concurrent Edge GPU Inference"
+      },
+      "byline": "Yuhui Li, Jiannong Cao, Ziheng Qin, Zhaorui Zhang, Mingjin Zhang",
+      "topics": [
+        "client",
+        "edge",
+        "nvidia-gpu",
+        "benchmark"
+      ],
+      "hardware": [
+        {
+          "vendor": "nvidia",
+          "platform": "Jetson Orin · 16 SM · 8 TPC · GPU 1.3 GHz · MAX · TensorRT",
+          "role": "primary",
+          "evidence": 0
+        }
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "The Hong Kong Polytechnic University",
+            "zh": "香港理工大学"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.32288v1",
+          "label": {
+            "en": "Full paper and affiliations",
+            "zh": "论文全文与作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.32288v1#S5.SS2",
+          "label": {
+            "en": "§V-B · Deadline results",
+            "zh": "第 V-B 节 · 按时完成率"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.32288v1#S4.F5",
+          "label": {
+            "en": "Fig. 5 · Control path",
+            "zh": "图 5 · 控制路径"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.32288v1#S5.T2",
+          "label": {
+            "en": "Table II · Workloads",
+            "zh": "表 II · 负载"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.32288v1#S5.SS1",
+          "label": {
+            "en": "§V-A · Testbed",
+            "zh": "第 V-A 节 · 平台"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.32288",
+          "label": {
+            "en": "Submission history",
+            "zh": "提交记录"
+          }
+        }
+      ],
+      "summary": {
+        "en": "On Jetson Orin, jointly scheduling GPU time and capacity raised the share of four concurrent vision workloads’ requests meeting deadlines to 66.5%.",
+        "zh": "在 Jetson Orin 上，同时调度 GPU 执行时机和计算资源，让四个视觉任务并发时的请求按时完成率达到 66.5%。"
+      },
+      "problem": {
+        "en": "A video pipeline can drop a frame even when average throughput looks adequate. Fixed shares cannot easily rescue a request about to miss its deadline. A scheduler outside the inference framework also has to infer which GPU commands belong to that request.",
+        "zh": "视频处理的平均吞吐达标时仍可能丢帧。固定分配的算力很难及时挪给即将超时的请求。调度器若放在推理框架外，还得从 GPU 命令判断一次请求的起止位置。"
+      },
+      "method": {
+        "en": "ElasticSched queues CUDA commands per stream and uses observed progress to estimate time left under different GPU allocations. It decides when to release commands and how much capacity to assign. The authors compared equal-share MPS and two timing policies over three 15-second runs per setting.",
+        "zh": "ElasticSched 按流暂存 CUDA 命令，根据执行进度估算不同算力分配下还需要多久。调度器据此决定何时放行命令、分配多少资源。作者对比均分资源的 MPS 和两种时间调度策略，每个设置运行三轮，每轮 15 秒。"
+      },
+      "outcome": {
+        "en": "With all models using TensorRT, two concurrent applications met 58.4% of deadlines versus 5.9% under MPS. With four, the rates were 66.5% and 0%. Against the stronger timing policy the four-application gain was 27.4 percentage points.",
+        "zh": "全部使用 TensorRT 时，两个应用并发的请求按时完成率为 58.4%，均分 MPS 为 5.9%。四个应用并发时，两者分别为 66.5% 和 0%。四应用组相对表现较好的时间调度策略提高了 27.4 个百分点。"
+      },
+      "caveat": {
+        "en": "The workload and target frame rates change with the number of applications. The short runs used maximum power mode with locked clocks, and a third of requests still missed deadlines in the four-way test. Longer thermal and power-limited tests would help assess deployment.",
+        "zh": "应用数量变化时，任务组合和目标帧率也会变化。实验在最大功耗模式下锁频短测，四应用组仍有约三分之一的请求超时。判断能否长期部署还需限功耗和热稳定性测试。"
+      },
+      "evidence": [
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Deadline hit rate · LC3",
+            "zh": "按时完成率 · LC3"
+          },
+          "result": {
+            "en": "0% → 66.5%",
+            "zh": "0% → 66.5%"
+          },
+          "conditions": {
+            "en": "MPS → ElasticSched · four TensorRT applications",
+            "zh": "均分 MPS → ElasticSched · 四个 TensorRT 应用"
+          },
+          "source": 1
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Deadline hit rate · LC1",
+            "zh": "按时完成率 · LC1"
+          },
+          "result": {
+            "en": "5.9% → 58.4%",
+            "zh": "5.9% → 58.4%"
+          },
+          "conditions": {
+            "en": "MPS → ElasticSched · YOLO26-L + DeepLabV3",
+            "zh": "均分 MPS → ElasticSched · YOLO26-L 与 DeepLabV3"
+          },
+          "source": 1
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 2,
+          "preview_url": "https://arxiv.org/html/2612.32288v1/elasticsched.png",
+          "credit": {
+            "en": "Li et al. · v1, Fig. 5",
+            "zh": "Li 等 · v1 图 5"
+          },
+          "title": {
+            "en": "Where does the decision happen?",
+            "zh": "谁在决定何时执行？"
+          },
+          "caption": {
+            "en": "Follow observations from the queues into the scheduler. Its response sets both release time and resource share.",
+            "zh": "顺着队列观测信息找到调度服务，再看它如何返回放行决定和资源配额。"
+          },
+          "alt": {
+            "en": "Scheduling decisions across process boundaries",
+            "zh": "跨进程调度控制路径"
+          }
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 4,
+        "rationale": {
+          "en": "Multiple controls and workload mixes. Fixed clocks and short runs limit portability.",
+          "zh": "有多组基线和负载对照，锁频短测限制了结论的适用范围。"
+        },
+        "total": 80
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "ergo-sparse",
+      "type": "blog",
+      "work_id": "vllm:ergo-activation-sparsity",
+      "published": "2026-12-22",
+      "version": "2026-12-22",
+      "title": {
+        "en": "Exploiting Activation Sparsity in Amazon Ergo",
+        "zh": "Exploiting Activation Sparsity in Amazon Ergo"
+      },
+      "byline": "Roberto L. Castro",
+      "topics": [
+        "llm-serving",
+        "benchmark",
+        "nvidia-gpu"
+      ],
+      "hardware": [
+        {
+          "vendor": "nvidia",
+          "platform": "2×8 B200 · disaggregated prefill/decode · Amazon Ergo · vLLM · AgentX",
+          "role": "primary",
+          "evidence": 0
+        }
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Red Hat",
+            "zh": "红帽"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://vllm.ai/blog/2026-12-22-ergo-activation-sparsity",
+          "label": {
+            "en": "vLLM · Original post and byline",
+            "zh": "vLLM 原文与署名"
+          }
+        },
+        {
+          "url": "https://vllm.ai/blog/2026-12-22-ergo-activation-sparsity#end-to-end-results",
+          "label": {
+            "en": "AgentX · End-to-end test",
+            "zh": "AgentX 端到端测试"
+          }
+        },
+        {
+          "url": "https://vllm.ai/blog-assets/interactive_pages/ergo-pareto.html",
+          "label": {
+            "en": "Fig. 5 · Interactive benchmark",
+            "zh": "图 5 · 交互式实测对照"
+          }
+        },
+        {
+          "url": "https://vllm.ai/blog/2026-12-22-ergo-activation-sparsity#when-does-skipping-weights-pay-off",
+          "label": {
+            "en": "Crossover on random inputs",
+            "zh": "随机输入下的性能交叉点"
+          }
+        }
+      ],
+      "summary": {
+        "en": "With 16 AgentX sessions on B200, skipping weights paired with zero activations raised per-user decode from 295 to 325 tokens/s. Total throughput barely moved.",
+        "zh": "在 B200 上并发运行 16 路 AgentX 会话，跳过零激活对应的权重后，单用户解码从每秒 295 增至 325 个词元，总吞吐变化很小。"
+      },
+      "problem": {
+        "en": "Ergo’s squared ReLU leaves many expert inputs exactly zero, but a dense kernel still reads the associated weights. The useful saving depends on which rows every token in an expert can skip. More tokens can reduce that overlap.",
+        "zh": "Ergo 的平方 ReLU 让许多专家输入恰好为零，稠密内核仍会读取对应权重。能省下多少访存，取决于同一专家接收的词元能共同跳过哪些行。词元增多时，共同可跳过的行可能减少。"
+      },
+      "method": {
+        "en": "The vLLM prototype skips unused weight rows in the expert down projection. The team compared sparse and dense decoding under AgentX with one eight-GPU B200 node for prefill and another for decode. They also raised the switching threshold to test larger batches with random prompts.",
+        "zh": "vLLM 原型在专家降维投影中跳过用不到的权重行。团队用一台八卡 B200 节点预填充、另一台八卡节点解码，在 AgentX 下对照稠密和稀疏路径。另用随机提示提高切换阈值，观察更大批量下的表现。"
+      },
+      "outcome": {
+        "en": "Across 4–32 coding sessions the reported per-user decode gain was 7–10%. At 16 sessions the chart shows 719 versus 725 aggregate tokens/s while per-user decoding rose from 295 to 325. Faster streaming for the active user therefore yielded little extra total output in this run.",
+        "zh": "并发 4 至 32 路编程会话时，作者报告单用户解码提升 7% 至 10%。并发 16 路时，单用户解码从每秒 295 增至 325 个词元，图中总吞吐却只从 719 增至 725 个词元。此次实测中，用户看到的输出变快，系统总产出增加有限。"
+      },
+      "caveat": {
+        "en": "The default path switches to dense execution above 64 tokens per step, including drafts. With random 1,024-token inputs and outputs, dense execution pulled ahead between 96 and 128 requests. Session count and tokens per step differ, so the switch needs testing on the deployment’s own traffic.",
+        "zh": "默认每步超过 64 个词元就切回稠密路径，草稿词元也计入。随机输入和输出各 1,024 个词元时，稠密路径在并发 96 至 128 个请求之间反超。会话数与每步词元数口径不同，切换点需要按实际流量复测。"
+      },
+      "evidence": [
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Per-user decode",
+            "zh": "单用户解码"
+          },
+          "result": {
+            "en": "295 → 325",
+            "zh": "295 → 325"
+          },
+          "conditions": {
+            "en": "AgentX · 16 sessions · dense → sparse · tokens/s",
+            "zh": "AgentX · 16 路会话 · 稠密 → 稀疏 · 词元/秒"
+          },
+          "source": 1
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Aggregate throughput",
+            "zh": "总吞吐"
+          },
+          "result": {
+            "en": "719 → 725",
+            "zh": "719 → 725"
+          },
+          "conditions": {
+            "en": "AgentX · 16 sessions · dense → sparse · tokens/s",
+            "zh": "AgentX · 16 路会话 · 稠密 → 稀疏 · 词元/秒"
+          },
+          "source": 2
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "demo",
+          "source": 2,
+          "preview_url": "https://vllm.ai/blog-assets/figures/ergo-activation-sparsity/hero.png",
+          "credit": {
+            "en": "Roberto L. Castro · vLLM · Fig. 5",
+            "zh": "Roberto L. Castro · vLLM 图 5"
+          },
+          "title": {
+            "en": "Explore the AgentX measurements",
+            "zh": "交互查看 AgentX 实测"
+          },
+          "caption": {
+            "en": "Open the chart, choose B200 and compare both points at 16 sessions. The two axes track per-user speed and total output.",
+            "zh": "打开交互图，选择 B200，比较并发 16 路时的两个点。两轴分别反映单用户速度与系统总吞吐。"
+          },
+          "alt": {
+            "en": "vLLM cover linking to the interactive Ergo performance plot",
+            "zh": "vLLM 封面，点击进入 Ergo 交互式性能图"
+          }
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "total": 84,
+        "rationale": {
+          "en": "Matched workloads expose a crossover. The benefit depends on model sparsity and batching.",
+          "zh": "有同负载对照和收益反转实验，效果依赖模型稀疏度与组批方式。"
+        }
+      }
+    },
+    {
+      "id": "asu-flash-v2",
+      "type": "paper",
+      "work_id": "arxiv:2612.14543",
+      "version": "v2",
+      "published": "2026-12-09",
+      "title": {
+        "en": "Jumpin' Jack Flash: Enabling Long-context Decoding at Scale with ASU",
+        "zh": "Jumpin' Jack Flash: Enabling Long-context Decoding at Scale with ASU"
+      },
+      "byline": "Chenxuan Yao, Longfei Luo, Erci Xu, Yuchong Hu, Yixiao Gao, Jun Liu, Gong Zhang, Shai Aviram Bergman, Ji Zhang",
+      "topics": [
+        "kv-cache",
+        "llm-serving",
+        "benchmark"
+      ],
+      "hardware": [
+        {
+          "vendor": "huawei",
+          "platform": "8× Ascend 950DT · 144 GB HBM each · 4 prefill + 4 decode · vLLM-Ascend 0.18 · W4A8",
+          "role": "primary",
+          "evidence": 0
+        },
+        {
+          "vendor": "asu-research",
+          "platform": "ASU · 64 TB flash prototype",
+          "role": "prototype",
+          "evidence": 0
+        }
+      ],
+      "affiliations": {
+        "source": 6,
+        "organizations": []
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.14543v2",
+          "label": {
+            "en": "Full paper and affiliations",
+            "zh": "论文全文与作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.14543v2#S7.F15",
+          "label": {
+            "en": "Fig. 15 · Layer hit rates",
+            "zh": "图 15 · 逐层命中率"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.14543v2#S3.F2",
+          "label": {
+            "en": "Fig. 2 · Flash die variation",
+            "zh": "图 2 · 闪存芯片间的差异"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.14543v2#S3.SS1",
+          "label": {
+            "en": "§3.1 · Assumed hit rate",
+            "zh": "第 3.1 节 · 命中率假设"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.14543v2#S7.SS1",
+          "label": {
+            "en": "§7.1 · Test setup",
+            "zh": "第 7.1 节 · 实验配置"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.14543",
+          "label": {
+            "en": "Submission history",
+            "zh": "提交记录"
+          }
+        },
+        {
+          "url": "https://arxiv.org/pdf/2612.14543v2#page=1",
+          "label": {
+            "en": "Byline · no affiliations listed",
+            "zh": "署名页 · 未列机构"
+          }
+        }
+      ],
+      "summary": {
+        "en": "ASU v2 checks a key assumption behind flash offload. In two LongBench runs, more than 90% of selected KV entries were already in HBM on average across layers.",
+        "zh": "ASU 第二版复核了闪存卸载的一项关键假设。两种模型跑 LongBench 时，按层平均，选中的 KV 条目有九成以上已在 HBM 中。"
+      },
+      "problem": {
+        "en": "The December 14 card discussed storage throughput under an assumed 80% HBM hit rate. Consecutive decode steps may select the same tokens, reducing reads from flash. How far does the average hide layers with weaker reuse?",
+        "zh": "12 月 14 日的卡片讨论了假设 HBM 命中率为 80% 时的存储吞吐。相邻解码步骤可能反复选中相同词元，减少闪存读取。平均值又会掩盖多少复用率较低的层？"
+      },
+      "method": {
+        "en": "The new experiment retains KV entries accessed in the previous ten steps under an LRU policy. For each layer the authors measure how many top-ranked entries are already in HBM, averaging over 256 decode steps on LongBench. They report both the layer mean and minimum.",
+        "zh": "新实验按最近最少使用策略保留此前十步访问过的 KV 条目。作者逐层统计排名靠前的入选条目有多少已在 HBM 中，在 LongBench 上对 256 个解码步骤取平均。随后再报告跨层均值和最低值。"
+      },
+      "outcome": {
+        "en": "GLM-5.2 averaged 94.39% and its lowest layer reached 89.03%. DeepSeek V3.2 averaged 91.40% with a minimum of 84.92%. Even the latter minimum exceeds the design assumption by 4.92 percentage points.",
+        "zh": "GLM-5.2 平均命中率为 94.39%，最低一层为 89.03%。DeepSeek V3.2 平均为 91.40%，最低为 84.92%。即便取后者的最低值，也比设计假设高 4.92 个百分点。"
+      },
+      "caveat": {
+        "en": "These are layer averages over time. A burst of misses within one step could still delay all requests in a batch. Per-step tail measurements across different retention windows would test the remaining risk.",
+        "zh": "这些数值都先按时间取过平均。若某一步突然集中未命中，同批请求仍可能一起变慢。需要改变保留窗口并逐步测量尾延迟，才能判断这种风险。"
+      },
+      "evidence": [
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Mean / minimum layer hit rate",
+            "zh": "跨层平均 / 最低命中率"
+          },
+          "result": {
+            "en": "94.39% / 89.03%",
+            "zh": "94.39% / 89.03%"
+          },
+          "conditions": {
+            "en": "GLM-5.2 · LongBench · 256 steps",
+            "zh": "GLM-5.2 · LongBench · 256 步"
+          },
+          "source": 1
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Mean / minimum layer hit rate",
+            "zh": "跨层平均 / 最低命中率"
+          },
+          "result": {
+            "en": "91.40% / 84.92%",
+            "zh": "91.40% / 84.92%"
+          },
+          "conditions": {
+            "en": "DeepSeek V3.2 · LongBench · 256 steps",
+            "zh": "DeepSeek V3.2 · LongBench · 256 步"
+          },
+          "source": 1
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 2,
+          "preview_url": "https://arxiv.org/html/2612.14543v2/die_imbalance.png",
+          "credit": {
+            "en": "Yao et al. · v2, Fig. 2",
+            "zh": "Yao 等 · v2 图 2"
+          },
+          "title": {
+            "en": "What happens on a flash read?",
+            "zh": "访问闪存时还要等多久？"
+          },
+          "caption": {
+            "en": "Compare read delays across dies within a layer. This illustrates the cost of a miss. Fig. 15 separately measures how often the HBM lookup succeeds.",
+            "zh": "比较同一层内不同闪存芯片的读取延迟，了解未命中的代价。新增的 HBM 命中率测量在原文图 15。"
+          },
+          "alt": {
+            "en": "GLM-5.2 flash read latency by die and layer",
+            "zh": "GLM-5.2 各层在不同闪存芯片上的读取延迟"
+          }
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 3,
+        "relevance": 5,
+        "rationale": {
+          "en": "New layer measurements test the storage model. Burst behavior remains open.",
+          "zh": "逐层数据检验了存储模型的假设，突发访问仍需测试。"
+        },
+        "total": 78
+      },
+      "backfill": "discovery",
+      "update": {
+        "date": "2026-12-21",
+        "summary": {
+          "en": "The Dec 21 revision adds Fig. 15, measuring reuse over 256 decoding steps against the 80% HBM hit-rate assumption.",
+          "zh": "12 月 21 日修订新增图 15，以 256 步解码实测对照原先 80% 的 HBM 命中率假设。"
+        }
+      }
+    }
+  ],
+  "cutoff": "2026-12-23T09:14:07+08:00"
+}
