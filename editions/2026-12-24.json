@@ -1,0 +1,1128 @@
+{
+  "date": "2026-12-24",
+  "window_start": "2026-12-22",
+  "intro": {
+    "en": "Four papers, a serving report and a software release reveal how data movement affects time to first token, total batch time and on-device retrieval.",
+    "zh": "本期四篇论文、一篇部署报告和一个软件版本，关注数据搬运如何改变首词延迟、整批耗时与设备端检索速度。"
+  },
+  "briefing": [
+    {
+      "title": {
+        "en": "Where does the wait begin?",
+        "zh": "等待从哪一步开始？"
+      },
+      "summary": {
+        "en": "Sluice borrows neighboring GPUs to move history. AttuneKV times what happens after history reaches the receiver.",
+        "zh": "Sluice 借邻卡搬运历史，AttuneKV 测量历史抵达接收端之后的处理时间。"
+      },
+      "links": [
+        {
+          "id": "sluice",
+          "label": {
+            "en": "Sluice",
+            "zh": "Sluice 多卡回读"
+          }
+        },
+        {
+          "id": "attunekv",
+          "label": {
+            "en": "AttuneKV",
+            "zh": "AttuneKV 智能体交接"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Which tokens count?",
+        "zh": "吞吐统计了哪些词元？"
+      },
+      "summary": {
+        "en": "GLM-5.4 counts both input and output. In the BasinKV logs pure decode and batch completion favor different configurations.",
+        "zh": "GLM-5.4 总吞吐同时统计输入和输出。BasinKV 的纯解码和整批耗时则分别指向不同的优胜方案。"
+      },
+      "links": [
+        {
+          "id": "glm54-vllm",
+          "label": {
+            "en": "GLM-5.4",
+            "zh": "GLM-5.4 部署"
+          }
+        },
+        {
+          "id": "basinkv-020",
+          "label": {
+            "en": "BasinKV",
+            "zh": "BasinKV 原始记录"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "What can stay on flash?",
+        "zh": "哪些数据可以留在闪存？"
+      },
+      "summary": {
+        "en": "On Jetson, predict which corrections the next block will need. On a phone, read more vector dimensions only when they help rank candidates.",
+        "zh": "Jetson 预测下一块需要的校正数据，手机则只在有助于候选排序时读取更多向量维度。"
+      },
+      "links": [
+        {
+          "id": "aquapic",
+          "label": {
+            "en": "AquaPIC",
+            "zh": "AquaPIC 预取"
+          }
+        },
+        {
+          "id": "mad-anns",
+          "label": {
+            "en": "MAD-ANNS",
+            "zh": "手机向量检索"
+          }
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "sluice",
+      "type": "paper",
+      "work_id": "arxiv:2612.36934",
+      "version": "v1",
+      "published": "2026-12-22",
+      "title": {
+        "en": "Sluice: Scheduling Host Memory for KV-Cache Reloads on Multi-GPU Nodes",
+        "zh": "Sluice: Scheduling Host Memory for KV-Cache Reloads on Multi-GPU Nodes"
+      },
+      "byline": "Achref Rebai, Marco Canini",
+      "topics": [
+        "kv-cache",
+        "llm-serving",
+        "nvidia-gpu",
+        "benchmark"
+      ],
+      "hardware": [
+        {
+          "vendor": "nvidia",
+          "platform": "8× B300 · PCIe + NVLink · LMCache · vLLM · Gemma-3-27B FP8",
+          "role": "primary",
+          "evidence": 0
+        }
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "King Abdullah University of Science and Technology (KAUST)",
+            "zh": "阿卜杜拉国王科技大学（KAUST）"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.36934v1",
+          "label": {
+            "en": "Full paper and affiliations",
+            "zh": "论文全文与作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.36934v1#S6.SS4",
+          "label": {
+            "en": "§6.4 · Eight serving engines",
+            "zh": "第 6.4 节 · 八个推理引擎"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.36934v1#S3.F3",
+          "label": {
+            "en": "Fig. 3 · Reload share",
+            "zh": "图 3 · 回读耗时占比"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.36934v1#S6.T2",
+          "label": {
+            "en": "Table 2 · Memory placement",
+            "zh": "表 2 · 主机内存位置"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.36934v1#S6.SS1",
+          "label": {
+            "en": "§6.1 · Replay conditions",
+            "zh": "第 6.1 节 · 回放条件"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.36934v1#S4",
+          "label": {
+            "en": "§4 · Relay and placement",
+            "zh": "第 4 节 · 中转与放置"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.36934",
+          "label": {
+            "en": "Submission history",
+            "zh": "提交记录"
+          }
+        }
+      ],
+      "summary": {
+        "en": "Sluice routes cached history through neighboring GPUs. On eight B300s, placing host data near the right PCIe links raised aggregate transfer bandwidth from 254.8 to 428 GB/s.",
+        "zh": "Sluice 借用相邻 GPU 回读历史缓存。在八卡 B300 节点上，按 PCIe 链路就近放置主机数据后，聚合传输带宽从 254.8 提到 428 GB/s。"
+      },
+      "problem": {
+        "en": "A short follow-up to a long conversation can spend most of its first-token delay waiting for history to cross PCIe. Neighboring GPUs may have spare links, yet routing through them still leaves a bottleneck if every read goes to the same CPU socket.",
+        "zh": "长对话后的简短追问，首词等待时间可能大半花在通过 PCIe 读回历史记录上。旁边的 GPU 即使有空闲链路，如果所有读取都挤在同一颗 CPU 的内存上，瓶颈依然存在。"
+      },
+      "method": {
+        "en": "Sluice splits the host cache across CPU sockets. Helper GPUs read local chunks and forward them over NVLink. The authors held the relay mechanism fixed while changing placement, then replayed 7,576 requests per 15-minute run with eight serving engines.",
+        "zh": "Sluice 把主机缓存分放在两颗 CPU 各自的内存中。协助搬运的 GPU 从本地读取分块，再经 NVLink 转交目标卡。作者固定中转机制，只改变数据位置，随后用八个服务引擎每轮回放 15 分钟、共 7,576 个请求。"
+      },
+      "outcome": {
+        "en": "With eight paths, keeping the pool on socket 0 delivered 254.8 GB/s. Splitting it with local reads reached 428 GB/s, while forcing every read across sockets yielded 160.8 GB/s. In the heavy replay, the median first-token time for requests requiring a reload was 152 ms, versus 1.86 times that for placement-blind multipath.",
+        "zh": "同为八路传输，缓存都在第一颗 CPU 时为 254.8 GB/s，分开放置并就近读取达到 428 GB/s，强制全部跨 CPU 读取则只有 160.8 GB/s。高负载回放中，需要回读的请求首词时间中位数是 152 毫秒，未考虑内存位置的多路方案耗时是它的 1.86 倍。"
+      },
+      "caveat": {
+        "en": "The latency result covers the requests that reloaded history, 82% in the heavy configuration. Each generated 50 tokens and the engines followed recorded arrivals. Longer outputs or sustained use of neighboring GPUs could reduce the spare bandwidth, so a deployment should also measure the full request population.",
+        "zh": "高负载组有 82% 的请求需要回读，上述延迟只统计这一部分。每个请求生成 50 个词元，到达时刻来自记录。输出更长或相邻 GPU 持续繁忙时，可借带宽可能减少，还需测量全部请求的延迟。"
+      },
+      "evidence": [
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Median first-token time",
+            "zh": "首词时间中位数"
+          },
+          "result": {
+            "en": "152 ms",
+            "zh": "152 毫秒"
+          },
+          "conditions": {
+            "en": "Heavy replay · reloads only · multipath took 1.86× as long",
+            "zh": "高负载回放 · 仅回读请求 · 普通多路耗时为其 1.86 倍"
+          },
+          "source": 1
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Aggregate host reads",
+            "zh": "主机聚合读取带宽"
+          },
+          "result": {
+            "en": "254.8 / 428.0 / 160.8 GB/s",
+            "zh": "254.8 / 428.0 / 160.8 GB/s"
+          },
+          "conditions": {
+            "en": "Socket 0 / split local / split remote · eight paths",
+            "zh": "集中于 CPU 0 / 分置就近读 / 分置跨端读 · 八路"
+          },
+          "source": 3
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 2,
+          "preview_url": "https://arxiv.org/html/2612.36934v1/loadshare.png",
+          "credit": {
+            "en": "Rebai & Canini · v1, Fig. 3",
+            "zh": "Rebai 与 Canini · v1 图 3"
+          },
+          "title": {
+            "en": "When does a short query have to wait?",
+            "zh": "短查询何时等得最久？"
+          },
+          "caption": {
+            "en": "Compare query lengths at the same stored context. The plot measures the direct-transfer baseline before adding relays.",
+            "zh": "固定已存上下文长度，比较不同追问长度。图中实测的是启用中转之前的直接传输基线。"
+          },
+          "alt": {
+            "en": "Fraction of first-token time spent reloading a prefix",
+            "zh": "回读前缀占首词时间的比例"
+          }
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 5,
+        "relevance": 5,
+        "rationale": {
+          "en": "Placement is isolated in a controlled test and checked under trace replay. Results depend on the server topology.",
+          "zh": "有固定中转机制的对照和轨迹回放，效果仍依赖服务器拓扑。"
+        },
+        "total": 90
+      }
+    },
+    {
+      "id": "attunekv",
+      "type": "paper",
+      "work_id": "arxiv:2612.37607",
+      "version": "v1",
+      "published": "2026-12-22",
+      "title": {
+        "en": "AttuneKV: Receiver-Aware KV-Cache Handoff for Efficient Multi-Agent Inference",
+        "zh": "AttuneKV: Receiver-Aware KV-Cache Handoff for Efficient Multi-Agent Inference"
+      },
+      "byline": "Hung-Chun Lin, Ching-Lun Tai, Cheng-Yeh Chen, Yuan-Hsiang Lu, Raghupathy Sivakumar",
+      "topics": [
+        "kv-cache",
+        "llm-serving",
+        "nvidia-gpu",
+        "benchmark"
+      ],
+      "hardware": [
+        {
+          "vendor": "nvidia",
+          "platform": "H100 80 GB · Llama-3.1-8B-Instruct · MATH · 12,288 tokens",
+          "role": "primary",
+          "evidence": 0
+        }
+      ],
+      "affiliations": {
+        "source": 7,
+        "organizations": [
+          {
+            "en": "Georgia Institute of Technology",
+            "zh": "佐治亚理工学院"
+          },
+          {
+            "en": "Independent researcher",
+            "zh": "独立研究者"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.37607v1",
+          "label": {
+            "en": "Full paper and affiliations",
+            "zh": "论文全文与作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.37607v1#S4.SS3",
+          "label": {
+            "en": "§4.3 · Fixed inputs",
+            "zh": "第 4.3 节 · 固定输入"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.37607v1#S2.F2",
+          "label": {
+            "en": "Fig. 2 · Handoff options",
+            "zh": "图 2 · 交接方案"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.37607v1#S4.T3",
+          "label": {
+            "en": "Table 3 · Long messages",
+            "zh": "表 3 · 长消息"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.37607v1#S4.SS1",
+          "label": {
+            "en": "§4.1 · Timing boundary",
+            "zh": "第 4.1 节 · 计时边界"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.37607v1#S3",
+          "label": {
+            "en": "§3 · Recompute and retain",
+            "zh": "第 3 节 · 重算与保留"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.37607",
+          "label": {
+            "en": "Submission history",
+            "zh": "提交记录"
+          }
+        },
+        {
+          "url": "https://arxiv.org/pdf/2612.37607v1#page=1",
+          "label": {
+            "en": "Authors and affiliations",
+            "zh": "作者及所属机构"
+          }
+        }
+      ],
+      "summary": {
+        "en": "When agents share a model, a receiver can inspect one token before deciding which message states to reuse. On fixed 12,288-token inputs its first-token time fell from 484.3 to 165.9 ms.",
+        "zh": "多个智能体共用同一模型时，接收方可以先看一个词元，再判断哪些消息状态值得复用。固定输入 12,288 个词元时，接收端首词时间从 484.3 降至 165.9 毫秒。"
+      },
+      "problem": {
+        "en": "A sender’s cached message reflects its own earlier conversation. A receiving agent has a different context, so copying every entry unchanged can produce an incorrect answer. Recomputing the whole message gives up the speed advantage of sharing.",
+        "zh": "发送方的消息缓存带有它此前对话的影响。接收方的上下文不同，直接照搬缓存可能答错，整段重算又会失去复用带来的时间优势。"
+      },
+      "method": {
+        "en": "AttuneKV runs one existing token from the receiver’s suffix against the incoming cache. It uses separate signals to choose positions to recompute and entries to keep. The authors measured latency on fixed MATH inputs and evaluated long messages with four agents solving GSM8K.",
+        "zh": "AttuneKV 从接收方后缀中取一个已有词元，对传入缓存做一次前向计算。它分别判断哪些位置要重算、哪些条目值得保留。作者用固定的 MATH 输入测延迟，再让四个智能体解答 GSM8K，检查长消息交接的质量。"
+      },
+      "outcome": {
+        "en": "At 12,288 incoming tokens the receiver took 165.9 ms against 484.3 ms for full prefill and 186.3 ms for CacheBlend. In a separate test with 1,319 answers, retaining half the message cache scored 76.95% versus 77.10% for full prefill. Direct reuse scored only 38.82%.",
+        "zh": "传入 12,288 个词元时，接收端耗时 165.9 毫秒，全量预填充为 484.3 毫秒，CacheBlend 为 186.3 毫秒。另一次包含 1,319 个答案的测试中，保留一半消息缓存得到 76.95% 准确率，全量预填充为 77.10%，直接复用仅为 38.82%。"
+      },
+      "caveat": {
+        "en": "Timing excludes sender preparation and network transport. In the accuracy run, the methods also generated different input lengths. A distributed test should time both ends on the same messages before extrapolating the 2.92× receiver speedup.",
+        "zh": "计时不含发送端准备和网络传输。准确率实验中，各方法生成的输入长度也不同。要判断接收端 2.92 倍的加速能保留多少，还需固定消息，在分布式环境中计量两端总耗时。"
+      },
+      "evidence": [
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Receiver first-token time",
+            "zh": "接收端首词时间"
+          },
+          "result": {
+            "en": "484.3 → 165.9 ms",
+            "zh": "484.3 → 165.9 毫秒"
+          },
+          "conditions": {
+            "en": "Dense → AttuneKV · MATH · 12,288 tokens",
+            "zh": "全量 → AttuneKV · MATH · 12,288 个词元"
+          },
+          "source": 1
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Decision accuracy",
+            "zh": "最终决策准确率"
+          },
+          "result": {
+            "en": "77.10% / 76.95% / 38.82%",
+            "zh": "77.10% / 76.95% / 38.82%"
+          },
+          "conditions": {
+            "en": "Dense / AttuneKV / direct reuse · GSM8K · long messages",
+            "zh": "全量 / AttuneKV / 直接复用 · GSM8K 长消息"
+          },
+          "source": 3
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 2,
+          "preview_url": "https://arxiv.org/html/2612.37607v1/AttuneKV_fig2.png",
+          "credit": {
+            "en": "Lin et al. · v1, Fig. 2",
+            "zh": "Lin 等 · v1 图 2"
+          },
+          "title": {
+            "en": "What gets recomputed?",
+            "zh": "哪些内容需要重算？"
+          },
+          "caption": {
+            "en": "Compare how much of the incoming message each method processes before it chooses entries to keep.",
+            "zh": "比较各路径在决定保留哪些条目之前，需要先处理多少传入消息。"
+          },
+          "alt": {
+            "en": "Different ways of reusing received KV states",
+            "zh": "接收方复用 KV 状态的不同方式"
+          }
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Matched-input timing and separate task scores expose the trade-off. Network time is missing.",
+          "zh": "固定输入计时和独立任务评分能看清取舍，缺少网络耗时。"
+        },
+        "total": 84
+      }
+    },
+    {
+      "id": "aquapic",
+      "type": "paper",
+      "work_id": "arxiv:2612.36316",
+      "version": "v1",
+      "published": "2026-12-22",
+      "title": {
+        "en": "AquaPIC: Boosting On-device LLM Quantization via Prefetching Input-wise Compensation",
+        "zh": "AquaPIC: Boosting On-device LLM Quantization via Prefetching Input-wise Compensation"
+      },
+      "byline": "Sangwoo Kwon, Seojune Lee, Juyoung Kim, Seung Yul Lee, Jae W. Lee",
+      "topics": [
+        "client",
+        "edge",
+        "nvidia-gpu",
+        "benchmark"
+      ],
+      "hardware": [
+        {
+          "vendor": "nvidia",
+          "platform": "Jetson Orin NX Super 8 GB · SSD · gpt-fast · GuidedQuant 2-bit",
+          "role": "primary",
+          "evidence": 0
+        },
+        {
+          "vendor": "nvidia",
+          "platform": "RTX 4060 8 GB · host RAM · gpt-fast · GuidedQuant 2-bit",
+          "role": "primary",
+          "evidence": 1
+        }
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Seoul National University",
+            "zh": "首尔大学"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.36316v1",
+          "label": {
+            "en": "Full paper and affiliations",
+            "zh": "论文全文与作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.36316v1#S5.T3",
+          "label": {
+            "en": "Table 3 · Decode time",
+            "zh": "表 3 · 解码耗时"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.36316v1#S4.F3",
+          "label": {
+            "en": "Fig. 3 · Prefetching",
+            "zh": "图 3 · 预取流程"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.36316v1#S5.T2",
+          "label": {
+            "en": "Table 2 · Task scores",
+            "zh": "表 2 · 任务表现"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.36316v1#S5.SS2",
+          "label": {
+            "en": "§5.2 · Device tests",
+            "zh": "第 5.2 节 · 设备测试"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.36316",
+          "label": {
+            "en": "Submission history",
+            "zh": "提交记录"
+          }
+        }
+      ],
+      "summary": {
+        "en": "AquaPIC fetches a small correction for each input while the preceding block runs. On Jetson Orin NX Super, reading corrections from SSD added 3.14 ms per token over keeping them in GPU memory.",
+        "zh": "AquaPIC 在前一块计算时，预取适合当前输入的校正数据。在 Jetson Orin NX Super 上，相比把校正数据常驻显存，从 SSD 预取每词元多用 3.14 毫秒。"
+      },
+      "problem": {
+        "en": "Two-bit weights help a model fit on a small device, but quantization errors vary across inputs. A library of specialized corrections can recover quality while consuming the memory that quantization saved. Fetching the right correction too late would stall every layer.",
+        "zh": "两位量化让小设备装得下模型，但误差随输入变化。为不同输入准备多套校正数据能挽回部分质量，却会吃掉量化省下的内存。如果等到使用时才读取，每层都可能停下来等。"
+      },
+      "method": {
+        "en": "AquaPIC groups inputs by their output errors and predicts the next block’s group from residual activations. It overlaps fetching one low-rank correction with the current computation. The team decoded 4,096 tokens with Llama-3.1-8B-Instruct, comparing no correction, resident correction and prefetching.",
+        "zh": "AquaPIC 根据输出误差给输入分组，用残差激活预测下一块所属的分组。当前块计算时，系统只预取选中的低秩校正数据。作者用 Llama-3.1-8B-Instruct 解码 4,096 个词元，对照无校正、常驻校正和预取三种方式。"
+      },
+      "outcome": {
+        "en": "With 2-bit GuidedQuant and rank-32 correction, Jetson took 150.94, 153.36 and 156.50 ms per token respectively. Prefetching cost 2.05% over resident correction. In the separate quality evaluation the rank-32 method raised the average zero-shot score from 44.1 to 52.0.",
+        "zh": "使用两位 GuidedQuant 和秩为 32 的校正时，Jetson 三组每词元分别耗时 150.94、153.36 和 156.50 毫秒。相对常驻校正，预取增加 2.05% 耗时。另一组质量评估中，秩为 32 的方法把零样本任务平均分从 44.1 提至 52.0。"
+      },
+      "caveat": {
+        "en": "The 2.05% figure excludes the computation added by correction itself. On RTX 4060 the source was host RAM, while Jetson used SSD. A controlled storage comparison would need the same device, power mode and background I/O.",
+        "zh": "2.05% 没有计入校正计算本身的开销。RTX 4060 从主机内存预取，Jetson 从 SSD 预取。若要比较两种存储介质，还需固定设备、功耗模式与后台读写负载。"
+      },
+      "evidence": [
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Jetson · ms/token",
+            "zh": "Jetson · 毫秒/词元"
+          },
+          "result": {
+            "en": "150.94 / 153.36 / 156.50",
+            "zh": "150.94 / 153.36 / 156.50"
+          },
+          "conditions": {
+            "en": "None / resident / SSD · rank 32 · 8-bit correction",
+            "zh": "无校正 / 常驻 / SSD · 秩 32 · 8 位校正"
+          },
+          "source": 1
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "RTX 4060 · ms/token",
+            "zh": "RTX 4060 · 毫秒/词元"
+          },
+          "result": {
+            "en": "36.70 / 37.67 / 38.60",
+            "zh": "36.70 / 37.67 / 38.60"
+          },
+          "conditions": {
+            "en": "None / resident / host RAM · same model and rank",
+            "zh": "无校正 / 常驻 / 主机内存 · 同模型同秩"
+          },
+          "source": 1
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Average zero-shot score",
+            "zh": "零样本平均分"
+          },
+          "result": {
+            "en": "44.1 → 52.0",
+            "zh": "44.1 → 52.0"
+          },
+          "conditions": {
+            "en": "Llama-3.1-8B-Instruct · GuidedQuant 2-bit → rank 32 correction",
+            "zh": "Llama-3.1-8B-Instruct · 两位 GuidedQuant → 秩 32 校正"
+          },
+          "source": 3
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "image",
+          "source": 2,
+          "credit": {
+            "en": "Kwon et al. · v1, Fig. 3 · CC BY 4.0",
+            "zh": "Kwon 等 · v1 图 3 · CC BY 4.0"
+          },
+          "title": {
+            "en": "How early can the fetch start?",
+            "zh": "最早何时开始读取？"
+          },
+          "caption": {
+            "en": "Trace the prediction for the next block. Its correction can travel while the current block computes.",
+            "zh": "顺着下一块的分组预测看，当前块计算和下一块的数据传输可以同时进行。"
+          },
+          "alt": {
+            "en": "Input grouping and overlapped correction prefetch",
+            "zh": "输入分组和校正预取的重叠执行"
+          },
+          "asset": "aquapic-fig3.png",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Three latency controls separate computation from prefetch cost. The source medium varies by device.",
+          "zh": "三组时延对照区分校正计算和预取成本，设备间的数据来源不同。"
+        },
+        "total": 84
+      }
+    },
+    {
+      "id": "mad-anns",
+      "type": "paper",
+      "work_id": "arxiv:2612.36185",
+      "version": "v1",
+      "published": "2026-12-22",
+      "title": {
+        "en": "Efficient On-Device Vector Retrieval with Matryoshka Adaptive Dimension",
+        "zh": "Efficient On-Device Vector Retrieval with Matryoshka Adaptive Dimension"
+      },
+      "byline": "Maoliang Li, Zimo Guo, Jiayu Chen, Hailong Zou, Zihao Zheng, Chenren Xu, Xiang Chen",
+      "topics": [
+        "client",
+        "edge",
+        "benchmark"
+      ],
+      "hardware": [
+        {
+          "vendor": "qualcomm",
+          "platform": "OnePlus 13 · Snapdragon 8 Elite · 24 GB DRAM · Arm CPU · NEON sdot",
+          "role": "primary",
+          "evidence": 0
+        }
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Peking University",
+            "zh": "北京大学"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.36185v1",
+          "label": {
+            "en": "Full paper and affiliations",
+            "zh": "论文全文与作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.36185v1#S5.SS2",
+          "label": {
+            "en": "§5.2 · Mobile latency",
+            "zh": "第 5.2 节 · 手机检索延迟"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.36185v1#S2.F5",
+          "label": {
+            "en": "Fig. 5 · MAD-ANNS",
+            "zh": "图 5 · 系统结构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.36185v1#S5.SS1",
+          "label": {
+            "en": "§5.1 · Queries",
+            "zh": "第 5.1 节 · 查询集"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.36185v1#S5.T1",
+          "label": {
+            "en": "Table 1 · Hardware",
+            "zh": "表 1 · 测试设备"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.36185",
+          "label": {
+            "en": "Submission history",
+            "zh": "提交记录"
+          }
+        }
+      ],
+      "summary": {
+        "en": "On a OnePlus 13, MAD-ANNS searched 8.84 million passages in a median 2.88 ms. DiskANN took 13.37 ms with a slightly larger memory footprint.",
+        "zh": "在一加 13 上，MAD-ANNS 检索 884 万段文本的延迟中位数为 2.88 毫秒。占用内存略多的 DiskANN 为 13.37 毫秒。"
+      },
+      "problem": {
+        "en": "A phone may have space for a large vector index only on flash. Loading every dimension of each candidate wastes reads on easy queries. A short vector alone may miss a strong result when the full vector changes the ranking.",
+        "zh": "手机可能只有闪存放得下大型向量索引。简单查询也读候选向量的全部维度，会产生多余读写。只用短向量又可能漏掉在完整维度下才排到前面的结果。"
+      },
+      "method": {
+        "en": "MAD-ANNS navigates the graph using vector prefixes and retrieves more dimensions in stages for promising candidates. It aligns reads with flash blocks and prefetches by search stage. The phone tests ran one CPU thread on performance cores with NEON instructions.",
+        "zh": "MAD-ANNS 用向量前几维在图中导航，再为有希望的候选分阶段读取更多维度。读取按闪存块对齐，并根据搜索阶段预取。手机实验使用单个 CPU 搜索线程，绑定性能核心并调用 NEON 指令。"
+      },
+      "outcome": {
+        "en": "On 1,024 held-out MS MARCO queries, median latency declined from 9.31 to 2.88 ms as memory rose from 0.70 to 4.28 GiB. At the latter point the authors report a 4.64× speedup over DiskANN at 4.45 GiB. Their matched comparisons allow Recall@10 to differ by up to 0.30 percentage points.",
+        "zh": "在 1,024 个留出查询上，内存占用从 0.70 增至 4.28 GiB，延迟中位数从 9.31 降至 2.88 毫秒。作者报告后一档的检索速度是占用 4.45 GiB 的 DiskANN 的 4.64 倍。配对比较允许前十条召回率相差最多 0.30 个百分点。"
+      },
+      "caveat": {
+        "en": "The experiment warms the active working set before timing. It measures search on the CPU and omits embedding generation and answer decoding. Cold starts and concurrent apps could change how much of the index stays in memory.",
+        "zh": "计时前已预热活跃数据集。实验只测 CPU 搜索，未计入查询向量生成和回答解码。冷启动或其他应用同时运行时，可驻留内存的索引比例可能改变。"
+      },
+      "evidence": [
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Median search latency",
+            "zh": "检索延迟中位数"
+          },
+          "result": {
+            "en": "13.37 → 2.88 ms",
+            "zh": "13.37 → 2.88 毫秒"
+          },
+          "conditions": {
+            "en": "DiskANN 4.45 GiB → MAD-ANNS 4.28 GiB · MS MARCO 8.84M",
+            "zh": "DiskANN 4.45 GiB → MAD-ANNS 4.28 GiB · MS MARCO 884 万段"
+          },
+          "source": 1
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Median under tighter budgets",
+            "zh": "较小预算下的中位数"
+          },
+          "result": {
+            "en": "9.31 / 5.32 ms",
+            "zh": "9.31 / 5.32 毫秒"
+          },
+          "conditions": {
+            "en": "MAD-ANNS · 0.70 / 1.80 GiB · OnePlus 13",
+            "zh": "MAD-ANNS · 0.70 / 1.80 GiB · 一加 13"
+          },
+          "source": 1
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 2,
+          "preview_url": "https://arxiv.org/html/2612.36185v1/Fig-Methods-Overview.png",
+          "credit": {
+            "en": "Li et al. · v1, Fig. 5",
+            "zh": "Li 等 · v1 图 5"
+          },
+          "title": {
+            "en": "When are extra dimensions worth reading?",
+            "zh": "何时值得多读几个维度？"
+          },
+          "caption": {
+            "en": "Start at graph navigation and follow the candidates into reranking. Only some reach the final refinement stage.",
+            "zh": "从图导航开始，跟随候选进入重排环节。只有部分候选需要最后的精细计算。"
+          },
+          "alt": {
+            "en": "Progressive vector search on flash",
+            "zh": "闪存上的渐进式向量搜索"
+          }
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 4,
+        "rationale": {
+          "en": "Explicit recall constraints and device memory figures. Timings cover warm retrieval only.",
+          "zh": "明确给出召回约束和设备内存占用，计时限于预热后的检索。"
+        },
+        "total": 80
+      }
+    },
+    {
+      "id": "glm54-vllm",
+      "type": "blog",
+      "work_id": "vllm:glm54-day0",
+      "version": "2026-12-23",
+      "published": "2026-12-23",
+      "title": {
+        "en": "GLM-5.4 on vLLM: Day-0 Support for Large Looped Model",
+        "zh": "GLM-5.4 on vLLM: Day-0 Support for Large Looped Model"
+      },
+      "byline": "Inferact and the vLLM Team",
+      "topics": [
+        "llm-serving",
+        "nvidia-gpu",
+        "speculation",
+        "kv-cache",
+        "benchmark"
+      ],
+      "hardware": [
+        {
+          "vendor": "nvidia",
+          "platform": "GB300 NVL72 · Dynamo + vLLM · GLM-5.4 MXFP8 · DFlash2",
+          "role": "primary",
+          "evidence": 0
+        }
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Inferact",
+            "zh": "Inferact"
+          },
+          {
+            "en": "vLLM Team",
+            "zh": "vLLM 团队"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://vllm.ai/blog/2026-12-23-glm54-day0",
+          "label": {
+            "en": "vLLM launch report",
+            "zh": "vLLM 发布报告"
+          }
+        },
+        {
+          "url": "https://vllm.ai/blog/2026-12-23-glm54-day0#performance",
+          "label": {
+            "en": "AgentX · Test conditions and chart",
+            "zh": "AgentX 条件与图表"
+          }
+        },
+        {
+          "url": "https://vllm.ai/blog/2026-12-23-glm54-day0#model-architecture",
+          "label": {
+            "en": "Looped decoder",
+            "zh": "循环解码器结构"
+          }
+        }
+      ],
+      "summary": {
+        "en": "The GLM-5.4 team reports 465 tokens/s for a single interactive session and 65.6K input plus output tokens/s per GPU at 512 sessions. The two results use different layouts.",
+        "zh": "GLM-5.4 单会话交互速度达到每秒 465 个词元，512 路并发时每卡每秒处理 6.56 万个输入和输出词元。两组结果采用不同部署。"
+      },
+      "problem": {
+        "en": "GLM-5.4 stores 78 decoder layers but executes 106 per token by revisiting the middle 28. The extra computation competes with long-prompt processing. A deployment must balance the pause between streamed tokens against how many sessions it serves.",
+        "zh": "GLM-5.4 存储 78 层，重复执行中间的 28 层，每个词元实际要过 106 层。额外计算会和长提示处理争用资源。部署时要权衡用户看到的输出间隔和系统可承载的会话量。"
+      },
+      "method": {
+        "en": "Inferact and vLLM replayed 393 coding sessions on GB300 NVL72 using Dynamo and DFlash2. They varied the split between prefill and decode, plotting throughput against the reciprocal of P90 inter-token latency. The report appeared Dec 23 and dates the runs to Dec 13.",
+        "zh": "Inferact 和 vLLM 用 Dynamo 与 DFlash2 在 GB300 NVL72 上回放 393 个编程会话。团队改变预填充与解码之间的资源分配，用相邻词元间隔第 90 百分位的倒数衡量交互速度。报告发布于 12 月 23 日，测试日期为 12 月 13 日。"
+      },
+      "outcome": {
+        "en": "With 12 GPUs and draft depth seven, one session reached 465 tokens/s by that definition, with P90 first-token time of 1.19 s. At 512 sessions, five prefill instances fed a DEP16 decoder. This layout sustained 65,600 combined tokens/s per GPU with interactivity above 100 tokens/s per user.",
+        "zh": "12 张 GPU、草稿深度为 7 时，单会话按上述口径达到每秒 465 个词元，首词时间第 90 百分位为 1.19 秒。512 路并发时，五个预填充实例向一个 DEP16 解码实例供给数据。每卡每秒合计处理 65,600 个输入和输出词元，单用户交互速度仍超过每秒 100 个词元。"
+      },
+      "caveat": {
+        "en": "The unofficial replay had about 97% prefix-cache hits. Draft acceptance lengths came from a separate benchmark and points above 1% request errors were omitted. A cold-cache run with live acceptance would help estimate performance for unfamiliar prompts.",
+        "zh": "这组非官方回放的前缀缓存命中率约为 97%。草稿接受长度来自另一项基准，请求错误率超过 1% 的点未展示。新提示较多的服务需要冷缓存实测，并记录实际接受长度。"
+      },
+      "evidence": [
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Single-user interactivity",
+            "zh": "单用户交互速度"
+          },
+          "result": {
+            "en": "465 tokens/s",
+            "zh": "465 词元/秒"
+          },
+          "conditions": {
+            "en": "1 session · 12 GPUs · DFlash2 K=7 · 1/P90 interval",
+            "zh": "单会话 · 12 卡 · DFlash2 K=7 · P90 间隔倒数"
+          },
+          "source": 1
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Combined throughput per GPU",
+            "zh": "每卡总吞吐"
+          },
+          "result": {
+            "en": "65,600 tokens/s",
+            "zh": "65,600 词元/秒"
+          },
+          "conditions": {
+            "en": "512 sessions · input + output · 5 prefill instances + DEP16",
+            "zh": "512 路 · 输入加输出 · 五个预填充实例与 DEP16"
+          },
+          "source": 1
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 1,
+          "preview_url": "https://vllm.ai/blog-assets/figures/2026-12-23-glm54-day0/agentx-pareto.png",
+          "credit": {
+            "en": "Inferact & vLLM · AgentX",
+            "zh": "Inferact 与 vLLM · AgentX"
+          },
+          "title": {
+            "en": "Which layout keeps responses interactive?",
+            "zh": "哪种布局能保持交互速度？"
+          },
+          "caption": {
+            "en": "Compare points at similar per-user rates. Moving along the frontier can change both the layout and session count.",
+            "zh": "选取单用户速度相近的点比较。沿实测前沿移动时，部署布局和会话数都可能变化。"
+          },
+          "alt": {
+            "en": "GLM-5.4 throughput versus interactivity",
+            "zh": "GLM-5.4 吞吐与交互速度对照"
+          }
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "total": 84,
+        "rationale": {
+          "en": "Several deployment layouts are documented, but acceptance lengths are synthetic.",
+          "zh": "有多种部署对照，草稿接受长度采用合成设定。"
+        }
+      }
+    },
+    {
+      "id": "basinkv-020",
+      "type": "github",
+      "work_id": "github:zellige-ai/basinkv",
+      "version": "v0.2.0",
+      "published": "2026-12-21",
+      "backfill": "discovery",
+      "title": {
+        "en": "BasinKV v0.2.0",
+        "zh": "BasinKV v0.2.0"
+      },
+      "byline": "Zellige · SGStellar",
+      "topics": [
+        "kv-cache",
+        "llm-serving",
+        "nvidia-gpu",
+        "benchmark"
+      ],
+      "hardware": [
+        {
+          "vendor": "nvidia",
+          "platform": "H100 80 GB · SGLang qwen4 · Qwen4-35B-A3B-FP8 · INT8 host KV · W=4096",
+          "role": "primary",
+          "evidence": 0
+        }
+      ],
+      "affiliations": {
+        "source": 3,
+        "organizations": [
+          {
+            "en": "Zellige",
+            "zh": "Zellige"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://github.com/zellige-ai/basinkv/releases/tag/v0.2.0",
+          "label": {
+            "en": "Tagged release · SGStellar",
+            "zh": "版本发布 · SGStellar"
+          }
+        },
+        {
+          "url": "https://github.com/zellige-ai/basinkv/blob/v0.2.0/docs/summaries/benchmark-track-a-oasiskv.md#L1225-L1246",
+          "label": {
+            "en": "§8.29 · Paired H100 results",
+            "zh": "第 8.29 节 · H100 对照"
+          }
+        },
+        {
+          "url": "https://github.com/zellige-ai/basinkv/blob/v0.2.0/benchmarks/oasiskv/results/sglang_v1_qwen4_h100_qsa.json",
+          "label": {
+            "en": "Raw run logs",
+            "zh": "实测原始记录"
+          }
+        },
+        {
+          "url": "https://github.com/zellige-ai/basinkv/blob/v0.2.0/docs/paper/oasiskv_v2_paper.md",
+          "label": {
+            "en": "Implementation attribution",
+            "zh": "实现归属与技术说明"
+          }
+        },
+        {
+          "url": "https://github.com/zellige-ai/basinkv/blob/v0.2.0/docs/figures/fig1_sglang_throughput.svg",
+          "label": {
+            "en": "A100 comparison · Original chart",
+            "zh": "A100 对照 · 项目原图"
+          }
+        }
+      ],
+      "summary": {
+        "en": "BasinKV fit twelve long requests into one wave on H100. Pure decode was faster, but the entire batch finished 6.83 seconds later than stock SGLang.",
+        "zh": "BasinKV 在 H100 上一次装下 12 个长请求。纯解码吞吐更高，整批完成却比原版 SGLang 晚了 6.83 秒。"
+      },
+      "problem": {
+        "en": "Local KV capacity can force a server to split a batch into waves. Moving history to host memory may admit more requests at once, but retrieving selected blocks can add work. Does the added capacity shorten the whole job?",
+        "zh": "显存中的 KV 容量不够，服务端就得把一批请求拆成几轮。将历史移到主机内存可以同时接纳更多请求，取回选中的块却也有代价。扩容后整批任务能否更早完成？"
+      },
+      "method": {
+        "en": "The v0.2.0 release includes a Dec 5 H100 test using Qwen4’s native sparse indexer and a 4,096-entry GPU working set with INT8 host KV. Stock SGLang and BasinKV each processed 1,459,332 prompt tokens and generated 6,144 tokens. The tag is dated Dec 21 UTC, Dec 22 in Beijing.",
+        "zh": "v0.2.0 随附 12 月 5 日的 H100 测试，使用 Qwen4 原生稀疏索引器、4,096 条目的 GPU 工作集和主机 INT8 缓存。原版 SGLang 和 BasinKV 各处理 1,459,332 个提示词元，生成 6,144 个词元。版本发布于 UTC 12 月 21 日，北京时间为 22 日。"
+      },
+      "outcome": {
+        "en": "The stock setup ran three waves of four, while BasinKV handled all twelve together. Reported aggregate decode rose from 515.1 to 759.9 tokens/s. The raw logs show total time rising from 49.253 to 56.082 seconds, so output divided by wall time fell from 124.74 to 109.55 tokens/s.",
+        "zh": "原版分三轮，每轮四个请求，BasinKV 一轮跑完 12 个。报告的纯解码总吞吐从每秒 515.1 增至 759.9 个词元。原始记录显示总耗时从 49.253 秒增至 56.082 秒，因此用总生成量除以全程时间，吞吐反而从每秒 124.74 降至 109.55 个词元。"
+      },
+      "caveat": {
+        "en": "Both runs retrieved all twelve embedded keys. That narrow check cannot establish general answer quality. Repeat the end-to-end comparison on varied prompts and separate time spent waiting, prefilling and transferring cache.",
+        "zh": "两组都找回了全部 12 个埋入的口令。这个检查无法代表一般问答质量。还需更换提示分布复测端到端表现，并分开记录排队、预填充和缓存搬运耗时。"
+      },
+      "evidence": [
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Pure decode · tokens/s",
+            "zh": "纯解码 · 词元/秒"
+          },
+          "result": {
+            "en": "515.1 → 759.9",
+            "zh": "515.1 → 759.9"
+          },
+          "conditions": {
+            "en": "Stock SGLang → BasinKV · H100 · 12 × 128K",
+            "zh": "原版 SGLang → BasinKV · H100 · 12 × 128K"
+          },
+          "source": 1
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Batch wall time",
+            "zh": "整批耗时"
+          },
+          "result": {
+            "en": "49.253 → 56.082 s",
+            "zh": "49.253 → 56.082 秒"
+          },
+          "conditions": {
+            "en": "Stock SGLang → BasinKV · H100 · 12 × 128K",
+            "zh": "原版 SGLang → BasinKV · H100 · 12 × 128K"
+          },
+          "source": 2
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Output per wall second",
+            "zh": "全程每秒生成词元"
+          },
+          "result": {
+            "en": "124.74 → 109.55",
+            "zh": "124.74 → 109.55"
+          },
+          "conditions": {
+            "en": "Stock SGLang → BasinKV · H100 · 12 × 128K",
+            "zh": "原版 SGLang → BasinKV · H100 · 12 × 128K"
+          },
+          "source": 2
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 4,
+          "preview_url": "https://raw.githubusercontent.com/zellige-ai/basinkv/v0.2.0/docs/figures/fig1_sglang_throughput.svg",
+          "credit": {
+            "en": "Zellige · BasinKV v0.2.0 · Fig. 1",
+            "zh": "Zellige · BasinKV v0.2.0 图 1"
+          },
+          "title": {
+            "en": "A separate A100 concurrency sweep",
+            "zh": "另一组 A100 并发测试"
+          },
+          "caption": {
+            "en": "Panel A plots decode throughput for Qwen3.8-27B with 64K per request. The table below uses Qwen4 on H100 and also accounts for wall time.",
+            "zh": "A 图显示 Qwen3.8-27B 每请求 64K 时的解码吞吐。下表另列 H100 上的 Qwen4 测试，并计入整批耗时。"
+          },
+          "alt": {
+            "en": "BasinKV SGLang concurrency measurements on A100",
+            "zh": "A100 上 BasinKV 与 SGLang 的并发测试"
+          }
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 3,
+        "relevance": 5,
+        "total": 78,
+        "rationale": {
+          "en": "Raw logs reveal a throughput reversal. The paired quality check is narrow.",
+          "zh": "原始记录可核实两种吞吐口径的结论反转，质量验证范围较小。"
+        }
+      }
+    }
+  ],
+  "cutoff": "2026-12-24T09:05:18+08:00"
+}
