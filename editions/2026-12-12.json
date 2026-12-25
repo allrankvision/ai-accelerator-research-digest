@@ -124,8 +124,8 @@
         "zh": "在测试的最高负载 1,920 个并发会话下，系统达到每秒 53,800 个输出 token。"
       },
       "caveat": {
-        "en": "The throughput comparison uses each system’s best qualifying load. Recorded outputs were replayed and draft-token acceptance was simulated at 0.8.",
-        "zh": "吞吐对比取各方案满足时延门槛的最佳负载。实验回放了已记录的输出，并按 0.8 的概率模拟草稿 token 被接受。"
+        "en": "The throughput comparison uses each system’s best qualifying load. Recorded outputs were replayed and draft-token acceptance was simulated at 0.8. On Dec 24 the CUDA Local engine added experimental sharing of a controller with Linux using a dedicated partition. Exclusive mode remains the default, and the change reports no new end-to-end measurements.",
+        "zh": "吞吐对比取各方案满足时延门槛的最佳负载。实验回放了已记录的输出，并按 0.8 的概率模拟草稿 token 被接受。 12 月 24 日，CUDA Local 引擎新增实验性共享模式，可使用独立分区与 Linux 共用控制器。默认仍为独占模式，此次合并没有新的端到端实测。"
       },
       "sources": [
         {
@@ -168,6 +168,20 @@
           "label": {
             "en": "GitHub · NVMe I/O engine",
             "zh": "GitHub · NVMe 读写引擎"
+          }
+        },
+        {
+          "url": "https://github.com/MiniMax-AI/MFlashKV/pull/27",
+          "label": {
+            "en": "Dec 24 · Experimental shared NVMe mode · PR #27",
+            "zh": "12 月 24 日 · 实验性 NVMe 共享模式 · PR #27"
+          }
+        },
+        {
+          "url": "https://github.com/MiniMax-AI/MFlashKV/blob/dd5f95365746e640d414a53e303b31dc27c28cdf/README.md#shared-local-ssd",
+          "label": {
+            "en": "CUDA Local · Scope of shared access",
+            "zh": "CUDA Local · 共享访问的适用范围"
           }
         }
       ],
