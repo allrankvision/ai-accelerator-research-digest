@@ -1,0 +1,1403 @@
+{
+  "date": "2026-12-26",
+  "window_start": "2026-12-24",
+  "intro": {
+    "en": "Five Dec 24 submissions and two studies from the rolling review cover remote KV reuse, local inference and GPU kernels.",
+    "zh": "本期收录五篇 12 月 24 日新稿，回查补入两篇 23 日研究，关注远程 KV 复用、端侧推理和 GPU 算子。"
+  },
+  "briefing": [
+    {
+      "title": {
+        "en": "When is a cache hit fast?",
+        "zh": "缓存命中后，还要等多久？"
+      },
+      "summary": {
+        "en": "Rivus overlaps transfers with prefill. RampMeter protects reuse by making new sessions wait. Compare whose latency is measured.",
+        "zh": "Rivus 用预填充掩盖传输，RampMeter 让新会话等待来保护复用。读数字时先看测的是谁的延迟。"
+      },
+      "links": [
+        {
+          "id": "rivus",
+          "label": {
+            "en": "Remote prefix",
+            "zh": "远程前缀"
+          }
+        },
+        {
+          "id": "rampmeter",
+          "label": {
+            "en": "Admission delay",
+            "zh": "准入等待"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Local inference under constraints",
+        "zh": "本地推理的三种限制"
+      },
+      "summary": {
+        "en": "Repeat identical requests, set a time budget, then cap GPU memory. Each changes what counts as a successful run.",
+        "zh": "从重复提问、限制用时到限定显存，分别看输出稳定性、平均耗时和能保留的上下文。"
+      },
+      "links": [
+        {
+          "id": "ndguard",
+          "label": {
+            "en": "Snapdragon",
+            "zh": "骁龙 NPU"
+          }
+        },
+        {
+          "id": "probe-predict-plan",
+          "label": {
+            "en": "Apple M2",
+            "zh": "苹果 M2"
+          }
+        },
+        {
+          "id": "godwit",
+          "label": {
+            "en": "RTX 4090",
+            "zh": "RTX 4090"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Which baseline matters?",
+        "zh": "加速比和谁比？"
+      },
+      "summary": {
+        "en": "Separate calibration from kernel cost and compare an index-only speedup with the full prefill path.",
+        "zh": "区分校准方法和算子开销，再比较索引加速与完整预填充的变化。"
+      },
+      "links": [
+        {
+          "id": "macrofit",
+          "label": {
+            "en": "MI355X",
+            "zh": "MI355X 量化"
+          }
+        },
+        {
+          "id": "linear-indexer",
+          "label": {
+            "en": "H20",
+            "zh": "H20 索引"
+          }
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "rivus",
+      "type": "paper",
+      "work_id": "arxiv:2612.40458",
+      "version": "v1",
+      "published": "2026-12-24",
+      "title": {
+        "en": "Rivus: Out of HBM? Serving Infinite Remote CPU KV Cache at Local GPU Speed",
+        "zh": "Rivus: Out of HBM? Serving Infinite Remote CPU KV Cache at Local GPU Speed"
+      },
+      "byline": "Zhuoran Zhu, Hao Lin, Yida Wang, Yiming Zhou, Quanlu Zhang, Xiuhong Li, Zhenhua Li, Kangdi Chen, Jinming Ma, Chenghao Zhou, Xu Fu, Jialing Zhang, Ke Hong, Chao Yu, Boxun Li, Guohao Dai, Yu Wang",
+      "topics": [
+        "kv-cache",
+        "llm-serving",
+        "nvidia-gpu",
+        "benchmark"
+      ],
+      "hardware": [
+        {
+          "vendor": "nvidia",
+          "platform": "4 × 8 H200 141 GB · InfiniBand · GLM-5.3",
+          "role": "primary",
+          "evidence": 0
+        }
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Tsinghua University",
+            "zh": "清华大学"
+          },
+          {
+            "en": "Infinigence AI",
+            "zh": "无问芯穹"
+          },
+          {
+            "en": "Zhongguancun Academy",
+            "zh": "中关村学院"
+          },
+          {
+            "en": "Shanghai Jiao Tong University",
+            "zh": "上海交通大学"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.40458v1",
+          "label": {
+            "en": "Full paper and affiliations",
+            "zh": "论文全文与作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.40458v1#S3.F7",
+          "label": {
+            "en": "Figure 7",
+            "zh": "图 7"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.40458v1#S5.F12",
+          "label": {
+            "en": "Fig. 12 · Prefix sweep",
+            "zh": "图 12 · 前缀长度对照"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.40458v1#S5.SS3",
+          "label": {
+            "en": "Remote loading cost",
+            "zh": "远端加载开销"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.40458v1#S5.SS1",
+          "label": {
+            "en": "Hardware and models",
+            "zh": "硬件与模型"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.40458",
+          "label": {
+            "en": "Submission history",
+            "zh": "提交记录"
+          }
+        }
+      ],
+      "summary": {
+        "en": "Rivus gets close to local prefill latency when enough new tokens can hide remote KV transfers.",
+        "zh": "当新增词元足以让计算和传输重叠时，Rivus 的远程缓存预填充延迟接近本地命中。"
+      },
+      "problem": {
+        "en": "An agent may reuse a long conversation whose cache has moved to another server. A cache hit still leaves thousands of scattered blocks to fetch, and waiting for all of them delays the first token.",
+        "zh": "智能体复用长对话时，缓存可能已经转到另一台服务器。即使命中，也要取回大量分散的块，全部搬完才计算会推迟首个词元。"
+      },
+      "method": {
+        "en": "The CPU packs fragments into chunks and streams them via RDMA into a GPU ring. A fused kernel restores each layer as its data arrives. On a four-node H200 cluster the authors place the entire GLM-5.3 prefix either in remote CPU memory or on the local GPU.",
+        "zh": "CPU 将碎片合并成块，经 RDMA 送入 GPU 环形缓冲区，融合算子按层还原。作者用四节点 H200 集群运行 GLM-5.3，将整个前缀分别置于远端 CPU 内存和本地 GPU 显存。"
+      },
+      "outcome": {
+        "en": "With 16K–128K cached tokens and 2,048–8,192 new ones, remote loading added 0.3–4.8% to prefill latency. For only 512–1,024 new tokens it added 2.6–11%. Shorter suffixes leave less computation to overlap the transfer.",
+        "zh": "前缀长 16K–128K、新增 2,048–8,192 个词元时，远端加载使预填充耗时增加 0.3%–4.8%。只新增 512–1,024 个词元时，增幅升至 2.6%–11%，因为能与传输重叠的计算变少了。"
+      },
+      "caveat": {
+        "en": "This sweep excludes a 9.4–23.2 ms lookup that the end-to-end tests include. For short turns, measure first-token latency including lookup and queueing at the target network load.",
+        "zh": "这组实验扣除了 9.4–23.2 毫秒的元数据查询，论文另做的端到端测试才计入这项成本。评估短对话时，应在目标网络负载下把查询和排队一并计入首词延迟。"
+      },
+      "evidence": [
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Added prefill latency",
+            "zh": "预填充延迟增幅"
+          },
+          "result": {
+            "en": "0.3–4.8%",
+            "zh": "0.3–4.8%"
+          },
+          "conditions": {
+            "en": "Remote CPU vs local GPU · 2,048–8,192 new tokens · GLM",
+            "zh": "远端 CPU 对比本地 GPU · 新增 2,048–8,192 词元 · GLM"
+          },
+          "source": 3
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Added prefill latency",
+            "zh": "预填充延迟增幅"
+          },
+          "result": {
+            "en": "2.6–11%",
+            "zh": "2.6–11%"
+          },
+          "conditions": {
+            "en": "Same sweep · 512–1,024 new tokens",
+            "zh": "同一测试 · 新增 512–1,024 词元"
+          },
+          "source": 3
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Metadata lookup",
+            "zh": "元数据查询"
+          },
+          "result": {
+            "en": "9.4–23.2 ms",
+            "zh": "9.4–23.2 ms"
+          },
+          "conditions": {
+            "en": "One lookup excluded from the sweep · 16K–128K prefix",
+            "zh": "单次查询未计入上两行 · 前缀 16K–128K"
+          },
+          "source": 3
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 1,
+          "preview_url": "https://arxiv.org/html/2612.40458v1/figures/streaming.png",
+          "credit": {
+            "en": "Zhu et al. · Fig. 7",
+            "zh": "Zhu et al. · 图 7"
+          },
+          "title": {
+            "en": "How a prefix reaches the next layer",
+            "zh": "前缀怎样送到下一层"
+          },
+          "caption": {
+            "en": "Follow the CPU ring across RDMA to the GPU ring. A layer can consume its blocks before the whole prefix arrives.",
+            "zh": "沿 CPU 环形缓冲区追踪数据经 RDMA 进入 GPU 的路径。每层所需块到齐即可计算，无需等待整个前缀。"
+          },
+          "alt": {
+            "en": "CPU coalescing and GPU scatter across two rings",
+            "zh": "两个环形缓冲区之间的 CPU 合并与 GPU 分发"
+          }
+        }
+      ],
+      "rating": {
+        "evidence": 5,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "A controlled local comparison isolates transfer cost across prefix and suffix lengths.",
+          "zh": "固定本地基线，同测前缀与新增长度，能分辨传输开销。"
+        },
+        "total": 94
+      }
+    },
+    {
+      "id": "rampmeter",
+      "type": "paper",
+      "work_id": "arxiv:2612.38927",
+      "version": "v1",
+      "published": "2026-12-23",
+      "title": {
+        "en": "Understanding and Preventing KV Capacity Driven Metastability in Agentic LLM Serving",
+        "zh": "Understanding and Preventing KV Capacity Driven Metastability in Agentic LLM Serving"
+      },
+      "byline": "Euijun Chung, Jae Hyung Ju, Junhyeok Park, Moinuddin Qureshi, Hyesoon Kim",
+      "topics": [
+        "kv-cache",
+        "llm-serving",
+        "benchmark",
+        "nvidia-gpu"
+      ],
+      "hardware": [
+        {
+          "vendor": "nvidia",
+          "platform": "H200 · 60 GiB GPU KV + 211.5 GB host · Qwen3-30B-A3B · vLLM 0.31.0",
+          "role": "primary",
+          "evidence": 0
+        }
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Georgia Institute of Technology",
+            "zh": "佐治亚理工学院"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.38927v1",
+          "label": {
+            "en": "Full paper and affiliations",
+            "zh": "论文全文与作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.38927v1#S6.F18",
+          "label": {
+            "en": "Figure 18",
+            "zh": "图 18"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.38927v1#A5",
+          "label": {
+            "en": "Appendix E · Server replay and queue",
+            "zh": "附录 E · 真机回放与等待时间"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.38927v1#S6",
+          "label": {
+            "en": "Admission policy",
+            "zh": "会话准入策略"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.38927",
+          "label": {
+            "en": "Submission history",
+            "zh": "提交记录"
+          }
+        }
+      ],
+      "summary": {
+        "en": "Delaying new sessions helped existing ones recover, at a median wait of nearly 47 minutes for arrivals during the burst.",
+        "zh": "推迟接纳新会话让在途请求恢复了，但突发期间新会话的等待中位数接近 47 分钟。"
+      },
+      "problem": {
+        "en": "A burst can evict prefixes that active agents still need. Recomputing them slows calls and keeps more sessions open, so pressure can persist after arrivals subside.",
+        "zh": "突发流量会挤掉活跃智能体仍需复用的前缀。重算拖慢请求，让更多会话同时处于打开状态，即使流量回落也难以恢复。"
+      },
+      "method": {
+        "en": "RampMeter estimates the future KV demand of open sessions and queues new sessions outside vLLM. The authors replay Azure Copilot on one H200, increasing new arrivals tenfold for 20 minutes. They run the same sessions through a simulator.",
+        "zh": "RampMeter 估计活跃会话后续需要的 KV 容量，在 vLLM 外给新会话排队。作者在单张 H200 上回放 Azure Copilot 轨迹，将新会话到达率提高到十倍并维持 20 分钟，再用相同会话运行仿真。"
+      },
+      "outcome": {
+        "en": "The baseline stayed at zero attainment after the burst. With admission control the fraction meeting the first-token target fell to about 65% and recovered to about 90%. New sessions arriving during the burst waited a median 2,795 seconds on hardware versus 2,785 in simulation.",
+        "zh": "基线在突发后首词达标率持续为零。启用准入控制后，达标率一度降至约 65%，随后恢复到约 90%。突发期间新会话等待中位数在真机为 2,795 秒，在仿真中为 2,785 秒。"
+      },
+      "caveat": {
+        "en": "One seed and forced output lengths constrain the replay. The call-level metric includes queueing but can mask long waits for a first call. Check session completion and abandonment with live users.",
+        "zh": "回放只用一个随机种子，输出长度固定为记录值。逐次调用达标率虽计入排队，仍会掩盖新会话首次调用的长等待。实际部署还应看整段会话完成率与放弃率。"
+      },
+      "evidence": [
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Post-burst attainment",
+            "zh": "突发后达标率"
+          },
+          "result": {
+            "en": "≈90% / 0%",
+            "zh": "≈90% / 0%"
+          },
+          "conditions": {
+            "en": "RampMeter / baseline · TTFT ≤ 5× unloaded latency",
+            "zh": "RampMeter / 基线 · 首词耗时不超过空载的 5 倍"
+          },
+          "source": 2
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Median admission wait",
+            "zh": "准入等待中位数"
+          },
+          "result": {
+            "en": "2,795 s",
+            "zh": "2,795 s"
+          },
+          "conditions": {
+            "en": "New sessions during the burst · physical H200",
+            "zh": "突发期间到达的新会话 · H200 真机"
+          },
+          "source": 2
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "No-burst goodput",
+            "zh": "无突发时有效吞吐"
+          },
+          "result": {
+            "en": "0.444 calls/s",
+            "zh": "0.444 calls/s"
+          },
+          "conditions": {
+            "en": "Server and simulator · minutes 170–230",
+            "zh": "真机与仿真 · 第 170–230 分钟"
+          },
+          "source": 2
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "image",
+          "source": 1,
+          "credit": {
+            "en": "Chung et al. · Fig. 18 · CC BY 4.0",
+            "zh": "Chung et al. · 图 18 · CC BY 4.0"
+          },
+          "title": {
+            "en": "Recovery after a traffic burst",
+            "zh": "流量突增之后能否恢复"
+          },
+          "caption": {
+            "en": "Compare the bottom middle and right panels after the shaded interval. Solid lines show the server, dotted lines the simulator.",
+            "zh": "看阴影结束后下排中图与右图的走势。实线为服务器回放，点线为仿真。"
+          },
+          "alt": {
+            "en": "Goodput and first-token targets with and without session admission control",
+            "zh": "控制新会话准入前后的有效吞吐和首词达标率"
+          },
+          "asset": "rampmeter-f18.png",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "rating": {
+        "evidence": 5,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Server replay exposes both recovery and its cost to new arrivals.",
+          "zh": "真机回放同时量化恢复效果和新会话付出的代价。"
+        },
+        "total": 94
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "ndguard",
+      "type": "paper",
+      "work_id": "arxiv:2612.40881",
+      "version": "v1",
+      "published": "2026-12-24",
+      "title": {
+        "en": "NDGuard: Detecting and Fixing LLM Inference Nondeterminism on Edge NPUs",
+        "zh": "NDGuard: Detecting and Fixing LLM Inference Nondeterminism on Edge NPUs"
+      },
+      "byline": "Shubham Gupta, Gagan Adithya Reddy, Aarav Muni, Pranav Gangwal, Aryama V Murthy, Priyesh Shukla",
+      "topics": [
+        "client",
+        "edge",
+        "benchmark"
+      ],
+      "hardware": [
+        {
+          "vendor": "qualcomm",
+          "platform": "QIDK Snapdragon 8 Elite SM8750 · Hexagon v79 NPU · llama.cpp · Llama 3.2 3B Q4_0",
+          "role": "primary",
+          "evidence": 0
+        }
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "International Institute of Information Technology, Hyderabad",
+            "zh": "海得拉巴国际信息技术学院"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.40881v1",
+          "label": {
+            "en": "Full paper and affiliations",
+            "zh": "论文全文与作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.40881v1#S0.F1",
+          "label": {
+            "en": "Figure 1",
+            "zh": "图 1"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.40881v1#A6.T9",
+          "label": {
+            "en": "Table 9 · Repeated scores",
+            "zh": "表 9 · 重复测试"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.40881v1#S6.T3",
+          "label": {
+            "en": "Table 3 · Mitigation costs",
+            "zh": "表 3 · 缓解措施代价"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.40881v1#A10.T12",
+          "label": {
+            "en": "Table 12 · Devices and software",
+            "zh": "表 12 · 设备与软件"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.40881v1#S4.T1",
+          "label": {
+            "en": "Table 1 · Agent replay",
+            "zh": "表 1 · 智能体回放"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.40881",
+          "label": {
+            "en": "Submission history",
+            "zh": "提交记录"
+          }
+        }
+      ],
+      "summary": {
+        "en": "On a Snapdragon 8 Elite development board, a thread setting changed how reliably the same model could repeat its answers.",
+        "zh": "在骁龙 8 Elite 开发板上，线程设置影响了同一模型能否稳定复现答案。"
+      },
+      "problem": {
+        "en": "Greedy decoding makes a useful control for repeated on-device tasks. If identical requests yield different replies, an app can mistake an execution fault for a change in the monitored data.",
+        "zh": "端侧应用常用贪心解码重复执行相同任务。若输入完全一致而输出变化，应用可能把执行故障当成被监测数据的变化。"
+      },
+      "method": {
+        "en": "The team replayed 100 GSM8K questions ten times on the QIDK board with llama.cpp and 4-bit Llama 3.2 3B. They traced the variation to concurrent work around NPU matrix operations and compared the default six HVX threads with three under Fix B.",
+        "zh": "团队在 QIDK 开发板用 llama.cpp 运行四位 Llama 3.2 3B，把同一套 100 道 GSM8K 题跑了十轮。他们将波动追溯到 NPU 矩阵运算周围的并发处理，并比较默认六个 HVX 线程和方案 B 的三个线程。"
+      },
+      "outcome": {
+        "en": "Default accuracy ranged from 13% to 63%, with some outputs degenerating into repeated @ symbols. All ten fixed passes scored 72%. In the v79 mitigation tests Fix B took 1.07–1.12 times as long per call as the default.",
+        "zh": "默认准确率从 13% 波动到 63%，部分回答退化成重复的 @ 符号。调整后十轮都是 72%。在 v79 的缓解措施对照中，方案 B 单次耗时为默认的 1.07–1.12 倍。"
+      },
+      "caveat": {
+        "en": "The dramatic range belongs to a particular stress case. A monitoring agent changed 73 of 3,555 replies on this chip. Board memory and power limits are unspecified for that comparison, so repeat it under sustained phone temperatures.",
+        "zh": "大幅波动对应特定压力测试。同一芯片上，监测智能体的 3,555 次回复中有 73 次变化。这组对照未明确板载内存和功耗上限，还需在手机持续升温条件下复核。"
+      },
+      "evidence": [
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "GSM8K accuracy",
+            "zh": "GSM8K 准确率"
+          },
+          "result": {
+            "en": "13–63% / 72%",
+            "zh": "13–63% / 72%"
+          },
+          "conditions": {
+            "en": "Default / Fix B · 100 questions × 10 passes · greedy",
+            "zh": "默认 / 方案 B · 100 题各跑 10 轮 · 贪心解码"
+          },
+          "source": 2
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Time per call",
+            "zh": "单次调用耗时"
+          },
+          "result": {
+            "en": "1.07–1.12×",
+            "zh": "1.07–1.12×"
+          },
+          "conditions": {
+            "en": "Fix B relative to default · v79",
+            "zh": "方案 B 相对默认 · v79"
+          },
+          "source": 3
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Changed agent replies",
+            "zh": "智能体回复变化"
+          },
+          "result": {
+            "en": "73 / 3,555",
+            "zh": "73 / 3,555"
+          },
+          "conditions": {
+            "en": "Monitoring workload · default · 8 Elite",
+            "zh": "监测负载 · 默认设置 · 8 Elite"
+          },
+          "source": 5
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "image",
+          "source": 1,
+          "credit": {
+            "en": "Gupta et al. · Fig. 1 · CC BY 4.0",
+            "zh": "Gupta et al. · 图 1 · CC BY 4.0"
+          },
+          "title": {
+            "en": "Ten runs on the same questions",
+            "zh": "同一批题重复十次"
+          },
+          "caption": {
+            "en": "Compare each red bar with the horizontal green line. Each bar is an entire pass over 100 questions.",
+            "zh": "用每根红柱与绿色水平线比较。每根柱子代表完整跑完 100 道题的一轮。"
+          },
+          "alt": {
+            "en": "Ten default scores versus three-thread decoding",
+            "zh": "默认配置的十轮得分与三线程对照"
+          },
+          "asset": "ndguard-f1.png",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "rating": {
+        "evidence": 5,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Repeated hardware runs isolate a deployment risk and quantify its mitigation cost.",
+          "zh": "硬件重复试验定位了部署风险，也量化了修复代价。"
+        },
+        "total": 94
+      }
+    },
+    {
+      "id": "probe-predict-plan",
+      "type": "paper",
+      "work_id": "arxiv:2612.40754",
+      "version": "v1",
+      "published": "2026-12-24",
+      "title": {
+        "en": "Probe, Predict, Plan: Hardware-Aware Test-Time Scaling on Personal Devices",
+        "zh": "Probe, Predict, Plan: Hardware-Aware Test-Time Scaling on Personal Devices"
+      },
+      "byline": "Sneha Deshmukh",
+      "topics": [
+        "client",
+        "edge",
+        "benchmark"
+      ],
+      "hardware": [
+        {
+          "vendor": "apple",
+          "platform": "Apple M2 · 10-core GPU · 8 GB · MLX 0.32.3 / mlx-lm 0.32.0 · Qwen3 4-bit",
+          "role": "primary",
+          "evidence": 0
+        }
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Datta Meghe College of Engineering",
+            "zh": "达塔梅格工程学院"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.40754v1",
+          "label": {
+            "en": "Full paper and affiliations",
+            "zh": "论文全文与作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.40754v1#S1.F1",
+          "label": {
+            "en": "Figure 1",
+            "zh": "图 1"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.40754v1#S6.SS2",
+          "label": {
+            "en": "§6.2 · Held-out test",
+            "zh": "第 6.2 节 · 留出测试"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.40754v1#A1.T3",
+          "label": {
+            "en": "Table 3 · Mac configurations",
+            "zh": "表 3 · Mac 配置"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.40754v1#S6.SS1",
+          "label": {
+            "en": "§6.1 · Model errors",
+            "zh": "第 6.1 节 · 预测误差"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.40754",
+          "label": {
+            "en": "Submission history",
+            "zh": "提交记录"
+          }
+        }
+      ],
+      "summary": {
+        "en": "On an 8 GB M2, a two-minute calibration helped choose a model and thinking budget that met both time limits on average.",
+        "zh": "在 8 GB 内存的 M2 上，两分钟校准帮助选择模型和思考预算，使两档平均耗时都在时限内。"
+      },
+      "problem": {
+        "en": "Large batches spread weight reads over many users. A laptop often serves one person, so a plan that ignores those reads can select a model too large to finish on time.",
+        "zh": "服务器的大批量请求可以分摊权重读取成本。笔记本常常只服务一个人，忽略这笔成本可能选到无法按时答完的模型。"
+      },
+      "method": {
+        "en": "The author transferred reference accuracy estimates from a 48 GB M5 Pro and probed the target Mac for local costs. The author locked the plans before running 20 held-out level-five MATH-500 problems with MLX, comparing against a Kinetics-style model that treats weight reading as free.",
+        "zh": "作者沿用 48 GB M5 Pro 上的准确率估计，再在目标 Mac 上测量本机成本。实验先锁定方案，再用 MLX 跑 20 道留出的五级 MATH-500 难题，对照方案采用忽略读权重成本的 Kinetics 式模型。"
+      },
+      "outcome": {
+        "en": "Under 60 seconds, choosing 1.7B instead of 4B at the same 2K budget cut mean time from 89.1 to 40.7 seconds. Under 120 seconds, keeping 4B but reducing the thinking budget from 4K to 2K cut the mean from 172.7 to 89.1 seconds.",
+        "zh": "限时 60 秒时，同样给 2K 思考预算，从 4B 换到 1.7B 将平均用时从 89.1 秒降到 40.7 秒。限时 120 秒时，保留 4B，把思考预算从 4K 缩到 2K，平均用时从 172.7 秒降到 89.1 秒。"
+      },
+      "caveat": {
+        "en": "The deadline applies to a mean over 20 problems. Overestimated decoding partly offset omitted prompt and answer work. Check per-question tails, accuracy and thermal drift before promising a response deadline.",
+        "zh": "达标标准是 20 题的平均值。模型高估了解码时间，部分抵消了漏算的提示处理和答案生成耗时。若要承诺逐题时限，还需验证尾部耗时、正确率和温控降频的影响。"
+      },
+      "evidence": [
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Mean time · 60 s budget",
+            "zh": "平均耗时 · 60 秒预算"
+          },
+          "result": {
+            "en": "40.7 / 89.1 s",
+            "zh": "40.7 / 89.1 s"
+          },
+          "conditions": {
+            "en": "Probe / Kinetics-style · 1.7B vs 4B · 2K thinking tokens",
+            "zh": "探测方案 / 服务器成本模型 · 1.7B 对 4B · 2K 思考词元"
+          },
+          "source": 2
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Mean time · 120 s budget",
+            "zh": "平均耗时 · 120 秒预算"
+          },
+          "result": {
+            "en": "89.1 / 172.7 s",
+            "zh": "89.1 / 172.7 s"
+          },
+          "conditions": {
+            "en": "4B · 2K vs 4K thinking tokens · 20 problems",
+            "zh": "4B · 2K 对 4K 思考词元 · 20 题"
+          },
+          "source": 2
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "M2 probe bandwidth",
+            "zh": "M2 探测带宽"
+          },
+          "result": {
+            "en": "89.1 GB/s",
+            "zh": "89.1 GB/s"
+          },
+          "conditions": {
+            "en": "Median FP16 reduction · 8 GB unified memory",
+            "zh": "FP16 归约中位数 · 8 GB 统一内存"
+          },
+          "source": 3
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "image",
+          "source": 1,
+          "credit": {
+            "en": "Deshmukh · Fig. 1 · CC BY 4.0",
+            "zh": "Deshmukh · 图 1 · CC BY 4.0"
+          },
+          "title": {
+            "en": "Which plan fits the deadline?",
+            "zh": "哪套方案能按时完成？"
+          },
+          "caption": {
+            "en": "The dashed line is the time limit. Bars are measured means and diamonds are predictions made before the run.",
+            "zh": "虚线表示时限，柱高为实测均值，菱形为实验前锁定的预测值。"
+          },
+          "alt": {
+            "en": "Measured M2 time under 60 and 120 second budgets",
+            "zh": "M2 在 60 秒和 120 秒预算下的实测时间"
+          },
+          "asset": "probe-f1.png",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "A preregistered device transfer test has only 20 held-out questions.",
+          "zh": "预注册的跨机测试有实际计时，留出集只有 20 题。"
+        },
+        "total": 84
+      }
+    },
+    {
+      "id": "godwit",
+      "type": "paper",
+      "work_id": "arxiv:2612.40182",
+      "version": "v1",
+      "published": "2026-12-24",
+      "title": {
+        "en": "Godwit: Burning Model Weights for KV Cache During a Single Generation",
+        "zh": "Godwit: Burning Model Weights for KV Cache During a Single Generation"
+      },
+      "byline": "Hossein Jamali, Frederick C. Harris Jr",
+      "topics": [
+        "client",
+        "kv-cache",
+        "nvidia-gpu",
+        "benchmark"
+      ],
+      "hardware": [
+        {
+          "vendor": "nvidia",
+          "platform": "RTX 4090 · Qwen3-8B · CUDA · 15.75 GiB allocator cap",
+          "role": "primary",
+          "evidence": 0
+        }
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "University of Nevada, Reno",
+            "zh": "内华达大学里诺分校"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.40182v1",
+          "label": {
+            "en": "Full paper and affiliations",
+            "zh": "论文全文与作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.40182v1#S1.F1",
+          "label": {
+            "en": "Figure 1",
+            "zh": "图 1"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.40182v1#S4.T2",
+          "label": {
+            "en": "Table 2 · Actual reuse",
+            "zh": "表 2 · 实际可复用比例"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.40182v1#S5.T3",
+          "label": {
+            "en": "Table 3 · Memory limit",
+            "zh": "表 3 · 内存边界"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.40182v1#S7.T8",
+          "label": {
+            "en": "Table 8 · Quality on another model",
+            "zh": "表 8 · 另一模型的质量对照"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.40182",
+          "label": {
+            "en": "Submission history",
+            "zh": "提交记录"
+          }
+        }
+      ],
+      "summary": {
+        "en": "Godwit frees selected weights during decoding to keep more KV history. Merely slicing the weight tensor freed no usable cache space.",
+        "zh": "Godwit 在解码途中释放部分权重来保留更多 KV 历史。仅切出较小的张量视图无法腾出可用缓存。"
+      },
+      "problem": {
+        "en": "The model and its growing history compete for the same memory. Shrinking a layer only helps if the allocator can return the underlying storage to the cache without a temporary duplicate.",
+        "zh": "模型和增长中的历史记录争用同一块内存。缩窄网络层要真正奏效，分配器就得能把底层空间交给缓存，同时避免切换时临时复制一份权重。"
+      },
+      "method": {
+        "en": "The authors separate droppable weights at load time. Under a 15.75 GiB allocator cap, the batch-one Qwen3-8B experiment halves the feed-forward width from 12,288 to 6,144 while retaining attention state. Controls keep the large or small width throughout.",
+        "zh": "作者在加载时分开存放可以丢弃的权重。在分配器上限 15.75 GiB、批量为 1 的 Qwen3-8B 实验里，前馈层宽度从 12,288 减为 6,144，注意力状态保留。对照组始终使用大配置或小配置。"
+      },
+      "outcome": {
+        "en": "At 1,537 tokens the switch freed 5.0625 GiB. The memory limit moved from 2,049 tokens to 38,913, matching the always-small run. That run took 810.0 seconds versus 818.1 with switching for the same reach.",
+        "zh": "第 1,537 个词元处切换释放了 5.0625 GiB。触及内存上限的位置从 2,049 个词元移到 38,913，与始终用小配置相同。达到这一长度，小配置耗时 810.0 秒，切换方案耗时 818.1 秒。"
+      },
+      "caveat": {
+        "en": "This is a capacity test with end-of-sequence ignored and a truncated Qwen network. The quality comparisons use a different nested model. Validate long-context answers on the same checkpoint before assigning value to the extra tokens.",
+        "zh": "容量测试忽略终止符，使用截窄的 Qwen 网络。质量对照另用经过嵌套训练的模型。要判断多出的上下文是否有用，还需在同一模型上验证长文回答质量。"
+      },
+      "evidence": [
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Reusable share",
+            "zh": "可复用比例"
+          },
+          "result": {
+            "en": "0% / 99.9–100.1%",
+            "zh": "0% / 99.9–100.1%"
+          },
+          "conditions": {
+            "en": "View / split at load · RTX 4090 · Qwen3-8B",
+            "zh": "张量视图 / 加载时拆分 · RTX 4090 · Qwen3-8B"
+          },
+          "source": 2
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Context at OOM",
+            "zh": "耗尽内存时的上下文"
+          },
+          "result": {
+            "en": "38,913 / 2,049",
+            "zh": "38,913 / 2,049"
+          },
+          "conditions": {
+            "en": "GEI / fixed large · batch 1 · tokens",
+            "zh": "GEI / 固定大配置 · 批量 1 · 词元"
+          },
+          "source": 3
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Wall time to limit",
+            "zh": "到达上限总用时"
+          },
+          "result": {
+            "en": "818.1 / 810.0 s",
+            "zh": "818.1 / 810.0 s"
+          },
+          "conditions": {
+            "en": "GEI / small from start · both reach 38,913",
+            "zh": "GEI / 从头使用小配置 · 均到 38,913"
+          },
+          "source": 3
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "image",
+          "source": 1,
+          "credit": {
+            "en": "Jamali & Harris · Fig. 1 · CC BY 4.0",
+            "zh": "Jamali & Harris · 图 1 · CC BY 4.0"
+          },
+          "title": {
+            "en": "Trading weight memory for context",
+            "zh": "拿权重空间换上下文"
+          },
+          "caption": {
+            "en": "Read the blue step down on the right at token 1,537. The orange cache grows into the space it releases.",
+            "zh": "看右图第 1,537 个词元处蓝色区域的下降，橙色缓存随后占用了腾出的空间。"
+          },
+          "alt": {
+            "en": "Fixed memory ceiling and changing weights at batch one",
+            "zh": "批量为一时固定内存上限和权重变化"
+          },
+          "asset": "godwit-f1.png",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 5,
+        "relevance": 4,
+        "rationale": {
+          "en": "The allocator controls are informative, while answer quality was tested separately.",
+          "zh": "分配方式对照清楚，回答质量另用其他模型验证。"
+        },
+        "total": 86
+      }
+    },
+    {
+      "id": "macrofit",
+      "type": "paper",
+      "work_id": "arxiv:2612.40738",
+      "version": "v1",
+      "published": "2026-12-24",
+      "title": {
+        "en": "MacroFit: Hardware-Efficient Macro Scaling for MXFP4 Quantization",
+        "zh": "MacroFit: Hardware-Efficient Macro Scaling for MXFP4 Quantization"
+      },
+      "byline": "Lin Zhao, Haoyang Li, Hang Yang, Wei Luo, Xinjun Niu, Ke Wang, Spandan Tiwari, Ashish Sirasao",
+      "topics": [
+        "architecture",
+        "llm-serving",
+        "benchmark"
+      ],
+      "hardware": [
+        {
+          "vendor": "amd",
+          "platform": "AMD Instinct MI355X · ROCm Triton · vLLM · Qwen3-8B W4A4 MXFP4",
+          "role": "primary",
+          "evidence": 0
+        }
+      ],
+      "affiliations": {
+        "source": 6,
+        "organizations": [
+          {
+            "en": "Advanced Micro Devices",
+            "zh": "AMD"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.40738v1",
+          "label": {
+            "en": "Full paper and affiliations",
+            "zh": "论文全文与作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.40738v1#S3.F2",
+          "label": {
+            "en": "Figure 2",
+            "zh": "图 2"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.40738v1#S4.T2",
+          "label": {
+            "en": "Table 2 · Serving cost",
+            "zh": "表 2 · 服务开销"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.40738v1#S4.T1",
+          "label": {
+            "en": "Table 1 · Quality by granularity",
+            "zh": "表 1 · 粒度与质量"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.40738v1#S3",
+          "label": {
+            "en": "Calibration objective",
+            "zh": "校准目标"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.40738",
+          "label": {
+            "en": "Submission history",
+            "zh": "提交记录"
+          }
+        },
+        {
+          "url": "https://arxiv.org/pdf/2612.40738v1#page=1",
+          "label": {
+            "en": "Title page · AMD",
+            "zh": "署名页 · AMD"
+          }
+        }
+      ],
+      "summary": {
+        "en": "On MI355X, sharing a scale per row kept throughput within 0.44% of plain MXFP4. Scaling every 128 columns cost 6.03%.",
+        "zh": "MI355X 上按行共享缩放因子，吞吐比基础 MXFP4 低 0.44%，每 128 列缩放则低 6.03%。"
+      },
+      "problem": {
+        "en": "Four-bit values leave little room to correct rounding. Smaller groups allow more precise scaling but force the kernel to rescale intermediate sums, so better reconstruction can cost serving throughput.",
+        "zh": "四位数值修正舍入误差的空间有限。缩小分组可以更细致地校准，却要求算子对中间累加值多次缩放，重建精度的提高可能以服务吞吐为代价。"
+      },
+      "method": {
+        "en": "MacroFit uses calibration activations to estimate how rounding errors across a row affect the output. It chooses one factor per output row so the kernel can rescale once at the end. The authors compare scaling layouts under identical vLLM scheduling on MI355X.",
+        "zh": "MacroFit 用校准激活值估计一行中各组舍入误差对输出的共同影响。它为每个输出行选一个因子，让算子在累加结束后只缩放一次。作者在 MI355X 上固定 vLLM 调度设置，对照不同缩放粒度。"
+      },
+      "outcome": {
+        "en": "At 128 concurrent requests, per-row scaling produced 1,845.0 tokens/s versus 1,853.2 for the baseline and 1,741.4 for 128-column scaling. In a separate per-row quality comparison, MacroFit scored 67.61% versus 67.12% for MBS across six tasks.",
+        "zh": "128 并发下，逐行方案每秒输出 1,845.0 个词元，基础方案为 1,853.2，每 128 列缩放为 1,741.4。另在同为逐行的质量对照中，MacroFit 六任务均分 67.61%，MBS 为 67.12%。"
+      },
+      "caveat": {
+        "en": "The timing comparison changes scaling layout, while the quality comparison changes calibration at fixed layout. To estimate gains in another deployment, repeat both comparisons at its batch size and kernel version.",
+        "zh": "计时对照改变的是缩放粒度，质量对照则固定粒度、更换校准方法。评估其他部署时，应使用目标批量和算子版本分别复测两组对照。"
+      },
+      "evidence": [
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Output tokens/s",
+            "zh": "输出词元/秒"
+          },
+          "result": {
+            "en": "1,853.2 / 1,845.0 / 1,741.4",
+            "zh": "1,853.2 / 1,845.0 / 1,741.4"
+          },
+          "conditions": {
+            "en": "MXFP4 RTN / PerRow / Macro128 · 128 requests",
+            "zh": "MXFP4 RTN / 逐行 / 每 128 列 · 128 并发"
+          },
+          "source": 2
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Mean TTFT",
+            "zh": "平均首词延迟"
+          },
+          "result": {
+            "en": "15,432 / 15,520 / 17,199 ms",
+            "zh": "15,432 / 15,520 / 17,199 ms"
+          },
+          "conditions": {
+            "en": "Same order · 8K in, 1K out",
+            "zh": "顺序同上 · 输入 8K、输出 1K"
+          },
+          "source": 2
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Six-task mean",
+            "zh": "六任务均分"
+          },
+          "result": {
+            "en": "67.61% / 67.12%",
+            "zh": "67.61% / 67.12%"
+          },
+          "conditions": {
+            "en": "Per-row MacroFit / per-row MBS · Qwen3-8B",
+            "zh": "逐行 MacroFit / 逐行 MBS · Qwen3-8B"
+          },
+          "source": 3
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "image",
+          "source": 1,
+          "credit": {
+            "en": "Zhao et al. · Fig. 2 · CC BY 4.0",
+            "zh": "Zhao et al. · 图 2 · CC BY 4.0"
+          },
+          "title": {
+            "en": "Where to choose the scale",
+            "zh": "在哪一步选择缩放系数"
+          },
+          "caption": {
+            "en": "Follow the calibration path from quantized inputs through the Hessian to the stored row factor. This diagram shows offline work.",
+            "zh": "从量化输入沿着海森矩阵和搜索步骤，找到最终保存的行缩放因子。图中是离线校准流程。"
+          },
+          "alt": {
+            "en": "MacroFit offline calibration and inference artifact",
+            "zh": "MacroFit 离线校准与推理参数"
+          },
+          "asset": "macrofit-f2.png",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "rating": {
+        "evidence": 5,
+        "contribution": 3,
+        "relevance": 5,
+        "rationale": {
+          "en": "A matched serving workload and a separate accuracy baseline clarify the trade-off.",
+          "zh": "同负载服务计时与独立精度基线说明了取舍。"
+        },
+        "total": 88
+      }
+    },
+    {
+      "id": "linear-indexer",
+      "type": "paper",
+      "work_id": "arxiv:2612.38694",
+      "version": "v1",
+      "published": "2026-12-23",
+      "title": {
+        "en": "Linear Indexer: Understanding and Accelerating DeepSeek Sparse Attention",
+        "zh": "Linear Indexer: Understanding and Accelerating DeepSeek Sparse Attention"
+      },
+      "byline": "Wangyun Gu, Fangyun Zhou, Zhen Huang, Jintao Meng, Minwen Deng",
+      "topics": [
+        "kv-cache",
+        "nvidia-gpu",
+        "llm-serving",
+        "benchmark"
+      ],
+      "hardware": [
+        {
+          "vendor": "nvidia",
+          "platform": "8 × H20 96 GB · TP8 · FP8 KV · DeepSeek-V3.2 / V4-Flash",
+          "role": "primary",
+          "evidence": 0
+        }
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Tencent",
+            "zh": "腾讯"
+          },
+          {
+            "en": "Tongji University",
+            "zh": "同济大学"
+          },
+          {
+            "en": "Shenzhen Institutes of Advanced Technology, CAS",
+            "zh": "中国科学院深圳先进技术研究院"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.38694v1",
+          "label": {
+            "en": "Full paper and affiliations",
+            "zh": "论文全文与作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.38694v1#S5.F7",
+          "label": {
+            "en": "Figure 7",
+            "zh": "图 7"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.38694v1#S5.T1",
+          "label": {
+            "en": "Table 1 · V3.2 latency",
+            "zh": "表 1 · V3.2 时延"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.38694v1#S5.T3",
+          "label": {
+            "en": "Table 3 · V3.2 quality",
+            "zh": "表 3 · V3.2 任务得分"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.38694v1#S5",
+          "label": {
+            "en": "Evaluation protocol",
+            "zh": "评测设置"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.38694",
+          "label": {
+            "en": "Submission history",
+            "zh": "提交记录"
+          }
+        }
+      ],
+      "summary": {
+        "en": "Linear Indexer cut V3.2 first-token time at 128K from 69.49 to 40.08 seconds. The much larger kernel speedup belongs to a different test.",
+        "zh": "Linear Indexer 将 V3.2 在 128K 的首词耗时从 69.49 秒降到 40.08 秒。更大的算子加速比来自另一组测试。"
+      },
+      "problem": {
+        "en": "Sparse attention still has to select historical keys. Scoring all visible keys separately for each query head can consume a growing share of prefill as the prompt lengthens.",
+        "zh": "稀疏注意力仍要从历史键中挑出候选。若每个查询头都要分别给全部可见键打分，提示越长，索引占用的预填充时间就可能越多。"
+      },
+      "method": {
+        "en": "The authors remove the per-head ReLU and combine weighted query heads before scanning keys. Direct mode uses the resulting ranking without retraining. V3.2 retains 2,048 keys and changes only prefill indexing for the single-request test.",
+        "zh": "作者移去逐头 ReLU，先合并加权查询头，再扫描键。直接模式采用所得排序，无需重新训练。V3.2 单请求测试仍保留 2,048 个键，只改变预填充的索引方式。"
+      },
+      "outcome": {
+        "en": "On eight H20s, V3.2 at 128K delivered a 1.73× first-token speedup over exact DSA, with RULER moving from 0.889 to 0.882. On V4-Flash at 256K the 10.4× single-GPU index speedup corresponded to 1.39× for eight-GPU prefill.",
+        "zh": "八张 H20 上，V3.2 在 128K 的首词速度相对精确 DSA 提高到 1.73 倍，RULER 从 0.889 降到 0.882。V4-Flash 在 256K 的单卡索引加速 10.4 倍，对应八卡预填充加速 1.39 倍。"
+      },
+      "caveat": {
+        "en": "The approximation can change which keys survive. Single-request latency gives no direct estimate of throughput under batching. Test task-level recall and concurrent service before choosing a candidate budget.",
+        "zh": "近似排序会改变入选的键。单请求时延也无法直接预测批处理的吞吐。选择候选数量前，还需分任务核实召回率，并在并发服务下测量。"
+      },
+      "evidence": [
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "TTFT at 128K",
+            "zh": "128K 首词延迟"
+          },
+          "result": {
+            "en": "40.08 / 69.49 s",
+            "zh": "40.08 / 69.49 s"
+          },
+          "conditions": {
+            "en": "Linear direct / exact DSA · V3.2 · K=2,048 · TP8",
+            "zh": "直接选择 / 精确 DSA · V3.2 · K=2,048 · TP8"
+          },
+          "source": 2
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "RULER · 128K",
+            "zh": "RULER · 128K"
+          },
+          "result": {
+            "en": "0.882 / 0.889",
+            "zh": "0.882 / 0.889"
+          },
+          "conditions": {
+            "en": "V3.2 · same order · 13 tasks",
+            "zh": "V3.2 · 顺序同上 · 13 项任务"
+          },
+          "source": 3
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Speedup at 256K",
+            "zh": "256K 加速比"
+          },
+          "result": {
+            "en": "10.4× / 1.39×",
+            "zh": "10.4× / 1.39×"
+          },
+          "conditions": {
+            "en": "V4-Flash · index on 1 GPU / prefill on 8 · B=512 vs exact CSA",
+            "zh": "V4-Flash · 单卡索引 / 八卡预填充 · B=512 对精确 CSA"
+          },
+          "source": 1
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 1,
+          "preview_url": "https://arxiv.org/html/2612.38694v1/fig_system_speedup.png",
+          "credit": {
+            "en": "Gu et al. · Fig. 7",
+            "zh": "Gu et al. · 图 7"
+          },
+          "title": {
+            "en": "From an index kernel to first token",
+            "zh": "从索引算子到首词"
+          },
+          "caption": {
+            "en": "Read the light bars at 256K on both sides. The left measures one H20 and the right measures a request on eight.",
+            "zh": "比较两边 256K 位置的浅色柱。左边测单卡索引，右边测八卡单请求。"
+          },
+          "alt": {
+            "en": "V4-Flash index and prefill speedups over exact CSA",
+            "zh": "V4-Flash 索引和预填充相对精确 CSA 的加速比"
+          }
+        }
+      ],
+      "rating": {
+        "evidence": 5,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Matched latency and task scores make the approximation cost visible.",
+          "zh": "时延与任务分数有配套对照，可判断近似排序的代价。"
+        },
+        "total": 94
+      },
+      "backfill": "discovery"
+    }
+  ],
+  "cutoff": "2026-12-26T09:06:10+08:00"
+}
