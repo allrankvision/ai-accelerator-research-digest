@@ -1,0 +1,1205 @@
+{
+  "date": "2026-12-27",
+  "window_start": "2026-12-25",
+  "intro": {
+    "en": "Two llama.cpp updates and four papers from the rolling review examine KV placement, verification cost and local throughput.",
+    "zh": "本期收录两项 llama.cpp 更新，回查补入四篇论文，关注 KV 缓存放置、验证开销与本地吞吐。"
+  },
+  "briefing": [
+    {
+      "title": {
+        "en": "Which part of KV is worth keeping?",
+        "zh": "哪些 KV 值得保留？"
+      },
+      "summary": {
+        "en": "PSA predicts which keys to fetch. KeepL0 asks where an extra byte of precision changes an answer.",
+        "zh": "PSA 预测哪些键值得取回，KeepL0 则比较把额外精度留在哪一层最能改变答案。"
+      },
+      "links": [
+        {
+          "id": "predictive-sparse-attention",
+          "label": {
+            "en": "Host memory",
+            "zh": "主存卸载"
+          }
+        },
+        {
+          "id": "keepl0",
+          "label": {
+            "en": "First-layer precision",
+            "zh": "第一层精度"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Where does extra work fit?",
+        "zh": "额外计算放在哪里？"
+      },
+      "summary": {
+        "en": "Compare unused matrix capacity on Ascend with repeated prefix construction in a looped model.",
+        "zh": "看昇腾的矩阵分块能多容纳多少候选，再看循环模型中哪些前缀无需重复构建。"
+      },
+      "links": [
+        {
+          "id": "plateautree",
+          "label": {
+            "en": "PlateauTree",
+            "zh": "昇腾草稿树"
+          }
+        },
+        {
+          "id": "looped-kv-reuse",
+          "label": {
+            "en": "Looped KV",
+            "zh": "循环模型缓存"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Does faster input help output?",
+        "zh": "读得快，生成也快吗？"
+      },
+      "summary": {
+        "en": "Two llama.cpp releases separate prompt processing from generation. Check the microbatch and the scale of the change.",
+        "zh": "两项 llama.cpp 发布分别测了提示处理和生成，注意微批量及实际增幅。"
+      },
+      "links": [
+        {
+          "id": "xmx-dense-b60",
+          "label": {
+            "en": "Intel B60",
+            "zh": "英特尔 B60"
+          }
+        },
+        {
+          "id": "granite-scale-rtx",
+          "label": {
+            "en": "RTX PRO",
+            "zh": "RTX PRO"
+          }
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "predictive-sparse-attention",
+      "type": "paper",
+      "work_id": "arxiv:2612.40067",
+      "version": "v1",
+      "published": "2026-12-23",
+      "title": {
+        "en": "Keys Before Queries: Predicting Key Importance for Long-Context LLM Inference",
+        "zh": "Keys Before Queries: Predicting Key Importance for Long-Context LLM Inference"
+      },
+      "byline": "Mitchell Fream, Sun A Cho, Nathan Beckmann, Brandon Lucia",
+      "topics": [
+        "kv-cache",
+        "llm-serving",
+        "nvidia-gpu",
+        "benchmark"
+      ],
+      "hardware": [
+        {
+          "vendor": "nvidia",
+          "platform": "H100 80 GB · Gemma 4 31B · 32K · GPU / host DRAM",
+          "role": "primary",
+          "evidence": 0
+        }
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Carnegie Mellon University",
+            "zh": "卡内基梅隆大学"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.40067v1",
+          "label": {
+            "en": "Full paper and affiliations",
+            "zh": "论文全文与作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.40067v1#S3.F2",
+          "label": {
+            "en": "Figure 2",
+            "zh": "图 2"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.40067v1#S5.T6",
+          "label": {
+            "en": "Table 6 · Peak throughput",
+            "zh": "表 6 · 峰值吞吐"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.40067v1#S5.T7",
+          "label": {
+            "en": "Table 7 · Task scores",
+            "zh": "表 7 · 任务得分"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.40067v1#S4.SS6",
+          "label": {
+            "en": "§4.6 · Timing",
+            "zh": "第 4.6 节 · 计时方式"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.40067",
+          "label": {
+            "en": "Submission history",
+            "zh": "提交记录"
+          }
+        }
+      ],
+      "summary": {
+        "en": "Predictive Sparse Attention reached 376 tokens/s with host KV on one H100. The dense GPU baseline peaked at 235, at a smaller batch.",
+        "zh": "单张 H100 上，预测式稀疏注意力将 KV 放在主存时达到每秒 376 个词元。显存稠密基线在较小批量下达到峰值 235。"
+      },
+      "problem": {
+        "en": "Moving long histories to host memory frees GPU space for more requests. Reading every key to decide which entries to keep can consume much of the bandwidth that sparsity was meant to save.",
+        "zh": "把长历史移到主存，可腾出显存接纳更多请求。若筛选前仍要读取全部键，稀疏访问省下的带宽可能大半耗在筛选上。"
+      },
+      "method": {
+        "en": "The team trains small predictors on earlier layer scores without modifying the language model. Each layer fetches likely keys, scores them and selects values. Tests use Gemma 4 31B at 32K with recent entries retained on GPU and a 12.5% budget in full-attention layers.",
+        "zh": "团队冻结语言模型，用前面层的分数训练小型预测器。每层先取候选键，精确打分后再选择值。实验用 32K 上下文的 Gemma 4 31B，近期条目仍留在显存，全注意力层读取预算为 12.5%。"
+      },
+      "outcome": {
+        "en": "Host PSA at batch 16 delivered 1.6× the throughput of dense GPU attention at batch nine. Quest reached 389 tokens/s from host memory, but on HELMET it averaged 72.5 versus 75.2 for PSA and 76.4 for dense attention.",
+        "zh": "主存 PSA 在批量 16 时，吞吐是批量 9 显存稠密基线的 1.6 倍。主存 Quest 更快，达到每秒 389 个词元，但 HELMET 均分为 72.5，低于 PSA 的 75.2 和稠密方案的 76.4。"
+      },
+      "caveat": {
+        "en": "Each method gets its best fitting batch. Timing excludes prefill and covers 16 decode steps after eight warm-ups. A latency-sensitive service still needs a matched-batch test with queueing and longer replies.",
+        "zh": "各方案分别选用最优批量。计时排除预填充，预热八步后只测十六步解码。对时延敏感的服务，还需固定批量、计入排队并拉长回答复测。"
+      },
+      "evidence": [
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Peak output · tokens/s",
+            "zh": "峰值输出 · 词元/秒"
+          },
+          "result": {
+            "en": "376 / 235",
+            "zh": "376 / 235"
+          },
+          "conditions": {
+            "en": "Host PSA batch 16 / GPU dense batch 9",
+            "zh": "主存 PSA 批量 16 / 显存稠密批量 9"
+          },
+          "source": 2
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Host cache · tokens/s",
+            "zh": "主存缓存 · 词元/秒"
+          },
+          "result": {
+            "en": "45 / 329 / 376 / 389",
+            "zh": "45 / 329 / 376 / 389"
+          },
+          "conditions": {
+            "en": "Dense / DSA / PSA / Quest · best batches 18 / 15 / 16 / 15",
+            "zh": "稠密 / DSA / PSA / Quest · 最优批量 18 / 15 / 16 / 15"
+          },
+          "source": 2
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "HELMET mean",
+            "zh": "HELMET 均分"
+          },
+          "result": {
+            "en": "75.2 / 76.4 / 72.5",
+            "zh": "75.2 / 76.4 / 72.5"
+          },
+          "conditions": {
+            "en": "PSA in full-attention layers / dense / Quest · 448 prompts",
+            "zh": "全注意力层启用 PSA / 稠密 / Quest · 448 条提示"
+          },
+          "source": 3
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "image",
+          "source": 1,
+          "credit": {
+            "en": "Fream et al. · Fig. 2 · CC BY 4.0",
+            "zh": "Fream et al. · 图 2 · CC BY 4.0"
+          },
+          "title": {
+            "en": "Predict before reading",
+            "zh": "先预测，再读缓存"
+          },
+          "caption": {
+            "en": "Follow the previous layer at left. On the right, predicted scores select keys, then exact scores narrow the set of values.",
+            "zh": "先看左侧上一层的注意力分数。右侧先按预测挑键，再按精确分数缩小要读取的值的范围。"
+          },
+          "alt": {
+            "en": "Two stages of KV selection with shared keys",
+            "zh": "共享键条件下的两阶段 KV 选择"
+          },
+          "asset": "psa-f2.png",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "rating": {
+        "evidence": 5,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Physical host transfers, several baselines and quality scores reveal where peak throughput comes from.",
+          "zh": "主存传输实测、多组基线和质量对照说明了峰值吞吐的来源。"
+        },
+        "total": 94
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "plateautree",
+      "type": "paper",
+      "work_id": "arxiv:2612.40521",
+      "version": "v1",
+      "published": "2026-12-24",
+      "title": {
+        "en": "PlateauTree: Hardware-Tile-Aligned Draft-Tree Speculative Decoding on Ascend NPUs",
+        "zh": "PlateauTree: Hardware-Tile-Aligned Draft-Tree Speculative Decoding on Ascend NPUs"
+      },
+      "byline": "Ahmet Emin Yetkin, Huang Zijun, Li Jinxi",
+      "topics": [
+        "speculation",
+        "llm-serving",
+        "benchmark"
+      ],
+      "hardware": [
+        {
+          "vendor": "huawei",
+          "platform": "Ascend 950DT · TP1 · BF16 · vLLM-Ascend",
+          "role": "primary",
+          "evidence": 0
+        }
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Huawei Türkiye R&D",
+            "zh": "华为土耳其研发中心"
+          },
+          {
+            "en": "Huawei R&D · Ascend Compute Department",
+            "zh": "华为昇腾计算部门"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.40521v1",
+          "label": {
+            "en": "Full paper and affiliations",
+            "zh": "论文全文与作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.40521v1#S2.F1",
+          "label": {
+            "en": "Figure 1",
+            "zh": "图 1"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.40521v1#S2.T1",
+          "label": {
+            "en": "Table 1 · Verification budget",
+            "zh": "表 1 · 验证预算"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.40521v1#S5.T5",
+          "label": {
+            "en": "Table 5 · Muse Glimmer",
+            "zh": "表 5 · Muse Glimmer 实测"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.40521v1#S5.T6",
+          "label": {
+            "en": "Table 6 · Qwen",
+            "zh": "表 6 · Qwen 实测"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.40521",
+          "label": {
+            "en": "Submission history",
+            "zh": "提交记录"
+          }
+        }
+      ],
+      "summary": {
+        "en": "PlateauTree chooses the draft width to stay within a low-cost matrix size on Ascend 950DT. The speedup varies with the model.",
+        "zh": "PlateauTree 根据昇腾 950DT 上矩阵运算的耗时台阶选择草稿宽度，加速幅度随模型变化。"
+      },
+      "problem": {
+        "en": "More draft branches let a verifier accept longer sequences. Crossing a hardware tile boundary can raise verification cost abruptly, even when few extra tokens were added.",
+        "zh": "草稿分支越多，验证阶段越有机会一次接受更长的序列。但跨过硬件分块边界后，即使只多验证几个词元，耗时也可能陡增。"
+      },
+      "method": {
+        "en": "The authors profile matrix sizes and distribute extra branches within the remaining low-cost range for the batch. They compare uniform branching with this budget and then time complete decoding against the stock speculative path on one NPU.",
+        "zh": "作者先测量不同矩阵尺寸的耗时，再按整批剩余的低成本空间分配额外分支。先用固定分支数作算子对照，随后在单张 NPU 上与原版投机解码比较完整解码表现。"
+      },
+      "outcome": {
+        "en": "With eight requests, increasing the total from 48 to 56 tokens added 0.26 ms to the linear layers, versus 8.40 ms at 88. Single-request MT-Bench throughput rose 15.8% on Muse Glimmer. On Qwen the BF16 MMMU gain was 6.0%.",
+        "zh": "八并发时，总验证量从 48 增到 56 只给线性层增加 0.26 毫秒，增到 88 则多出 8.40 毫秒。Muse Glimmer 单请求 MT-Bench 吞吐提高 15.8%。Qwen 的 BF16 MMMU 增幅为 6.0%。"
+      },
+      "caveat": {
+        "en": "The matrix test excludes recurrent layers and expert routing. Qwen MMMU accuracy was 0.429 versus 0.408 with the tree in 49 cases. Larger paired runs are needed to assess quality and find the break-even point on other hardware.",
+        "zh": "矩阵测试排除了循环层和专家路由。Qwen 的 49 道 MMMU 题中，原版准确率为 0.429，树形为 0.408。仍需扩大配对样本核实质量，并在其他硬件上重测收益边界。"
+      },
+      "evidence": [
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Linear layers · ms",
+            "zh": "线性层 · 毫秒"
+          },
+          "result": {
+            "en": "16.09 / 16.35 / 24.49",
+            "zh": "16.09 / 16.35 / 24.49"
+          },
+          "conditions": {
+            "en": "Qwen3.8-27B · 8 requests · 48 / 56 / 88 tokens · last value from 16.09 + 8.40",
+            "zh": "Qwen3.8-27B · 8 并发 · 48 / 56 / 88 词元 · 末值由 16.09 加 8.40 得出"
+          },
+          "source": 2
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "MT-Bench · tokens/s",
+            "zh": "MT-Bench · 词元/秒"
+          },
+          "result": {
+            "en": "117.8 ± 1.6 / 136.4 ± 0.9",
+            "zh": "117.8 ± 1.6 / 136.4 ± 0.9"
+          },
+          "conditions": {
+            "en": "Stock / tree · Muse Glimmer 1.5 30B + DFlash2 · c=1 · 3 runs",
+            "zh": "原版 / 树形 · Muse Glimmer 1.5 30B + DFlash2 · 单并发 · 三轮"
+          },
+          "source": 3
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "MMMU · tokens/s",
+            "zh": "MMMU · 词元/秒"
+          },
+          "result": {
+            "en": "127.8 / 135.5",
+            "zh": "127.8 / 135.5"
+          },
+          "conditions": {
+            "en": "Qwen3.8-27B + MTP-5 · c=1 · 49 cases · 1,024-token cap",
+            "zh": "Qwen3.8-27B + MTP-5 · 单并发 · 49 例 · 上限 1,024 词元"
+          },
+          "source": 4
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "image",
+          "source": 1,
+          "credit": {
+            "en": "Yetkin et al. · Fig. 1 · CC BY-SA 4.0",
+            "zh": "Yetkin et al. · 图 1 · CC BY-SA 4.0"
+          },
+          "title": {
+            "en": "Where extra candidates fit",
+            "zh": "哪里能多放候选词元"
+          },
+          "caption": {
+            "en": "Read the flat sections and the jump from 56 to 60 verified tokens. The curve times 64 layers of matrix operations only.",
+            "zh": "先看曲线平段，再看验证量从 56 增至 60 时的跳升。这里只测了 64 层矩阵操作。"
+          },
+          "alt": {
+            "en": "Measured matrix latency by total verified tokens",
+            "zh": "总验证词元数与矩阵运算实测耗时"
+          },
+          "asset": "plateautree-f1.png",
+          "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ],
+      "rating": {
+        "evidence": 5,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Kernel timing and complete runs on two models show both the opportunity and its limits.",
+          "zh": "算子计时与两种模型的完整测试相互对照，能看出收益边界。"
+        },
+        "total": 94
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "looped-kv-reuse",
+      "type": "paper",
+      "work_id": "arxiv:2612.41143",
+      "version": "v1",
+      "published": "2026-12-24",
+      "title": {
+        "en": "Good Readers Can Be Poor Writers: KV Cache Reuse in Looped Language Models",
+        "zh": "Good Readers Can Be Poor Writers: KV Cache Reuse in Looped Language Models"
+      },
+      "byline": "Mengqi Li, Xiao Li",
+      "topics": [
+        "kv-cache",
+        "llm-serving",
+        "nvidia-gpu",
+        "benchmark"
+      ],
+      "hardware": [
+        {
+          "vendor": "nvidia",
+          "platform": "A800 · Ouro-1.4B · vLLM · BF16",
+          "role": "primary",
+          "evidence": 0
+        }
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "The Chinese University of Hong Kong, Shenzhen",
+            "zh": "香港中文大学（深圳）"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.41143v1",
+          "label": {
+            "en": "Full paper and affiliations",
+            "zh": "论文全文与作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.41143v1#S5.F3",
+          "label": {
+            "en": "HTML Fig. 3 · PDF Fig. 4",
+            "zh": "网页图 3 · PDF 图 4"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.41143v1#A5.T6",
+          "label": {
+            "en": "Table E.6 · Mixed-depth replay",
+            "zh": "表 E.6 · 混合深度回放"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.41143v1#S5",
+          "label": {
+            "en": "Read-only terminal reuse",
+            "zh": "只读末轮复用"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.41143v1#A5",
+          "label": {
+            "en": "Appendix E · Service conditions",
+            "zh": "附录 E · 服务条件"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.41143v1#S4.T5",
+          "label": {
+            "en": "Table 5 · Answer length",
+            "zh": "表 5 · 回答长度"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.41143",
+          "label": {
+            "en": "Submission history",
+            "zh": "提交记录"
+          }
+        },
+        {
+          "url": "https://arxiv.org/pdf/2612.41143v1#page=10",
+          "label": {
+            "en": "PDF · Fig. 4",
+            "zh": "PDF · 图 4"
+          }
+        }
+      ],
+      "summary": {
+        "en": "On Ouro-1.4B, reusing a four-pass prefix across depths shortened the wait even for requests with no cache hit.",
+        "zh": "在 Ouro-1.4B 上，跨深度复用四轮前缀，连没有命中缓存的请求也能更早收到首词。"
+      },
+      "problem": {
+        "en": "Looped transformers apply the same layers multiple times. Two passes can read useful history yet write different states. Sharing by prompt alone can then change the answer, while always separating by depth repeats unnecessary work.",
+        "zh": "循环 Transformer 会反复执行同一组层。不同轮次可能都能读好历史，却写出不同的状态。仅按提示共享可能改变答案，始终按深度隔离又会重复计算。"
+      },
+      "method": {
+        "en": "The authors identify which writes influence the stored prefix. Extra passes can read a completed prefix without changing it. They first vary prefill work at fixed hits, then hold four-pass prefill constant and change the cache key in an 8K inventory task.",
+        "zh": "作者先识别哪些写入会影响存下来的前缀，让额外轮次只读已有状态。实验先固定命中情况改变预填充工作量，再用 8K 库存查询任务固定四轮预填充，只改变缓存键。"
+      },
+      "outcome": {
+        "en": "In 64 requests, reducing prefill from twelve to four passes cut p95 first-token latency from 6.17 to 3.20 seconds. Separately, sharing keys reduced it from 5.43 to 3.24 seconds over 512 requests. Fewer rebuilds left less work ahead of cold arrivals.",
+        "zh": "64 次请求中，预填充从十二轮减到四轮，首词延迟 P95 从 6.17 秒降到 3.20 秒。另一次 512 请求实验中，共享缓存键将该值从 5.43 秒降到 3.24 秒。回访重算减少后，冷请求前的排队工作也随之减少。"
+      },
+      "caveat": {
+        "en": "All 512 replies matched token for token under a 16-token cap. The workload retrieves short codes. Check longer free-form outputs and the model’s write dependencies before sharing prefixes across depths.",
+        "zh": "512 次回复在 16 词元上限内逐词元一致。任务只需取回简短编号，推广到长篇自由生成前还要验证输出，并重新核对模型的写入依赖。"
+      },
+      "evidence": [
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "P95 first token · 64 requests",
+            "zh": "首词 P95 · 64 次请求"
+          },
+          "result": {
+            "en": "6.17 → 3.20 s",
+            "zh": "6.17 → 3.20 s"
+          },
+          "conditions": {
+            "en": "12 vs 4 prefill passes · all 32 returns hit",
+            "zh": "预填充 12 轮对 4 轮 · 32 次回访全部命中"
+          },
+          "source": 2
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "P95 first token · 512 requests",
+            "zh": "首词 P95 · 512 次请求"
+          },
+          "result": {
+            "en": "5.43 → 3.24 s",
+            "zh": "5.43 → 3.24 s"
+          },
+          "conditions": {
+            "en": "Depth-specific vs shared key · four-pass prefill · 58 GiB KV",
+            "zh": "分深度键对共享键 · 预填充四轮 · 58 GiB 缓存"
+          },
+          "source": 4
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Earlier first token",
+            "zh": "首词提前的冷请求"
+          },
+          "result": {
+            "en": "236 / 256",
+            "zh": "236 / 256"
+          },
+          "conditions": {
+            "en": "Cold arrivals behind returning requests · shared key",
+            "zh": "共享键 · 排在回访请求之后的冷请求"
+          },
+          "source": 3
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "image",
+          "source": 7,
+          "credit": {
+            "en": "Li & Li · Fig. 4 · CC BY 4.0",
+            "zh": "Li & Li · 图 4 · CC BY 4.0"
+          },
+          "title": {
+            "en": "Two routes to a faster first token",
+            "zh": "缩短首词等待的两种办法"
+          },
+          "caption": {
+            "en": "Compare the p95 markers within each plot. The left changes prefill depth, the right changes cache identity. PDF Fig. 4 appears as Fig. 3 in HTML.",
+            "zh": "比较每个面板内的第 95 百分位标记。左图改变预填充深度，右图改变缓存标识。PDF 图 4 在网页版编号为图 3。"
+          },
+          "alt": {
+            "en": "Measured first-token latency distributions for two separate experiments",
+            "zh": "两组独立实验的首词延迟实测分布"
+          },
+          "asset": "looped-kv-f4.png",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "rating": {
+        "evidence": 5,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Separate experiments distinguish saved prefill work from improved cache hits.",
+          "zh": "两组实验分别验证了预填充工作量和缓存命中对延迟的影响。"
+        },
+        "total": 94
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "keepl0",
+      "type": "paper",
+      "work_id": "arxiv:2612.38796",
+      "version": "v1",
+      "published": "2026-12-23",
+      "title": {
+        "en": "Locating the Errors That Matter in a Quantized KV Cache",
+        "zh": "Locating the Errors That Matter in a Quantized KV Cache"
+      },
+      "byline": "Wei Song, Hongzhe Zhang, Yanming Zhu, Hui Tian, Jie Hao, Yuxin Cao",
+      "topics": [
+        "client",
+        "kv-cache",
+        "llm-serving",
+        "nvidia-gpu",
+        "benchmark"
+      ],
+      "hardware": [
+        {
+          "vendor": "nvidia",
+          "platform": "RTX PRO 5000 / 6000 Blackwell · vLLM 0.11 · Triton · 8 GiB KV",
+          "role": "primary",
+          "evidence": 0
+        }
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Griffith University",
+            "zh": "格里菲斯大学"
+          },
+          {
+            "en": "Beijing University of Posts and Telecommunications",
+            "zh": "北京邮电大学"
+          },
+          {
+            "en": "National University of Singapore",
+            "zh": "新加坡国立大学"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.38796v1",
+          "label": {
+            "en": "Full paper and affiliations",
+            "zh": "论文全文与作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.38796v1#S2.F2",
+          "label": {
+            "en": "Figure 2",
+            "zh": "图 2"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.38796v1#S6.T13",
+          "label": {
+            "en": "Table 13 · Cache capacity and quality",
+            "zh": "表 13 · 缓存容量与质量"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.38796v1#S6.T15",
+          "label": {
+            "en": "Table 15 · Decode throughput",
+            "zh": "表 15 · 解码吞吐"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.38796v1#S5.T12",
+          "label": {
+            "en": "Table 12 · Matched protection budget",
+            "zh": "表 12 · 等开销保护策略"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.38796v1#S6",
+          "label": {
+            "en": "vLLM implementation",
+            "zh": "vLLM 实现"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.38796",
+          "label": {
+            "en": "Submission history",
+            "zh": "提交记录"
+          }
+        }
+      ],
+      "summary": {
+        "en": "Keeping only first-layer keys in BF16 recovered most of the accuracy lost to FP8 on Qwen2.5-7B while preserving 98.25% of its cache capacity.",
+        "zh": "Qwen2.5-7B 只把第一层的键保留为 BF16，就找回了全 FP8 丢失的大部分准确率，同时保留 98.25% 的 FP8 缓存容量。"
+      },
+      "problem": {
+        "en": "An FP8 cache holds more tokens, but equal rounding errors in different layers can have very different effects on an answer. Protecting the layer with the largest reconstruction error may waste the precision budget.",
+        "zh": "FP8 缓存能容纳更多词元，但不同层相近的舍入误差对答案的影响可能相差很大。仅保护重建误差最大的层，可能浪费额外精度。"
+      },
+      "method": {
+        "en": "KeepL0 retains layer-zero keys in BF16 and stores other keys and all values in unit-scale E4M3. The authors compare different layers at equal byte cost, then measure slots, task scores and decoding separately in vLLM on one RTX PRO GPU per job.",
+        "zh": "KeepL0 把第零层的键保留为 BF16，其余键和全部值使用单位缩放的 E4M3。作者先固定额外字节数比较不同层，再在 vLLM 上分别测量槽位、任务分数和解码速率，每个作业用一张 RTX PRO 显卡。"
+      },
+      "outcome": {
+        "en": "At 8 GiB, giving up 5,248 FP8 slots raised the GSM8K count from four to 85 out of 100. Both caches delivered 209.2 tokens/s at batch eight with 4,096 input tokens. On a separate 200-question set, protecting layer zero gave 169 correct versus eight for layer 27 selected by reconstruction error.",
+        "zh": "在 8 GiB 下，少用 5,248 个 FP8 槽位，GSM8K 百题答对数从 4 增至 85。输入 4,096 词元、批量 8 时，两者都达到每秒 209.2 个词元。另一组 200 题中，保护第零层答对 169 题，按重建误差选择第 27 层只答对 8 题。"
+      },
+      "caveat": {
+        "en": "The 85 versus 82 comparison with BF16 is based on just 100 questions. Phi-3 mini gained only four correct answers over FP8 in the separate 200-question test. Recheck the target checkpoint and scale policy before reserving memory.",
+        "zh": "与 BF16 的 85 对 82 只来自 100 道题。另一个 200 题测试中，Phi-3 mini 相对全 FP8 只多答对 4 题。预留内存前还要在目标模型版本和缩放策略上复核。"
+      },
+      "evidence": [
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Token slots · 8 GiB",
+            "zh": "词元槽位 · 8 GiB"
+          },
+          "result": {
+            "en": "299,568 / 294,320 / 149,776",
+            "zh": "299,568 / 294,320 / 149,776"
+          },
+          "conditions": {
+            "en": "Full FP8 / KeepL0 / BF16 · Qwen2.5-7B",
+            "zh": "全 FP8 / KeepL0 / BF16 · Qwen2.5-7B"
+          },
+          "source": 2
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Correct out of 100",
+            "zh": "答对题数 · 共 100 题"
+          },
+          "result": {
+            "en": "4 / 85 / 82",
+            "zh": "4 / 85 / 82"
+          },
+          "conditions": {
+            "en": "GSM8K · same order · vLLM",
+            "zh": "GSM8K · 顺序同上 · vLLM"
+          },
+          "source": 2
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Median tokens/s",
+            "zh": "每秒词元数中位数"
+          },
+          "result": {
+            "en": "209.2 / 209.2 / 211.0",
+            "zh": "209.2 / 209.2 / 211.0"
+          },
+          "conditions": {
+            "en": "Same order · 4,096 in · batch 8 · 128 out · six runs",
+            "zh": "顺序同上 · 输入 4,096 · 批量 8 · 输出 128 · 六轮"
+          },
+          "source": 3
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 1,
+          "preview_url": "https://arxiv.org/html/2612.38796v1/fig_safety_delta.png",
+          "credit": {
+            "en": "Song et al. · Fig. 2",
+            "zh": "Song et al. · 图 2"
+          },
+          "title": {
+            "en": "Sensitivity depends on model and evaluator",
+            "zh": "模型与评测器都会影响结果"
+          },
+          "caption": {
+            "en": "Look across the first row. The heatmap measures changes in harmful classifications relative to BF16 across FP8 formats, separately from the math tests below.",
+            "zh": "横看首行。热图表示不同 FP8 格式相对 BF16 的有害标签率变化，与下方数学题测试分开统计。"
+          },
+          "alt": {
+            "en": "Changes across three evaluators under four KV settings",
+            "zh": "四种 KV 配置下三个评测器给出的标签变化"
+          }
+        }
+      ],
+      "rating": {
+        "evidence": 5,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Equal-byte controls and a separate serving test connect precision choices to usable capacity.",
+          "zh": "等字节对照与独立服务测试把精度选择和可用容量联系起来。"
+        },
+        "total": 94
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "xmx-dense-b60",
+      "work_id": "github:ggml-org/llama.cpp:b13717",
+      "version": "b13717",
+      "type": "github",
+      "published": "2026-12-26",
+      "title": {
+        "en": "sycl: XMX enablement 4/4 - Dense enablement for on-line dequant",
+        "zh": "sycl: XMX enablement 4/4 - Dense enablement for on-line dequant"
+      },
+      "byline": "@cwriter",
+      "topics": [
+        "client",
+        "llm-serving",
+        "benchmark"
+      ],
+      "hardware": [
+        {
+          "vendor": "intel",
+          "platform": "Intel Arc Pro B60 · SYCL XMX · llama.cpp b13717 · F16 build · Qwen 3.8 27B UD-Q4_K_XL",
+          "role": "primary",
+          "evidence": 0
+        }
+      ],
+      "affiliations": {
+        "source": 2,
+        "organizations": []
+      },
+      "sources": [
+        {
+          "url": "https://github.com/ggml-org/llama.cpp/pull/32750",
+          "label": {
+            "en": "PR #32750 · Author benchmarks",
+            "zh": "PR #32750 · 作者测试"
+          }
+        },
+        {
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13717",
+          "label": {
+            "en": "b13717 · Release (UTC)",
+            "zh": "b13717 · 发布记录（UTC）"
+          }
+        },
+        {
+          "url": "https://github.com/cwriter",
+          "label": {
+            "en": "Contributor profile",
+            "zh": "贡献者简介"
+          }
+        },
+        {
+          "url": "https://github.com/user-attachments/assets/f69fb440-5988-49e8-812c-fc41b16d1049",
+          "label": {
+            "en": "Original chart",
+            "zh": "原始图表"
+          }
+        }
+      ],
+      "summary": {
+        "en": "In llama.cpp b13717 the B60 processed the first prompt 25% faster at the default microbatch. The 32-token generation test did not change.",
+        "zh": "llama.cpp b13717 在 B60 上以默认微批量处理首轮提示时，吞吐提高约 25%。生成 32 个词元的测试没有变化。"
+      },
+      "problem": {
+        "en": "Expanding low-bit weights into a temporary buffer adds memory traffic and kernel launches. Dense models reuse each expanded matrix across a microbatch, making the cost sensitive to its size.",
+        "zh": "低位权重先展开到临时缓冲区，会增加访存和算子启动开销。稠密模型能在微批量内复用展开后的矩阵，因而这笔成本随微批量变化。"
+      },
+      "method": {
+        "en": "The patch extends the SYCL XMX path for on-the-fly dequantization from expert operations to dense matrix multiplication. The contributor compares first-prompt and reordered layouts on one B60 using the same mixed-quantization Qwen 3.8 27B file.",
+        "zh": "补丁把专家算子使用的 SYCL XMX 在线反量化扩展到稠密矩阵乘法。贡献者在单张 B60 上使用同一个混合量化 Qwen 3.8 27B 文件，分别比较首轮布局与首次解码后重排的布局。"
+      },
+      "outcome": {
+        "en": "First-prompt throughput increased 185% at 64 tokens, 25% at 512 and 8% at 1,024. With the reordered layout at 512, it rose from 593.5 to 743.1 tokens/s. Generation remained at 14.6 tokens/s.",
+        "zh": "首轮提示吞吐在微批量 64、512 和 1,024 时分别提高约 185%、25% 和 8%。微批量 512 的重排布局从每秒 593.5 升至 743.1 个词元。生成速度仍为每秒 14.6 个词元。"
+      },
+      "caveat": {
+        "en": "The figure covers a single card and a particular mix of weight types. Memory traffic was not isolated from synchronization. Repeat with different quantizations and power settings before estimating whole-session time.",
+        "zh": "图中只有一张显卡和一种权重类型组合，访存与同步各自的影响未分离。估算整段会话用时前，还需换用其他量化格式与功耗设置复测。"
+      },
+      "evidence": [
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Prompt · tokens/s",
+            "zh": "提示处理 · 词元/秒"
+          },
+          "result": {
+            "en": "173.6 → 494.6",
+            "zh": "173.6 → 494.6"
+          },
+          "conditions": {
+            "en": "First prompt · microbatch 64",
+            "zh": "首轮提示 · 微批量 64"
+          },
+          "source": 0
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Prompt · tokens/s",
+            "zh": "提示处理 · 词元/秒"
+          },
+          "result": {
+            "en": "591.5 → 736.6",
+            "zh": "591.5 → 736.6"
+          },
+          "conditions": {
+            "en": "First prompt · default microbatch 512",
+            "zh": "首轮提示 · 默认微批量 512"
+          },
+          "source": 0
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Prompt · tokens/s",
+            "zh": "提示处理 · 词元/秒"
+          },
+          "result": {
+            "en": "764.7 → 823.5",
+            "zh": "764.7 → 823.5"
+          },
+          "conditions": {
+            "en": "First prompt · microbatch 1,024",
+            "zh": "首轮提示 · 微批量 1,024"
+          },
+          "source": 0
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Generation · tokens/s",
+            "zh": "生成 · 词元/秒"
+          },
+          "result": {
+            "en": "14.6 → 14.6",
+            "zh": "14.6 → 14.6"
+          },
+          "conditions": {
+            "en": "tg32 · same B60 and model",
+            "zh": "tg32 · 同一张 B60 与同一模型"
+          },
+          "source": 0
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 0,
+          "preview_url": "https://github.com/user-attachments/assets/f69fb440-5988-49e8-812c-fc41b16d1049",
+          "credit": {
+            "en": "@cwriter · llama.cpp PR #32750",
+            "zh": "@cwriter · llama.cpp PR #32750"
+          },
+          "title": {
+            "en": "Prompt processing on one B60",
+            "zh": "单张 B60 上的提示处理"
+          },
+          "caption": {
+            "en": "Compare matching layouts at 64, 512 and 1,024 tokens. The vertical gap narrows as the microbatch grows.",
+            "zh": "分别看微批量为 64、512、1,024 时同一布局的两条线。微批量增大时，性能差距缩小。"
+          },
+          "alt": {
+            "en": "Throughput curves before and after online dequantization",
+            "zh": "在线反量化前后的提示处理吞吐曲线"
+          }
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 3,
+        "relevance": 5,
+        "total": 78,
+        "rationale": {
+          "en": "The microbatch sweep and unchanged generation control define a narrow but useful speedup.",
+          "zh": "微批量扫描和生成对照明确了加速适用的阶段。"
+        }
+      }
+    },
+    {
+      "id": "granite-scale-rtx",
+      "work_id": "github:ggml-org/llama.cpp:b13722",
+      "version": "b13722",
+      "type": "github",
+      "published": "2026-12-26",
+      "title": {
+        "en": "models(granite): skip residual scale = 1.0f",
+        "zh": "models(granite): skip residual scale = 1.0f"
+      },
+      "byline": "Aaron Teo (@taronaeo)",
+      "topics": [
+        "client",
+        "llm-serving",
+        "benchmark",
+        "nvidia-gpu"
+      ],
+      "hardware": [
+        {
+          "vendor": "nvidia",
+          "platform": "RTX PRO 5000 Blackwell · Ryzen Threadripper PRO 9965WX · Granite 4.2 3B Q4_K_M · llama.cpp b13722",
+          "role": "primary",
+          "evidence": 0
+        }
+      ],
+      "affiliations": {
+        "source": 2,
+        "organizations": [
+          {
+            "en": "IBM",
+            "zh": "IBM"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://github.com/ggml-org/llama.cpp/pull/35790",
+          "label": {
+            "en": "PR #35790 · Author benchmarks",
+            "zh": "PR #35790 · 作者测试"
+          }
+        },
+        {
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13722",
+          "label": {
+            "en": "b13722 · Release (UTC)",
+            "zh": "b13722 · 发布记录（UTC）"
+          }
+        },
+        {
+          "url": "https://github.com/taronaeo",
+          "label": {
+            "en": "Contributor profile",
+            "zh": "贡献者简介"
+          }
+        },
+        {
+          "url": "https://github.com/user-attachments/assets/b83d0577-9baa-4d26-aff2-d0d799621dd7",
+          "label": {
+            "en": "Original chart",
+            "zh": "原始图表"
+          }
+        }
+      ],
+      "summary": {
+        "en": "Skipping a multiply by one raised measured Granite 4.2 3B rates by about 1% on an RTX PRO 5000.",
+        "zh": "在 RTX PRO 5000 上省去一次乘以 1 的操作后，Granite 4.2 3B 的实测速率提高约 1%。"
+      },
+      "problem": {
+        "en": "A residual scale of exactly one leaves the tensor unchanged. Executing it as a separate node still adds work each time the graph runs.",
+        "zh": "残差缩放系数恰好为 1 时，张量数值保持不变。若把这次乘法保留成独立节点，每轮执行计算图仍要处理它。"
+      },
+      "method": {
+        "en": "The change skips the node only for unit residual scales in Granite. The author ran llama-bench with GPU offload and flash attention, five repeats at each of five depths, on Granite 4.2 3B Q4_K_M.",
+        "zh": "补丁只在 Granite 残差系数为 1 时跳过该节点。作者用 llama-bench 测试 Granite 4.2 3B Q4_K_M，启用 GPU 卸载与闪速注意力，在五档深度各重复五次。"
+      },
+      "outcome": {
+        "en": "With no prefix, prompt processing rose from 18,559.45 to 18,831.04 tokens/s and generation from 347.77 to 350.99. At depth 4,096, generation improved by 2.27 tokens/s. The tag was published Dec 26 UTC, Dec 27 in Beijing.",
+        "zh": "空前缀下，提示处理从每秒 18,559.45 升至 18,831.04 个词元，生成从 347.77 升至 350.99。深度 4,096 时，生成每秒多 2.27 个词元。发布标签按 UTC 为 26 日，按北京时间为 27 日。"
+      },
+      "caveat": {
+        "en": "The table gives no run-level spread or clock and power controls. With differences this small, repeat alternating builds under controlled clocks before attributing the full gap to one node.",
+        "zh": "表格没有逐轮离散度，也未交代频率和功耗控制。差距如此小时，应固定频率并交替测试两个版本，才能判断多少变化确实来自该节点。"
+      },
+      "evidence": [
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Prompt · tokens/s",
+            "zh": "提示处理 · 词元/秒"
+          },
+          "result": {
+            "en": "18,559.45 → 18,831.04",
+            "zh": "18,559.45 → 18,831.04"
+          },
+          "conditions": {
+            "en": "pp512 · empty prefix · master → patch",
+            "zh": "pp512 · 空前缀 · 主线到补丁"
+          },
+          "source": 0
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Generation · tokens/s",
+            "zh": "生成 · 词元/秒"
+          },
+          "result": {
+            "en": "347.77 → 350.99",
+            "zh": "347.77 → 350.99"
+          },
+          "conditions": {
+            "en": "tg128 · empty prefix",
+            "zh": "tg128 · 空前缀"
+          },
+          "source": 0
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Generation · tokens/s",
+            "zh": "生成 · 词元/秒"
+          },
+          "result": {
+            "en": "309.23 → 311.50",
+            "zh": "309.23 → 311.50"
+          },
+          "conditions": {
+            "en": "tg128 · depth 4,096",
+            "zh": "tg128 · 深度 4,096"
+          },
+          "source": 0
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 0,
+          "preview_url": "https://github.com/user-attachments/assets/b83d0577-9baa-4d26-aff2-d0d799621dd7",
+          "credit": {
+            "en": "Aaron Teo (@taronaeo) · llama.cpp PR #35790",
+            "zh": "Aaron Teo (@taronaeo) · llama.cpp PR #35790"
+          },
+          "title": {
+            "en": "Small changes across five cache depths",
+            "zh": "五档缓存深度下的微小变化"
+          },
+          "caption": {
+            "en": "Read the two axes separately. Prompt and generation rates differ by over an order of magnitude, while the paired curves nearly coincide.",
+            "zh": "分别读左右图的纵轴。提示处理与生成速度相差一个数量级以上，每组前后曲线几乎重合。"
+          },
+          "alt": {
+            "en": "Granite prompt and generation rates before and after the patch",
+            "zh": "补丁前后 Granite 的提示与生成速度"
+          }
+        }
+      ],
+      "rating": {
+        "evidence": 3,
+        "contribution": 2,
+        "relevance": 4,
+        "total": 58,
+        "rationale": {
+          "en": "Five depths provide a consistency check but no variance estimate for a small change.",
+          "zh": "五档深度可检验方向是否一致，缺少方差数据限制了对小幅变化的判断。"
+        }
+      }
+    }
+  ],
+  "cutoff": "2026-12-27T09:08:05+08:00"
+}
