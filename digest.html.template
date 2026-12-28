@@ -621,7 +621,14 @@
     if (!query) return;
 
     const words = query.split(" ");
-    const matches = record => words.every(word => record.text.includes(word));
+    // Keep an explicit release tag together even though general search ignores punctuation.
+    const releases = searchInput.value.normalize("NFKC").match(/\bv\d+\.\d+\.\d+\b/gi) ?? [];
+    const matches = record => words.every(word => record.text.includes(word)) &&
+      releases.every(tag => {
+        const version = (record.item ?? record.candidate).version;
+        if (/^v\d+\.\d+\.\d+$/i.test(version)) return version.toLowerCase() === tag.toLowerCase();
+        return (" " + record.text + " ").includes(" " + normalizeSearch(tag) + " ");
+      });
     const published = publishedIndex.filter(matches);
     const pending = candidateIndex.filter(matches);
     const results = document.getElementById("search-matches");

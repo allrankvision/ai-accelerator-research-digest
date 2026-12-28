@@ -1,0 +1,997 @@
+{
+  "date": "2026-12-28",
+  "window_start": "2026-12-26",
+  "intro": {
+    "en": "A new BasinKV release and four studies from the rolling review cover long-context storage, edge energy and GPU service latency.",
+    "zh": "本期收录 BasinKV 新版本，回查补入四项研究，关注长上下文存储、端侧能耗与 GPU 服务时延。"
+  },
+  "briefing": [
+    {
+      "title": {
+        "en": "How much history was actually tested?",
+        "zh": "实测到底跑了多长？"
+      },
+      "summary": {
+        "en": "Separate the H100 server limit from its retrieval run. On the M5, compare weight size with total RAM at full context.",
+        "zh": "先分清 H100 的配置上限和检索实测，再比较 M5 上的权重大小与长上下文总内存。"
+      },
+      "links": [
+        {
+          "id": "basinkv-021",
+          "label": {
+            "en": "BasinKV v0.2.1",
+            "zh": "BasinKV 新版"
+          }
+        },
+        {
+          "id": "neutrino-2",
+          "label": {
+            "en": "M5 Air",
+            "zh": "M5 Air"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "What does a token cost?",
+        "zh": "生成一个词元要付出什么？"
+      },
+      "summary": {
+        "en": "Jetson reports energy per accepted token. On H200, first-token and inter-token gains diverge.",
+        "zh": "Jetson 统计每个被接受词元的能耗，H200 则显示首词与后续生成的时延收益并不相同。"
+      },
+      "links": [
+        {
+          "id": "thor-shared-kv",
+          "label": {
+            "en": "Jetson energy",
+            "zh": "Jetson 能耗"
+          }
+        },
+        {
+          "id": "subcubic-llm",
+          "label": {
+            "en": "H200 latency",
+            "zh": "H200 时延"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "When does placement expire?",
+        "zh": "专家布局何时需要更新？"
+      },
+      "summary": {
+        "en": "Trace the workload over a day and compare the two eight-GPU systems.",
+        "zh": "沿一天的请求变化，比较两套八卡系统调整布局后的表现。"
+      },
+      "links": [
+        {
+          "id": "moeving",
+          "label": {
+            "en": "Expert placement",
+            "zh": "专家放置"
+          }
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "basinkv-021",
+      "type": "github",
+      "work_id": "github:zellige-ai/basinkv",
+      "version": "v0.2.1",
+      "published": "2026-12-27",
+      "title": {
+        "en": "BasinKV v0.2.1",
+        "zh": "BasinKV v0.2.1"
+      },
+      "byline": "SGStellar · Zellige AI",
+      "topics": [
+        "kv-cache",
+        "llm-serving",
+        "nvidia-gpu",
+        "benchmark"
+      ],
+      "hardware": [
+        {
+          "vendor": "nvidia",
+          "platform": "H100 80 GB · vLLM 0.36.0rc1 · SubQuad-Inkling-2-Mini-4M · WHT-INT4",
+          "role": "primary",
+          "evidence": 0
+        }
+      ],
+      "affiliations": {
+        "source": 1,
+        "organizations": [
+          {
+            "en": "Zellige AI",
+            "zh": "Zellige AI"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://github.com/zellige-ai/basinkv/releases/tag/v0.2.1",
+          "label": {
+            "en": "v0.2.1 · Release and H100 measurements",
+            "zh": "v0.2.1 发布与 H100 实测"
+          }
+        },
+        {
+          "url": "https://huggingface.co/ZelligeAI/SubQuad-Inkling-2-Mini-4M/blob/6a50b8839ae0343c3baf6370887723bb2912450b/README.md",
+          "label": {
+            "en": "Zellige AI · Model card and serving settings",
+            "zh": "Zellige AI 模型卡与服务设置"
+          }
+        },
+        {
+          "url": "https://github.com/zellige-ai/basinkv/blob/v0.2.1/docs/paper/oasiskv_v2_paper.md",
+          "label": {
+            "en": "Implementation and attribution",
+            "zh": "实现说明与署名"
+          }
+        },
+        {
+          "url": "https://github.com/zellige-ai/basinkv/releases/tag/v0.2.0",
+          "label": {
+            "en": "Previous release",
+            "zh": "前一版本"
+          }
+        }
+      ],
+      "summary": {
+        "en": "On one H100, BasinKV served a 1.06M-token retrieval test by moving distant history to host RAM. The 4M figure is the configured limit for that server.",
+        "zh": "BasinKV 把远端历史移到主存，在单张 H100 上完成了 106 万词元的检索测试。这台服务器的配置上限为 400 万词元。"
+      },
+      "problem": {
+        "en": "A long sliding window needs only a recent tail, but global attention can still refer to distant keys. Keeping every block on an 80 GB GPU competes with weights and leaves little room for long requests.",
+        "zh": "滑动窗口只需要最近一段历史，全局注意力却可能回看很早的键。所有块都常驻 80 GB 显存时，权重和缓存会争用空间，限制可处理的请求长度。"
+      },
+      "method": {
+        "en": "The new bridge keeps a 2,048-token window on GPU and stores older KV in pinned host memory. It brings selected pages back for sparse attention. A separate restart path saves only live window blocks and reloads a snapshot from NVMe.",
+        "zh": "新版桥接模块在 GPU 保留 2,048 个词元的窗口，把更早的 KV 存入锁页主存，按稀疏注意力的选择调回所需页。另一条重启路径只保存窗口中仍有效的块，再从 NVMe 恢复快照。"
+      },
+      "outcome": {
+        "en": "With WHT-INT4, the single-sequence 1.06M run recovered the exact target and sustained 3,439 prefill tokens/s. Peak GPU use was 40.77 GiB. In the separate 32K test, restoring after restart reduced first-token time from 6.19 to 3.58 seconds.",
+        "zh": "使用 WHT-INT4 时，106 万词元单序列测试精确取回目标，预填充每秒 3,439 个词元，显存峰值 40.77 GiB。独立的 32K 测试中，重启恢复使首词时间从 6.19 秒降至 3.58 秒。"
+      },
+      "caveat": {
+        "en": "The H100 result covers a retrieval probe on a release candidate of vLLM. The model card’s 3.93M result uses an MI325X under different conditions. Multi-user throughput and long-form accuracy on H100 still need testing.",
+        "zh": "H100 的结果来自 vLLM 候选版本上的单项检索。模型卡中 393 万词元的实验使用 MI325X，条件不同。H100 上多用户吞吐和长回答准确性仍需验证。"
+      },
+      "evidence": [
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Sustained prefill",
+            "zh": "持续预填充"
+          },
+          "result": {
+            "en": "3,439 tokens/s",
+            "zh": "3,439 tokens/s"
+          },
+          "conditions": {
+            "en": "1.06M-token exact needle · one H100 · one sequence",
+            "zh": "106 万词元精确检索 · 单张 H100 · 单序列"
+          },
+          "source": 0
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Peak memory",
+            "zh": "峰值内存"
+          },
+          "result": {
+            "en": "40.77 / 22.10 GiB",
+            "zh": "40.77 / 22.10 GiB"
+          },
+          "conditions": {
+            "en": "GPU / host RSS · same 1.06M run",
+            "zh": "显存 / 主机常驻内存 · 同一次 106 万词元运行"
+          },
+          "source": 0
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "First token",
+            "zh": "首词延迟"
+          },
+          "result": {
+            "en": "6.19 → 3.58 s",
+            "zh": "6.19 → 3.58 s"
+          },
+          "conditions": {
+            "en": "32K · cold start / NVMe restore after restart",
+            "zh": "32K · 冷启动 / 重启后从 NVMe 恢复"
+          },
+          "source": 0
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 1,
+          "preview_url": "https://huggingface.co/ZelligeAI/SubQuad-Inkling-2-Mini-4M/resolve/6a50b8839ae0343c3baf6370887723bb2912450b/assets/horizon.webp",
+          "credit": {
+            "en": "Zellige AI · Model card",
+            "zh": "Zellige AI · 模型卡原图"
+          },
+          "title": {
+            "en": "What does keeping the history change?",
+            "zh": "保留历史会改变什么？"
+          },
+          "caption": {
+            "en": "The two timelines compare separate coding runs with and without compaction. The H100 offload and restart tests are listed below.",
+            "zh": "两条时间线对照另一次编程实验中压缩与保留历史的情况。H100 的卸载与重启测试见下表。"
+          },
+          "alt": {
+            "en": "SubQuad coding runs with and without history compaction",
+            "zh": "SubQuad 编程实验中的历史压缩与保留"
+          }
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 5,
+        "relevance": 5,
+        "total": 90,
+        "rationale": {
+          "en": "A versioned H100 test separates active offload from snapshot restoration, with only one active sequence.",
+          "zh": "有明确版本的 H100 实测区分了运行时卸载和快照恢复，活跃序列只有一条。"
+        }
+      },
+      "update": {
+        "date": "2026-12-27",
+        "summary": {
+          "en": "v0.2.1 adds Inkling-2 host KV offload and measured NVMe restart recovery. Released Dec 28 in Beijing.",
+          "zh": "v0.2.1 新增 Inkling-2 主存卸载和 NVMe 重启恢复实测。按北京时间为 12 月 28 日发布。"
+        }
+      }
+    },
+    {
+      "id": "neutrino-2",
+      "type": "blog",
+      "work_id": "huggingface:fermionresearch/neutrino-2",
+      "version": "1c3d9293",
+      "published": "2026-12-23",
+      "title": {
+        "en": "Neutrino-2: Frontier 26B Reasoning in 4.8 GB",
+        "zh": "Neutrino-2: Frontier 26B Reasoning in 4.8 GB"
+      },
+      "byline": "Fermion Research",
+      "topics": [
+        "client",
+        "kv-cache",
+        "speculation",
+        "benchmark"
+      ],
+      "hardware": [
+        {
+          "vendor": "apple",
+          "platform": "MacBook Air M5 · 16 GB · Metal GPU · Fermion runtime · 4.80 GB weights",
+          "role": "primary",
+          "evidence": 0
+        }
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Fermion Research",
+            "zh": "Fermion Research"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.fermionresearch.com/research/neutrino-2/",
+          "label": {
+            "en": "Fermion Research · Release post",
+            "zh": "Fermion Research 发布原文"
+          }
+        },
+        {
+          "url": "https://www.fermionresearch.com/research/neutrino-2/#fig6",
+          "label": {
+            "en": "Fig. 6 · Apple M5 decode",
+            "zh": "图 6 · 苹果 M5 解码"
+          }
+        },
+        {
+          "url": "https://www.fermionresearch.com/research/neutrino-2/#fig8",
+          "label": {
+            "en": "Fig. 8 · Memory at 131K",
+            "zh": "图 8 · 131K 内存"
+          }
+        },
+        {
+          "url": "https://huggingface.co/FermionResearch/Neutrino-2/blob/1c3d929300a9c4629a469b33ca6c247f81939990/README.md",
+          "label": {
+            "en": "Pinned model card · Modes and sizes",
+            "zh": "固定版本模型卡 · 模式与容量"
+          }
+        }
+      ],
+      "summary": {
+        "en": "The M5 Air result depends on a small draft head. The 4.80 GB file size also excludes the memory needed for long histories.",
+        "zh": "M5 Air 上的高速生成依赖一个小型草稿头。4.80 GB 是权重文件大小，运行长对话还要计入缓存。"
+      },
+      "problem": {
+        "en": "A compressed model may fit on a laptop yet still decode slowly or exhaust memory as context grows. The relevant comparisons isolate the effects of speculative decoding and cache precision.",
+        "zh": "压缩模型可以装进笔记本，但生成仍可能很慢，长对话还会耗尽内存。要判断实际体验，需要分别看推测解码和缓存精度的影响。"
+      },
+      "method": {
+        "en": "Fermion compressed the looped Inkling-2-Mini model and compared its Metal runtime with and without a 131 MB draft head. A second experiment holds the context at 131,072 tokens and changes the KV format.",
+        "zh": "Fermion 压缩了循环模型 Inkling-2-Mini，在同一台电脑上比较 Metal 运行时启用与关闭 131 MB 草稿头的表现。另一组实验固定 131,072 个词元，只更换 KV 格式。"
+      },
+      "outcome": {
+        "en": "The team reports 102.1 tokens/s with the head and 44.4 without it. Math prompts reached 80.5 tokens/s. At 131K, Compact reduced total memory from 9.9 to 6.3 GB, including the weights.",
+        "zh": "团队报告启用草稿头后每秒生成 102.1 个词元，关闭时为 44.4，数学任务为 80.5。131K 下，紧凑缓存把包含权重的总内存从 9.9 GB 降到 6.3 GB。"
+      },
+      "caveat": {
+        "en": "The speed and full-context memory tests are separate. The release does not give a thermal trace or enough per-prompt data to estimate sustained rates for other Macs. Six successful retrieval probes also leave long-form quality open.",
+        "zh": "解码速度与满上下文内存来自不同测试。发布材料没有温度曲线和足够的逐题数据，难以推断其他 Mac 上的持续速度。六次检索成功也不足以判断长文生成质量。"
+      },
+      "evidence": [
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Metal GPU · tokens/s",
+            "zh": "Metal GPU · 词元/秒"
+          },
+          "result": {
+            "en": "102.1 / 44.4",
+            "zh": "102.1 / 44.4"
+          },
+          "conditions": {
+            "en": "With / without 131 MB draft head · fanless M5 Air",
+            "zh": "启用 / 关闭 131 MB 草稿头 · 无风扇 M5 Air"
+          },
+          "source": 1
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Decode · tokens/s",
+            "zh": "解码 · 词元/秒"
+          },
+          "result": {
+            "en": "98.9 / 17.3",
+            "zh": "98.9 / 17.3"
+          },
+          "conditions": {
+            "en": "Separate runs · GPU with Fermion-KV at 32K / CPU alone",
+            "zh": "分开测试 · 32K 下 GPU 搭配 Fermion-KV / 纯 CPU"
+          },
+          "source": 3
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Total RAM · 131,072 tokens",
+            "zh": "总内存 · 131,072 词元"
+          },
+          "result": {
+            "en": "6.3 / 9.9 GB",
+            "zh": "6.3 / 9.9 GB"
+          },
+          "conditions": {
+            "en": "Compact / FP16 cache · same model on 16 GB Air",
+            "zh": "紧凑缓存 / FP16 缓存 · 同模型、16 GB Air"
+          },
+          "source": 2
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 1,
+          "preview_url": "https://www.fermionresearch.com/images/og/neutrino-2-1200x630.jpg",
+          "credit": {
+            "en": "Fermion Research · Cover and Fig. 6",
+            "zh": "Fermion Research · 封面与图 6"
+          },
+          "title": {
+            "en": "What does the draft head add?",
+            "zh": "草稿头带来多少提升？"
+          },
+          "caption": {
+            "en": "The cover illustrates compression. Open Fig. 6 to compare the top three bars on the same M5, then Fig. 8 for total RAM.",
+            "zh": "封面示意模型压缩。打开图 6 比较同一台 M5 上最上方三条柱，再看图 8 的总内存。"
+          },
+          "alt": {
+            "en": "Official Neutrino-2 cover showing three model sizes",
+            "zh": "Neutrino-2 官方封面展示三种模型体积"
+          }
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "total": 84,
+        "rationale": {
+          "en": "Separate speed and memory controls on one laptop, with limited workload detail.",
+          "zh": "同机对照区分了速度和内存，负载细节仍有限。"
+        }
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "thor-shared-kv",
+      "type": "paper",
+      "work_id": "arxiv:2612.34918",
+      "version": "v1",
+      "published": "2026-12-21",
+      "title": {
+        "en": "Enabling DRAM- and Energy-Efficient Pipelined Self-Speculative Decoding of Looped Transformers on an Edge GPU",
+        "zh": "Enabling DRAM- and Energy-Efficient Pipelined Self-Speculative Decoding of Looped Transformers on an Edge GPU"
+      },
+      "byline": "Stef Cuyckens, Robin Geens, Chao Fang, Marian Verhelst",
+      "topics": [
+        "client",
+        "edge",
+        "kv-cache",
+        "speculation",
+        "energy",
+        "nvidia-gpu"
+      ],
+      "hardware": [
+        {
+          "vendor": "nvidia",
+          "platform": "Jetson AGX Thor · Blackwell GPU · 128 GB LPDDR5X · MAXN · 1,575 MHz · CUDA",
+          "role": "primary",
+          "evidence": 0
+        }
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "MICAS, KU Leuven",
+            "zh": "鲁汶大学 MICAS"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.34918v1",
+          "label": {
+            "en": "Full paper and affiliations",
+            "zh": "论文全文与作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.34918v1#S5.F12",
+          "label": {
+            "en": "Figure 12",
+            "zh": "图 12"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.34918v1#S5.T4",
+          "label": {
+            "en": "Table IV · Model and quality",
+            "zh": "表 IV · 模型与质量"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.34918v1#S5.SS6",
+          "label": {
+            "en": "§V-F · LoopCache comparison",
+            "zh": "第 V-F 节 · LoopCache 对照"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.34918v1#S4",
+          "label": {
+            "en": "Measurement setup",
+            "zh": "测量设置"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.34918",
+          "label": {
+            "en": "Submission history",
+            "zh": "提交记录"
+          }
+        }
+      ],
+      "summary": {
+        "en": "Sharing KV across loop iterations helped a Jetson generate more tokens while using roughly half the energy per accepted token at 32K.",
+        "zh": "在 Jetson 上跨循环轮次共享 KV 后，32K 上下文的生成速度提高，每个被接受词元的能耗约减半。"
+      },
+      "problem": {
+        "en": "A looped model can reuse its weights but still fetch a separate history for every pass. With longer inputs those cache reads can outweigh the cost of the weights and limit battery-powered inference.",
+        "zh": "循环模型能复用权重，却可能每一轮都得读取单独的历史。输入变长后，缓存读取成本可能超过权重读取，影响电池供电设备的推理续航。"
+      },
+      "method": {
+        "en": "The team fine-tunes Ouro to share one cache. It combines lower precision for early passes with early exit, shares page selection and limits speculation by energy cost. Custom CUDA kernels run on the Thor GPU in MAXN mode at a fixed 1,575 MHz.",
+        "zh": "研究者微调 Ouro，让各轮共享一份缓存。前几轮用较低精度并配合提前退出，各轮共享选页结果，再按能耗决定多生成多少草稿。测试在 Thor GPU 上使用自编 CUDA 算子，采用 MAXN 模式，锁定 1,575 MHz。"
+      },
+      "outcome": {
+        "en": "At 32K, Ouro-1.4B improved from 22.6 to 42.4 tokens/s over LoopCache while energy fell from 3,997 to 1,942 mJ per accepted token. At 4K the energy ratio was smaller, about 1.8×. The reported accuracy change against the original BF16 model was −0.8 percentage points.",
+        "zh": "32K 下，Ouro-1.4B 相对 LoopCache 从每秒 22.6 提高到 42.4 个词元，每个接受词元从 3,997 降到 1,942 毫焦。4K 下能耗比缩小到约 1.8 倍。相对原始 BF16 模型，作者报告准确率低 0.8 个百分点。"
+      },
+      "caveat": {
+        "en": "Power includes 28.4 W of board idle draw, so faster decoding also spreads that cost over more tokens. Adaptive clocks, lower power modes and sustained thermal load need separate measurements.",
+        "zh": "整板功耗包含 28.4 瓦空闲功耗，解码加速也会让更多词元分摊这部分成本。动态频率、低功耗模式和持续热负载下的表现仍需另测。"
+      },
+      "evidence": [
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "mJ per accepted token",
+            "zh": "每个接受词元的毫焦数"
+          },
+          "result": {
+            "en": "3,997 → 1,942",
+            "zh": "3,997 → 1,942"
+          },
+          "conditions": {
+            "en": "Ouro-1.4B · 32K · LoopCache → all four changes",
+            "zh": "Ouro-1.4B · 32K · LoopCache 到完整方案"
+          },
+          "source": 1
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Tokens/s",
+            "zh": "每秒词元数"
+          },
+          "result": {
+            "en": "22.6 → 42.4",
+            "zh": "22.6 → 42.4"
+          },
+          "conditions": {
+            "en": "Same 32K run · 6.5-bit quantization",
+            "zh": "同一组 32K 测试 · 6.5 位量化"
+          },
+          "source": 1
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "mJ per accepted token",
+            "zh": "每个接受词元的毫焦数"
+          },
+          "result": {
+            "en": "1,532 → 873",
+            "zh": "1,532 → 873"
+          },
+          "conditions": {
+            "en": "4K · same comparison",
+            "zh": "4K · 相同对照"
+          },
+          "source": 1
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "image",
+          "source": 1,
+          "credit": {
+            "en": "Cuyckens et al. · Fig. 12 · CC BY 4.0",
+            "zh": "Cuyckens et al. · 图 12 · CC BY 4.0"
+          },
+          "title": {
+            "en": "Energy for each accepted token",
+            "zh": "每个被接受词元的能耗"
+          },
+          "caption": {
+            "en": "Compare the red bar to the last green one within each context. Shorter bars mean less board energy, and the numbers at right are throughput.",
+            "zh": "在每个长度内比较红条和最后一条绿条。条越短表示整板能耗越低，右侧数字是吞吐。"
+          },
+          "alt": {
+            "en": "Board energy and throughput at 32K and 4K on Jetson",
+            "zh": "Jetson 上 32K 与 4K 的整板能耗和吞吐"
+          },
+          "asset": "thor-shared-f12.png",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "rating": {
+        "evidence": 5,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Stepwise controls, board power and accuracy are reported on the same edge platform.",
+          "zh": "同一端侧平台提供分步对照、整板功耗和准确率。"
+        },
+        "total": 94
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "subcubic-llm",
+      "type": "paper",
+      "work_id": "arxiv:2612.40290",
+      "version": "v1",
+      "published": "2026-12-24",
+      "title": {
+        "en": "Faster Inference and Training of Large Language Models using Strassen-like Matrix Multiplication Algorithms",
+        "zh": "Faster Inference and Training of Large Language Models using Strassen-like Matrix Multiplication Algorithms"
+      },
+      "byline": "Abhinav Jangda",
+      "topics": [
+        "llm-serving",
+        "architecture",
+        "benchmark",
+        "nvidia-gpu"
+      ],
+      "hardware": [
+        {
+          "vendor": "nvidia",
+          "platform": "H200 · Qwen 3.5 27B W8A8 · vLLM · TP1 / TP2",
+          "role": "primary",
+          "evidence": 0
+        }
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Microsoft Research",
+            "zh": "微软研究院"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.40290v1",
+          "label": {
+            "en": "Full paper and affiliations",
+            "zh": "论文全文与作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.40290v1#S7.F6",
+          "label": {
+            "en": "Figure 6",
+            "zh": "图 6"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.40290v1#S7.T4",
+          "label": {
+            "en": "Table 4 · P90 latency",
+            "zh": "表 4 · P90 时延"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.40290v1#S7.T3",
+          "label": {
+            "en": "Table 3 · Parallelism",
+            "zh": "表 3 · 并行配置"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.40290v1#S7.T5",
+          "label": {
+            "en": "Table 5 · Accuracy",
+            "zh": "表 5 · 准确率"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.40290v1#S6.T2",
+          "label": {
+            "en": "Table 2 · Cache space",
+            "zh": "表 2 · 缓存空间"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.40290",
+          "label": {
+            "en": "Submission history",
+            "zh": "提交记录"
+          }
+        }
+      ],
+      "summary": {
+        "en": "On H200, SubCubic-LLM cut first-token latency more than the gap between generated tokens. Its largest gain came from disaggregated prefill.",
+        "zh": "在 H200 上，SubCubic-LLM 对首词时延的改善大于生成词元之间的间隔，最大收益出现在分离式预填充。"
+      },
+      "problem": {
+        "en": "Strassen-like methods trade multiplications for sums. The extra reads, writes and synchronization can erase the arithmetic savings when the baseline already runs near peak GPU throughput.",
+        "zh": "类 Strassen 算法用额外加法换取更少的乘法。当基线已接近 GPU 峰值时，多出的读写与同步可能抵消计算收益。"
+      },
+      "method": {
+        "en": "The implementation fuses sums with activation and quantization, overlaps communication and stores reusable weight sums in reclaimable memory. The author compares with vLLM at batch 128 in continuous mode and a 16,384-token limit per disaggregated prefill batch.",
+        "zh": "实现把求和与激活、量化融合，让通信和计算重叠，并把可复用的权重和放在可回收内存。作者对照 vLLM，连续批处理设为 128，分离式预填充每批上限为 16,384 个词元。"
+      },
+      "outcome": {
+        "en": "On LMSYS-Chat-1M, Qwen 3.5 27B reduced p90 time to first token by 28% with separate prefill and 22% with continuous batching. In the latter mode, the p90 gap between tokens fell 8.2%.",
+        "zh": "在 LMSYS-Chat-1M 上，Qwen 3.5 27B 的首词时延 P90 在分离式预填充下降低 28%，连续批处理下降低 22%。后者的词元间隔 P90 降低了 8.2%。"
+      },
+      "caveat": {
+        "en": "The two modes use different tensor parallelism. The speedups compare each against its own baseline. LiveCodeBench5 fell 1.47 points, so deployment needs per-task checks and a test under KV memory pressure.",
+        "zh": "两种模式使用不同的张量并行度，降幅各自相对对应基线。LiveCodeBench5 低了 1.47 分，部署前应分任务复核质量，并测试 KV 缓存紧张时的表现。"
+      },
+      "evidence": [
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "P90 TTFT reduction",
+            "zh": "首词时延 P90 降幅"
+          },
+          "result": {
+            "en": "28% / 22%",
+            "zh": "28% / 22%"
+          },
+          "conditions": {
+            "en": "LMSYS-Chat-1M · disaggregated TP1 / continuous TP2 · vs vLLM",
+            "zh": "LMSYS-Chat-1M · 分离式 TP1 / 连续批处理 TP2 · 相对 vLLM"
+          },
+          "source": 2
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "P90 inter-token reduction",
+            "zh": "词元间隔 P90 降幅"
+          },
+          "result": {
+            "en": "8.2%",
+            "zh": "8.2%"
+          },
+          "conditions": {
+            "en": "Same trace · continuous batching · batch 128",
+            "zh": "同一轨迹 · 连续批处理 · 批量 128"
+          },
+          "source": 2
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "LiveCodeBench5",
+            "zh": "LiveCodeBench5 得分"
+          },
+          "result": {
+            "en": "72.61 → 71.14",
+            "zh": "72.61 → 71.14"
+          },
+          "conditions": {
+            "en": "Qwen 3.5 27B · vLLM → SubCubic · temperature 0",
+            "zh": "Qwen 3.5 27B · vLLM 到 SubCubic · 温度 0"
+          },
+          "source": 4
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "image",
+          "source": 1,
+          "credit": {
+            "en": "Jangda · Fig. 6 · CC BY 4.0",
+            "zh": "Jangda · 图 6 · CC BY 4.0"
+          },
+          "title": {
+            "en": "Where the saved work shows up",
+            "zh": "哪些环节能省下时间？"
+          },
+          "caption": {
+            "en": "From left to right the comparisons add activation and quantization, then communication. These are block-level gains over FlashInfer, distinct from service timing below.",
+            "zh": "从左到右依次加入激活与量化、通信。图中是相对 FlashInfer 的单块测试，下表另列服务时延。"
+          },
+          "alt": {
+            "en": "Three kernel comparisons for disaggregated prefill",
+            "zh": "分离式预填充的三组算子测试"
+          },
+          "asset": "subcubic-f6.png",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "rating": {
+        "evidence": 5,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Block and service measurements separate arithmetic improvements from request latency.",
+          "zh": "算子和服务两级测量区分了计算收益与请求时延。"
+        },
+        "total": 94
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "moeving",
+      "type": "paper",
+      "work_id": "arxiv:2612.37069",
+      "version": "v1",
+      "published": "2026-12-22",
+      "title": {
+        "en": "Beyond Token Balance: Chasing the Drifting Optimum of Expert Placement in MoE Serving",
+        "zh": "Beyond Token Balance: Chasing the Drifting Optimum of Expert Placement in MoE Serving"
+      },
+      "byline": "Yicheng Xing, Xiayi Wang, Dahu Feng, Jianan Zhang, Yuping Zhao, Rong Zhao",
+      "topics": [
+        "llm-serving",
+        "nvidia-gpu",
+        "benchmark"
+      ],
+      "hardware": [
+        {
+          "vendor": "nvidia",
+          "platform": "8 × A100 SXM · EP8 · Qwen3-235B · vLLM",
+          "role": "primary",
+          "evidence": 0
+        },
+        {
+          "vendor": "nvidia",
+          "platform": "8 × RTX 3090 · EP8 · Qwen3-235B",
+          "role": "primary",
+          "evidence": 1
+        }
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Tsinghua University",
+            "zh": "清华大学"
+          },
+          {
+            "en": "Peking University",
+            "zh": "北京大学"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.37069v1",
+          "label": {
+            "en": "Full paper and affiliations",
+            "zh": "论文全文与作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.37069v1#S1.F2",
+          "label": {
+            "en": "Figure 2",
+            "zh": "图 2"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.37069v1#S6.SS2",
+          "label": {
+            "en": "§6.2 · Trace replay and hardware timing",
+            "zh": "第 6.2 节 · 轨迹回放与硬件计时"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.37069v1#S5",
+          "label": {
+            "en": "Placement and replication",
+            "zh": "放置与复制策略"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.37069v1#S3",
+          "label": {
+            "en": "Platform configuration",
+            "zh": "平台配置"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.37069",
+          "label": {
+            "en": "Submission history",
+            "zh": "提交记录"
+          }
+        }
+      ],
+      "summary": {
+        "en": "A placement that balances token counts can still leave one rank on the critical path. The measured benefit of adapting placement varied across two eight-GPU systems.",
+        "zh": "词元分得均匀，仍可能有一张卡拖慢整批。按负载调整专家位置，在两套八卡系统上得到的实测收益差异很大。"
+      },
+      "problem": {
+        "en": "Expert computation and interconnect traffic compete for time. Even with equal token counts, different routes can leave an expensive transfer exposed, and a placement chosen on yesterday’s mix may already be stale.",
+        "zh": "专家计算和互连通信共同决定用时。即使词元数相同，不同路由也可能让一段昂贵的传输无法被计算覆盖，按过去请求分布选的布局还会过时。"
+      },
+      "method": {
+        "en": "The runtime estimates computation and communication together, selects replicas and refreshes placement as requests change. The authors replayed 40,115 Qwen3-235B requests with 31.9 million decode tokens and timed eight segments on each platform.",
+        "zh": "运行时一起估算计算与通信开销，选择专家副本，并随请求变化调整布局。作者回放了 Qwen3-235B 的 40,115 个请求、共 3,190 万个解码词元，在每个平台上选取八段计时。"
+      },
+      "outcome": {
+        "en": "Relative to balancing token counts, latency fell 18.0% on eight A100s and 43.4% on eight RTX 3090s. Each change triggered by drift moved 83% less expert weight than rebuilding the token-balanced layout.",
+        "zh": "与按词元数均衡相比，八张 A100 的时延下降 18.0%，八张 RTX 3090 下降 43.4%。每次因负载变化触发更新时，搬运的专家权重比重建均衡布局少 83%。"
+      },
+      "caveat": {
+        "en": "The full day supplied the replay trace, while hardware timing sampled eight segments. A production decision still needs continuous measurements that capture rare bursts, tail delays and the cost of each reconfiguration.",
+        "zh": "全天数据用于轨迹回放，硬件计时只抽取八段。决定是否上线前还需连续测量，覆盖偶发突发、尾部延迟和每次重排的成本。"
+      },
+      "evidence": [
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Latency reduction",
+            "zh": "时延降幅"
+          },
+          "result": {
+            "en": "18.0%",
+            "zh": "18.0%"
+          },
+          "conditions": {
+            "en": "8 × A100 SXM · vs token-balanced placement",
+            "zh": "8 张 A100 SXM · 对比按词元均衡的放置策略"
+          },
+          "source": 2
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Latency reduction",
+            "zh": "时延降幅"
+          },
+          "result": {
+            "en": "43.4%",
+            "zh": "43.4%"
+          },
+          "conditions": {
+            "en": "8 × RTX 3090 · same policy comparison",
+            "zh": "8 张 RTX 3090 · 同一策略对照"
+          },
+          "source": 2
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Weight movement reduction",
+            "zh": "权重搬运量降幅"
+          },
+          "result": {
+            "en": "83%",
+            "zh": "83%"
+          },
+          "conditions": {
+            "en": "Per drift-triggered install vs rebuilding the token-balanced placement",
+            "zh": "每次负载变化触发的更新，对比重建词元均衡布局"
+          },
+          "source": 2
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 1,
+          "preview_url": "https://arxiv.org/html/2612.37069v1/1_hero_figure.png",
+          "credit": {
+            "en": "Xing et al. · Fig. 2",
+            "zh": "Xing et al. · 图 2"
+          },
+          "title": {
+            "en": "How the expert load drifts",
+            "zh": "专家负载如何变化"
+          },
+          "caption": {
+            "en": "Follow the time axis across the top. The lower panels separate changes within a request, turnover in the batch and shifts in traffic mix.",
+            "zh": "先看上方时间轴。下方三图分别展示请求内变化、批次更替和请求构成的变化。"
+          },
+          "alt": {
+            "en": "Expert demand across tokens, requests and workloads",
+            "zh": "词元、请求和工作负载三个尺度的专家需求"
+          }
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Matched replay across platforms with limited hardware sampling.",
+          "zh": "跨平台回放条件可比，硬件计时只覆盖抽样片段。"
+        },
+        "total": 84
+      },
+      "backfill": "discovery"
+    }
+  ],
+  "cutoff": "2026-12-28T09:10:41+08:00"
+}
