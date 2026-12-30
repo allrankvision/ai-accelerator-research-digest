@@ -120,12 +120,12 @@
         "zh": "模型经训练后可以提前两层选出要读取的历史块。在显存保留当前工作集的同时，系统用中间层的计算时间读取远端 SSD。"
       },
       "outcome": {
-        "en": "The system reached 53,800 output tokens/s at 1,920 concurrent sessions, the largest load tested.",
-        "zh": "在测试的最高负载 1,920 个并发会话下，系统达到每秒 53,800 个输出 token。"
+        "en": "The system reached 53,800 output tokens/s at 1,920 concurrent sessions, the largest load tested. In a separate Dec 29 CUDA Local report, SaladDay measured a 34.5% drop in single-queue submission time on RTX 5090 after parallelizing the first wave. Full-batch median time fell by just 1.11% in Shared and 1.01% in Exclusive.",
+        "zh": "在测试的最高负载 1,920 个并发会话下，系统达到每秒 53,800 个输出 token。 12 月 29 日合并的独立测试中，SaladDay 在 RTX 5090 上并行提交首批请求，单队列提交耗时下降 34.5%。整批中位耗时在共享和独占模式下分别仅降 1.11% 和 1.01%。"
       },
       "caveat": {
-        "en": "The throughput comparison uses each system’s best qualifying load. Recorded outputs were replayed and draft-token acceptance was simulated at 0.8. On Dec 24 the CUDA Local engine added experimental sharing of a controller with Linux using a dedicated partition. Exclusive mode remains the default, and the change reports no new end-to-end measurements.",
-        "zh": "吞吐对比取各方案满足时延门槛的最佳负载。实验回放了已记录的输出，并按 0.8 的概率模拟草稿 token 被接受。 12 月 24 日，CUDA Local 引擎新增实验性共享模式，可使用独立分区与 Linux 共用控制器。默认仍为独占模式，此次合并没有新的端到端实测。"
+        "en": "The throughput comparison uses each system’s best qualifying load. Recorded outputs were replayed and draft-token acceptance was simulated at 0.8. On Dec 24 the CUDA Local engine added experimental sharing of a controller with Linux using a dedicated partition. Exclusive mode remains the default, and the change reports no new end-to-end measurements. PR #46 tested bccfc51 before the final Local and RoCE changes, without concurrent model compute. The Dec 29–30 API and queue changes through 783ca52 need fresh inference tests.",
+        "zh": "吞吐对比取各方案满足时延门槛的最佳负载。实验回放了已记录的输出，并按 0.8 的概率模拟草稿 token 被接受。 12 月 24 日，CUDA Local 引擎新增实验性共享模式，可使用独立分区与 Linux 共用控制器。默认仍为独占模式，此次合并没有新的端到端实测。 PR #46 的测试基于 bccfc51，早于最终的 Local 与 RoCE 改动，未与模型计算并行。12 月 29 至 30 日的接口与队列更新（截至 783ca52）仍需推理复测。"
       },
       "sources": [
         {
@@ -183,6 +183,55 @@
             "en": "CUDA Local · Scope of shared access",
             "zh": "CUDA Local · 共享访问的适用范围"
           }
+        },
+        {
+          "url": "https://github.com/MiniMax-AI/MFlashKV/pull/46",
+          "label": {
+            "en": "SaladDay · PR #46 · RTX 5090 measurements",
+            "zh": "SaladDay · PR #46 · RTX 5090 实测"
+          }
+        },
+        {
+          "url": "https://github.com/MiniMax-AI/MFlashKV/commit/bccfc51aaaedb3b0b89401e904b01454186ba7d1",
+          "label": {
+            "en": "Tested CUDA Local patch",
+            "zh": "实测所用 CUDA Local 补丁"
+          }
+        },
+        {
+          "url": "https://github.com/MiniMax-AI/MFlashKV/commit/68b7fa41467a70b8437267ab7845c73fd1eb0015",
+          "label": {
+            "en": "Revised submission path before merge",
+            "zh": "合并前再修订的提交路径"
+          }
+        },
+        {
+          "url": "https://github.com/MiniMax-AI/MFlashKV/pull/51",
+          "label": {
+            "en": "Unified GPU API",
+            "zh": "统一 GPU 接口"
+          }
+        },
+        {
+          "url": "https://github.com/MiniMax-AI/MFlashKV/pull/49",
+          "label": {
+            "en": "Reusing local DRAM queues",
+            "zh": "本地 DRAM 队列复用"
+          }
+        },
+        {
+          "url": "https://github.com/MiniMax-AI/MFlashKV/pull/22",
+          "label": {
+            "en": "Runtime HBM queue depth",
+            "zh": "HBM 队列深度调整"
+          }
+        },
+        {
+          "url": "https://github.com/MiniMax-AI/MFlashKV/blob/783ca5206aafaa5a4bed6ab1b4dc43c19cf3ac3d/README.md",
+          "label": {
+            "en": "Dec 30 · pinned backend documentation",
+            "zh": "12 月 30 日 · 固定版本后端说明"
+          }
         }
       ],
       "affiliations": {
@@ -208,6 +257,12 @@
           "platform": "MiniMax-M4 · multi-node GPU / 32 NVMe SSDs",
           "role": "primary",
           "evidence": 0
+        },
+        {
+          "vendor": "nvidia",
+          "platform": "RTX 5090 · CUDA 12.8 · YMTC YMES3XJ11H17SE · CUDA Local · DRAM staging",
+          "role": "primary",
+          "evidence": 2
         }
       ],
       "evidence": [
@@ -242,6 +297,70 @@
             "zh": "SSD 方案，1,152 个并发会话。等待 KV 读取占解码时间的 0.8%。"
           },
           "source": 3
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "RTX 5090 · Submit P50",
+            "zh": "RTX 5090 · 提交阶段 P50"
+          },
+          "result": {
+            "en": "5.664 → 3.712 μs",
+            "zh": "5.664 → 3.712 μs"
+          },
+          "conditions": {
+            "en": "1 queue, Shared and Exclusive, 150 random 4 KiB reads total, dd5f953 → bccfc51, median of 24 rounds",
+            "zh": "单队列，共享与独占，共 150 次 4 KiB 随机读，dd5f953 → bccfc51，24 轮分位值取中位数"
+          },
+          "source": 8
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "RTX 5090 · Full batch P50",
+            "zh": "RTX 5090 · 整批 P50"
+          },
+          "result": {
+            "en": "178.560 → 176.576 μs",
+            "zh": "178.560 → 176.576 μs"
+          },
+          "conditions": {
+            "en": "1 queue, Shared, 150 random 4 KiB reads total, dd5f953 → bccfc51, median of 24 rounds",
+            "zh": "单队列，共享，共 150 次 4 KiB 随机读，dd5f953 → bccfc51，24 轮分位值取中位数"
+          },
+          "source": 8
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "RTX 5090 · Full batch P50",
+            "zh": "RTX 5090 · 整批 P50"
+          },
+          "result": {
+            "en": "178.320 → 176.512 μs",
+            "zh": "178.320 → 176.512 μs"
+          },
+          "conditions": {
+            "en": "1 queue, Exclusive, 150 random 4 KiB reads total, dd5f953 → bccfc51, median of 24 rounds",
+            "zh": "单队列，独占，共 150 次 4 KiB 随机读，dd5f953 → bccfc51，24 轮分位值取中位数"
+          },
+          "source": 8
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "RTX 5090 · Full batch P99",
+            "zh": "RTX 5090 · 整批 P99"
+          },
+          "result": {
+            "en": "237.280 → 238.240 μs",
+            "zh": "237.280 → 238.240 μs"
+          },
+          "conditions": {
+            "en": "8 queues, Shared, 150 random 4 KiB reads total, dd5f953 → bccfc51, median of 24 rounds",
+            "zh": "八队列，共享，共 150 次 4 KiB 随机读，dd5f953 → bccfc51，24 轮分位值取中位数"
+          },
+          "source": 8
         }
       ],
       "visuals": [

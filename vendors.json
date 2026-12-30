@@ -257,5 +257,11 @@
       "en": "ASU research team",
       "zh": "ASU 研究团队"
     }
+  },
+  "tsinghua-vibe": {
+    "name": {
+      "en": "Tsinghua Vibe-Attention team",
+      "zh": "清华大学 Vibe-Attention 团队"
+    }
   }
 }

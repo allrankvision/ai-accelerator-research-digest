@@ -1,0 +1,1107 @@
+{
+  "date": "2026-12-30",
+  "window_start": "2026-12-28",
+  "intro": {
+    "en": "Five reports cover SSD-assisted inference, a fabricated attention chip and the cost of routing agent requests. The revised storage study explains when a baseline ran out of GPU headroom.",
+    "zh": "本期五项研究覆盖 SSD 辅助推理、注意力芯片实测与智能体请求调度。存储论文修订还解释了显存余量不足如何改变对照结果。"
+  },
+  "briefing": [
+    {
+      "title": {
+        "en": "What does SSD traffic buy?",
+        "zh": "读盘换来了什么？"
+      },
+      "summary": {
+        "en": "On Jetson, an SSD restores weight precision. In a server, a larger GPU cache reduces SSD traffic. Compare accuracy and time per token separately.",
+        "zh": "Jetson 从 SSD 补回权重精度，服务器则用更大的 GPU 缓存减少读盘。分别看准确率和每词元耗时。"
+      },
+      "links": [
+        {
+          "id": "queso-orin",
+          "label": {
+            "en": "QUESO",
+            "zh": "QUESO"
+          }
+        },
+        {
+          "id": "flashadapter-kv-v2",
+          "label": {
+            "en": "FlashAdapter-KV v2",
+            "zh": "FlashAdapter-KV 第二版"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "How far does the measurement go?",
+        "zh": "实物测到了哪一步？"
+      },
+      "summary": {
+        "en": "Find the frequency at peak efficiency, then separate fabricated results from the second design’s simulated cycles.",
+        "zh": "先找出能效峰值对应的频率，再区分流片实测和改版仿真。"
+      },
+      "links": [
+        {
+          "id": "vibe-attention",
+          "label": {
+            "en": "Vibe-Attention",
+            "zh": "Vibe-Attention"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Where should the next request go?",
+        "zh": "下一次请求送到哪里？"
+      },
+      "summary": {
+        "en": "One scheduler reuses expert weights and the other tries to shorten queues for sessions that reuse KV pages. Check which latency target each one uses.",
+        "zh": "一项调度复用专家权重，另一项缓解复用 KV 页时的排队。两者优化的时延指标不同。"
+      },
+      "links": [
+        {
+          "id": "agent-moe-slices",
+          "label": {
+            "en": "MoE placement",
+            "zh": "专家放置"
+          }
+        },
+        {
+          "id": "agent-aware-router",
+          "label": {
+            "en": "Session routing",
+            "zh": "会话路由"
+          }
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "queso-orin",
+      "type": "paper",
+      "work_id": "arxiv:2612.44512",
+      "version": "v1",
+      "published": "2026-12-28",
+      "title": {
+        "en": "QUESO: Storage-Assisted Quantization Error Compensation for On-Device LLM Inference",
+        "zh": "QUESO: Storage-Assisted Quantization Error Compensation for On-Device LLM Inference"
+      },
+      "byline": "Seong Hoon Seo, Donghyun Lee, Geonha Lee, Hojoon Kim, Yeonhong Park, Jae W. Lee",
+      "topics": [
+        "client",
+        "edge",
+        "speculation",
+        "benchmark",
+        "nvidia-gpu"
+      ],
+      "hardware": [
+        {
+          "vendor": "nvidia",
+          "platform": "Jetson Orin NX · 25 W · Samsung 980 Pro · SpinQuant",
+          "role": "primary",
+          "evidence": 0
+        },
+        {
+          "vendor": "nvidia",
+          "platform": "Jetson AGX Orin · 30 W · Samsung 980 Pro",
+          "role": "primary",
+          "evidence": 2
+        }
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Seoul National University",
+            "zh": "首尔大学"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.44512v1",
+          "label": {
+            "en": "Full paper and affiliations",
+            "zh": "论文全文与作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.44512v1#S3.F5",
+          "label": {
+            "en": "Figure 5",
+            "zh": "图 5"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.44512v1#S3.T1",
+          "label": {
+            "en": "Table I · Orin NX",
+            "zh": "表 I · Orin NX"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.44512v1#S4.T4",
+          "label": {
+            "en": "Table IV · AGX Orin",
+            "zh": "表 IV · AGX Orin"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.44512",
+          "label": {
+            "en": "Submission history",
+            "zh": "提交记录"
+          }
+        }
+      ],
+      "summary": {
+        "en": "On Jetson Orin NX, reading correction bits from SSD restored 14.3 points of GSM8K accuracy at a cost of 0.02 tok/s.",
+        "zh": "在 Jetson Orin NX 上，从 SSD 读取修正数据使 GSM8K 准确率回升 14.3 个百分点，吞吐每秒少 0.02 个词元。"
+      },
+      "problem": {
+        "en": "Reducing weight precision frees scarce memory but can erase useful information. Could a device recover some of that information from a slower SSD while the GPU verifies several tokens at once?",
+        "zh": "降低权重精度可以腾出内存，却可能丢掉解题所需的信息。推测解码一次验证多个词元时，能否趁 GPU 忙于计算，从较慢的 SSD 补回这些信息？"
+      },
+      "method": {
+        "en": "QUESO keeps quantized weights in memory and stores quantized errors separately on SSD. It estimates the time available during computation, selects a residual precision and prefetches the next block. The authors compare against SpinQuant without this correction on two Jetsons using Samsung 980 Pro drives.",
+        "zh": "QUESO 将低位权重留在内存，把量化误差再次压缩后存入 SSD。系统估算可与计算重叠的时间，按余量选择残差位数，提前读取下一块。作者在两款配备三星 980 Pro 的 Jetson 上与未加修正的 SpinQuant 对照。"
+      },
+      "outcome": {
+        "en": "With 3-bit Llama-3.1-8B-Instruct on the 25 W NX, accuracy went from 58.2% to 72.5%, approaching the 75.5% FP16 reference. Throughput barely changed at 7.46 versus 7.48 tok/s. On the faster 30 W AGX, the same SSD had less time to fetch corrections and the gain was 13.1 points.",
+        "zh": "在 25 W 的 NX 上，3 位 Llama-3.1-8B-Instruct 的准确率由 58.2% 升至 72.5%，接近 FP16 的 75.5%。吞吐从每秒 7.48 降至 7.46 词元。30 W 的 AGX 算得更快，给同款 SSD 留的时间更短，准确率提升为 13.1 个百分点。"
+      },
+      "caveat": {
+        "en": "The correction sometimes hurt accuracy, as the 4-bit AGX row shows. A phone with different flash storage or sustained thermal limits needs its own bandwidth profile and energy measurements before the result can guide deployment.",
+        "zh": "修正有时也会拉低准确率，AGX 的 4 位结果就下降了 1 个百分点。手机的闪存速度与持续散热条件不同，部署前还需在目标机上重测可用带宽和每词元能耗。"
+      },
+      "evidence": [
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "GSM8K accuracy",
+            "zh": "GSM8K 准确率"
+          },
+          "result": {
+            "en": "58.2% → 72.5%",
+            "zh": "58.2% → 72.5%"
+          },
+          "conditions": {
+            "en": "Orin NX, Llama-3.1-8B-Instruct, 3-bit SpinQuant → QUESO, FP16 reference 75.5%",
+            "zh": "Orin NX，Llama-3.1-8B-Instruct，3 位 SpinQuant → QUESO，FP16 参考值 75.5%"
+          },
+          "source": 2
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "GSM8K throughput",
+            "zh": "GSM8K 吞吐"
+          },
+          "result": {
+            "en": "7.48 → 7.46 tok/s",
+            "zh": "7.48 → 7.46 tok/s"
+          },
+          "conditions": {
+            "en": "Same model and device, speculative decoding",
+            "zh": "相同模型和设备，推测解码"
+          },
+          "source": 2
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "GSM8K accuracy",
+            "zh": "GSM8K 准确率"
+          },
+          "result": {
+            "en": "58.2% → 71.3%",
+            "zh": "58.2% → 71.3%"
+          },
+          "conditions": {
+            "en": "AGX Orin at 30 W, same 3-bit comparison",
+            "zh": "AGX Orin 30 W，沿用 3 位对照"
+          },
+          "source": 3
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "GSM8K accuracy",
+            "zh": "GSM8K 准确率"
+          },
+          "result": {
+            "en": "73.8% → 72.8%",
+            "zh": "73.8% → 72.8%"
+          },
+          "conditions": {
+            "en": "AGX Orin, same task with 4-bit weights",
+            "zh": "AGX Orin，同任务换为 4 位权重"
+          },
+          "source": 3
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 1,
+          "preview_url": "https://arxiv.org/html/2612.44512v1/x4.png",
+          "credit": {
+            "en": "Seo et al. · Fig. 5",
+            "zh": "Seo et al. · 图 5"
+          },
+          "title": {
+            "en": "When to fetch residuals from storage",
+            "zh": "什么时候从 SSD 预取残差"
+          },
+          "caption": {
+            "en": "Compare the GPU rows, then follow the yellow reads. The illustrated schedule gives prefill more correction bits than decode.",
+            "zh": "对比上下两条 GPU 时间线，再沿黄色读盘框看预取。图中的示例为预填充分配了比解码更多的残差位。"
+          },
+          "alt": {
+            "en": "Quantized GPU operations overlap with reads of the next block’s correction bits.",
+            "zh": "GPU 量化计算与下一块修正数据的读取重叠。"
+          }
+        }
+      ],
+      "rating": {
+        "evidence": 5,
+        "contribution": 5,
+        "relevance": 5,
+        "rationale": {
+          "en": "Device measurements pair accuracy with throughput and expose a regression at higher precision.",
+          "zh": "两款设备同时给出精度与吞吐，保留高位宽下效果倒退的情况。"
+        },
+        "total": 100
+      }
+    },
+    {
+      "id": "flashadapter-kv-v2",
+      "type": "paper",
+      "work_id": "arxiv:2612.39343",
+      "version": "v2",
+      "published": "2026-12-23",
+      "title": {
+        "en": "FlashAdapter-KV: Post-Training Cross-Layer Latent Indexing for SSD-Based Sparse Attention Serving",
+        "zh": "FlashAdapter-KV: Post-Training Cross-Layer Latent Indexing for SSD-Based Sparse Attention Serving"
+      },
+      "byline": "YongShun Wang, Yong Ma",
+      "topics": [
+        "kv-cache",
+        "llm-serving",
+        "nvidia-gpu",
+        "benchmark"
+      ],
+      "hardware": [
+        {
+          "vendor": "nvidia",
+          "platform": "RTX 6000D · 85.6 GiB usable · Qwen3-8B · Linux KAIO / O_DIRECT",
+          "role": "primary",
+          "evidence": 0
+        }
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Xiamen University",
+            "zh": "厦门大学"
+          },
+          {
+            "en": "Rapidai",
+            "zh": "Rapidai"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.39343v2",
+          "label": {
+            "en": "Full paper and affiliations",
+            "zh": "论文全文与作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.39343v2#S5.F4",
+          "label": {
+            "en": "Figure 4",
+            "zh": "图 4"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.39343v2#A4.T10",
+          "label": {
+            "en": "Table 10 · cache capacity sweep",
+            "zh": "表 10 · 缓存配额实验"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.39343v2#S5.T3",
+          "label": {
+            "en": "Table 3 · throughput and fallback",
+            "zh": "表 3 · 吞吐与回退条件"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.39343v2#A4.T11",
+          "label": {
+            "en": "Table 11 · GPU memory breakdown",
+            "zh": "表 11 · 显存明细"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.39343",
+          "label": {
+            "en": "Submission history",
+            "zh": "提交记录"
+          }
+        }
+      ],
+      "summary": {
+        "en": "Revision 2 explains a baseline fallback and quantifies how GPU cache capacity affects latency on physical SSDs.",
+        "zh": "第二版解释了基线回退的原因，并量化显存缓存容量对真实 SSD 访问时延的影响。"
+      },
+      "problem": {
+        "en": "An index may fit in GPU memory while leaving too little room for reusable KV pages. If a competing implementation falls back to host memory, a throughput ratio mixes algorithm and placement effects. How much does cache space alone matter?",
+        "zh": "索引能装进显存，留给可复用 KV 页的空间却可能不足。对照方案一旦回退到主存，吞吐比就混入了存储位置的影响。单独改变缓存配额会带来多大差异？"
+      },
+      "method": {
+        "en": "The index shares a compressed anchor across adjacent layers while preserving separate KV heads. The authors vary GPU cache quotas on an RTX 6000D with 64K context and batch four, then document actual memory use in a separate 128K throughput test. Revision 2 specifies Linux KAIO and direct I/O for the measured runs.",
+        "zh": "索引让相邻层共享压缩后的锚点，同时保留各个 KV 头。作者在 RTX 6000D 上固定 64K 上下文和批量 4，改变 GPU 缓存配额，另列 128K 吞吐实验的显存账目。第二版注明实测使用 Linux KAIO 和直接读写。"
+      },
+      "outcome": {
+        "en": "From one to four times the selected page count, hits rose 32.90 percentage points and time per token fell 45.51 ms. At 128K and batch 32, M=4 delivered 81.38 tok/s against 82.16 for SeerAttention-R. The authors exclude the 17.78 tok/s SparDA run from speedup claims because it switched to pinned host memory.",
+        "zh": "配额从选中页数的 1 倍扩大到 4 倍，命中率上升 32.90 个百分点，每词元耗时缩短 45.51 毫秒。128K、批量 32 下，M=4 每秒生成 81.38 词元，SeerAttention-R 为 82.16。SparDA 的 17.78 来自锁页主存回退，作者已将它排除在加速比计算之外。"
+      },
+      "caveat": {
+        "en": "The throughput table uses frozen v1.0 anchors. Hit-rate improvements after v1.1 training come from separate traces. A matched run at fixed memory and identical placement is needed to attribute a speedup to the new weights.",
+        "zh": "吞吐表使用冻结的 v1.0 锚点。v1.1 训练后的命中率提升来自另一组轨迹。要把提速归因于新版权重，还须固定显存预算及数据放置方式，同场复测。"
+      },
+      "evidence": [
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "GPU cache hits",
+            "zh": "GPU 缓存命中率"
+          },
+          "result": {
+            "en": "52.27% / 70.96% / 85.17%",
+            "zh": "52.27% / 70.96% / 85.17%"
+          },
+          "conditions": {
+            "en": "64K, batch 4, LRU quota 1× / 2× / 4× selected pages",
+            "zh": "64K，批量 4，LRU 配额为选中页数的 1 / 2 / 4 倍"
+          },
+          "source": 2
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Time per output token",
+            "zh": "每输出词元耗时"
+          },
+          "result": {
+            "en": "110.73 / 84.13 / 65.22 ms",
+            "zh": "110.73 / 84.13 / 65.22 ms"
+          },
+          "conditions": {
+            "en": "Same quota sweep on physical NVMe",
+            "zh": "相同配额顺序，物理 NVMe 实测"
+          },
+          "source": 2
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Data read",
+            "zh": "读取量"
+          },
+          "result": {
+            "en": "259.7 / 158.0 / 80.7 MB",
+            "zh": "259.7 / 158.0 / 80.7 MB"
+          },
+          "conditions": {
+            "en": "Same sweep, table units",
+            "zh": "同一实验，沿用原表单位"
+          },
+          "source": 2
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Decode throughput",
+            "zh": "解码吞吐"
+          },
+          "result": {
+            "en": "81.38 / 82.16 tok/s",
+            "zh": "81.38 / 82.16 tok/s"
+          },
+          "conditions": {
+            "en": "128K, batch 32, M=4 vs SeerAttention-R, 512 timed steps",
+            "zh": "128K，批量 32，M=4 对照 SeerAttention-R，计时 512 步"
+          },
+          "source": 3
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "image",
+          "source": 1,
+          "credit": {
+            "en": "Wang & Ma · Fig. 4 · CC BY 4.0",
+            "zh": "Wang & Ma · 图 4 · CC BY 4.0"
+          },
+          "title": {
+            "en": "Cache warmup and throughput at different batch sizes",
+            "zh": "缓存预热与不同批量下的吞吐"
+          },
+          "caption": {
+            "en": "Panel a separates initial hits from the steady state. In panel c check the batch-32 fallback in Table 3 before comparing curves.",
+            "zh": "看左图的初始和稳态命中率，再读右图。比较批量 32 的曲线前，先查表 3 的回退脚注。"
+          },
+          "alt": {
+            "en": "Three plots of GPU hits, latency components and throughput with physical NVMe.",
+            "zh": "三幅图展示物理 NVMe 上的 GPU 命中率、时延构成与吞吐。"
+          },
+          "asset": "flashadapter-v2-f4.png",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "rating": {
+        "evidence": 5,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "The revision identifies an invalid speed comparison and supplies storage and memory controls.",
+          "zh": "修订明确指出不能用于计算加速比的对照，补充存储与显存控制实验。"
+        },
+        "total": 94
+      },
+      "backfill": "discovery",
+      "update": {
+        "date": "2026-12-27",
+        "summary": {
+          "en": "v2 adds cache quotas, memory accounting and the SparDA pinned-memory fallback disclosure.",
+          "zh": "v2 新增缓存配额与显存明细，披露 SparDA 回退到锁页主存的条件。"
+        }
+      }
+    },
+    {
+      "id": "vibe-attention",
+      "type": "paper",
+      "work_id": "arxiv:2612.43926",
+      "version": "v1",
+      "published": "2026-12-27",
+      "title": {
+        "en": "Vibe-Attention: A Silicon-Validated 28 nm Attention Chip Designed and Taped Out with AI Agents in Three Days",
+        "zh": "Vibe-Attention: A Silicon-Validated 28 nm Attention Chip Designed and Taped Out with AI Agents in Three Days"
+      },
+      "byline": "Zhishuai Zhang, Zengchun Chen",
+      "topics": [
+        "architecture",
+        "energy",
+        "benchmark"
+      ],
+      "hardware": [
+        {
+          "vendor": "tsinghua-vibe",
+          "platform": "Vibe-Attention 2605 · 28 nm · INT8 · 4 × 32 KiB SRAM",
+          "role": "primary",
+          "evidence": 0
+        },
+        {
+          "vendor": "tsinghua-vibe",
+          "platform": "Vibe-Attention 2612 · RTL simulation",
+          "role": "prototype",
+          "evidence": 3
+        }
+      ],
+      "affiliations": {
+        "source": 6,
+        "organizations": [
+          {
+            "en": "Tsinghua University",
+            "zh": "清华大学"
+          },
+          {
+            "en": "ETH Zürich (Zhang’s current affiliation)",
+            "zh": "苏黎世联邦理工学院（张现任机构）"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.43926v1",
+          "label": {
+            "en": "Full paper and affiliations",
+            "zh": "论文全文与作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.43926v1#S0.F1",
+          "label": {
+            "en": "Figure 1",
+            "zh": "图 1"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.43926v1#S4.SS3",
+          "label": {
+            "en": "Functional tests",
+            "zh": "功能实测"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.43926v1#S4.SS4",
+          "label": {
+            "en": "Clock and power",
+            "zh": "频率与功耗"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.43926v1#S5.T3",
+          "label": {
+            "en": "Table 3 · redesign",
+            "zh": "表 3 · 改版对照"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.43926",
+          "label": {
+            "en": "Submission history",
+            "zh": "提交记录"
+          }
+        },
+        {
+          "url": "https://arxiv.org/pdf/2612.43926v1#page=1",
+          "label": {
+            "en": "Author affiliations · p. 1",
+            "zh": "署名与机构 · 第 1 页"
+          }
+        }
+      ],
+      "summary": {
+        "en": "The fabricated 28 nm chip reached 390 MHz. The later design used 13.91 times fewer core cycles per head in simulation.",
+        "zh": "28 nm 实物芯片最高达到 390 MHz。后续设计在仿真中把每头核心周期数缩短到原来的约十四分之一。"
+      },
+      "problem": {
+        "en": "A short design cycle says little about whether the arithmetic survives fabrication. Can a team verify a complete INT8 attention head in silicon and locate the bottleneck left in the first design?",
+        "zh": "设计周期短，仍要验证芯片制成后每一步运算能否符合预期。一整个 INT8 注意力头能否在实物上逐位复现参考结果，首版设计还留下哪些瓶颈？"
+      },
+      "method": {
+        "en": "Two designers set the specification, chose the architecture and reviewed agent-generated RTL and tests. The team exercised the chip with 64 tokens of 128 features each, then compared a second data path with the same arithmetic and SRAM capacity at equal clock frequency.",
+        "zh": "两名设计者确定规格和架构，逐阶段审核智能体生成的 RTL 和测试程序。实物每次处理 64 个词元，每个词元 128 维。团队又在相同算术规则、SRAM 容量和时钟频率下对照改版数据通路。"
+      },
+      "outcome": {
+        "en": "All 458,752 values across 14 synthetic sets matched the reference. Peak efficiency occurred at 155 MHz, well below the 390 MHz frequency limit. In simulation the redesign raised MAC utilization from 28.34% to 98.53% and cut core cycles from 924,928 to 66,511 per head.",
+        "zh": "14 组合成输入的 458,752 个输出值全部逐位一致。能效峰值出现在 155 MHz，低于最高频率 390 MHz。改版仿真中乘加单元利用率从 28.34% 增至 98.53%，每头核心周期从 924,928 减至 66,511。"
+      },
+      "caveat": {
+        "en": "The 13.91× ratio excludes data transfers and the redesign has no silicon measurement. Near the frequency limit, active power was derived from idle power and energy per cycle at 100 MHz. A system comparison needs a fabricated redesign with external transfers and direct power sampling.",
+        "zh": "13.91 倍的核心加速未计数据传输，改版尚无流片实测。接近最高频率时，作者以空闲功耗和 100 MHz 下每周期净能耗推算工作功耗。系统级结论仍需在改版实物上计入外部传输并直接采样功耗。"
+      },
+      "evidence": [
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Bit-exact values",
+            "zh": "逐位一致的输出"
+          },
+          "result": {
+            "en": "458,752 / 458,752",
+            "zh": "458,752 / 458,752"
+          },
+          "conditions": {
+            "en": "14 synthetic input sets, fabricated 2605 vs reference",
+            "zh": "14 组合成输入，2605 实物与参考模型对照"
+          },
+          "source": 2
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Maximum clock",
+            "zh": "最高频率"
+          },
+          "result": {
+            "en": "390 MHz",
+            "zh": "390 MHz"
+          },
+          "conditions": {
+            "en": "Fabricated chip at 0.95 V",
+            "zh": "实物芯片，0.95 V"
+          },
+          "source": 3
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Peak efficiency",
+            "zh": "峰值能效"
+          },
+          "result": {
+            "en": "0.304 TOPS/W",
+            "zh": "0.304 TOPS/W"
+          },
+          "conditions": {
+            "en": "Whole die, 0.65 V and 155 MHz, 27.6 μJ per head",
+            "zh": "全芯片，0.65 V、155 MHz，每头 27.6 微焦"
+          },
+          "source": 3
+        },
+        {
+          "kind": "simulation",
+          "metric": {
+            "en": "Core cycles per head",
+            "zh": "每个头的核心周期数"
+          },
+          "result": {
+            "en": "924,928 → 66,511",
+            "zh": "924,928 → 66,511"
+          },
+          "conditions": {
+            "en": "2605 vs 2612 at equal clock, no transfers",
+            "zh": "2605 与 2612 同频对比，排除传输"
+          },
+          "source": 4
+        },
+        {
+          "kind": "simulation",
+          "metric": {
+            "en": "MAC utilization",
+            "zh": "乘加单元利用率"
+          },
+          "result": {
+            "en": "28.34% → 98.53%",
+            "zh": "28.34% → 98.53%"
+          },
+          "conditions": {
+            "en": "Same architecture comparison, simulated redesign",
+            "zh": "同组架构对照，改版结果来自仿真"
+          },
+          "source": 4
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 1,
+          "preview_url": "https://arxiv.org/html/2612.43926v1/fig1_die_layout.png",
+          "credit": {
+            "en": "Zhang & Chen · Fig. 1",
+            "zh": "Zhang & Chen · 图 1"
+          },
+          "title": {
+            "en": "A complete attention head on silicon",
+            "zh": "实物芯片上的单个注意力头"
+          },
+          "caption": {
+            "en": "Match the die photograph at left to the four SRAM banks around the logic at right. Both show the fabricated 2605 design.",
+            "zh": "对照左侧芯片照片和右侧版图，找到逻辑两旁的四块 SRAM。两图均对应已流片的 2605 版。"
+          },
+          "alt": {
+            "en": "Die micrograph beside a layout at the same scale.",
+            "zh": "芯片显微照片与同一比例的物理版图。"
+          }
+        }
+      ],
+      "rating": {
+        "evidence": 5,
+        "contribution": 5,
+        "relevance": 5,
+        "rationale": {
+          "en": "Physical validation and a reference model make the simulation boundary clear. The computation is limited to one small head.",
+          "zh": "实物验证与参考模型让仿真范围清晰可查，任务限于单个小型注意力头。"
+        },
+        "total": 100
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "agent-moe-slices",
+      "type": "paper",
+      "work_id": "arxiv:2612.44757",
+      "version": "v1",
+      "published": "2026-12-28",
+      "title": {
+        "en": "Efficient Serving of LLM Agents on MoE Models",
+        "zh": "Efficient Serving of LLM Agents on MoE Models"
+      },
+      "byline": "Jungwoo Kim, Mirian Hipolito Garcia, Daniel Madrigal Diaz, Kunle Olukotun, Srikant Bharadwaj, Renée St. Amant",
+      "topics": [
+        "llm-serving",
+        "nvidia-gpu",
+        "benchmark"
+      ],
+      "hardware": [
+        {
+          "vendor": "nvidia",
+          "platform": "B300 · CPU DRAM offload · SGLang",
+          "role": "baseline",
+          "evidence": 1
+        },
+        {
+          "vendor": "nvidia",
+          "platform": "4 × H200 · Qwen3.5-397B-A17B · expert parallelism",
+          "role": "primary",
+          "evidence": 0
+        }
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Stanford University",
+            "zh": "斯坦福大学"
+          },
+          {
+            "en": "Microsoft",
+            "zh": "微软"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.44757v1",
+          "label": {
+            "en": "Full paper and affiliations",
+            "zh": "论文全文与作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.44757v1#S4.F5",
+          "label": {
+            "en": "Figure 5",
+            "zh": "图 5"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.44757v1#S8.SS2",
+          "label": {
+            "en": "Section 8.2 · equal latency budgets",
+            "zh": "第 8.2 节 · 同等时延预算"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.44757v1#S7.F8",
+          "label": {
+            "en": "Figure 8 · throughput comparison",
+            "zh": "图 8 · 吞吐对照"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.44757",
+          "label": {
+            "en": "Submission history",
+            "zh": "提交记录"
+          }
+        }
+      ],
+      "summary": {
+        "en": "Grouping requests by agent stage helps reuse MoE experts. The benefit depends on how much expert overlap a workflow creates.",
+        "zh": "按智能体工作阶段组批可以复用 MoE 专家，收益取决于同一阶段的请求会选中多少相同专家。"
+      },
+      "problem": {
+        "en": "Planning, calling tools and writing an answer can activate different expert sets. Mixing them in a batch forces GPUs to fetch more weights even when token counts match. Can the serving system anticipate which weights each stage will use?",
+        "zh": "规划、调用工具和生成答案会激活不同的专家集合。把它们混在一个批次，即便词元数量相同，GPU 也要读取更多权重。服务系统能否根据工作阶段预先安排需要的专家？"
+      },
+      "method": {
+        "en": "The authors route similar stages to dedicated GPU pools and tailor expert caching or placement for each pool. They keep the number of resident experts equal to the mixed-batch baseline. They measure median time between tokens and weight the largest qualifying batch sizes by each stage’s share of work.",
+        "zh": "作者把相似阶段的请求送入专门的 GPU 池，分别安排专家缓存或放置，保证显存常驻的专家数与混合组批基线相同。研究先测相邻词元间隔的中位数，再找出满足预算的最大批量，按各阶段工作量加权推算解码容量。"
+      },
+      "outcome": {
+        "en": "At a 60 ms budget, offloading experts to host memory on a B300 yielded 1.11–1.38× baseline capacity. With four H200s at 30 ms, the ratio was 1.23× for LATS on HumanEval and 1.16× for Aider. Fewer reads let the system fit more requests inside the same time limit.",
+        "zh": "60 毫秒预算下，单张 B300 配合主存卸载，解码容量达到基线的 1.11 至 1.38 倍。四张 H200 在 30 毫秒预算下，HumanEval 上的 LATS 达到 1.23 倍，Aider 为 1.16 倍。减少权重读取让同样的时间内能容纳更大的批量。"
+      },
+      "caveat": {
+        "en": "These ratios derive from measured step times and workload shares. Bursty arrivals or changing stage frequencies could leave a pool idle while another queues. A live deployment needs tail-latency and migration measurements across shifts in workload mix.",
+        "zh": "这些比率由实测步耗时和工作量占比推算。突发请求或阶段占比变化可能让部分池空闲，另一些池出现排队。部署前还需动态改变工作负载，测量迁移代价与尾部时延。"
+      },
+      "evidence": [
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Decode step reduction",
+            "zh": "解码步耗时降幅"
+          },
+          "result": {
+            "en": "4.5%–7.3%",
+            "zh": "4.5%–7.3%"
+          },
+          "conditions": {
+            "en": "Qwen-397B on four H200s, dispatch and placement vs mixed batches",
+            "zh": "四张 H200 上的 Qwen-397B，调度与放置优化对比混合组批"
+          },
+          "source": 2
+        },
+        {
+          "kind": "projection",
+          "metric": {
+            "en": "Decode capacity, offload",
+            "zh": "卸载时的解码容量"
+          },
+          "result": {
+            "en": "1.11–1.38×",
+            "zh": "1.11–1.38×"
+          },
+          "conditions": {
+            "en": "One B300, Qwen-397B and GLM-5.3-Flash, 60 ms median token interval budget vs mixed batches",
+            "zh": "单张 B300，Qwen-397B 与 GLM-5.3-Flash，词元间隔中位数上限 60 毫秒，对比混合批次"
+          },
+          "source": 2
+        },
+        {
+          "kind": "projection",
+          "metric": {
+            "en": "Decode capacity, LATS",
+            "zh": "LATS 解码容量"
+          },
+          "result": {
+            "en": "1.23×",
+            "zh": "1.23×"
+          },
+          "conditions": {
+            "en": "Qwen3.5-397B-A17B, HumanEval, 4 × H200, expert parallelism, 30 ms budget",
+            "zh": "Qwen3.5-397B-A17B，HumanEval，四张 H200 专家并行，预算 30 毫秒"
+          },
+          "source": 2
+        },
+        {
+          "kind": "projection",
+          "metric": {
+            "en": "Decode capacity, Aider",
+            "zh": "Aider 解码容量"
+          },
+          "result": {
+            "en": "1.16×",
+            "zh": "1.16×"
+          },
+          "conditions": {
+            "en": "Same H200 configuration and budget, different workflow",
+            "zh": "相同 H200 配置与时延预算，切换工作流"
+          },
+          "source": 2
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 1,
+          "preview_url": "https://arxiv.org/html/2612.44757v1/step_time_vs_expert_reads.png",
+          "credit": {
+            "en": "Kim et al. · Fig. 5",
+            "zh": "Kim et al. · 图 5"
+          },
+          "title": {
+            "en": "Expert reads and decode time",
+            "zh": "读取多少专家会影响解码时间"
+          },
+          "caption": {
+            "en": "Follow each batch-size line from left to right. The steeper slope on the B300 with host offload shows the cost of fetching extra experts.",
+            "zh": "按批量沿同色线从左向右看。左图 B300 从主存卸载的斜率更陡，显示额外读取专家的代价。"
+          },
+          "alt": {
+            "en": "Measured decode steps versus expert reads on one B300, one H100 and four H200s.",
+            "zh": "单张 B300、单张 H100 和四张 H200 上的专家读取数量与解码步耗时。"
+          }
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 5,
+        "relevance": 5,
+        "rationale": {
+          "en": "The equal-memory comparison links expert locality to capacity. The ratio depends on measured batch limits and assumed pool shares.",
+          "zh": "等显存对照把专家复用和容量联系起来，推算依赖实测批量上限与各池占比。"
+        },
+        "total": 90
+      }
+    },
+    {
+      "id": "agent-aware-router",
+      "type": "blog",
+      "work_id": "vllm:agent-aware-router",
+      "version": "2026-12-28",
+      "published": "2026-12-28",
+      "title": {
+        "en": "From Requests to Programs: Agent-Aware Scheduling in vLLM-Router",
+        "zh": "From Requests to Programs: Agent-Aware Scheduling in vLLM-Router"
+      },
+      "byline": "vLLM-Router Team",
+      "topics": [
+        "kv-cache",
+        "llm-serving",
+        "nvidia-gpu",
+        "benchmark"
+      ],
+      "hardware": [
+        {
+          "vendor": "nvidia",
+          "platform": "16 × H20-3e · 140 GB · DeepSeek-V4.1-Flash-1017 · vLLM 0.32.0",
+          "role": "primary",
+          "evidence": 0
+        },
+        {
+          "vendor": "huawei",
+          "platform": "Ascend 910C · 32 dies · W4A8 · vLLM-Ascend 0.32.0",
+          "role": "primary",
+          "evidence": 3
+        }
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "vLLM-Router Team",
+            "zh": "vLLM-Router Team"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://vllm.ai/blog/2026-12-28-vllm-router-agent-aware-scheduling",
+          "label": {
+            "en": "Team report",
+            "zh": "团队报告"
+          }
+        },
+        {
+          "url": "https://vllm.ai/blog/2026-12-28-vllm-router-agent-aware-scheduling#2-colocated-prefill-and-decode",
+          "label": {
+            "en": "Colocated comparisons · Figs. 9–12",
+            "zh": "混合部署对照 · 图 9 至 12"
+          }
+        },
+        {
+          "url": "https://vllm.ai/blog/2026-12-28-vllm-router-agent-aware-scheduling#1-experimental-setup",
+          "label": {
+            "en": "Replay protocol",
+            "zh": "回放设置"
+          }
+        }
+      ],
+      "summary": {
+        "en": "At about 95% prefix hits, the new router still cut mean time to first token by 5.58 seconds on H20-3e. Throughput barely moved.",
+        "zh": "前缀命中率同为约 95%，新路由器仍在 H20-3e 上把平均首词等待缩短 5.58 秒，吞吐几乎未变。"
+      },
+      "problem": {
+        "en": "A coding session returns to the same prefix after each tool call. Sending every turn to the worker that owns it can overload one queue even when reuse looks excellent. Can the gateway anticipate later turns when admitting a session?",
+        "zh": "编程会话每次调用工具后都会带着原有前缀返回。如果总把后续请求送到持有缓存的同一实例，命中率很高也可能排长队。网关能否在接纳会话时就考虑后续多轮请求？"
+      },
+      "method": {
+        "en": "The experimental router tracks whole sessions, controls admission and weighs available KV space against live load. The team replayed AgentX Full with DeepSeek-V4.1-Flash-1017 and DSpark. The comparisons below use version 0.1.15 as the baseline within each colocated cluster.",
+        "zh": "实验版路由器跟踪完整会话，控制新任务准入，并结合实时负载和 KV 空间分派请求。团队用 DeepSeek-V4.1-Flash-1017 和 DSpark 回放 AgentX Full。下表在各自的混合部署集群内对比 0.1.15 和实验版。"
+      },
+      "outcome": {
+        "en": "With 128 sessions on 16 H20-3e GPUs, mean first-token latency dropped from 21.23 to 15.65 seconds. Total latency fell only 1.21 seconds and throughput rose 0.14%, so most of the early gain disappeared during generation. On Ascend 910C at 64 sessions throughput rose 25.47%, then fell to 572.67 tok/s at 96 sessions.",
+        "zh": "16 张 H20-3e 承载 128 会话时，平均首词时延从 21.23 降至 15.65 秒。总时延只缩短 1.21 秒，吞吐增加 0.14%，首词优势大部分被后续生成抵消。昇腾 910C 在 64 会话时吞吐提高 25.47%，增至 96 会话后实验版降至每秒 572.67 词元。"
+      },
+      "caveat": {
+        "en": "Each configuration ran once and the completed requests differed in output length. The two platforms also used different model precision or serving settings. Repeat the same requests with matched output lengths before treating small differences as stable gains.",
+        "zh": "每个配置仅回放一次，完成请求的输出长度有差异。两个平台的推理配置也不同。判断小幅收益能否复现，需要固定请求与输出长度，多轮回放比较。"
+      },
+      "evidence": [
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "First-token latency",
+            "zh": "首词时延"
+          },
+          "result": {
+            "en": "21.23 → 15.65 s",
+            "zh": "21.23 → 15.65 s"
+          },
+          "conditions": {
+            "en": "H20-3e, 128 sessions, 0.1.15 → experimental, AgentX Full replay",
+            "zh": "H20-3e，128 会话，0.1.15 → 实验版，AgentX Full 回放"
+          },
+          "source": 0
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "End-to-end latency",
+            "zh": "端到端时延"
+          },
+          "result": {
+            "en": "70.68 → 69.47 s",
+            "zh": "70.68 → 69.47 s"
+          },
+          "conditions": {
+            "en": "Same replay, mean latency, colocated prefill and decode",
+            "zh": "同组回放的平均耗时，预填充和解码混合部署"
+          },
+          "source": 0
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Output throughput",
+            "zh": "输出吞吐"
+          },
+          "result": {
+            "en": "1851.55 → 1854.10 tok/s",
+            "zh": "1851.55 → 1854.10 tok/s"
+          },
+          "conditions": {
+            "en": "H20-3e, 128 sessions, same comparison",
+            "zh": "H20-3e，128 会话，相同对照"
+          },
+          "source": 1
+        },
+        {
+          "kind": "measured",
+          "metric": {
+            "en": "Output throughput",
+            "zh": "输出吞吐"
+          },
+          "result": {
+            "en": "792.93 → 994.85 tok/s",
+            "zh": "792.93 → 994.85 tok/s"
+          },
+          "conditions": {
+            "en": "Ascend 910C, 64 sessions, W4A8, 0.1.15 → experimental",
+            "zh": "昇腾 910C，64 会话，W4A8，0.1.15 → 实验版"
+          },
+          "source": 1
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 1,
+          "preview_url": "https://vllm.ai/blog-assets/figures/2026-12-28-vllm-router-agent-aware-scheduling/colocated-h20-ttft.png",
+          "credit": {
+            "en": "vLLM-Router Team · Fig. 11a",
+            "zh": "vLLM-Router 团队 · 图 11a"
+          },
+          "title": {
+            "en": "Time to first token on H20-3e",
+            "zh": "H20-3e 的首词时延"
+          },
+          "caption": {
+            "en": "In the mean panel compare the green and blue bars at 128 sessions. Read the bars in seconds and the relative changes on the right axis.",
+            "zh": "在左上图看 128 会话的绿色和蓝色柱。柱高读左轴秒数，折线的相对变化读右轴。"
+          },
+          "alt": {
+            "en": "Mean, median, P95 and P99 latency for four routers as concurrency rises.",
+            "zh": "四种路由器在不同并发度下的平均、中位、P95 和 P99 时延。"
+          }
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "total": 84,
+        "rationale": {
+          "en": "The team reports multiple load points on two platforms and distinguishes queue time from generation. Single replays limit precision.",
+          "zh": "覆盖两个平台与多档并发，分开观察排队和生成时间，单次回放限制了精度。"
+        }
+      }
+    }
+  ],
+  "cutoff": "2026-12-30T09:10:09+08:00"
+}
