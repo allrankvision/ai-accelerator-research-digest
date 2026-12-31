@@ -148,8 +148,9 @@ def validate_review(record, edition, latest=False):
             raise ValueError(f"Card differs from review {key}")
     order = sorted(rated, key=lambda k: (-rated[k]["rating"]["total"],
                                           -date.fromisoformat(rated[k]["published"]).toordinal(), k))
-    if set(cards) != set(order[:20]):
-        raise ValueError("Published set differs from top 20")
+    limit = 15 if record["date"] >= "2027-01-01" else 20
+    if set(cards) != set(order[:limit]):
+        raise ValueError(f"Published set differs from top {limit}")
 
 
 if __name__ == "__main__":
