@@ -124,8 +124,8 @@
         "zh": "在测试的最高负载 1,920 个并发会话下，系统达到每秒 53,800 个输出 token。 12 月 29 日合并的独立测试中，SaladDay 在 RTX 5090 上并行提交首批请求，单队列提交耗时下降 34.5%。整批中位耗时在共享和独占模式下分别仅降 1.11% 和 1.01%。"
       },
       "caveat": {
-        "en": "The throughput comparison uses each system’s best qualifying load. Recorded outputs were replayed and draft-token acceptance was simulated at 0.8. On Dec 24 the CUDA Local engine added experimental sharing of a controller with Linux using a dedicated partition. Exclusive mode remains the default, and the change reports no new end-to-end measurements. PR #46 tested bccfc51 before the final Local and RoCE changes, without concurrent model compute. The Dec 29–30 API and queue changes through 783ca52 need fresh inference tests.",
-        "zh": "吞吐对比取各方案满足时延门槛的最佳负载。实验回放了已记录的输出，并按 0.8 的概率模拟草稿 token 被接受。 12 月 24 日，CUDA Local 引擎新增实验性共享模式，可使用独立分区与 Linux 共用控制器。默认仍为独占模式，此次合并没有新的端到端实测。 PR #46 的测试基于 bccfc51，早于最终的 Local 与 RoCE 改动，未与模型计算并行。12 月 29 至 30 日的接口与队列更新（截至 783ca52）仍需推理复测。"
+        "en": "The throughput comparison uses each system’s best qualifying load. Recorded outputs were replayed and draft-token acceptance was simulated at 0.8. On Dec 24 the CUDA Local engine added experimental sharing of a controller with Linux using a dedicated partition. Exclusive mode remains the default, and the change reports no new end-to-end measurements. PR #46 tested bccfc51 before the final Local and RoCE changes, without concurrent model compute. The Dec 29–30 API and queue changes through 783ca52 need fresh inference tests. On Dec 30, PR #54 preserved the queue ID when CUDA or HIP prepare_link writes back to its input endpoint. The fix addresses failed connections and supplies no new timing data.",
+        "zh": "吞吐对比取各方案满足时延门槛的最佳负载。实验回放了已记录的输出，并按 0.8 的概率模拟草稿 token 被接受。 12 月 24 日，CUDA Local 引擎新增实验性共享模式，可使用独立分区与 Linux 共用控制器。默认仍为独占模式，此次合并没有新的端到端实测。 PR #46 的测试基于 bccfc51，早于最终的 Local 与 RoCE 改动，未与模型计算并行。12 月 29 至 30 日的接口与队列更新（截至 783ca52）仍需推理复测。 12 月 30 日，PR #54 修复 CUDA 和 HIP 的 prepare_link 原地写回时队列编号被清零、连接遭拒的问题，未附新计时。"
       },
       "sources": [
         {
@@ -231,6 +231,20 @@
           "label": {
             "en": "Dec 30 · pinned backend documentation",
             "zh": "12 月 30 日 · 固定版本后端说明"
+          }
+        },
+        {
+          "url": "https://github.com/MiniMax-AI/MFlashKV/pull/54",
+          "label": {
+            "en": "PR #54 · CUDA and HIP queue IDs",
+            "zh": "PR #54 · CUDA 与 HIP 队列编号"
+          }
+        },
+        {
+          "url": "https://github.com/MiniMax-AI/MFlashKV/blob/2f06a7af613936d6bca4c1caaaa4749320497598/API_IOLINK.md",
+          "label": {
+            "en": "Dec 30 · pinned IoLink API",
+            "zh": "12 月 30 日 · 固定版本 IoLink 接口说明"
           }
         }
       ],
