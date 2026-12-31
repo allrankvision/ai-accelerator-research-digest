@@ -72,7 +72,7 @@
 
 ## 经授权后发布
 
-发布时核对固定的在线双语阅读器 `https://allrankvision.github.io/ai-accelerator-research-digest/`。GitHub Pages 从 `gh-pages` 分支根目录发布 `index.html`。在 `main` 验证并同步后，将 `gh-pages` 快进至同一提交，保留 `.nojekyll` 以原样发布静态文件。即使复用同日稿，也要核对发布分支和线上期次；若两分支分叉，先核对差异。等待 Pages 部署完成，确认固定网址显示最新一期且可切换到旧期后再发送。部署失败时报告实际状态。
+发布时核对固定的在线双语阅读器 `https://mancomao.github.io/ai-accelerator-research-digest/`。GitHub Pages 从 `gh-pages` 分支根目录发布 `index.html`。在 `main` 验证并同步后，将 `gh-pages` 快进至同一提交，保留 `.nojekyll` 以原样发布静态文件。即使复用同日稿，也要核对发布分支和线上期次；若两分支分叉，先核对差异。等待 Pages 部署完成，确认固定网址显示最新一期且可切换到旧期后再发送。部署失败时报告实际状态。
 
 本机导览在 `reports/index.html`。生成器按日期倒序更新仓库首页目录，以及由期次 JSON 生成的中文在线版。已有手工编辑的中文报告保留原文；同日补录时同时核对并补充这份报告。发布前逐个核对新增日期能从导览打开，且正文条目数与目录一致。
 
